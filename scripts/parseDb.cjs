@@ -1,5 +1,14 @@
 const fs = require('fs');
-const md = fs.readFileSync('docs/Moroccan_Coastal_Fishing_Database.md','utf8');
+// Support both single-file and 3-part split (for GitHub size limits)
+let md = '';
+const parts = ['docs/db_part1.md','docs/db_part2.md','docs/db_part3.md'];
+if (parts.every(p => fs.existsSync(p))) {
+  md = parts.map(p => fs.readFileSync(p,'utf8')).join('\n');
+} else if (fs.existsSync('docs/Moroccan_Coastal_Fishing_Database.md')) {
+  md = fs.readFileSync('docs/Moroccan_Coastal_Fishing_Database.md','utf8');
+} else {
+  throw new Error('Database markdown not found');
+}
 const start = md.indexOf('## 1.1 Coastal Species Database');
 const end = md.indexOf('## 1.2');
 const section = md.slice(start, end);

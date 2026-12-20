@@ -372,6 +372,75 @@ def _newest_tif(folder: Path) -> Path | None:
     return tifs[0] if tifs else None
 
 
+def _newest_nc(folder: Path) -> Path | None:
+    ncs = sorted(folder.rglob("*.nc"), key=lambda p: p.stat().st_mtime, reverse=True)
+    return ncs[0] if ncs else None
+
+
+def _nc_to_geotiff(nc_path: Path, out_tif: Path) -> Path:
+    """Convert an S2Shores NetCDF output to a GeoTIFF depth raster (metres)."""
+    try:
+        import netCDF4
+        import numpy as np
+        import rasterio
+        from rasterio.transform import from_origin
+    except Exception as e:
+        fail(f"Missing dependency for NetCDF conversion: {e}")
+    ds = netCDF4.Dataset(str(nc_path))
+    if "Depth" not in ds.variables:
+        fail("S2Shores NetCDF has no 'Depth' variable")
+    depth = np.asarray(ds.variables["Depth"][:], dtype="float32")
+    if depth.ndim == 4:
+        depth = depth[0, 0]
+    elif depth.ndim == 3:
+        depth = depth[0]
+    x = np.asarray(ds.variables["x"][:], dtype="float64")
+    y = np.asarray(ds.variables["y"][:], dtype="float64")
+    # resolution from coordinate spacing
+    rx = float(abs(x[1] - x[0])) if x.size > 1 else 1.0
+    ry = float(abs(y[1] - y[0])) if y.size > 1 else 1.0
+    # y may be descending
+    if y[1] < y[0]:
+        depth = np.flipud(depth)
+        y = y[::-1]
+    transform = from_origin(float(x[0]) - rx / 2.0, float(y[-1]) + ry / 2.0, rx, ry)
+    # CRS from spatial_ref
+    crs = None
+    # global attr epsg is like 'EPSG:32629'
+    try:
+        epsg = ds.getncattr("epsg")
+        if isinstance(epsg, str) and epsg.upper().startswith("EPSG:"):
+            crs = epsg
+        elif epsg is not None:
+            crs = f"EPSG:{epsg}"
+    except Exception:
+        crs = None
+    if crs is None and "spatial_ref" in ds.variables:
+        sr = ds.variables["spatial_ref"]
+        try:
+            wkt = sr.getncattr("spatial_ref")
+        except Exception:
+            wkt = None
+        if wkt:
+            # extract EPSG code from WKT tail
+            import re
+            m = re.search(r'AUTHORITY\["EPSG","(\d+)"\]\s*$', str(wkt))
+            if m:
+                crs = f"EPSG:{m.group(1)}"
+    if crs is None:
+        crs = "EPSG:4326"
+    ds.close()
+    profile = {
+        "driver": "GTiff", "height": depth.shape[0], "width": depth.shape[1],
+        "count": 1, "dtype": "float32", "crs": crs, "transform": transform, "nodata": DEFAULT_NODATA,
+    }
+    with rasterio.open(out_tif, "w", **profile) as dst:
+        # replace non-finite with nodata
+        arr = np.where(np.isfinite(depth), depth, DEFAULT_NODATA)
+        dst.write(arr.astype("float32"), 1)
+    return out_tif
+
+
 def adapter_s2shores_wave(args: argparse.Namespace, work: Path, bbox: tuple[float, float, float, float], out_dir: Path) -> dict:
     """Adapter B: call the CNES/S2Shores CLI, then re-project its GeoTIFF to the cell bbox."""
     if not args.s2_dir and not args.s2shores_input:
@@ -396,8 +465,13 @@ def adapter_s2shores_wave(args: argparse.Namespace, work: Path, bbox: tuple[floa
         fail("S2Shores CLI not found. Install CNES/S2Shores (Apache-2.0), set --s2shores_cmd, or pass an existing S2Shores GeoTIFF with --s2shores_tif.")
 
     src = Path(args.s2shores_tif) if args.s2shores_tif else _newest_tif(cli_dir)
+    # S2Shores writes NetCDF (.nc); convert the newest one to a GeoTIFF depth raster.
+    if src is None or not src.exists():
+        nc = _newest_nc(cli_dir)
+        if nc is not None:
+            src = _nc_to_geotiff(nc, work / "s2shores_depth.tif")
     if not src or not src.exists():
-        fail(f"S2Shores finished but no GeoTIFF was found under {cli_dir}")
+        fail(f"S2Shores finished but no GeoTIFF/NetCDF was found under {cli_dir}")
     warped = work / "s2shores_wgs84.tif"
     try:
         import rasterio

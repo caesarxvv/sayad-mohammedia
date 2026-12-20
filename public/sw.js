@@ -1,4 +1,4 @@
-const CACHE = 'sayad-mohammedia-v1';
+const CACHE = 'sayad-mohammedia-v9';
 const CORE = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));
@@ -11,13 +11,24 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET') return;
-  // Live weather and AI calls always go to the network.
-  if (url.hostname.includes('open-meteo.com') || url.hostname.includes('googleapis.com') || url.hostname.includes('openrouter.ai') || url.hostname.includes('arcgisonline.com')) return;
+  // Pre-baked 10 km seabed cells are cached in IndexedDB by the app, not in the service worker.
+  if (url.pathname.startsWith('/cells/')) return;
+  // Live weather and map tiles always go to the network.
+  if (url.hostname.includes('open-meteo.com') || url.hostname.includes('arcgisonline.com') || url.hostname.includes('openseamap.org') || url.hostname.includes('gebco.net') || url.hostname.includes('wms.gebco.net') || url.hostname.includes('emodnet-bathymetry.eu') || url.hostname.includes('supabase.co') || url.hostname.includes('wikipedia.org')) return;
   event.respondWith(
     fetch(event.request).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+      }
       return res;
-    }).catch(() => caches.match(event.request).then((hit) => hit || caches.match('/index.html')))
+    }).catch(async () => {
+      const hit = await caches.match(event.request);
+      if (hit) return hit;
+      // Only page navigations fall back to index.html. Asset requests must not,
+      // or the browser gets HTML where it expects JavaScript or CSS.
+      if (event.request.mode === 'navigate') return caches.match('/index.html');
+      return Response.error();
+    })
   );
 });

@@ -1,4 +1,6 @@
 import type { FishSpecies, Lang, ScoredSpot, Spot } from '../types';
+import type { DepthBand } from '../utils/depth';
+import { bandForDepth } from '../utils/depth';
 import { fishById, fishName, spotShort } from '../i18n.js';
 import { CloseIcon, PinIcon } from './Icons';
 
@@ -14,14 +16,26 @@ type Props = {
   onSelect: (spot: Spot) => void;
   onClose?: () => void;
   compactHeader?: boolean;
+  depthBySpot: Record<string, number>;
+  depthFilter: 'all' | DepthBand;
+  onDepthFilter: (f: 'all' | DepthBand) => void;
 };
 
-/** Ranked list of the 8 zones plus the user's saved pins. */
-export default function SpotList({ lang, t, ranked, saved, fishList, selectedId, onSelect, onClose }: Props) {
+/** Ranked list of the zones plus the user's saved pins, with depth band filter. */
+export default function SpotList({ lang, t, ranked, saved, fishList, selectedId, onSelect, onClose, depthBySpot, depthFilter, onDepthFilter }: Props) {
+  const bandOf = (spot: Spot) => bandForDepth(depthBySpot[spot.id]);
+  const filterFn = (entry: ScoredSpot) => depthFilter === 'all' || bandOf(entry.spot) === depthFilter;
+  const filteredRanked = ranked.filter(filterFn);
+  const filteredSaved = saved.filter(filterFn);
+
   const renderRow = (entry: ScoredSpot, rank: number | null) => {
     const { spot, score, conditions } = entry;
+    const bite = score.bite_score ?? score.overallScore;
+    const hazard = (score.fishability_status ?? score.safetyLevel) === 'HAZARDOUS' || score.safetyLevel === 'DANGEROUS';
     const top = score.activeSpecies[0];
     const fish = top ? fishById(fishList, top.speciesId) : null;
+    const band = bandOf(spot);
+    const depth = depthBySpot[spot.id];
     return (
       <button
         key={spot.id}
@@ -38,15 +52,23 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
             {Math.round(conditions.weather.windSpeed)} {t('unit.kmh')}
             <i>·</i>
             {conditions.marine.swellWaveHeight.toFixed(1)} {t('unit.m')}
+            {depth != null && (
+              <>
+                <i>·</i>
+                <span className={`depth-badge depth-${band}`}>{depth}m</span>
+              </>
+            )}
           </span>
         </span>
-        <span className={`score-badge tier-${score.tier}`}>
-          {score.overallScore}
-          {score.safetyLevel === 'DANGEROUS' && <em>!</em>}
+        <span className={`score-badge tier-${score.tier}`} title={`${t('score.bite')} ${bite}/100 · ${t('score.safety')} ${score.safety_score ?? '–'}/100`}>
+          {bite}
+          {hazard && <em>!</em>}
         </span>
       </button>
     );
   };
+
+  const bands: Array<'all' | DepthBand> = ['all', 'shallow', 'medium', 'deep'];
 
   return (
     <section className="card list-card" aria-label={t('list.title')}>
@@ -62,17 +84,31 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
         )}
       </div>
 
-      <div className="list-scroll">
-        {ranked.length === 0 && saved.length === 0 && <div className="empty">{t('list.empty')}</div>}
-        {ranked.map((entry, i) => renderRow(entry, i + 1))}
+      <div className="depth-filter" role="group" aria-label={t('depth.filter')}>
+        {bands.map((b) => (
+          <button
+            key={b}
+            type="button"
+            className={depthFilter === b ? 'active' : ''}
+            aria-pressed={depthFilter === b}
+            onClick={() => onDepthFilter(b)}
+          >
+            {b === 'all' ? t('depth.all') : t(`depth.${b}`)}
+          </button>
+        ))}
+      </div>
 
-        {saved.length > 0 && (
+      <div className="list-scroll">
+        {filteredRanked.length === 0 && filteredSaved.length === 0 && <div className="empty">{t('list.empty')}</div>}
+        {filteredRanked.map((entry, i) => renderRow(entry, i + 1))}
+
+        {filteredSaved.length > 0 && (
           <>
             <div className="list-subhead">
               <PinIcon size={13} />
               <span>{t('list.pins')}</span>
           </div>
-            {saved.map((entry) => renderRow(entry, null))}
+            {filteredSaved.map((entry) => renderRow(entry, null))}
           </>
         )}
       </div>

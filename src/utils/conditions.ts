@@ -76,14 +76,42 @@ export function buildTideState(series: MarineSeries, offset: number): TideState 
   };
 }
 
+/** Apply a user-imported tide table (localStorage) to a marine series, if present. */
+export function applyImportedTide(series: MarineSeries): MarineSeries {
+  let ms = series;
+  try {
+    const raw = localStorage.getItem('sayad.tideTable');
+    if (raw) {
+      const levels = JSON.parse(raw) as number[];
+      if (Array.isArray(levels) && levels.length >= 12) {
+        const out = ms.seaLevelHeightMsl.slice();
+        if (out.length >= 12) {
+          const n = Math.min(levels.length, out.length);
+          for (let i = 0; i < n; i++) {
+            if (Number.isFinite(levels[i])) out[i] = levels[i];
+          }
+          ms = { ...ms, seaLevelHeightMsl: out };
+        }
+      }
+    }
+  } catch { /* ignore */ }
+  return ms;
+}
+
 /** Current weather + marine + tide snapshot for one forecast hour of one spot. */
 export function getConditionsAt(forecast: SpotForecast, offset: number): Conditions {
   const ws: WeatherSeries = forecast.weatherSeries;
-  const ms: MarineSeries = forecast.marineSeries;
+  const ms: MarineSeries = applyImportedTide(forecast.marineSeries);
   const n = ws.time.length;
   const o = clampIndex(offset, n);
   const iso = ws.time[o] ?? '';
   const sun = findSunTimes(forecast.daily, iso);
+
+  // 3-hour pressure trend and recent rain (sum of this hour and the 2 hours before it).
+  const pressureNow = val(ws.pressure, o);
+  const pressurePrev = val(ws.pressure, Math.max(0, o - 3), pressureNow);
+  let recentRain = 0;
+  for (let k = Math.max(0, o - 2); k <= o; k++) recentRain += Math.max(0, val(ws.precipitation, k));
 
   const weather: CurrentWeather = {
     timeIso: iso,
@@ -94,10 +122,12 @@ export function getConditionsAt(forecast: SpotForecast, offset: number): Conditi
     windSpeed: val(ws.windSpeed, o),
     windDirection: val(ws.windDirection, o),
     windGusts: val(ws.windGusts, o),
-    pressure: val(ws.pressure, o),
+    pressure: pressureNow,
     cloudCover: val(ws.cloudCover, o),
     precipitation: val(ws.precipitation, o),
     weatherCode: val(ws.weatherCode, o),
+    pressureTrendHpa: Math.round((pressureNow - pressurePrev) * 10) / 10,
+    recentRainMm: Math.round(recentRain * 10) / 10,
   };
   weather.timeOfDay = classifyTimeOfDay(weather);
 

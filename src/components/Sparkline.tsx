@@ -63,8 +63,8 @@ export default function Sparkline({ values, offset, color, label, valueText, onC
         </defs>
         <path d={area} fill={`url(#${gradId})`} />
         <path d={line} fill="none" stroke={color} strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-        <line x1={cx} y1="0" x2={cx} y2={height} stroke="rgba(226,232,240,0.35)" strokeWidth="1" strokeDasharray="2 3" vectorEffect="non-scaling-stroke" />
-        <circle cx={cx} cy={cy} r="3.4" fill="#f8fafc" stroke={color} strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <line x1={cx} y1="0" x2={cx} y2={height} stroke="rgba(100,116,139,0.35)" strokeWidth="1" strokeDasharray="2 3" vectorEffect="non-scaling-stroke" />
+        <circle cx={cx} cy={cy} r="3.4" fill="#ffffff" stroke={color} strokeWidth="2" vectorEffect="non-scaling-stroke" />
       </svg>
     </div>
   );

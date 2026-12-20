@@ -6,11 +6,8 @@ import {
   ArrowUpIcon,
   MenuIcon,
   RefreshIcon,
-  SettingsIcon,
-  SparkleIcon,
   WindIcon,
   WaveIcon,
-  LogoMark,
 } from './Icons';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
@@ -22,13 +19,10 @@ type Props = {
   layerMode: FlowLayerMode;
   onLayerMode: (mode: FlowLayerMode) => void;
   onLang: (lang: Lang) => void;
-  onOpenSettings: () => void;
-  onToggleAi: () => void;
   onToggleSpots: () => void;
   onOpenFish: () => void;
   onRefresh: () => void;
-  aiOpen: boolean;
-  hasKey: boolean;
+  onImportTide?: () => void;
   loading: boolean;
   hasData: boolean;
   isStale: boolean;
@@ -45,13 +39,10 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
     layerMode,
     onLayerMode,
     onLang,
-    onOpenSettings,
-    onToggleAi,
     onToggleSpots,
     onOpenFish,
     onRefresh,
-    aiOpen,
-    hasKey,
+    onImportTide,
     loading,
     hasData,
     isStale,
@@ -104,7 +95,7 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
     <header className="topbar" ref={ref}>
       <div className="topbar-main glass">
         <div className="brand">
-          <LogoMark />
+          <img src="/logo.png" alt="Sayad Mohammedia logo" className="logo-mark" width={46} height={46} />
           <div className="brand-text">
             <h1>
               {t('app.title')} <span className="brand-ar">صياد المحمدية</span>
@@ -201,41 +192,27 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
             <span>{t('btn.fish')}</span>
           </button>
 
-          <button
-            type="button"
-            className={`icon-btn settings-btn${hasKey ? ' has-key' : ''}`}
-            onClick={onOpenSettings}
-            aria-label={t('btn.settings')}
-            title={t('btn.settings')}
-          >
-            <SettingsIcon size={18} />
-            {hasKey && <span className="key-dot" aria-hidden="true" />}
-          </button>
-
-          <button
-            type="button"
-            className={`ai-toggle${aiOpen ? ' active' : ''}`}
-            onClick={onToggleAi}
-            aria-label={t('btn.ai')}
-            aria-pressed={aiOpen}
-          >
-            <SparkleIcon size={17} />
-            <span>{t('btn.ai')}</span>
-          </button>
         </div>
       </div>
 
-      <button
-        type="button"
-        className={`status-pill ${statusClass}`}
-        onClick={onRefresh}
-        title={errorText || t('status.refresh')}
-        aria-label={`${statusText}. ${t('status.refresh')}`}
-      >
-        <span className="status-dot" aria-hidden="true" />
-        <span className="status-text">{statusText}</span>
-        <RefreshIcon size={13} className={loading ? 'spin' : ''} />
-      </button>
+      <div className="topbar-foot">
+        <button
+          type="button"
+          className={`status-pill ${statusClass}`}
+          onClick={onRefresh}
+          title={errorText || t('status.refresh')}
+          aria-label={`${statusText}. ${t('status.refresh')}`}
+        >
+          <span className="status-dot" aria-hidden="true" />
+          <span className="status-text">{statusText}</span>
+          <RefreshIcon size={13} className={loading ? 'spin' : ''} />
+        </button>
+        {onImportTide ? (
+          <button type="button" className="status-pill tide-import-btn" onClick={onImportTide} title={t('btn.tide')}>
+            {t('btn.tide')}
+          </button>
+        ) : null}
+      </div>
     </header>
   );
 });

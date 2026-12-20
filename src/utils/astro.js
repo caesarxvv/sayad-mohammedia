@@ -54,6 +54,25 @@ export function classifyTimeOfDay(weather) {
 }
 
 /** 100 when the time is in the list, 74 when it is next to it, 48 when it is opposite. */
+export function moonPhase(iso) {
+  const t = iso ? new Date(iso).getTime() : Date.now();
+  const synodic = 29.53058867;
+  const newMoon0 = Date.UTC(2000, 0, 6, 18, 14, 0);
+  const days = (t - newMoon0) / 86400000;
+  const phase = ((days % synodic) + synodic) % synodic;
+  const illum = (1 - Math.cos((phase / synodic) * 2 * Math.PI)) / 2;
+  let name = 'waning';
+  if (phase < 1.85) name = 'new';
+  else if (phase < 7.38) name = 'waxing_crescent';
+  else if (phase < 9.23) name = 'first_quarter';
+  else if (phase < 14.77) name = 'waxing_gibbous';
+  else if (phase < 16.61) name = 'full';
+  else if (phase < 22.15) name = 'waning_gibbous';
+  else if (phase < 23.99) name = 'last_quarter';
+  else name = 'waning_crescent';
+  return { phase: Number(phase.toFixed(2)), name, illumination: Number(illum.toFixed(2)), springTide: name === 'new' || name === 'full' };
+}
+
 export function timeScore(bestTimes, tod) {
   if (!Array.isArray(bestTimes) || bestTimes.length === 0) return 75;
   const dist = Math.min(...bestTimes.map((t) => TOD_DISTANCE[t]?.[tod] ?? 2));

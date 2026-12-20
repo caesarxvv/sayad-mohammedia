@@ -1,0 +1,10 @@
+# Sayad 10 km seabed relief colour ramp for shallow-shore reading.
+# Format: depth_m R G B A   (depth is positive metres below sea level)
+# 0 m warm sand/amber -> 1 m bright cyan -> 3 m turquoise -> 6 m steel blue -> 10 m+ deep navy.
+0.0   255 196 120 255
+1.0     0 224 255 255
+3.0     0 196 224 255
+6.0    46 134 193 255
+10.0   15  52 110 255
+12.0    7  25  66 255
+nv      0   0   0   0

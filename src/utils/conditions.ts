@@ -76,26 +76,48 @@ export function buildTideState(series: MarineSeries, offset: number): TideState 
   };
 }
 
+// Parsed tide tables and merged series are cached so scoring every spot does not
+// re-parse localStorage on each pass.
+let cachedTideRaw: string | null = null;
+let cachedTideLevels: number[] | null = null;
+const tideSeriesCache = new WeakMap<MarineSeries, { raw: string; out: MarineSeries }>();
+
+function parseTideLevels(raw: string): number[] | null {
+  if (raw === cachedTideRaw) return cachedTideLevels;
+  cachedTideRaw = raw;
+  cachedTideLevels = null;
+  if (raw) {
+    try {
+      const levels = JSON.parse(raw) as number[];
+      if (Array.isArray(levels) && levels.length >= 12) cachedTideLevels = levels;
+    } catch { /* ignore */ }
+  }
+  return cachedTideLevels;
+}
+
 /** Apply a user-imported tide table (localStorage) to a marine series, if present. */
 export function applyImportedTide(series: MarineSeries): MarineSeries {
-  let ms = series;
   try {
-    const raw = localStorage.getItem('sayad.tideTable');
-    if (raw) {
-      const levels = JSON.parse(raw) as number[];
-      if (Array.isArray(levels) && levels.length >= 12) {
-        const out = ms.seaLevelHeightMsl.slice();
-        if (out.length >= 12) {
-          const n = Math.min(levels.length, out.length);
-          for (let i = 0; i < n; i++) {
-            if (Number.isFinite(levels[i])) out[i] = levels[i];
-          }
-          ms = { ...ms, seaLevelHeightMsl: out };
+    const raw = localStorage.getItem('sayad.tideTable') ?? '';
+    const hit = tideSeriesCache.get(series);
+    if (hit && hit.raw === raw) return hit.out;
+    let out = series;
+    const levels = parseTideLevels(raw);
+    if (levels) {
+      const values = series.seaLevelHeightMsl.slice();
+      if (values.length >= 12) {
+        const n = Math.min(levels.length, values.length);
+        for (let i = 0; i < n; i++) {
+          if (Number.isFinite(levels[i])) values[i] = levels[i];
         }
+        out = { ...series, seaLevelHeightMsl: values };
       }
     }
-  } catch { /* ignore */ }
-  return ms;
+    tideSeriesCache.set(series, { raw, out });
+    return out;
+  } catch {
+    return series;
+  }
 }
 
 /** Current weather + marine + tide snapshot for one forecast hour of one spot. */

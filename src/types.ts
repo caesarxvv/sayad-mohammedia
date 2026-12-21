@@ -10,8 +10,6 @@ export type FishabilityStatus = 'SAFE' | 'CAUTION' | 'HAZARDOUS';
 export type SectorId = 'MED_NORTH' | 'STRAIT' | 'ATL_NW' | 'ATL_CENTRAL' | 'ATL_SOUTH';
 export type BottomType = 'SAND' | 'FLAT_ROCK' | 'REEF' | 'BREAKWATER' | 'ESTUARY_MOUTH' | 'MIXED';
 export type AccessRisk = 'LOW' | 'MODERATE' | 'HIGH_SURGE_RISK';
-export type ConfidenceTier = 'VERIFIED_CURATED' | 'SDB_OPTICAL_10M' | 'WAVE_INVERSION_10_40M' | 'LOW_CONFIDENCE_SURF';
-export type StructureType = 'ROCK_LEDGE' | 'DROP_OFF' | 'SAND_CHANNEL' | 'SNAG' | 'BREAKWATER';
 
 export interface Localized {
   en: string;
@@ -279,47 +277,9 @@ export interface SpotScore {
   activeSpecies: SpeciesCandidate[];
 }
 
-export interface CellMeta {
-  cell_id: string;
-  bbox: [number, number, number, number];
-  min_depth_m: number;
-  max_depth_m: number;
-  native_resolution_m: number;
-  display_resolution_m: number;
-  confidence_tier: ConfidenceTier;
-  source_method: string;
-  generated_at: string;
-  tidal_datum_note: string;
-  disclaimer?: string;
-  files?: Record<string, string>;
-  sizes_bytes?: Record<string, number>;
-}
 
-export interface GeoJsonCollection {
-  type: 'FeatureCollection';
-  features: any[];
-  [key: string]: unknown;
-}
 
-export interface LoadedCell {
-  meta: CellMeta;
-  imageUrl: string;
-  contours: GeoJsonCollection;
-  structures: GeoJsonCollection;
-  cached: boolean;
-  revoke: () => void;
-}
 
-export interface StructurePin {
-  id: string;
-  type: StructureType;
-  lat: number;
-  lon: number;
-  cell_id: string;
-  depth_m?: number | null;
-  note?: string;
-  created_at: string;
-}
 
 export interface ScoredSpot {
   spot: Spot;

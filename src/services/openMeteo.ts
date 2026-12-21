@@ -22,7 +22,6 @@ const REQUEST_TIMEOUT_MS = 25000;
 
 const WEATHER_VARS =
   'temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure,cloud_cover,precipitation';
-const WEATHER_HOURLY = `${WEATHER_VARS},weather_code`;
 const MARINE_VARS =
   'wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_period,swell_wave_direction,sea_surface_temperature,sea_level_height_msl,ocean_current_velocity,ocean_current_direction';
 
@@ -33,9 +32,9 @@ type RawLocation = {
   daily?: { time?: string[]; sunrise?: string[]; sunset?: string[] };
 };
 
-/** A 4 x 4 spatial grid over the Mohammedia coast for the particle flow layer. */
-export const FLOW_GRID_LATS = [33.50, 33.70, 33.90, 34.10];
-export const FLOW_GRID_LONS = [-7.75, -7.40, -7.05, -6.70];
+/** Spatial grid covering the whole Moroccan coast for the particle flow layer. */
+export const FLOW_GRID_LATS = [21, 23, 25, 27, 29, 31, 33, 35];
+export const FLOW_GRID_LONS = [-17, -15, -13, -11, -9, -7, -5, -3, -1];
 
 function query(params: Record<string, string | number>): string {
   return Object.entries(params)
@@ -113,8 +112,7 @@ function buildSpotUrls(spots: Spot[]): { forecastUrl: string; marineUrl: string 
     forecastUrl: `${FORECAST_URL}?${query({
       latitude: latList,
       longitude: lonList,
-      current: WEATHER_VARS,
-      hourly: WEATHER_HOURLY,
+      hourly: WEATHER_VARS,
       daily: 'sunrise,sunset',
       wind_speed_unit: 'kmh',
       timezone: TZ,
@@ -123,7 +121,6 @@ function buildSpotUrls(spots: Spot[]): { forecastUrl: string; marineUrl: string 
     marineUrl: `${MARINE_URL}?${query({
       latitude: latList,
       longitude: lonList,
-      current: MARINE_VARS,
       hourly: MARINE_VARS,
       timezone: TZ,
       forecast_days: FORECAST_DAYS,
@@ -288,7 +285,7 @@ export async function fetchSpotsForecast(spots: Spot[], startIso?: string): Prom
   return { forecasts: ok.flatMap((r) => r.value.forecasts), startIso: ok[0].value.startIso };
 }
 
-/** Fetch a 4 x 4 vector grid for wind or swell, aligned to the same 73-hour window. */
+/** Fetch a vector grid across the Moroccan coast for wind or swell, aligned to the same 73-hour window. */
 export async function fetchFlowGrid(mode: FlowMode, startIso?: string): Promise<FlowGrid> {
   const lats: number[] = [];
   const lons: number[] = [];
@@ -346,15 +343,20 @@ export async function fetchFlowGrid(mode: FlowMode, startIso?: string): Promise<
     return { u, v, mag };
   });
 
-  if (cells.length !== 16) throw new Error('Open-Meteo returned an incomplete flow grid.');
+  const expectedCells = FLOW_GRID_LATS.length * FLOW_GRID_LONS.length;
+  if (cells.length !== expectedCells) throw new Error('Open-Meteo returned an incomplete flow grid.');
   return { mode, lats: [...FLOW_GRID_LATS], lons: [...FLOW_GRID_LONS], times: windowTimes, cells };
 }
 
-/** One call for everything the map needs: all spots, wind grid and swell grid. */
-export async function fetchMarineBundle(spots: Spot[], startIso?: string): Promise<MarineBundle> {
+/** One call for everything the map needs: all spots and the wind grid. The swell grid is fetched only when the swell layer is used. */
+export async function fetchMarineBundle(spots: Spot[], startIso?: string, opts?: { swell?: boolean }): Promise<MarineBundle> {
   debugLog('open-meteo', `Fetching ${spots.length} spots`, startIso ? `start ${startIso}` : 'start now');
   const { forecasts, startIso: start } = await fetchSpotsForecast(spots, startIso);
-  const [wind, swell] = await Promise.allSettled([fetchFlowGrid('wind', start), fetchFlowGrid('swell', start)]);
+  const wantSwell = opts?.swell === true;
+  const [wind, swell] = await Promise.allSettled([
+    fetchFlowGrid('wind', start),
+    wantSwell ? fetchFlowGrid('swell', start) : Promise.resolve(null),
+  ]);
   if (wind.status === 'rejected') debugLog('open-meteo', 'Wind flow grid unavailable — map particles will skip wind.', wind.reason instanceof Error ? wind.reason.message : String(wind.reason), 'warn');
   if (swell.status === 'rejected') debugLog('open-meteo', 'Swell flow grid unavailable — map particles will skip swell.', swell.reason instanceof Error ? swell.reason.message : String(swell.reason), 'warn');
   debugLog('open-meteo', `Bundle ready: ${forecasts.length} spots`, {

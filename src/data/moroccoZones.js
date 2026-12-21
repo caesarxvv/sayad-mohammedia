@@ -7,6 +7,32 @@ export const MOROCCO_ZONES = [
   { zone_id: 'atlantic_south', name: 'Southern Atlantic Upwelling', bounds: { lat_min: 21.0, lat_max: 31.5, lon_min: -17.1, lon_max: -9.5 }, dominant_swell_dir_deg: 330, tidal_range_m: 2.9, weights: { structure: 0.25, swell_energy: 0.20, wind_angle: 0.15, tide_movement: 0.20, sst_and_pressure: 0.20 } },
 ];
 
+export const MOROCCO_MAP_BOUNDS = { south: 20.5, west: -17.5, north: 36.2, east: -1.5 };
+
+export const COAST_CITIES = [
+  { name: 'Tangier', lat: 35.77, lon: -5.81 },
+  { name: 'Tétouan', lat: 35.57, lon: -5.36 },
+  { name: 'Al Hoceima', lat: 35.25, lon: -3.94 },
+  { name: 'Nador', lat: 35.18, lon: -2.93 },
+  { name: 'Saidia', lat: 35.09, lon: -2.23 },
+  { name: 'Asilah', lat: 35.47, lon: -6.04 },
+  { name: 'Larache', lat: 35.18, lon: -6.15 },
+  { name: 'Rabat', lat: 34.02, lon: -6.83 },
+  { name: 'Mohammedia', lat: 33.71, lon: -7.39 },
+  { name: 'Casablanca', lat: 33.59, lon: -7.64 },
+  { name: 'Temara', lat: 33.93, lon: -6.95 },
+  { name: 'Dar Bouazza', lat: 33.53, lon: -7.82 },
+  { name: 'El Jadida', lat: 33.26, lon: -8.51 },
+  { name: 'Safi', lat: 32.30, lon: -9.24 },
+  { name: 'Essaouira', lat: 31.51, lon: -9.77 },
+  { name: 'Agadir', lat: 30.42, lon: -9.62 },
+  { name: 'Taghazout', lat: 30.55, lon: -9.71 },
+  { name: 'Sidi Ifni', lat: 29.38, lon: -10.17 },
+  { name: 'Mirleft', lat: 29.10, lon: -10.09 },
+  { name: 'Laayoune', lat: 27.10, lon: -13.20 },
+  { name: 'Dakhla', lat: 23.71, lon: -15.95 },
+];
+
 export function classifyZone(lat, lon) {
   for (const z of MOROCCO_ZONES) {
     const b = z.bounds;

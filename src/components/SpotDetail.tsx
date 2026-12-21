@@ -519,7 +519,7 @@ export default function SpotDetail({
                     <div className="advice-row">
                       <a
                         className="fish-more-link"
-                        href={`/tide-tackle?fish=${fish.id}`}
+                        href={`/tide-tackle.html?fish=${fish.id}`}
                         title={lang === 'ar' ? 'افتح صفحة هذا النوع في الموسوعة' : lang === 'fr' ? 'Ouvrir la fiche dans le guide' : 'Open this species in the cyclopedia'}
                       >
                         {lang === 'ar' ? 'المزيد من المعلومات →' : lang === 'fr' ? 'Plus d’infos →' : 'More info →'}

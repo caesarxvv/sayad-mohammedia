@@ -1,6 +1,6 @@
 export type Lang = 'en' | 'fr' | 'ar';
 export type Tier = 'green' | 'amber' | 'red';
-export type SafetyLevel = 'SAFE' | 'CAUTION' | 'DANGEROUS';
+export type SafetyLevel = 'SAFE' | 'CAUTION' | 'DANGEROUS' | 'UNKNOWN';
 export type TimeOfDay = 'dawn' | 'day' | 'dusk' | 'night';
 export type FlowLayerMode = 'wind' | 'swell' | 'depth' | 'off';
 export type FlowMode = 'wind' | 'swell';

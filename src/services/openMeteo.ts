@@ -170,7 +170,7 @@ export async function fetchSpotsForecast(spots: Spot[], startIso?: string): Prom
       time,
       temperature: wIdx.map((idx) => numAt(fh, 'temperature_2m', idx, 0)),
       windSpeed: wIdx.map((idx) => numAt(fh, 'wind_speed_10m', idx, Number.NaN)),
-      windDirection: wIdx.map((idx) => numAt(fh, 'wind_direction_10m', idx, 0)),
+      windDirection: wIdx.map((idx) => numAt(fh, 'wind_direction_10m', idx, Number.NaN)),
       windGusts: wIdx.map((idx) => numAt(fh, 'wind_gusts_10m', idx, Number.NaN)),
       pressure: wIdx.map((idx) => numAt(fh, 'surface_pressure', idx, 0)),
       cloudCover: wIdx.map((idx) => numAt(fh, 'cloud_cover', idx, 0)),
@@ -179,7 +179,7 @@ export async function fetchSpotsForecast(spots: Spot[], startIso?: string): Prom
     };
 
     const wavePeriod = mIdx.map((idx) => numAt(mh, 'wave_period', idx, 0));
-    const waveDirection = mIdx.map((idx) => numAt(mh, 'wave_direction', idx, 0));
+    const waveDirection = mIdx.map((idx) => numAt(mh, 'wave_direction', idx, Number.NaN));
     const marineSeries: MarineSeries = {
       time,
       waveHeight: mIdx.map((idx) => numAt(mh, 'wave_height', idx, Number.NaN)),
@@ -187,7 +187,7 @@ export async function fetchSpotsForecast(spots: Spot[], startIso?: string): Prom
       wavePeriod,
       swellWaveHeight: mIdx.map((idx) => numAt(mh, 'swell_wave_height', idx, Number.NaN)),
       swellWavePeriod: mIdx.map((idx, k) => numAt(mh, 'swell_wave_period', idx, Number.isFinite(wavePeriod[k]) && wavePeriod[k] > 0 ? wavePeriod[k] : Number.NaN)),
-      swellWaveDirection: mIdx.map((idx, k) => numAt(mh, 'swell_wave_direction', idx, waveDirection[k])),
+      swellWaveDirection: mIdx.map((idx, k) => numAt(mh, 'swell_wave_direction', idx, Number.isFinite(waveDirection[k]) ? waveDirection[k] : Number.NaN)),
       seaSurfaceTemperature: mIdx.map((idx) => numAt(mh, 'sea_surface_temperature', idx, 0)),
       seaLevelHeightMsl: mIdx.map((idx) => numAt(mh, 'sea_level_height_msl', idx, 0)),
       oceanCurrentVelocity: mIdx.map((idx) => numAt(mh, 'ocean_current_velocity', idx, 0)),

@@ -19,12 +19,12 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
           <span className="spot-row-sub">
             {fish ? `${fish.emoji} ${fishName(fish, lang)}` : spot.shortName}
             <i>·</i>
-            {Math.round(conditions.weather.windSpeed)} {t('unit.kmh')}
+            {Number.isFinite(conditions.weather.windSpeed) ? Math.round(conditions.weather.windSpeed) : '—'} {t('unit.kmh')}
             <i>·</i>
-            {conditions.marine.swellWaveHeight.toFixed(1)} {t('unit.m')}
+            {Number.isFinite(conditions.marine.swellWaveHeight) ? conditions.marine.swellWaveHeight.toFixed(1) : '—'} {t('unit.m')}
           </span>
         </span>
-        <span className={`score-badge tier-${score.tier}`}>{score.overallScore}{score.safetyLevel === 'DANGEROUS' && <em>!</em>}</span>
+        <span className={`score-badge tier-${score.tier}`}>{score.safetyLevel === 'UNKNOWN' ? '—' : score.overallScore}{score.safetyLevel === 'DANGEROUS' && <em>!</em>}</span>
       </button>
     );
   };

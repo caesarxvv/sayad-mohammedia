@@ -26,7 +26,7 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar({ lang, ticker, sp
   return (
     <header className="topbar" ref={ref}>
       <div className="topbar-main glass">
-        <div className="brand"><LogoMark /><div className="brand-text"><h1>{t('app.title')} <span className="brand-ar">صياد المحمدية</span></h1><p>{t('app.subtitle')}</p></div></div>
+        <div className="brand"><LogoMark /><div className="brand-text"><h1>{t('app.title')} <span className="brand-ar">صياد المغرب</span></h1><p>{t('app.subtitle')}</p></div></div>
         <div className="ticker" aria-label="Live Atlantic marine conditions">
           <div className="tick tick-wind" title={`${t('ticker.wind')} · ${spotLabel}`}><span className="tick-icon wind"><WindIcon size={15} /></span><div className="tick-body"><span className="tick-label">{t('ticker.wind')}</span><span className="tick-value">{Number.isFinite(wind) ? Math.round(wind) : '—'} <small>{t('unit.kmh')}</small><span className="wind-arrow" style={{ transform: `rotate(${windDir + 180}deg)` }} aria-hidden="true">↑</span></span></div></div>
           <div className="tick tick-swell" title={`${t('ticker.swell')} · ${spotLabel}`}><span className="tick-icon swell"><WaveIcon size={15} /></span><div className="tick-body"><span className="tick-label">{t('ticker.swell')}</span><span className="tick-value">{Number.isFinite(swell) ? swell.toFixed(1) : '—'} <small>{t('unit.m')}</small><em>{Number.isFinite(period) ? Math.round(period) : '—'} {t('unit.s')}</em></span></div></div>

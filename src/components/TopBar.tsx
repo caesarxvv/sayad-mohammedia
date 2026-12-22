@@ -10,7 +10,7 @@ type Props = { lang: Lang; ticker: Conditions | null; spotLabel: string; layerMo
 const TopBar = forwardRef<HTMLElement, Props>(function TopBar({ lang, ticker, spotLabel, layerMode, onLayerMode, onLang, onOpenSettings, onToggleAi, onToggleSpots, onOpenFish, onRefresh, aiOpen, hasKey, loading, hasData, isStale, lastUpdatedIso, errorText }, ref) {
   const t: TFunc = (key, vars) => translate(lang, key, vars);
   const wind = ticker?.weather.windSpeed ?? Number.NaN;
-  const windDir = ticker?.weather.windDirection ?? 0;
+  const windDir = Number.isFinite(ticker?.weather.windDirection) ? Number(ticker?.weather.windDirection) : 0;
   const swell = ticker?.marine.swellWaveHeight ?? Number.NaN;
   const period = ticker?.marine.swellWavePeriod ?? Number.NaN;
   const sea = ticker?.marine.seaSurfaceTemperature ?? 0;

@@ -1,9 +1,10 @@
 {
-  "name": "morocco-sea-weather",
+  "name": "masyad",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/parseDb.cjs && node scripts/genFishDb.cjs",
     "dev": "vite --host 0.0.0.0 --port 3000",
     "prebuild": "node scripts/parseDb.cjs && node scripts/genFishDb.cjs",
     "build": "tsc --noEmit && vite build",

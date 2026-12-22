@@ -32,7 +32,7 @@ const MAP_STYLE: StyleSpecification = {
   ],
 };
 
-const MOROCCO_VIEW_BOUNDS: [[number, number], [number, number]] = [[-13.5, 27.0], [-0.5, 36.5]];
+const MOROCCO_VIEW_BOUNDS: [[number, number], [number, number]] = [[-17.5, 20.5], [-0.5, 36.5]];
 
 function isMobileView(): boolean { return typeof window !== 'undefined' && window.innerWidth <= 900; }
 function coastBounds(): [[number, number], [number, number]] { return [[MOHAMMEDIA_BOUNDS.west, MOHAMMEDIA_BOUNDS.south], [MOHAMMEDIA_BOUNDS.east, MOHAMMEDIA_BOUNDS.north]]; }

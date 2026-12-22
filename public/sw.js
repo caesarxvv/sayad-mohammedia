@@ -1,4 +1,4 @@
-const CACHE = 'masyad-shell-v2';
+const CACHE = 'masyad-shell-v3';
 const CORE = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -12,7 +12,10 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key.startsWith('masyad-') && key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(
+        keys.filter((key) => (key.startsWith('masyad-') || key.startsWith('sayad-')) && key !== CACHE)
+          .map((key) => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -26,20 +29,21 @@ self.addEventListener('fetch', (event) => {
   // caching/licensing rules. Only cache this app's own shell and assets.
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    fetch(request).then((response) => {
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
       if (response && response.ok) {
-        const copy = response.clone();
-        event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)));
+        const cache = await caches.open(CACHE);
+        await cache.put(request, response.clone());
       }
       return response;
-    }).catch(async () => {
+    } catch {
       const cached = await caches.match(request);
       if (cached) return cached;
       if (request.mode === 'navigate') {
         return (await caches.match('/index.html')) || Response.error();
       }
       return Response.error();
-    })
-  );
+    }
+  })());
 });

@@ -106,9 +106,19 @@ export default function App() {
   }, []);
 
   const nearestSpecies = useCallback((lat: number, lon: number) => {
-    let best: Spot | null = null; let bestD = Infinity;
-    for (const s of BASE_SPOTS) { const d = (s.lat - lat) ** 2 + (s.lon - lon) ** 2; if (d < bestD) { bestD = d; best = s; } }
-    return best?.species;
+    let best: Spot | null = null;
+    let bestKm = Infinity;
+    for (const candidate of BASE_SPOTS) {
+      const toRad = (value: number) => (value * Math.PI) / 180;
+      const dLat = toRad(candidate.lat - lat);
+      const dLon = toRad(candidate.lon - lon);
+      const a = Math.sin(dLat / 2) ** 2
+        + Math.cos(toRad(lat)) * Math.cos(toRad(candidate.lat)) * Math.sin(dLon / 2) ** 2;
+      const distanceKm = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      if (distanceKm < bestKm) { bestKm = distanceKm; best = candidate; }
+    }
+    // Mohammedia species affinities must not be copied onto distant Moroccan coasts.
+    return bestKm <= 20 ? best?.species : undefined;
   }, []);
   const savedSpots = useMemo(() => savedPins.map((p) => makeCustomSpot(p.lat, p.lon, { id: p.id, name: p.name, savedAt: p.savedAt, species: nearestSpecies(p.lat, p.lon) }) as Spot), [savedPins, nearestSpecies]);
   const allSpots = useMemo(() => [...BASE_SPOTS, ...savedSpots], [savedSpots]);

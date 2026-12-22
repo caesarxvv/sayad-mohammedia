@@ -42,7 +42,8 @@ export default function SpotDetail({ lang, t, fishList, spot, forecast, entry, o
   const goodTide = (displaySpot.bestTide || []).includes(tide.state);
   const goodSea = m.seaSurfaceTemperature >= 15 && m.seaSurfaceTemperature <= 22;
   const goodPressure = w.pressure >= 1012 && w.pressure <= 1025;
-  const tierLabel = score.tier === 'green' ? t('tier.good') : score.tier === 'amber' ? t('tier.fair') : t('tier.poor');
+  const tierLabel = score.safetyLevel === 'UNKNOWN' ? t('safety.dataUnavailable') : score.tier === 'green' ? t('tier.good') : score.tier === 'amber' ? t('tier.fair') : t('tier.poor');
+  const safetyTone = score.safetyLevel === 'UNKNOWN' ? 'caution' : score.safetyLevel.toLowerCase();
   const safetyTexts = score.safetyFlags.map((flag) => t(`safety.${flag.key}`, flag.values));
   const summary = loc(displaySpot.description, lang);
   const tip = loc(displaySpot.tip, lang);
@@ -70,8 +71,8 @@ export default function SpotDetail({ lang, t, fishList, spot, forecast, entry, o
           </div>
         )}
         <div className={`score-hero tier-${score.tier}`}>
-          <div className="score-ring"><span className="score-num">{score.overallScore}</span><span className="score-den">/100</span></div>
-          <div className="score-meta"><div className="score-badges"><span className={`verdict-chip tier-${score.tier}`}>{tierLabel}</span><span className={`safety-badge ${score.safetyLevel.toLowerCase()}`}>{score.safetyLevel === 'DANGEROUS' ? 'DANGEROUS' : score.safetyLevel === 'CAUTION' ? 'CAUTION' : 'SAFE'}</span></div><span className="hero-note">{t('detail.forecastAt', { time: fmtDateTime(iso, lang) })}</span></div>
+          <div className="score-ring"><span className="score-num">{score.safetyLevel === 'UNKNOWN' ? '—' : score.overallScore}</span><span className="score-den">/100</span></div>
+          <div className="score-meta"><div className="score-badges"><span className={`verdict-chip tier-${score.tier}`}>{tierLabel}</span><span className={`safety-badge ${safetyTone}`}>{score.safetyLevel}</span></div><span className="hero-note">{t('detail.forecastAt', { time: fmtDateTime(iso, lang) })}</span></div>
         </div>
         <div className="metrics">
           <div className={`metric${goodWind ? ' good' : ''}`}><span className="metric-label">{t('detail.wind')}</span><span className="metric-value">{Math.round(w.windSpeed)} <small>{t('unit.kmh')}</small></span><span className="metric-sub">{compass(w.windDirection)} · {t('detail.gusts')} {Math.round(w.windGusts)}</span></div>
@@ -98,7 +99,7 @@ export default function SpotDetail({ lang, t, fishList, spot, forecast, entry, o
           </article>); })}
           {tip && (<div className="tip-box"><span className="tip-title">{t('detail.tip')}</span><p>{tip}</p></div>)}
         </div>
-        <div className={`safety-box ${score.safetyLevel.toLowerCase()}`} role="status"><div className="safety-box-title"><span className="safety-ico" aria-hidden="true">{score.safetyLevel === 'SAFE' ? '✓' : '!'}</span>{t('safety.title')} <small style={{ opacity: 0.7, fontWeight: 400 }}>(low priority)</small></div>{safetyTexts.length > 0 ? (<ul>{safetyTexts.map((text, i) => (<li key={i}>{text}</li>))}</ul>) : (<p>{t('safety.safe')}</p>)}{score.safetyLevel === 'DANGEROUS' && (<p className="safety-strong">{lang === 'fr' ? 'Ne sortez pas sur les rochers ou la digue.' : lang === 'ar' ? 'لا تخرج إلى الصخور أو الكسر في هذه الظروف.' : 'Do not go out on the rocks or jetty in these conditions.'}</p>)}</div>
+        <div className={`safety-box ${safetyTone}`} role="status"><div className="safety-box-title"><span className="safety-ico" aria-hidden="true">{score.safetyLevel === 'SAFE' ? '✓' : '!'}</span>{t('safety.title')}</div>{score.safetyLevel === 'UNKNOWN' ? <p>{t('safety.dataUnavailable')}</p> : safetyTexts.length > 0 ? (<ul>{safetyTexts.map((text, i) => (<li key={i}>{text}</li>))}</ul>) : (<p>{t('safety.safe')}</p>)}{score.safetyLevel === 'DANGEROUS' && (<p className="safety-strong">{lang === 'fr' ? 'Ne sortez pas sur les rochers ou la digue.' : lang === 'ar' ? 'لا تخرج إلى الصخور أو الكسر في هذه الظروف.' : 'Do not go out on the rocks or jetty in these conditions.'}</p>)}</div>
       </div>
     </section>
   );

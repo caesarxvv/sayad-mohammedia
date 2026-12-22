@@ -6,6 +6,27 @@ type TFunc = (key: string, vars?: Record<string, string | number>) => string;
 
 type Props = { lang: Lang; t: TFunc; ranked: ScoredSpot[]; saved: ScoredSpot[]; fishList: FishSpecies[]; selectedId: string | null; onSelect: (spot: Spot) => void; onClose?: () => void; compactHeader?: boolean };
 
+function xmlEscape(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+
+function exportSavedPins(entries: ScoredSpot[]) {
+  if (!entries.length) return;
+  const waypoints = entries.map(({ spot }) =>
+    '  <wpt lat="' + spot.lat.toFixed(6) + '" lon="' + spot.lon.toFixed(6) + '"><name>' + xmlEscape(spot.name) + '</name><desc>Saved fishing waypoint from Masyad</desc></wpt>'
+  ).join('\n');
+  const gpx = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Masyad" xmlns="http://www.topografix.com/GPX/1/1">\n' + waypoints + '\n</gpx>';
+  const blob = new Blob([gpx], { type: 'application/gpx+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'masyad-waypoints-' + new Date().toISOString().slice(0, 10) + '.gpx';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export default function SpotList({ lang, t, ranked, saved, fishList, selectedId, onSelect, onClose }: Props) {
   const renderRow = (entry: ScoredSpot, rank: number | null) => {
     const { spot, score, conditions } = entry;

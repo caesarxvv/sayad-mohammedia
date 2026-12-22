@@ -89,9 +89,9 @@ export function getConditionsAt(forecast: SpotForecast, offset: number): Conditi
     sunriseIso: sun.sunriseIso,
     sunsetIso: sun.sunsetIso,
     temperature: val(ws.temperature, o),
-    windSpeed: val(ws.windSpeed, o),
+    windSpeed: val(ws.windSpeed, o, Number.NaN),
     windDirection: val(ws.windDirection, o),
-    windGusts: val(ws.windGusts, o),
+    windGusts: val(ws.windGusts, o, Number.NaN),
     pressure: val(ws.pressure, o),
     cloudCover: val(ws.cloudCover, o),
     precipitation: val(ws.precipitation, o),
@@ -100,11 +100,11 @@ export function getConditionsAt(forecast: SpotForecast, offset: number): Conditi
   weather.timeOfDay = classifyTimeOfDay(weather);
 
   const marine: CurrentMarine = {
-    waveHeight: val(ms.waveHeight, o),
+    waveHeight: val(ms.waveHeight, o, Number.NaN),
     waveDirection: val(ms.waveDirection, o),
     wavePeriod: val(ms.wavePeriod, o),
-    swellWaveHeight: val(ms.swellWaveHeight, o),
-    swellWavePeriod: val(ms.swellWavePeriod, o, val(ms.wavePeriod, o)),
+    swellWaveHeight: val(ms.swellWaveHeight, o, Number.NaN),
+    swellWavePeriod: val(ms.swellWavePeriod, o, val(ms.wavePeriod, o, Number.NaN)),
     swellWaveDirection: val(ms.swellWaveDirection, o, val(ms.waveDirection, o)),
     seaSurfaceTemperature: val(ms.seaSurfaceTemperature, o),
     seaLevelHeightMsl: val(ms.seaLevelHeightMsl, o),

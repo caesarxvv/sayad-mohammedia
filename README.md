@@ -4,9 +4,9 @@ Masyad is a mobile-first fishing-spot discovery and planning app. The current ve
 
 ## Current capabilities
 
-- Satellite map powered by MapLibre GL JS with Esri World Imagery.
+- Satellite map powered by MapLibre GL JS with Esri World Imagery, GPS locate-me and browsing across the Moroccan coastline.
 - Eight built-in Mohammedia fishing zones with coordinates, terrain type, conditions preferences and species affinities.
-- Tap-to-inspect custom map pins with weather and marine forecasts for those coordinates.
+- Tap-to-inspect custom map pins with weather and marine forecasts for those coordinates. Outside the Mohammedia knowledge area, forecasts are available but local species affinities are deliberately not inferred.
 - Wind and swell flow visualisations.
 - Approximate GEBCO global bathymetry overlay. This is not a navigation chart and is not detailed enough to identify every fishing structure.
 - Approximately 73-hour hourly forecast timeline.

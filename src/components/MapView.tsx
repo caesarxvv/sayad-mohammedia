@@ -63,7 +63,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView({ markers, markers
   useEffect(() => {
     if (!holder.current) return;
     let map: MlMap;
-    try { map = new maplibregl.Map({ container: holder.current, style: MAP_STYLE, center: [MOHAMMEDIA_CENTER.lon, MOHAMMEDIA_CENTER.lat], zoom: 12.1, minZoom: 10.4, maxZoom: 15.5, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, maxBounds: MOROCCO_VIEW_BOUNDS }); } catch { setMapError(true); return; }
+    try { map = new maplibregl.Map({ container: holder.current, style: MAP_STYLE, center: [MOHAMMEDIA_CENTER.lon, MOHAMMEDIA_CENTER.lat], zoom: 12.1, minZoom: 5.5, maxZoom: 15.5, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, maxBounds: MOROCCO_VIEW_BOUNDS }); } catch { setMapError(true); return; }
     mapRef.current = map;
     map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }, trackUserLocation: false, showUserLocation: true, showAccuracyCircle: true }), 'top-right');
     const canvas = document.createElement('canvas'); canvas.className = 'flow-canvas'; canvas.setAttribute('aria-hidden', 'true'); map.getCanvasContainer().appendChild(canvas);

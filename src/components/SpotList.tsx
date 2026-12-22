@@ -120,6 +120,13 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
           <span className="dot red" /> <span>&lt;45</span>
         </div>
         <span className="attrib">Map © Esri · Data © Open-Meteo</span>
+        <div className="legal-links">
+          <a href="/privacy">{t('legal.privacy')}</a>
+          <span aria-hidden="true">·</span>
+          <a href="/terms">{t('legal.terms')}</a>
+          <span aria-hidden="true">·</span>
+          <a href="/safety">{t('legal.safety')}</a>
+        </div>
       </div>
     </section>
   );

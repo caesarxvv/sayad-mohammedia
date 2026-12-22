@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import type { User } from '@supabase/supabase-js';
 import { supabase } from '../services/supabase';
+import { checkIsAdmin, sendSignInLink, signOut } from '../services/auth';
 import { MOHAMMEDIA_SPOTS } from '../data/mohammediaSpots';
 
 type Tab = 'basespots' | 'custompins' | 'catches' | 'species' | 'content';
@@ -26,9 +28,12 @@ const emptyBase: BaseSpot = {
 };
 
 export default function AdminPanel() {
-  const expected = (import.meta as any).env?.VITE_ADMIN_PASSWORD || 'admin';
-  const [authed, setAuthed] = useState<boolean>(() => sessionStorage.getItem('sayad.admin') === '1');
-  const [pw, setPw] = useState('');
+  const [user, setUser] = useState<User | null>(null);
+  const [admin, setAdmin] = useState<boolean | null>(null);
+  const [email, setEmail] = useState('');
+  const [linkSent, setLinkSent] = useState(false);
+  const [authErr, setAuthErr] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
   const [tab, setTab] = useState<Tab>('basespots');
   const [baseSpots, setBaseSpots] = useState<BaseSpot[]>([]);
   const [customSpots, setCustomSpots] = useState<CustomSpot[]>([]);
@@ -90,7 +95,24 @@ export default function AdminPanel() {
     setLoading(false);
   };
 
-  useEffect(() => { if (authed) void loadAll(); }, [authed]);
+  // Admin access needs a signed-in Supabase user listed in public.admins.
+  useEffect(() => {
+    if (!supabase) return;
+    let alive = true;
+    supabase.auth.getSession().then(({ data }) => { if (alive) setUser(data.session?.user ?? null); });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => { setUser(session?.user ?? null); });
+    return () => { alive = false; sub.subscription.unsubscribe(); };
+  }, []);
+
+  useEffect(() => {
+    if (!user) { setAdmin(null); return; }
+    let alive = true;
+    setAdmin(null);
+    void checkIsAdmin().then((ok) => { if (alive) setAdmin(ok); });
+    return () => { alive = false; };
+  }, [user?.id]);
+
+  useEffect(() => { if (admin) void loadAll(); }, [admin]);
 
   const deleteCustomSpot = async (id: string) => {
     if (!confirm('Delete this spot?')) return;
@@ -150,14 +172,65 @@ export default function AdminPanel() {
     if (error) setMsg(error.message); else { setMsg('Seeded'); await loadAll(); }
   };
 
-  if (!authed) {
+  if (!supabase) {
     return (
       <div className="admin-panel">
-        <h1>Admin login</h1>
-        <form onSubmit={(e) => { e.preventDefault(); if (pw === expected) { sessionStorage.setItem('sayad.admin', '1'); setAuthed(true); } else alert('Wrong password'); }}>
-          <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="Password" />
-          <button type="submit">Login</button>
-        </form>
+        <h1>Admin panel</h1>
+        <p>Supabase is not configured.</p>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="admin-panel">
+        <h1>Admin sign in</h1>
+        <p>Sign in with your email. Only accounts listed in the admins table can use this panel.</p>
+        {!linkSent ? (
+          <form
+            className="admin-form"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setSending(true);
+              setAuthErr(null);
+              const res = await sendSignInLink(email);
+              setSending(false);
+              if (res.error) setAuthErr(res.error);
+              else setLinkSent(true);
+            }}
+          >
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+            <button type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send sign-in link'}</button>
+          </form>
+        ) : (
+          <p>Check your email and open the sign-in link. This page reloads signed in.</p>
+        )}
+        {authErr && <p className="admin-msg">{authErr}</p>}
+        <p><a href="/">← Back to the app</a></p>
+      </div>
+    );
+  }
+
+  if (admin === null) {
+    return (
+      <div className="admin-panel">
+        <h1>Admin panel</h1>
+        <p>Checking access…</p>
+      </div>
+    );
+  }
+
+  if (!admin) {
+    return (
+      <div className="admin-panel">
+        <h1>Admin access required</h1>
+        <p>Signed in as {user.email}, but this account is not an admin.</p>
+        <p>Run this once in the Supabase SQL editor, then refresh this page:</p>
+        <pre style={{ background: '#1e293b', padding: 12, borderRadius: 8, overflow: 'auto' }}>
+{`insert into public.admins (user_id)\nselect id from auth.users where email = '${user.email ?? ''}'\non conflict (user_id) do nothing;`}
+        </pre>
+        <button type="button" className="ghost-btn" onClick={() => void signOut()}>Sign out</button>{' '}
+        <a href="/">← Back to the app</a>
       </div>
     );
   }
@@ -169,7 +242,8 @@ export default function AdminPanel() {
         <button type="button" className="ghost-btn" onClick={() => void loadAll()} disabled={loading}>{loading ? 'Loading…' : 'Refresh'}</button>
       </header>
       {msg && <p className="admin-msg">{msg}</p>}
-      <p className="admin-msg" style={{ color: '#94a3b8' }}>Note: base spots and content need the SQL in supabase-schema.sql run in Supabase. If you see table errors, run that SQL in the Supabase dashboard.</p>
+      <p className="admin-msg" style={{ color: '#94a3b8' }}>Signed in as {user.email}. Writes use your admin role from the Supabase admins table (see supabase-schema.sql).</p>
+      <p><a href="/" style={{ color: '#94a3b8' }}>← Back to the app</a></p>
       <nav className="admin-tabs">
         {(['basespots', 'custompins', 'catches', 'species', 'content'] as Tab[]).map((id) => (
           <button key={id} type="button" className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>{id}</button>

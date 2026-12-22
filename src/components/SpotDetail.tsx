@@ -124,8 +124,9 @@ export default function SpotDetail({
       </div>
       <button type="button" className="icon-btn small" onClick={() => {
         const text = `${title} — ${lang === 'ar' ? 'نشاط الصيد' : lang === 'fr' ? 'Activité' : 'Bite'} ${entry?.score?.bite_score ?? entry?.score?.overallScore ?? ''}/100 · ${lang === 'ar' ? 'الأمان' : lang === 'fr' ? 'Sécurité' : 'Safety'} ${entry?.score?.safety_score ?? ''}/100`;
-        if (navigator.share) navigator.share({ title, text }).catch(() => {});
-        else navigator.clipboard?.writeText(text).catch(() => {});
+        const link = `${window.location.origin}${window.location.pathname}?spot=${encodeURIComponent(spot.id)}`;
+        if (navigator.share) navigator.share({ title, text, url: link }).catch(() => {});
+        else navigator.clipboard?.writeText(`${text}\n${link}`).catch(() => {});
       }} aria-label="Share">
         ↗
       </button>
@@ -585,6 +586,9 @@ export default function SpotDetail({
           {hazard && (
             <p className="safety-strong">{lang === 'fr' ? 'Ne sortez pas sur les rochers ou la digue.' : lang === 'ar' ? 'لا تخرج إلى الصخور أو الكسر في هذه الظروف.' : 'Do not go out on the rocks or jetty in these conditions.'}</p>
           )}
+          <p className="safety-disclaimer">
+            {t('legal.disclaimer')} <a href="/safety">{t('legal.safety')}</a>
+          </p>
         </div>
 
         <div className="catch-log">

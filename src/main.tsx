@@ -3,15 +3,25 @@ import ReactDOM from 'react-dom/client'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import './styles.css'
 import App from './App'
+import ErrorBoundary from './components/ErrorBoundary'
+import UpdateNotice from './components/UpdateNotice'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+      <UpdateNotice />
+    </ErrorBoundary>
   </React.StrictMode>,
 )
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => { /* offline cache is optional */ })
+    navigator.serviceWorker.register('/sw.js').then((reg) => {
+      // Check for a new version when the app returns to the foreground.
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') void reg.update().catch(() => {})
+      })
+    }).catch(() => { /* offline cache is optional */ })
   })
 }

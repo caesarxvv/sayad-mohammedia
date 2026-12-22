@@ -4,6 +4,10 @@ import TopBar from './components/TopBar';
 import SpotList from './components/SpotList';
 import AdminPanel from './components/AdminPanel';
 import Timeline from './components/Timeline';
+import AuthModal from './components/AuthModal';
+import Onboarding from './components/Onboarding';
+import LegalPage, { legalPageFromPath } from './components/LegalPage';
+import type { User } from '@supabase/supabase-js';
 
 const MapView = lazy(() => import('./components/MapView'));
 const SpotDetail = lazy(() => import('./components/SpotDetail'));
@@ -50,6 +54,14 @@ export default function App() {
   const [pendingPin, setPendingPin] = useState(false);
   const [pinError, setPinError] = useState<string | null>(null);
   const [hudTop, setHudTop] = useState(76);
+  const [user, setUser] = useState<User | null>(null);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine));
+  const [showOnboarding, setShowOnboarding] = useState<boolean>(() => !loadJSON('sayad.onboarded.v1', false));
+  const [installPrompt, setInstallPrompt] = useState<{ prompt?: () => Promise<void> } | null>(null);
+  const initialSpotRef = useRef<string | null>(typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('spot') : null);
+  const prevUserRef = useRef<string | null>(null);
+  const legalPage = legalPageFromPath();
   const mapRef = useRef<MapHandle>(null);
   const topRef = useRef<HTMLElement>(null);
   const extraForecasts = useRef(new Map<string, SpotForecast>());
@@ -80,13 +92,47 @@ export default function App() {
   useEffect(() => { document.documentElement.lang = lang === 'ar' ? 'ar' : lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; saveJSON('sayad.lang.v2', lang); }, [lang]);
   useEffect(() => { saveJSON('sayad.pins.v1', savedPins); }, [savedPins]);
   useEffect(() => { saveJSON('sayad.depthBySpot.v2', depthBySpot); }, [depthBySpot]);
-  // Load custom spots from Supabase (fallback: localStorage already used for init)
+  // Keep the Supabase session in state.
   useEffect(() => {
     if (!supabase) return;
+    let alive = true;
+    supabase.auth.getSession().then(({ data }) => { if (alive) setUser(data.session?.user ?? null); });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => { setUser(session?.user ?? null); });
+    return () => { alive = false; sub.subscription.unsubscribe(); };
+  }, []);
+
+  // Online/offline state and the install prompt.
+  useEffect(() => {
+    const up = () => setOnline(true);
+    const down = () => setOnline(false);
+    const onInstall = (e: Event) => { e.preventDefault(); setInstallPrompt(e as unknown as { prompt?: () => Promise<void> }); };
+    window.addEventListener('online', up);
+    window.addEventListener('offline', down);
+    window.addEventListener('beforeinstallprompt', onInstall);
+    return () => { window.removeEventListener('online', up); window.removeEventListener('offline', down); window.removeEventListener('beforeinstallprompt', onInstall); };
+  }, []);
+
+  // Saved pins follow the signed-in account. Local pins stay on this device when signed out.
+  useEffect(() => {
+    const uid = user?.id ?? null;
+    if (prevUserRef.current && !uid) {
+      // Signing out: remove synced data from this device.
+      setSavedPins([]);
+      saveJSON('sayad.pins.v1', []);
+      try { localStorage.removeItem('sayad.catches.v1'); } catch { /* ignore */ }
+    }
+    prevUserRef.current = uid;
+    if (!supabase || !uid) return;
     let cancelled = false;
     (async () => {
       try {
-        const { data, error } = await supabase.from('custom_spots').select('*').order('created_at', { ascending: true });
+        // Upload pins created on this device before sign-in.
+        const local = loadJSON<SavedPin[]>('sayad.pins.v1', []);
+        if (local.length) {
+          const rows = local.map((p) => ({ id: p.id, name: p.name, lat: p.lat, lon: p.lon, notes: p.notes ?? null, created_at: p.savedAt, user_id: uid }));
+          await supabase.from('custom_spots').upsert(rows, { onConflict: 'user_id,id' });
+        }
+        const { data, error } = await supabase.from('custom_spots').select('*').eq('user_id', uid).order('created_at', { ascending: true });
         if (cancelled || error || !data) return;
         const pins: SavedPin[] = data.map((r: any) => ({ id: r.id, name: r.name, lat: r.lat, lon: r.lon, savedAt: r.created_at ?? new Date().toISOString(), notes: r.notes ?? undefined }));
         setSavedPins(pins);
@@ -94,7 +140,7 @@ export default function App() {
       } catch { /* keep localStorage */ }
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, [user?.id]);
   // Load base spots from Supabase (editable), fallback to code list
   useEffect(() => {
     if (!supabase) return;
@@ -319,19 +365,19 @@ export default function App() {
     if (!sp?.custom || !customName.trim()) return;
     const pin: SavedPin = { id: sp.id, name: customName.trim(), notes: customNotes.trim() || undefined, lat: sp.lat, lon: sp.lon, savedAt: new Date().toISOString() };
     setSavedPins((prev) => { const rest = prev.filter((p) => p.id !== pin.id); return [...rest, pin]; });
-    if (supabase) void supabase.from('custom_spots').upsert({ id: pin.id, name: pin.name, lat: pin.lat, lon: pin.lon, notes: pin.notes ?? null, created_at: pin.savedAt });
+    if (supabase && user) void supabase.from('custom_spots').upsert({ id: pin.id, user_id: user.id, name: pin.name, lat: pin.lat, lon: pin.lon, notes: pin.notes ?? null, created_at: pin.savedAt }, { onConflict: 'user_id,id' });
     extraForecasts.current.set(sp.id, { ...(extraForecasts.current.get(sp.id) as SpotForecast), spot: makeCustomSpot(sp.lat, sp.lon, { id: sp.id, name: pin.name }) as Spot } as SpotForecast);
     setExtraTick((n) => n + 1);
     void load(true);
-  }, [selectedId, customName, customNotes, scored, allSpots, load]);
+  }, [selectedId, customName, customNotes, scored, allSpots, load, user]);
 
   const deletePin = useCallback(() => {
     if (!selectedId) return;
     setSavedPins((prev) => prev.filter((p) => p.id !== selectedId));
-    if (supabase) void supabase.from('custom_spots').delete().eq('id', selectedId);
+    if (supabase && user) void supabase.from('custom_spots').delete().eq('id', selectedId).eq('user_id', user.id);
     extraForecasts.current.delete(selectedId); setExtraTick((n) => n + 1);
     setSelectedId(baseSpots[0]?.id ?? '');
-  }, [selectedId, baseSpots]);
+  }, [selectedId, baseSpots, user]);
 
   const markers = useMemo(() => scored.map((e) => ({ id: e.spot.id, label: spotShort(e.spot, lang), lat: e.spot.lat, lon: e.spot.lon, score: e.score.bite_score ?? e.score.overallScore, tier: e.score.tier, safetyLevel: e.score.safetyLevel, selected: e.spot.id === selectedId, custom: !!e.spot.custom, depthBand: bandForDepth(depthBySpot[e.spot.id]) })), [scored, lang, selectedId, depthBySpot]);
   const markersKey = useMemo(() => markers.map((m) => `${m.id}:${m.score}:${m.tier}:${m.selected ? 1 : 0}:${m.depthBand ?? 'x'}`).join('|') + `|${lang}`, [markers, lang]);
@@ -339,6 +385,26 @@ export default function App() {
   const isSavedPin = !!savedSel;
   const customDirty = !!selectedEntry?.spot.custom && (!savedSel || savedSel.name !== customName.trim() || (savedSel.notes ?? '') !== customNotes.trim());
 
+  // Open a shared spot from the link (?spot=id), then keep the link in sync.
+  useEffect(() => {
+    if (!initialSpotRef.current) return;
+    const id = initialSpotRef.current;
+    const found = scored.some((s) => s.spot.id === id) || allSpots.some((s) => s.id === id);
+    if (!found) return;
+    initialSpotRef.current = null;
+    setSelectedId(id);
+  }, [scored, allSpots]);
+
+  useEffect(() => {
+    if (legalPage) return;
+    const url = new URL(window.location.href);
+    if (selectedId) url.searchParams.set('spot', selectedId); else url.searchParams.delete('spot');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }, [selectedId, legalPage]);
+
+  if (legalPage) {
+    return <LegalPage page={legalPage} lang={lang} onLang={setLang} />;
+  }
   if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('admin')) {
     return <AdminPanel />;
   }
@@ -348,7 +414,8 @@ export default function App() {
       <Suspense fallback={<div className="map-loading glass" role="status">{t('status.loading')}</div>}>
         <MapView ref={mapRef} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={(id) => { const s = scored.find((e) => e.spot.id === id)?.spot ?? allSpots.find((x) => x.id === id); if (s) selectSpot(s, false); else setSelectedId(id); }} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} layerMode={layerMode} hourOffset={offset} hudTop={hudTop} t={t} />
       </Suspense>
-      <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => { window.location.href = '/tide-tackle.html'; }} onRefresh={() => void load(true)} onImportTide={handleImportTide} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} />
+      <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => { window.location.href = '/tide-tackle.html'; }} onRefresh={() => void load(true)} onImportTide={handleImportTide} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} userEmail={user?.email ?? null} onAccount={() => setAuthOpen(true)} canInstall={!!installPrompt} onInstall={() => { const p = installPrompt; setInstallPrompt(null); void p?.prompt?.(); }} />
+      {!online && <div className="offline-banner glass" role="status">{t('status.offlineBanner')}</div>}
       {spotsOpen && <aside className="spots-panel"><SpotList lang={lang} t={t} ranked={ranked} saved={savedScored} fishList={FISH} selectedId={selectedId} onSelect={(spot) => selectSpot(spot)} onClose={() => setSpotsOpen(false)} depthBySpot={depthBySpot} depthFilter={depthFilter} onDepthFilter={setDepthFilter} /></aside>}
       {selectedSpotObj && (
         <Suspense fallback={<aside className="detail-panel"><div className="card detail-card"><span className="spinner" aria-hidden="true" /></div></aside>}>
@@ -365,7 +432,19 @@ export default function App() {
         </div>
       )}
       <div className="timeline-wrap"><Timeline lang={lang} t={t} times={times} offset={offset} onChange={setOffset} layerMode={layerMode} /></div>
-      {isDebugMode() && <Suspense fallback={null}><DebugPanel t={t} /></Suspense>}
+      <AuthModal open={authOpen} lang={lang} t={t} email={user?.email ?? null} onClose={() => setAuthOpen(false)} />
+      {showOnboarding && (
+        <Onboarding
+          lang={lang}
+          t={t}
+          onLang={setLang}
+          onPickCity={(c) => { window.setTimeout(() => mapRef.current?.flyTo(c.lat, c.lon, 10.5), 900); }}
+          onDone={() => { saveJSON('sayad.onboarded.v1', true); setShowOnboarding(false); }}
+          canInstall={!!installPrompt}
+          onInstall={() => { const p = installPrompt; setInstallPrompt(null); void p?.prompt?.(); }}
+        />
+      )}
+      {import.meta.env.DEV && isDebugMode() && <Suspense fallback={null}><DebugPanel t={t} /></Suspense>}
     </div>
   );
 }

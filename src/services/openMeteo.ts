@@ -74,6 +74,9 @@ async function getJson<T>(url: string): Promise<T> {
       } catch {
         // Ignore a non-JSON error body.
       }
+      if (res.status === 429) {
+        throw new Error('Open-Meteo is busy (429). Please try again in a minute.');
+      }
       throw new Error(`Open-Meteo error ${res.status}${detail}.`);
     }
     return (await res.json()) as T;
@@ -99,7 +102,9 @@ async function withRetry<T>(label: string, fn: () => Promise<T>, attempts = 2): 
       lastErr = err;
       const ms = Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0);
       debugLog('open-meteo', `${label} failed after ${ms} ms`, err instanceof Error ? err.message : String(err), 'error');
-      if (i < attempts) await wait(700 * i);
+      // Wait longer when Open-Meteo rate-limits us.
+      const rateLimited = err instanceof Error && err.message.includes('(429)');
+      if (i < attempts) await wait(rateLimited ? 3000 : 700 * i);
     }
   }
   throw lastErr instanceof Error ? lastErr : new Error(`${label} failed.`);

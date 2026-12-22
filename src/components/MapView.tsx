@@ -564,6 +564,9 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
               <div className="depth-legend-row"><span className="depth-swatch shallow" /> {t('depth.shallow')} &lt;{DEPTH_SHALLOW_MAX}m</div>
               <div className="depth-legend-row"><span className="depth-swatch medium" /> {t('depth.medium')} {DEPTH_SHALLOW_MAX}–{DEPTH_MEDIUM_MAX}m</div>
               <div className="depth-legend-row"><span className="depth-swatch deep" /> {t('depth.deep')} &gt;{DEPTH_MEDIUM_MAX}m</div>
+              {markers.some((m) => (m.depthBand ?? 'unknown') === 'unknown') && (
+                <div className="depth-legend-row"><span className="depth-swatch unknown" /> {t('depth.unknown')}</div>
+              )}
             </div>
           )}
           <div className="map-zoom glass" role="group" aria-label="Map controls">

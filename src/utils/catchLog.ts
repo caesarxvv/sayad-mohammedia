@@ -1,4 +1,4 @@
-// Catch log. Saved to Supabase when configured, with localStorage as a fallback/cache.
+// Catch log. Saved to Supabase for the signed-in user, with localStorage as a fallback/cache.
 
 import { supabase } from '../services/supabase';
 
@@ -62,11 +62,23 @@ function rowToEntry(row: DbRow): CatchEntry {
   };
 }
 
+async function currentUserId(): Promise<string | null> {
+  if (!supabase) return null;
+  try {
+    const { data } = await supabase.auth.getUser();
+    return data.user?.id ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export async function loadCatches(): Promise<CatchEntry[]> {
-  if (supabase) {
+  const uid = await currentUserId();
+  if (supabase && uid) {
     const { data, error } = await supabase
       .from('catches')
       .select('*')
+      .eq('user_id', uid)
       .order('caught_at', { ascending: false });
     if (!error && data) {
       const entries = (data as DbRow[]).map(rowToEntry);
@@ -78,27 +90,34 @@ export async function loadCatches(): Promise<CatchEntry[]> {
 }
 
 export async function saveCatch(entry: CatchEntry): Promise<{ list: CatchEntry[]; error: string | null }> {
+  let saved: CatchEntry = entry;
+  let error: string | null = null;
+  const uid = await currentUserId();
+  if (supabase && uid) {
+    // Let the database create the row id (uuid), then reuse it on this device.
+    const { data, error: err } = await supabase
+      .from('catches')
+      .insert({
+        user_id: uid,
+        spot_id: entry.spotId,
+        spot_name: entry.spotName,
+        species_id: entry.speciesId,
+        count: entry.count,
+        predicted_score: entry.predictedScore,
+        result: entry.result ?? null,
+        notes: entry.notes,
+        caught_date: entry.date,
+        caught_time: entry.time,
+      })
+      .select('id')
+      .single();
+    if (err) error = err.message;
+    else if (data?.id) saved = { ...entry, id: String(data.id) };
+  }
   const list = lsLoad();
-  list.unshift(entry);
+  list.unshift(saved);
   if (list.length > 200) list.length = 200;
   lsSave(list);
-
-  let error: string | null = null;
-  if (supabase) {
-    const { error: err } = await supabase.from('catches').upsert({
-      id: entry.id,
-      spot_id: entry.spotId,
-      spot_name: entry.spotName,
-      species_id: entry.speciesId,
-      count: entry.count,
-      predicted_score: entry.predictedScore,
-      result: entry.result ?? null,
-      notes: entry.notes,
-      caught_date: entry.date,
-      caught_time: entry.time,
-    });
-    if (err) error = err.message;
-  }
   return { list, error };
 }
 
@@ -107,8 +126,9 @@ export async function deleteCatch(id: string): Promise<{ list: CatchEntry[]; err
   lsSave(list);
 
   let error: string | null = null;
-  if (supabase) {
-    const { error: err } = await supabase.from('catches').delete().eq('id', id);
+  const uid = await currentUserId();
+  if (supabase && uid) {
+    const { error: err } = await supabase.from('catches').delete().eq('id', id).eq('user_id', uid);
     if (err) error = err.message;
   }
   return { list, error };

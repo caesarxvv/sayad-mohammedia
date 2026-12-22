@@ -28,6 +28,10 @@ type Props = {
   isStale: boolean;
   lastUpdatedIso: string | null;
   errorText: string;
+  userEmail: string | null;
+  onAccount: () => void;
+  canInstall: boolean;
+  onInstall: () => void;
 };
 
 /** Top HUD: brand, live marine ticker and layer/language/settings/copilot controls. */
@@ -48,6 +52,10 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
     isStale,
     lastUpdatedIso,
     errorText,
+    userEmail,
+    onAccount,
+    canInstall,
+    onInstall,
   },
   ref,
 ) {
@@ -212,6 +220,15 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
             {t('btn.tide')}
           </button>
         ) : null}
+        {canInstall ? (
+          <button type="button" className="status-pill install-pill" onClick={onInstall} title={t('onboard.install')}>
+            ⬇ {t('onboard.install')}
+          </button>
+        ) : null}
+        <button type="button" className="status-pill account-pill" onClick={onAccount} title={t('auth.title')} aria-label={t('auth.title')}>
+          <span aria-hidden="true">👤</span>
+          <span className="status-text">{userEmail ? userEmail.split('@')[0] : t('auth.signIn')}</span>
+        </button>
       </div>
     </header>
   );

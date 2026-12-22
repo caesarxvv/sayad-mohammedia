@@ -140,7 +140,7 @@ The GitHub Actions workflow was created and triggered. At the time of this audit
 
 ### CI validation update
 
-GitHub Actions run 50957364017 completed successfully on commit 773499a30706cbac8237c93e17464b035f2ede6f, including npm test and npm run build. Later follow-up changes were also triggering fresh workflows; the newest full run must complete before treating the current branch head as fully validated.
+GitHub Actions run 50957626408 completed successfully on code commit 0b5678daf0a4259fdb6cc6a11a68692444b5a4c4, including npm test and npm run build. This commit includes the GPS, GPX, missing-data, safety, map-browsing and direction-handling changes. The only later changes on the branch were documentation files and this audit update.
 
 ### Remaining blockers before broader rollout
 

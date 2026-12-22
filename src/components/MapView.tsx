@@ -81,11 +81,11 @@ const MapView = forwardRef<MapHandle, Props>(function MapView({ markers, markers
     const map = mapRef.current; if (!map) return;
     const created: MlMarker[] = [];
     for (const m of markersRef.current) {
-      const el = document.createElement('button'); el.type = 'button'; el.className = `spot-marker tier-${m.tier}${m.selected ? ' selected' : ''}${m.custom ? ' custom' : ''}${m.safetyLevel === 'DANGEROUS' ? ' danger' : ''}`; el.title = `${m.label} · ${m.score}/100 · ${m.safetyLevel}`; el.setAttribute('aria-label', `${m.label}: ${m.score} out of 100, ${m.safetyLevel}`);
+      const el = document.createElement('button'); el.type = 'button'; el.className = `spot-marker tier-${m.tier}${m.selected ? ' selected' : ''}${m.custom ? ' custom' : ''}${m.safetyLevel === 'DANGEROUS' ? ' danger' : ''}`; el.title = m.safetyLevel === 'UNKNOWN' ? m.label + ' · score unavailable · UNKNOWN' : m.label + ' · ' + m.score + '/100 · ' + m.safetyLevel; el.setAttribute('aria-label', m.label + ': ' + (m.safetyLevel === 'UNKNOWN' ? 'score unavailable' : m.score + ' out of 100') + ', ' + m.safetyLevel);
       const label = document.createElement('span'); label.className = 'marker-label'; label.textContent = m.label;
       const pin = document.createElement('span'); pin.className = 'marker-pin';
       if (m.custom) { const dot = document.createElement('span'); dot.className = 'marker-star'; dot.textContent = '★'; pin.appendChild(dot); }
-      const score = document.createElement('span'); score.className = 'marker-score'; score.textContent = String(m.score); pin.appendChild(score);
+      const score = document.createElement('span'); score.className = 'marker-score'; score.textContent = m.safetyLevel === 'UNKNOWN' ? '—' : String(m.score); pin.appendChild(score);
       el.appendChild(label); el.appendChild(pin);
       el.addEventListener('click', (ev) => { ev.stopPropagation(); selectRef.current(m.id); });
       const marker = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([m.lon, m.lat]).addTo(map); created.push(marker);

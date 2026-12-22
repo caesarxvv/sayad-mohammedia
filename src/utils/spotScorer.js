@@ -23,7 +23,7 @@ const TIDE_WORDS = {
 
 export function compass(deg) {
   const d = Number(deg);
-  if (!Number.isFinite(d)) return "N";
+  if (!Number.isFinite(d)) return "—";
   return COMPASS[Math.round((((d % 360) + 360) % 360) / 22.5) % 16];
 }
 
@@ -47,9 +47,9 @@ export function windScore(spot, windSpeed, windGusts, windDirection) {
   if (speed <= max) score = 94 - 14 * (speed / max);
   else score = Math.max(0, 80 - ((speed - max) / max) * 170);
   if (gust > max * 1.45) score -= Math.min(20, (gust - max * 1.45) * 1.2);
-  const dir = compass(windDirection);
-  if ((spot.shelteredBonusDirs || []).includes(dir) && speed >= 16) score += 12;
-  if ((spot.preferredWindDirs || []).includes(dir)) score += 4;
+  const dir = Number.isFinite(windDirection) ? compass(windDirection) : null;
+  if (dir && (spot.shelteredBonusDirs || []).includes(dir) && speed >= 16) score += 12;
+  if (dir && (spot.preferredWindDirs || []).includes(dir)) score += 4;
   if (gust > 45) score = Math.min(score, 8);
   return clamp(score, 0, 100);
 }

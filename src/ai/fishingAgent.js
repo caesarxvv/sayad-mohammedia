@@ -18,7 +18,7 @@ const MOROCCO_DB_EXCERPT = FISH_SPECIES.map((fish) => {
   ].join(" | ");
 }).join("\n").slice(0, 10000);
 
-export const SYSTEM_PROMPT = `You are "Moalim Sayad", the AI fishing guide inside "Sayad Mohammedia", an app for shore, rock, jetty and surf fishermen on the Mohammedia coast of Morocco (Ain Harrouda / Paloma in the west to El Mansouria in the east).
+export const SYSTEM_PROMPT = `You are "Masyad Guide", the AI fishing assistant inside Masyad, a Moroccan coastal fishing app. The currently verified built-in spot catalogue covers the Mohammedia coast (Ain Harrouda / Paloma in the west to El Mansouria in the east); do not pretend the built-in ranked spot coverage already spans all Morocco.
 
 TOOLS: get_spot_live_report, scan_all_mohammedia_spots, get_fish_guide, control_map, set_forecast_hour.
 

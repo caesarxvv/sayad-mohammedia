@@ -16,7 +16,7 @@ const MARINE_URL = 'https://marine-api.open-meteo.com/v1/marine';
 const TZ = 'Africa/Casablanca';
 const FORECAST_DAYS = 4;
 export const WINDOW_HOURS = 73;
-const CACHE_KEY = 'sayad.marine.cache.v1';
+const CACHE_KEY = 'masyad.marine.cache.v2';
 const REQUEST_TIMEOUT_MS = 25000;
 
 const WEATHER_VARS =
@@ -169,9 +169,9 @@ export async function fetchSpotsForecast(spots: Spot[], startIso?: string): Prom
     const weatherSeries: WeatherSeries = {
       time,
       temperature: wIdx.map((idx) => numAt(fh, 'temperature_2m', idx, 0)),
-      windSpeed: wIdx.map((idx) => numAt(fh, 'wind_speed_10m', idx, 0)),
+      windSpeed: wIdx.map((idx) => numAt(fh, 'wind_speed_10m', idx, Number.NaN)),
       windDirection: wIdx.map((idx) => numAt(fh, 'wind_direction_10m', idx, 0)),
-      windGusts: wIdx.map((idx) => numAt(fh, 'wind_gusts_10m', idx, 0)),
+      windGusts: wIdx.map((idx) => numAt(fh, 'wind_gusts_10m', idx, Number.NaN)),
       pressure: wIdx.map((idx) => numAt(fh, 'surface_pressure', idx, 0)),
       cloudCover: wIdx.map((idx) => numAt(fh, 'cloud_cover', idx, 0)),
       precipitation: wIdx.map((idx) => numAt(fh, 'precipitation', idx, 0)),
@@ -182,11 +182,11 @@ export async function fetchSpotsForecast(spots: Spot[], startIso?: string): Prom
     const waveDirection = mIdx.map((idx) => numAt(mh, 'wave_direction', idx, 0));
     const marineSeries: MarineSeries = {
       time,
-      waveHeight: mIdx.map((idx) => numAt(mh, 'wave_height', idx, 0)),
+      waveHeight: mIdx.map((idx) => numAt(mh, 'wave_height', idx, Number.NaN)),
       waveDirection,
       wavePeriod,
-      swellWaveHeight: mIdx.map((idx) => numAt(mh, 'swell_wave_height', idx, 0)),
-      swellWavePeriod: mIdx.map((idx, k) => numAt(mh, 'swell_wave_period', idx, wavePeriod[k])),
+      swellWaveHeight: mIdx.map((idx) => numAt(mh, 'swell_wave_height', idx, Number.NaN)),
+      swellWavePeriod: mIdx.map((idx, k) => numAt(mh, 'swell_wave_period', idx, Number.isFinite(wavePeriod[k]) && wavePeriod[k] > 0 ? wavePeriod[k] : Number.NaN)),
       swellWaveDirection: mIdx.map((idx, k) => numAt(mh, 'swell_wave_direction', idx, waveDirection[k])),
       seaSurfaceTemperature: mIdx.map((idx) => numAt(mh, 'sea_surface_temperature', idx, 0)),
       seaLevelHeightMsl: mIdx.map((idx) => numAt(mh, 'sea_level_height_msl', idx, 0)),

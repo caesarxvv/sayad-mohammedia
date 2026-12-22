@@ -15,7 +15,7 @@ Masyad is a mobile-first fishing-spot discovery and planning app. The current ve
 - A generated 60-species Moroccan coastal fish reference with local names, habitat, seasons, baits, lures and rigs.
 - AI fishing guide with app tools for spot reports, spot scans, species guides, map control and forecast-time selection.
 - English, French and Moroccan Arabic/Darija interface.
-- Local saved pins and cached forecast data; app-shell PWA support.
+- Local saved pins, GPX export for saved waypoints, and cached forecast data; app-shell PWA support.
 
 ## Important trust and safety rules
 
@@ -59,7 +59,7 @@ The app can run without an AI key using the local fishing guide and deterministi
 - Approximate bathymetry: GEBCO global grid service.
 - AI: optional user-supplied provider keys (Gemini, OpenRouter or NVIDIA NIM).
 - Fishing knowledge: source Markdown parts under docs/db_part*.md, parsed and generated into src/data/fishDatabase.js during development/build.
-- Optional persistence: Supabase client for custom spots and fish reference data. Production deployment must have correctly configured Row Level Security (RLS); database policies have not been audited in this repository.
+- Optional Masyad-only persistence: set VITE_MASYAD_SUPABASE_URL and VITE_MASYAD_SUPABASE_ANON_KEY. Masyad deliberately does not inherit the original Sayad Supabase environment. Production deployment must have correctly configured Row Level Security (RLS); database policies have not been audited in this repository.
 
 ## Planned product direction
 

@@ -100,3 +100,28 @@ This is a source-code review, not a full QA pass. It does not verify live Open-M
 - Fishing Points offline behaviour: https://support.fishingpoints.app/hc/en-us/articles/26704186405394-Can-I-use-the-app-offline
 - Navionics offline features: https://support.garmin.com/en-US/navionics/faq/0R0SeVAcWW8mwCVovSxG7A/
 - Navionics app features: https://support.garmin.com/en-US/?faq=E4Seu3gusY9iS3YktWkfyA
+
+
+---
+
+## 9. First Masyad engineering pass (2026-12-22)
+
+Changes committed to the masyad branch only:
+
+- Repaired the PWA shell cache list by removing references to absent PNG icons; added the existing SVG icon and app shell to the precache.
+- Scoped service-worker caching to same-origin app assets so third-party weather, AI and map tile responses are not indiscriminately cached. Added cache-version cleanup.
+- Added predev and pretest generation hooks so a fresh checkout generates the ignored fish database before Vite or tests run.
+- Changed missing required wave, swell and wind values from zero fallbacks to explicit non-finite values.
+- Added an UNKNOWN safety state. Unknown data is not labelled SAFE, does not receive a numeric fishing score, and is excluded from the ranked recommendations and AI scan leaderboard.
+- Updated detail panels, spot rows, map markers and sparkline charts to display unavailable values instead of fake zeroes.
+- Corrected species and spot suitability to compare ideal-swell ranges with swell-wave height rather than total wave height. Total wave height remains part of the safety screening.
+- Replaced the AI's import of the 11-byte placeholder Markdown file with compact context generated from the structured 60-species database.
+- Removed the build-time VITE_NVIDIA_API_KEY fallback from the frontend. Provider keys must be user supplied or handled by a secured backend; VITE variables are public in browser bundles.
+- Rebranded app metadata and local browser storage to Masyad.
+- Renamed the tide display as modelled tide and qualified the GEBCO layer as approximate and unsuitable for navigation.
+- Added regression tests for unknown data, high-wave danger and swell-vs-total-wave scoring, plus a GitHub Actions test/build workflow.
+- Rewrote README to document current Mohammedia coverage and limitations honestly.
+
+### Validation status
+
+The GitHub Actions workflow was created and triggered. At the time of this audit update, its latest run was still queued/in progress; build and test success must not be claimed until the run completes. No live Supabase RLS, provider licensing, device, GPS, app-store or on-water validation has been performed.

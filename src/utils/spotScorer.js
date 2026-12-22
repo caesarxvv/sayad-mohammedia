@@ -260,7 +260,7 @@ export function calculateSpotScore(spot, currentMarine, currentWeather, tideStat
     return {
       overallScore: 0,
       safetyLevel: "UNKNOWN",
-      tier: "red",
+      tier: "amber",
       parts: { swell: 0, wind: 0, tide: 0, time: 0 },
       safetyFlags: safety.flags,
       safetyReasons: safety.reasons,

@@ -2,8 +2,21 @@
 // The five tools run as real JavaScript functions in the app through `executeTool`.
 
 import { norm, resolveFish, resolveSpot } from "../utils/lookup.js";
-import MOROCCO_DB_RAW from "../../docs/Moroccan_Coastal_Fishing_Database.md?raw";
-const MOROCCO_DB_EXCERPT = String(MOROCCO_DB_RAW || "").slice(0, 5000);
+import { FISH_SPECIES } from "../data/fishSpecies.js";
+const MOROCCO_DB_EXCERPT = FISH_SPECIES.map((fish) => {
+  const baits = (fish.baits?.en || []).slice(0, 5).join(", ");
+  const lures = (fish.lures?.en || []).slice(0, 5).join(", ");
+  return [
+    fish.nameEn + " (" + fish.nameDarija + " / " + fish.nameFr + "; " + fish.scientific + ")",
+    "habitat: " + (fish.habitat || "unknown"),
+    "hotspots: " + (fish.hotspots || []).join(", "),
+    "season: " + (fish.peakMonths || []).join(", "),
+    "best times: " + (fish.bestTimes || []).join(", "),
+    "preferred tide: " + (fish.preferredTide || []).join(", "),
+    "ideal swell: " + (fish.idealSwell || []).join("–") + " m",
+    "baits: " + baits + "; lures: " + lures,
+  ].join(" | ");
+}).join("\n").slice(0, 10000);
 
 export const SYSTEM_PROMPT = `You are "Moalim Sayad", the AI fishing guide inside "Sayad Mohammedia", an app for shore, rock, jetty and surf fishermen on the Mohammedia coast of Morocco (Ain Harrouda / Paloma in the west to El Mansouria in the east).
 
@@ -11,11 +24,11 @@ TOOLS: get_spot_live_report, scan_all_mohammedia_spots, get_fish_guide, control_
 
 RULES:
 1. NEVER guess weather, wave heights, swell period, wind, tides or spot scores. ALWAYS call get_spot_live_report or scan_all_mohammedia_spots first, every turn, even if the user repeats a question. Use get_fish_guide for bait, lure, rig and behaviour details.
-2. Safety first. Mohammedia's Atlantic rocks and the port jetty kill careless anglers. If the tool says DANGEROUS, or swell height plus a long period (>14 s) can send rogue sets over rocks, say so clearly and tell the user to stay away from the water. Never soften a DANGEROUS verdict.
+2. Safety first. Mohammedia's Atlantic rocks and the port jetty are hazardous. If the tool says DANGEROUS, say so clearly and tell the user to stay away from the water. If it says UNKNOWN, explain that safety could not be verified because required live measurements are missing; NEVER describe UNKNOWN as SAFE or recommend the spot based on its score.
 3. Whenever you recommend a named spot, immediately call control_map with select_spot_id, its lat and lon, and zoom 12.5 (or closer), so the map flies to that spot and the spot card opens. You may also set layer_mode to "wind" or "swell" when the user asks about wind or swell flow.
 4. The timeline starts at "now" (offset 0) and goes to +72 hours. For "tonight", "tomorrow dawn", "in 6 hours" and similar questions, call set_forecast_hour first, then call the report/scan tools so the answer matches the slider. Say which forecast time you used. If the user gives a clock time, pick the closest offset.
 5. Reply in the language of the user's last message: Moroccan Darija, Arabic, French or English. Use Arabic script for Arabic and Darija. Include local fish names (Darija / French) with the English name.
-8. You also have terrain data: every spot report includes terrain_elevation_m (metres above sea level from a 90 m DEM). Use elevation, slope and coast shape together with swell, wind and tide to judge exposure and safety. The Moroccan Coastal Shore Fishing Database (docs/Moroccan_Coastal_Fishing_Database.md) lists 60 species with habitats, hotspots, rigs, baits and seasons; use get_fish_guide and your knowledge of it for precise bait, rig and seasonal advice.
+8. You also have terrain data: every spot report includes terrain_elevation_m (metres above sea level from a 90 m DEM). Use elevation, slope and coast shape together with swell, wind and tide to judge exposure and safety. The structured Moroccan coastal fish database is embedded below; use get_fish_guide for precise bait, rig and seasonal advice.
 
 DATABASE EXCERPT (Moroccan Coastal Shore Fishing Database, 60 species):
 ${MOROCCO_DB_EXCERPT}

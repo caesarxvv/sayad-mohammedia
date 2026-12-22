@@ -2,7 +2,7 @@
 
 const en = {
   "app.title": "Masyad",
-  "app.subtitle": "Morocco fishing intelligence",
+  "app.subtitle": "Morocco fishing intelligence · Mohammedia beta",
   "status.live": "Live",
   "status.cached": "Cached",
   "status.updating": "Updating…",
@@ -49,7 +49,7 @@ const en = {
   "map.loading": "Loading satellite map…",
   "map.webglError": "The map needs WebGL. Enable hardware acceleration or open the app in another browser. Spot cards and the AI guide still work.",
   "list.title": "Best spots now",
-  "list.subtitle": "Live wind, swell, tide and time of day",
+  "list.subtitle": "Live conditions for 8 mapped Mohammedia spots",
   "list.pins": "My saved pins",
   "list.empty": "No spot data yet.",
   "list.legend": "Green 75+ · Amber 45–74 · Red poor or dangerous",
@@ -194,7 +194,7 @@ const en = {
 
 const fr = {
   "app.title": "Masyad",
-  "app.subtitle": "Guide de pêche au Maroc",
+  "app.subtitle": "Guide de pêche au Maroc · bêta Mohammedia",
   "status.live": "En direct",
   "status.cached": "En cache",
   "status.updating": "Mise à jour…",
@@ -241,7 +241,7 @@ const fr = {
   "map.loading": "Chargement de la carte satellite…",
   "map.webglError": "La carte a besoin de WebGL. Activez l'accélération matérielle ou ouvrez l'app dans un autre navigateur. Les fiches et le guide IA fonctionnent quand même.",
   "list.title": "Meilleurs spots maintenant",
-  "list.subtitle": "Vent, houle, marée et heure calculés en direct",
+  "list.subtitle": "Conditions en direct pour 8 spots cartographiés à Mohammedia",
   "list.pins": "Mes points enregistrés",
   "list.empty": "Pas encore de données.",
   "list.legend": "Vert 75+ · Orange 45–74 · Rouge faible ou dangereux",
@@ -359,7 +359,7 @@ const fr = {
 
 const ar = {
   "app.title": "Masyad",
-  "app.subtitle": "دليل الصيد البحري فالمغرب",
+  "app.subtitle": "دليل الصيد البحري فالمغرب · نسخة تجريبية المحمدية",
   "status.live": "مباشر",
   "status.cached": "محفوظ",
   "status.updating": "تحديث…",
@@ -406,7 +406,7 @@ const ar = {
   "map.loading": "جاري تحميل خريطة الأقمار الصناعية…",
   "map.webglError": "الخريطة تحتاج إلى WebGL. فعّل تسريع العتاد أو افتح التطبيق في متصفح آخر. بطاقات الأماكن والدليل الذكي تعمل رغم ذلك.",
   "list.title": "أحسن الأماكن الآن",
-  "list.subtitle": "الريح والمد والجزر والوقت محسوبة مباشرة",
+  "list.subtitle": "الظروف المباشرة لثمانية أماكن في المحمدية",
   "list.pins": "نقاطي المحفوظة",
   "list.empty": "لا توجد بيانات بعد.",
   "list.legend": "أخضر 75+ · أصفر 45–74 · أحمر ضعيف أو خطير",

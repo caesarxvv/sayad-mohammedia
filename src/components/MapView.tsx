@@ -58,11 +58,24 @@ const MAP_STYLE: StyleSpecification = {
       tileSize: 256,
       maxzoom: 18,
     },
+    depth: {
+      type: 'raster',
+      tiles: ['https://wms.gebco.net/mapserv?request=GetMap&service=WMS&version=1.3.0&layers=GEBCO_LATEST_2&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/png&transparent=true'],
+      tileSize: 256,
+      maxzoom: 14,
+    },
     emodnet: {
       type: 'raster',
       tiles: ['https://ows.emodnet-bathymetry.eu/wms?service=WMS&request=GetMap&version=1.3.0&layers=emodnet:mean&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/png&transparent=true'],
       tileSize: 256,
       maxzoom: 16,
+    },
+    seascapeDem: {
+      type: 'raster-dem',
+      url: 'https://tiles.openwaters.io/seascape/raster.json',
+      tileSize: 256,
+      encoding: 'terrarium',
+      maxzoom: 18,
     },
     seascapeVector: {
       type: 'vector',
@@ -90,11 +103,34 @@ const MAP_STYLE: StyleSpecification = {
       paint: { 'raster-opacity': 0.85 },
     },
     {
+      id: 'depth',
+      type: 'raster',
+      source: 'depth',
+      paint: { 'raster-opacity': 0 },
+    },
+    {
       id: 'emodnet-depth',
       type: 'raster',
       source: 'emodnet',
       layout: { visibility: 'none' },
       paint: { 'raster-opacity': 0 },
+    },
+    {
+      id: 'seascape-shading',
+      type: 'color-relief',
+      source: 'seascapeDem',
+      paint: {
+        'color-relief-color': [
+          'interpolate', ['linear'], ['elevation'],
+          -10000, '#e9f7ff', -50, '#e9f7ff', -49.9, '#c9e9fd', -20, '#c9e9fd',
+          -19.9, '#a5d9fb', -10, '#a5d9fb', -9.9, '#7fc7f8', -5, '#7fc7f8',
+          -4.9, '#5db5f0', -2, 'rgb(93,181,240)', -1.99, '#1f86cb',
+          -0.00390625, '#1f86cb', 0, '#1f86cb', 0.00390625, '#58af9c', 1, '#58af9c',
+          1.99609375, '#58af9c', 2, 'rgba(247,240,221,0.66)',
+        ],
+        'color-relief-opacity': 0,
+      },
+      layout: { visibility: 'none' },
     },
     {
       id: 'seascape-contours',
@@ -201,13 +237,13 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     const w = window.innerWidth;
     const h = window.innerHeight;
     if (isMobileView()) {
-      // Leave only the real top bar and timeline space so Morocco fits on the screen.
+      // Leave the real top bar (plus the pin label height) and timeline space so all of Morocco fits.
       const bottom = Math.min(190, Math.max(140, Math.round(h * 0.24)));
-      return { top: Math.min(210, Math.max(92, hudTopRef.current + 10)), bottom, left: 14, right: 16 };
+      return { top: Math.min(Math.round(h * 0.45), Math.max(92, hudTopRef.current + 38)), bottom, left: 14, right: 16 };
     }
     const left = w <= 1180 ? 372 : 418;
     const right = 28;
-    return { top: Math.max(96, hudTopRef.current + 20), bottom: 150, left, right };
+    return { top: Math.max(96, hudTopRef.current + 38), bottom: 150, left, right };
   };
 
   const zoomToCity = (cityName: string) => {
@@ -245,6 +281,8 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     const showCities = zoom < CITY_ZOOM_THRESHOLD;
     for (const { el } of cityMarkersRef.current.values()) el.style.display = showCities ? '' : 'none';
     for (const { el } of spotMarkersRef.current.values()) el.style.display = showCities ? 'none' : '';
+    // Near the coast the pins are close together: keep labels for the selected pin only until zoomed in.
+    holder.current?.parentElement?.classList.toggle('spot-labels-off', zoom < 13.2);
     setCitiesMode((prev) => (prev === showCities ? prev : showCities));
   };
   applyZoomVisibilityRef.current = applyZoomVisibility;
@@ -428,7 +466,8 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       if (!entry) continue;
       const rank = rankOf.get(city.name) || 0;
       const tier = danger || avg === 0 || avg < 45 ? 'red' : avg >= 75 ? 'green' : 'amber';
-      entry.el.className = `spot-marker city-spot tier-${tier}${danger ? ' danger' : ''}`;
+      // Keep the MapLibre marker classes: they hold the absolute positioning.
+      entry.el.className = `maplibregl-marker maplibregl-marker-anchor-bottom spot-marker city-spot tier-${tier}${danger ? ' danger' : ''}`;
       entry.el.title = `${city.name} · ${avg}/100 (rank ${rank})`;
       entry.el.setAttribute('aria-label', `${city.name}: rank ${rank}, ${avg} out of 100`);
       entry.score.textContent = String(rank);
@@ -476,7 +515,8 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
         entry = { marker, el, label, score };
         pool.set(m.id, entry);
       }
-      entry.el.className = `spot-marker tier-${m.tier}${m.selected ? ' selected' : ''}${m.custom ? ' custom' : ''}${isDanger(m.safetyLevel) ? ' danger' : ''} depth-${m.depthBand ?? 'unknown'}`;
+      // Keep the MapLibre marker classes: they hold the absolute positioning.
+      entry.el.className = `maplibregl-marker maplibregl-marker-anchor-bottom spot-marker tier-${m.tier}${m.selected ? ' selected' : ''}${m.custom ? ' custom' : ''}${isDanger(m.safetyLevel) ? ' danger' : ''} depth-${m.depthBand ?? 'unknown'}`;
       entry.el.title = `${m.label} · ${m.score}/100 · ${m.safetyLevel}`;
       entry.el.setAttribute('aria-label', `${m.label}: ${m.score} out of 100, ${m.safetyLevel}`);
       switch (entry.label.textContent) {
@@ -500,12 +540,17 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     if (!map) return;
     const apply = () => {
       const isDepth = layerMode === 'depth';
+      if (map.getLayer('depth')) map.setPaintProperty('depth', 'raster-opacity', isDepth ? 0.6 : 0);
       if (map.getLayer('emodnet-depth')) {
         // Hidden means MapLibre does not download the bathymetry tiles at all.
         map.setLayoutProperty('emodnet-depth', 'visibility', isDepth ? 'visible' : 'none');
-        map.setPaintProperty('emodnet-depth', 'raster-opacity', isDepth ? 0.65 : 0);
+        map.setPaintProperty('emodnet-depth', 'raster-opacity', isDepth ? 0.35 : 0);
       }
       if (map.getLayer('seamark')) map.setPaintProperty('seamark', 'raster-opacity', isDepth ? 0.5 : 0.85);
+      if (map.getLayer('seascape-shading')) {
+        map.setLayoutProperty('seascape-shading', 'visibility', isDepth ? 'visible' : 'none');
+        map.setPaintProperty('seascape-shading', 'color-relief-opacity', isDepth ? 0.5 : 0);
+      }
       if (map.getLayer('seascape-contours')) {
         map.setLayoutProperty('seascape-contours', 'visibility', isDepth ? 'visible' : 'none');
         map.setPaintProperty('seascape-contours', 'line-opacity', isDepth ? 0.9 : 0);
@@ -536,6 +581,14 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     if (map.isStyleLoaded()) update();
     else map.on('load', update);
   }, [markersKey]);
+
+  // Re-fit Morocco once the top bar height is measured, and when it changes (resize, rotation, language).
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !loaded) return;
+    if (map.getZoom() < CITY_ZOOM_THRESHOLD) map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 0 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hudTop, loaded]);
 
   return (
     <div className={`map-root${layerMode === 'depth' ? ' depth-mode' : ''}`}>

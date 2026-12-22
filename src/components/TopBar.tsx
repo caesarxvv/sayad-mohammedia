@@ -30,8 +30,6 @@ type Props = {
   errorText: string;
   userEmail: string | null;
   onAccount: () => void;
-  canInstall: boolean;
-  onInstall: () => void;
 };
 
 /** Top HUD: brand, live marine ticker and layer/language/settings/copilot controls. */
@@ -54,8 +52,6 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
     errorText,
     userEmail,
     onAccount,
-    canInstall,
-    onInstall,
   },
   ref,
 ) {
@@ -218,11 +214,6 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
         {onImportTide ? (
           <button type="button" className="status-pill tide-import-btn" onClick={onImportTide} title={t('btn.tide')}>
             {t('btn.tide')}
-          </button>
-        ) : null}
-        {canInstall ? (
-          <button type="button" className="status-pill install-pill" onClick={onInstall} title={t('onboard.install')}>
-            ⬇ {t('onboard.install')}
           </button>
         ) : null}
         <button type="button" className="status-pill account-pill" onClick={onAccount} title={t('auth.title')} aria-label={t('auth.title')}>

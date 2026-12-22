@@ -5,7 +5,7 @@ import SpotList from './components/SpotList';
 import AdminPanel from './components/AdminPanel';
 import Timeline from './components/Timeline';
 import AuthModal from './components/AuthModal';
-import Onboarding from './components/Onboarding';
+import InstallWidget from './components/InstallWidget';
 import LegalPage, { legalPageFromPath } from './components/LegalPage';
 import type { User } from '@supabase/supabase-js';
 
@@ -62,8 +62,12 @@ export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine));
-  const [showOnboarding, setShowOnboarding] = useState<boolean>(() => !loadJSON('sayad.onboarded.v1', false));
   const [installPrompt, setInstallPrompt] = useState<{ prompt?: () => Promise<void> } | null>(null);
+  const [installHelpOpen, setInstallHelpOpen] = useState(false);
+  const [standalone, setStandalone] = useState<boolean>(() =>
+    typeof window !== 'undefined' &&
+    (window.matchMedia('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone === true),
+  );
   const initialSpotRef = useRef<string | null>(typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('spot') : null);
   const prevUserRef = useRef<string | null>(null);
   const legalPage = legalPageFromPath();
@@ -111,10 +115,17 @@ export default function App() {
     const up = () => setOnline(true);
     const down = () => setOnline(false);
     const onInstall = (e: Event) => { e.preventDefault(); setInstallPrompt(e as unknown as { prompt?: () => Promise<void> }); };
+    const onInstalled = () => { setInstallPrompt(null); setStandalone(true); setInstallHelpOpen(false); };
     window.addEventListener('online', up);
     window.addEventListener('offline', down);
     window.addEventListener('beforeinstallprompt', onInstall);
-    return () => { window.removeEventListener('online', up); window.removeEventListener('offline', down); window.removeEventListener('beforeinstallprompt', onInstall); };
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('online', up);
+      window.removeEventListener('offline', down);
+      window.removeEventListener('beforeinstallprompt', onInstall);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
   }, []);
 
   // Saved pins follow the signed-in account. Local pins stay on this device when signed out.
@@ -369,6 +380,16 @@ export default function App() {
     setPinError(null);
   }, [selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const handleInstall = useCallback(() => {
+    if (installPrompt) {
+      const p = installPrompt;
+      setInstallPrompt(null);
+      void p.prompt?.();
+    } else {
+      setInstallHelpOpen(true);
+    }
+  }, [installPrompt]);
+
   const selectSpot = useCallback((spot: Spot, fly = true) => {
     setSelectedId(spot.id);
     if (fly) mapRef.current?.flyTo(spot.lat, spot.lon, 12.6);
@@ -456,9 +477,9 @@ export default function App() {
       <Suspense fallback={<div className="map-loading glass" role="status">{t('status.loading')}</div>}>
         <MapView ref={mapRef} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={(id) => { const s = scored.find((e) => e.spot.id === id)?.spot ?? allSpots.find((x) => x.id === id); if (s) selectSpot(s, false); else setSelectedId(id); }} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} layerMode={layerMode} hourOffset={offset} hudTop={hudTop} t={t} />
       </Suspense>
-      <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => { window.location.href = '/tide-tackle.html'; }} onRefresh={() => void load(true)} onImportTide={handleImportTide} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} userEmail={user?.email ?? null} onAccount={() => setAuthOpen(true)} canInstall={!!installPrompt} onInstall={() => { const p = installPrompt; setInstallPrompt(null); void p?.prompt?.(); }} />
+      <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => { window.location.href = '/tide-tackle.html'; }} onRefresh={() => void load(true)} onImportTide={handleImportTide} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} userEmail={user?.email ?? null} onAccount={() => setAuthOpen(true)} />
       {!online && <div className="offline-banner glass" role="status">{t('status.offlineBanner')}</div>}
-      {spotsOpen && <aside className="spots-panel"><SpotList lang={lang} t={t} ranked={ranked} saved={savedScored} fishList={fishList} selectedId={selectedId} onSelect={(spot) => selectSpot(spot)} onClose={() => setSpotsOpen(false)} depthBySpot={depthBySpot} depthFilter={depthFilter} onDepthFilter={setDepthFilter} /></aside>}
+      {spotsOpen && <aside className="spots-panel"><SpotList lang={lang} t={t} ranked={ranked} saved={savedScored} fishList={fishList} selectedId={selectedId} onSelect={(spot) => selectSpot(spot)} onClose={() => setSpotsOpen(false)} depthBySpot={depthBySpot} depthFilter={depthFilter} onDepthFilter={setDepthFilter} onInstall={standalone ? undefined : handleInstall} /></aside>}
       {selectedSpotObj && (
         <Suspense fallback={<aside className="detail-panel"><div className="card detail-card"><span className="spinner" aria-hidden="true" /></div></aside>}>
           <aside className="detail-panel">
@@ -475,17 +496,15 @@ export default function App() {
       )}
       <div className="timeline-wrap"><Timeline lang={lang} t={t} times={times} offset={offset} onChange={setOffset} layerMode={layerMode} /></div>
       <AuthModal open={authOpen} lang={lang} t={t} email={user?.email ?? null} onClose={() => setAuthOpen(false)} />
-      {showOnboarding && (
-        <Onboarding
-          lang={lang}
-          t={t}
-          onLang={setLang}
-          onPickCity={(c) => { window.setTimeout(() => mapRef.current?.flyTo(c.lat, c.lon, 10.5), 900); }}
-          onDone={() => { saveJSON('sayad.onboarded.v1', true); setShowOnboarding(false); }}
-          canInstall={!!installPrompt}
-          onInstall={() => { const p = installPrompt; setInstallPrompt(null); void p?.prompt?.(); }}
-        />
-      )}
+      <InstallWidget
+        t={t}
+        canPrompt={!!installPrompt}
+        helpOpen={installHelpOpen}
+        onOpenHelp={() => setInstallHelpOpen(true)}
+        onCloseHelp={() => setInstallHelpOpen(false)}
+        onPrompt={handleInstall}
+        hidden={standalone}
+      />
       {import.meta.env.DEV && isDebugMode() && <Suspense fallback={null}><DebugPanel t={t} /></Suspense>}
     </div>
   );

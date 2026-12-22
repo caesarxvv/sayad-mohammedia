@@ -28,8 +28,7 @@ export const COAST_CITIES = [
   { name: 'Agadir', lat: 30.42, lon: -9.62 },
   { name: 'Taghazout', lat: 30.55, lon: -9.71 },
   { name: 'Sidi Ifni', lat: 29.38, lon: -10.17 },
-  { name: 'Mirleft', lat: 29.10, lon: -10.09 },
-  { name: 'Laayoune', lat: 27.10, lon: -13.20 },
+  { name: 'Laayoune', lat: 27.15, lon: -13.20 },
   { name: 'Dakhla', lat: 23.71, lon: -15.95 },
 ];
 

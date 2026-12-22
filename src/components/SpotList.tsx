@@ -19,10 +19,11 @@ type Props = {
   depthBySpot: Record<string, number>;
   depthFilter: 'all' | DepthBand;
   onDepthFilter: (f: 'all' | DepthBand) => void;
+  onInstall?: () => void;
 };
 
 /** Ranked list of the zones plus the user's saved pins, with depth band filter. */
-export default function SpotList({ lang, t, ranked, saved, fishList, selectedId, onSelect, onClose, depthBySpot, depthFilter, onDepthFilter }: Props) {
+export default function SpotList({ lang, t, ranked, saved, fishList, selectedId, onSelect, onClose, depthBySpot, depthFilter, onDepthFilter, onInstall }: Props) {
   const bandOf = (spot: Spot) => bandForDepth(depthBySpot[spot.id]);
   const filterFn = (entry: ScoredSpot) => depthFilter === 'all' || bandOf(entry.spot) === depthFilter;
   const filteredRanked = ranked.filter(filterFn);
@@ -120,6 +121,11 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
           <span className="dot red" /> <span>&lt;45</span>
         </div>
         <span className="attrib">Map © Esri · Data © Open-Meteo</span>
+        {onInstall && (
+          <button type="button" className="install-side-btn" onClick={onInstall}>
+            <span aria-hidden="true">⬇</span> {t('install.app')}
+          </button>
+        )}
         <div className="legal-links">
           <a href="/privacy">{t('legal.privacy')}</a>
           <span aria-hidden="true">·</span>

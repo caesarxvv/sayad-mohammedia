@@ -9,10 +9,10 @@ type Props = { lang: Lang; ticker: Conditions | null; spotLabel: string; layerMo
 
 const TopBar = forwardRef<HTMLElement, Props>(function TopBar({ lang, ticker, spotLabel, layerMode, onLayerMode, onLang, onOpenSettings, onToggleAi, onToggleSpots, onOpenFish, onRefresh, aiOpen, hasKey, loading, hasData, isStale, lastUpdatedIso, errorText }, ref) {
   const t: TFunc = (key, vars) => translate(lang, key, vars);
-  const wind = ticker?.weather.windSpeed ?? 0;
+  const wind = ticker?.weather.windSpeed ?? Number.NaN;
   const windDir = ticker?.weather.windDirection ?? 0;
-  const swell = ticker?.marine.swellWaveHeight ?? 0;
-  const period = ticker?.marine.swellWavePeriod ?? 0;
+  const swell = ticker?.marine.swellWaveHeight ?? Number.NaN;
+  const period = ticker?.marine.swellWavePeriod ?? Number.NaN;
   const sea = ticker?.marine.seaSurfaceTemperature ?? 0;
   const tide = ticker?.tide.state ?? 'rising';
   let statusClass = 'live'; let statusText = '';
@@ -28,8 +28,8 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar({ lang, ticker, sp
       <div className="topbar-main glass">
         <div className="brand"><LogoMark /><div className="brand-text"><h1>{t('app.title')} <span className="brand-ar">صياد المحمدية</span></h1><p>{t('app.subtitle')}</p></div></div>
         <div className="ticker" aria-label="Live Atlantic marine conditions">
-          <div className="tick tick-wind" title={`${t('ticker.wind')} · ${spotLabel}`}><span className="tick-icon wind"><WindIcon size={15} /></span><div className="tick-body"><span className="tick-label">{t('ticker.wind')}</span><span className="tick-value">{Math.round(wind)} <small>{t('unit.kmh')}</small><span className="wind-arrow" style={{ transform: `rotate(${windDir + 180}deg)` }} aria-hidden="true">↑</span></span></div></div>
-          <div className="tick tick-swell" title={`${t('ticker.swell')} · ${spotLabel}`}><span className="tick-icon swell"><WaveIcon size={15} /></span><div className="tick-body"><span className="tick-label">{t('ticker.swell')}</span><span className="tick-value">{swell.toFixed(1)} <small>{t('unit.m')}</small><em>{Math.round(period)} {t('unit.s')}</em></span></div></div>
+          <div className="tick tick-wind" title={`${t('ticker.wind')} · ${spotLabel}`}><span className="tick-icon wind"><WindIcon size={15} /></span><div className="tick-body"><span className="tick-label">{t('ticker.wind')}</span><span className="tick-value">{Number.isFinite(wind) ? Math.round(wind) : '—'} <small>{t('unit.kmh')}</small><span className="wind-arrow" style={{ transform: `rotate(${windDir + 180}deg)` }} aria-hidden="true">↑</span></span></div></div>
+          <div className="tick tick-swell" title={`${t('ticker.swell')} · ${spotLabel}`}><span className="tick-icon swell"><WaveIcon size={15} /></span><div className="tick-body"><span className="tick-label">{t('ticker.swell')}</span><span className="tick-value">{Number.isFinite(swell) ? swell.toFixed(1) : '—'} <small>{t('unit.m')}</small><em>{Number.isFinite(period) ? Math.round(period) : '—'} {t('unit.s')}</em></span></div></div>
           <div className="tick tick-sea"><span className="tick-icon sea">≈</span><div className="tick-body"><span className="tick-label">{t('ticker.sea')}</span><span className="tick-value">{sea > 0 ? Math.round(sea) : '–'} <small>{t('unit.c')}</small></span></div></div>
           <div className="tick tick-tide"><span className={`tide-ico ${tide}`}>{tide === 'rising' ? <ArrowUpIcon size={16} /> : <ArrowDownIcon size={16} />}</span><div className="tick-body"><span className="tick-label">{t('ticker.tide')}</span><span className={`tick-value tide-text ${tide}`}>{t(`tide.${tide}`)}</span></div></div>
         </div>

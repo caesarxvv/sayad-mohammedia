@@ -20,7 +20,7 @@ const MAP_STYLE: StyleSpecification = {
   sources: {
     satellite: { type: 'raster', tiles: [ESRI_IMAGERY], tileSize: 256, maxzoom: 19, attribution: 'Tiles © Esri' },
     coastalLabels: { type: 'raster', tiles: [ESRI_LABELS], tileSize: 256, maxzoom: 19 },
-    seamark: { type: 'raster', tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 18 },
+    seamark: { type: 'raster', tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 18, attribution: '© OpenSeaMap contributors' },
     depth: { type: 'raster', tiles: ['https://www.gebco.net/data_and_products/gebco_web_services/web_map_service/mapserv?request=GetMap&service=WMS&version=1.3.0&layers=GEBCO_LATEST&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/png&transparent=true'], tileSize: 256, maxzoom: 14, attribution: 'Bathymetry © GEBCO (approximate; not for navigation)' },
   },
   layers: [

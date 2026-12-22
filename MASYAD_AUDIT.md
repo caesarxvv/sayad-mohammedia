@@ -125,3 +125,27 @@ Changes committed to the masyad branch only:
 ### Validation status
 
 The GitHub Actions workflow was created and triggered. At the time of this audit update, its latest run was still queued/in progress; build and test success must not be claimed until the run completes. No live Supabase RLS, provider licensing, device, GPS, app-store or on-water validation has been performed.
+
+
+## 10. Follow-on Masyad improvements
+
+- Added a MapLibre GPS locate-me control and expanded map browsing bounds to cover Morocco's Atlantic and Mediterranean coast, including the southern Atlantic.
+- Kept the verified ranked spot catalogue and animated flow-grid coverage explicitly limited to Mohammedia. The flow particle layer now clears when the viewport does not intersect its data grid.
+- Limited automatic Mohammedia species-affinity assignment to custom pins within 20 km of an existing mapped spot. More distant custom coordinates can still request marine conditions, but are not given unsupported local species matches.
+- Added GPX export for saved waypoints so anglers can move their saved points into compatible charting/navigation tools.
+- Isolated the Masyad Supabase client behind VITE_MASYAD_SUPABASE_URL and VITE_MASYAD_SUPABASE_ANON_KEY. It no longer inherits the original Sayad project's backend environment by default.
+- Added OpenSeaMap attribution, clarified GEBCO's coarse/global nature, and made the score and clear-screen labels explicit that no warning flags are not a guarantee of safety.
+- Preserved missing wind/wave direction values and stopped interpreting missing direction as North.
+- Added a national product/data blueprint at docs/MASYAD_MOROCCO_BLUEPRINT.md, including regional rollout, data provenance, verification workflow, private catch logs and separate conditions/species/catch-confidence scores.
+
+### CI validation update
+
+GitHub Actions run 50957364017 completed successfully on commit 773499a30706cbac8237c93e17464b035f2ede6f, including npm test and npm run build. Later follow-up changes were also triggering fresh workflows; the newest full run must complete before treating the current branch head as fully validated.
+
+### Remaining blockers before broader rollout
+
+- The live Supabase RLS policies remain unverified. Masyad is isolated from the original backend unless its Masyad-specific environment variables are deliberately configured.
+- No national fishing-spot dataset has been added yet. Broader map browsing and GPS are not equivalent to verified regional fishing recommendations.
+- GPX export is implemented; GPX import is still planned.
+- Offline map tile downloads are not implemented and must wait for provider/licensing review.
+- Real device GPS, weak-network behaviour, battery use, map-layer accuracy and on-water safety thresholds still need field validation.

@@ -45,7 +45,7 @@ async function reportPayload(entry: ScoredSpot) {
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>(() => loadJSON<Lang>('sayad.lang', 'en'));
+  const [lang, setLang] = useState<Lang>(() => loadJSON<Lang>('masyad.lang', 'en'));
   const [bundle, setBundle] = useState<MarineBundle | null>(null);
   const [offset, setOffset] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>('port_jetty');
@@ -56,8 +56,8 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [fishOpen, setFishOpen] = useState(false);
   const [spotsOpen, setSpotsOpen] = useState(() => typeof window === 'undefined' || window.innerWidth > 900);
-  const [settings, setSettings] = useState<AiSettings>(() => loadJSON('sayad.aiSettings.v1', DEFAULT_SETTINGS));
-  const [savedPins, setSavedPins] = useState<SavedPin[]>(() => loadJSON('sayad.pins.v1', []));
+  const [settings, setSettings] = useState<AiSettings>(() => loadJSON('masyad.aiSettings.v1', DEFAULT_SETTINGS));
+  const [savedPins, setSavedPins] = useState<SavedPin[]>(() => loadJSON('masyad.pins.v1', []));
   const [customName, setCustomName] = useState('');
   const [pendingPin, setPendingPin] = useState(false);
   const [pinError, setPinError] = useState<string | null>(null);
@@ -143,7 +143,7 @@ export default function App() {
   }, [bundle, extraTick]);
 
   const scored = useMemo(() => forecasts.map((f) => scoreForecast(f, offset)), [forecasts, offset]);
-  const ranked = useMemo(() => scored.filter((s) => !s.spot.custom).slice().sort((a, b) => b.score.overallScore - a.score.overallScore), [scored]);
+  const ranked = useMemo(() => scored.filter((s) => !s.spot.custom && s.score.safetyLevel !== 'UNKNOWN').slice().sort((a, b) => b.score.overallScore - a.score.overallScore), [scored]);
   const savedScored = useMemo(() => scored.filter((s) => s.spot.custom && savedPins.some((p) => p.id === s.spot.id)), [scored, savedPins]);
   const selectedEntry = scored.find((s) => s.spot.id === selectedId) ?? null;
   const selectedSpotObj = selectedEntry?.spot ?? allSpots.find((s) => s.id === selectedId) ?? scored.find((s) => s.spot.id === selectedId)?.spot ?? null;
@@ -241,7 +241,7 @@ export default function App() {
       const fish = args?.target_species ? resolveFish(String(args.target_species), FISH) : null;
       const style = args?.fishing_style ? String(args.fishing_style).toLowerCase() : '';
       const styleMatch = (s: Spot) => !style || s.terrain.includes(style) || s.type.toLowerCase().includes(style) || (style === 'rock' && s.rocky) || (style === 'breakwater' && s.terrain === 'breakwater');
-      const rows = scored.filter((e) => !e.spot.custom && styleMatch(e.spot)).map((e) => {
+      const rows = scored.filter((e) => !e.spot.custom && e.score.safetyLevel !== 'UNKNOWN' && styleMatch(e.spot)).map((e) => {
         let speciesMatch: any = null;
         if (fish) { const cand = scoreSpeciesForSpot(e.spot, fish, e.conditions.marine, e.conditions.weather, e.conditions.tide); speciesMatch = { species_id: fish.id, species: fish.nameEn, score: cand.score, reason: cand.reason }; }
         return { spot_id: e.spot.id, name: e.spot.name, short_name: e.spot.shortName, coords: { lat: e.spot.lat, lon: e.spot.lon }, terrain: e.spot.terrain, overall_score: e.score.overallScore, tier: e.score.tier, safety_level: e.score.safetyLevel, species_match: speciesMatch, wind_kmh: Math.round(e.conditions.weather.windSpeed), swell_m: Number(e.conditions.marine.swellWaveHeight.toFixed(1)), tide: e.conditions.tide.state };

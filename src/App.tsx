@@ -20,8 +20,7 @@ import type { AiSettings, ChatMessage, FlowLayerMode, Lang, MarineBundle, SavedP
 
 const FISH = FISH_SPECIES as any[];
 const BASE_SPOTS = MOHAMMEDIA_SPOTS as Spot[];
-const ENV_NVIDIA_KEY = String((import.meta as any).env?.VITE_NVIDIA_API_KEY || '').trim();
-const DEFAULT_SETTINGS: AiSettings = { provider: ENV_NVIDIA_KEY ? 'nvidia' : 'gemini', geminiKey: '', geminiModel: 'gemini-2.5-flash', openrouterKey: '', openrouterModel: 'openai/gpt-4o-mini', openrouterBaseUrl: 'https://openrouter.ai/api/v1', nvidiaKey: ENV_NVIDIA_KEY, nvidiaModel: 'nvidia/nemotron-3-ultra-550b-a55b', nvidiaBaseUrl: 'https://integrate.api.nvidia.com/v1' };
+const DEFAULT_SETTINGS: AiSettings = { provider: 'gemini', geminiKey: '', geminiModel: 'gemini-2.5-flash', openrouterKey: '', openrouterModel: 'openai/gpt-4o-mini', openrouterBaseUrl: 'https://openrouter.ai/api/v1', nvidiaKey: '', nvidiaModel: 'nvidia/nemotron-3-ultra-550b-a55b', nvidiaBaseUrl: 'https://integrate.api.nvidia.com/v1' };
 
 function loadJSON<T>(key: string, fallback: T): T { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) as T : fallback; } catch { return fallback; } }
 function saveJSON(key: string, v: unknown) { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* ignore */ } }
@@ -73,9 +72,9 @@ export default function App() {
   const selectedRef = useRef(selectedId); selectedRef.current = selectedId;
 
   const t = useCallback((key: string, vars?: Record<string, string | number>) => translate(lang, key, vars), [lang]);
-  useEffect(() => { document.documentElement.lang = lang === 'ar' ? 'ar' : lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; saveJSON('sayad.lang', lang); }, [lang]);
-  useEffect(() => { saveJSON('sayad.aiSettings.v1', settings); }, [settings]);
-  useEffect(() => { saveJSON('sayad.pins.v1', savedPins); }, [savedPins]);
+  useEffect(() => { document.documentElement.lang = lang === 'ar' ? 'ar' : lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; saveJSON('masyad.lang', lang); }, [lang]);
+  useEffect(() => { saveJSON('masyad.aiSettings.v1', settings); }, [settings]);
+  useEffect(() => { saveJSON('masyad.pins.v1', savedPins); }, [savedPins]);
   useEffect(() => {
     if (!supabase) return;
     let cancelled = false;
@@ -85,7 +84,7 @@ export default function App() {
         if (cancelled || error || !data) return;
         const pins: SavedPin[] = data.map((r: any) => ({ id: r.id, name: r.name, lat: r.lat, lon: r.lon, savedAt: r.created_at ?? new Date().toISOString() }));
         setSavedPins(pins);
-        saveJSON('sayad.pins.v1', pins);
+        saveJSON('masyad.pins.v1', pins);
       } catch { /* keep localStorage */ }
     })();
     return () => { cancelled = true; };

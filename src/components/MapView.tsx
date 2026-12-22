@@ -32,6 +32,8 @@ const MAP_STYLE: StyleSpecification = {
   ],
 };
 
+const MOROCCO_VIEW_BOUNDS: [[number, number], [number, number]] = [[-13.5, 27.0], [-0.5, 36.5]];
+
 function isMobileView(): boolean { return typeof window !== 'undefined' && window.innerWidth <= 900; }
 function coastBounds(): [[number, number], [number, number]] { return [[MOHAMMEDIA_BOUNDS.west, MOHAMMEDIA_BOUNDS.south], [MOHAMMEDIA_BOUNDS.east, MOHAMMEDIA_BOUNDS.north]]; }
 
@@ -61,8 +63,9 @@ const MapView = forwardRef<MapHandle, Props>(function MapView({ markers, markers
   useEffect(() => {
     if (!holder.current) return;
     let map: MlMap;
-    try { map = new maplibregl.Map({ container: holder.current, style: MAP_STYLE, center: [MOHAMMEDIA_CENTER.lon, MOHAMMEDIA_CENTER.lat], zoom: 12.1, minZoom: 10.4, maxZoom: 15.5, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, maxBounds: [[-7.57, 33.57], [-7.19, 33.84]] }); } catch { setMapError(true); return; }
+    try { map = new maplibregl.Map({ container: holder.current, style: MAP_STYLE, center: [MOHAMMEDIA_CENTER.lon, MOHAMMEDIA_CENTER.lat], zoom: 12.1, minZoom: 10.4, maxZoom: 15.5, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, renderWorldCopies: false, maxBounds: MOROCCO_VIEW_BOUNDS }); } catch { setMapError(true); return; }
     mapRef.current = map;
+    map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }, trackUserLocation: false, showUserLocation: true, showAccuracyCircle: true }), 'top-right');
     const canvas = document.createElement('canvas'); canvas.className = 'flow-canvas'; canvas.setAttribute('aria-hidden', 'true'); map.getCanvasContainer().appendChild(canvas);
     const particles = new FlowParticleLayer(map, canvas, { getGrid: () => gridRef.current, getMode: () => layerRef.current, getHour: () => hourRef.current });
     particles.start();

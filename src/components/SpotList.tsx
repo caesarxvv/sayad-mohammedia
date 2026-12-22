@@ -62,7 +62,7 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
       </div>
       <div className="list-foot">
         <div className="legend-row"><span className="dot green" /> <span>75+</span><span className="dot amber" /> <span>45–74</span><span className="dot red" /> <span>&lt;45</span></div>
-        <span className="attrib">Map © Esri · Data © Open-Meteo · Bathymetry © GEBCO (approx.)</span>
+        <span className="attrib">Satellite © Esri · Seamarks © OpenSeaMap · Data © Open-Meteo · Bathymetry © GEBCO (approx.)</span>
       </div>
     </section>
   );

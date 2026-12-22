@@ -15,20 +15,28 @@ const W = 320;
 export default function Sparkline({ values, offset, color, label, valueText, onClickOffset, height = 44 }: Props) {
   const gradId = useId().replace(/:/g, '');
   const clean = values.length ? values : [0, 0];
-  const min = Math.min(...clean);
-  const max = Math.max(...clean);
+  const finite = clean.filter(Number.isFinite);
+  const hasData = finite.length > 0;
+  const min = hasData ? Math.min(...finite) : 0;
+  const max = hasData ? Math.max(...finite) : 1;
   const span = max - min || 1;
   const padX = 3;
   const padY = 5;
   const innerW = W - padX * 2;
   const innerH = height - padY * 2;
   const xAt = (i: number) => padX + (clean.length <= 1 ? 0 : (i / (clean.length - 1)) * innerW);
-  const yAt = (v: number) => padY + (1 - (v - min) / span) * innerH;
-  const line = clean.map((v, i) => `${i === 0 ? 'M' : 'L'}${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
-  const area = `${line} L${xAt(clean.length - 1).toFixed(1)},${height - padY} L${padX},${height - padY} Z`;
+  const yAt = (v: number) => Number.isFinite(v) ? padY + (1 - (v - min) / span) * innerH : height / 2;
+  let line = '';
+  let drawing = false;
+  clean.forEach((v, i) => {
+    if (!Number.isFinite(v)) { drawing = false; return; }
+    line += `${drawing ? 'L' : 'M'}${xAt(i).toFixed(1)},${yAt(v).toFixed(1)} `;
+    drawing = true;
+  });
+  const area = hasData && finite.length === clean.length ? `${line}L${xAt(clean.length - 1).toFixed(1)},${height - padY} L${padX},${height - padY} Z` : '';
   const i = Math.max(0, Math.min(clean.length - 1, Math.round(offset)));
   const cx = xAt(i);
-  const cy = yAt(clean[i] ?? 0);
+  const cy = yAt(clean[i] ?? Number.NaN);
   const handleClick = (ev: React.MouseEvent<SVGSVGElement>) => {
     if (!onClickOffset) return;
     const rect = ev.currentTarget.getBoundingClientRect();

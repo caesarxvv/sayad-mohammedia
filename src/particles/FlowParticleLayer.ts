@@ -181,6 +181,11 @@ export class FlowParticleLayer {
     const east = Math.min(bounds.getEast(), maxLon);
     const south = Math.max(bounds.getSouth(), minLat);
     const north = Math.min(bounds.getNorth(), maxLat);
+    if (west >= east || south >= north) {
+      if (this.active) this.clear();
+      this.active = false;
+      return;
+    }
 
     const nw = this.map.project([west, north]);
     const se = this.map.project([east, south]);

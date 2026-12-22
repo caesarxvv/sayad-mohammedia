@@ -21,7 +21,7 @@ const MAP_STYLE: StyleSpecification = {
     satellite: { type: 'raster', tiles: [ESRI_IMAGERY], tileSize: 256, maxzoom: 19, attribution: 'Tiles © Esri' },
     coastalLabels: { type: 'raster', tiles: [ESRI_LABELS], tileSize: 256, maxzoom: 19 },
     seamark: { type: 'raster', tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 18 },
-    depth: { type: 'raster', tiles: ['https://www.gebco.net/data_and_products/gebco_web_services/web_map_service/mapserv?request=GetMap&service=WMS&version=1.3.0&layers=GEBCO_LATEST&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/png&transparent=true'], tileSize: 256, maxzoom: 14 },
+    depth: { type: 'raster', tiles: ['https://www.gebco.net/data_and_products/gebco_web_services/web_map_service/mapserv?request=GetMap&service=WMS&version=1.3.0&layers=GEBCO_LATEST&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/png&transparent=true'], tileSize: 256, maxzoom: 14, attribution: 'Bathymetry © GEBCO (approximate; not for navigation)' },
   },
   layers: [
     { id: 'ocean-bg', type: 'background', paint: { 'background-color': '#06121f' } },
@@ -113,7 +113,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView({ markers, markers
       ) : (
         <>
           {!loaded && <div className="map-loading glass"><span className="spinner small" aria-hidden="true" />{t('map.loading')}</div>}
-          <div className="map-hint glass"><PinIcon size={13} /><span>{t('map.hint')}</span></div>
+          <div className="map-hint glass"><PinIcon size={13} /><span>{t('map.hint')}{layerMode === 'depth' ? ' · ' + t('layer.depthDisclaimer') : ''}</span></div>
           <div className="map-zoom glass" role="group" aria-label="Map controls">
             <button type="button" onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t('map.zoomIn')} title={t('map.zoomIn')}><PlusIcon size={17} /></button>
             <button type="button" onClick={() => mapRef.current?.zoomOut({ duration: 300 })} aria-label={t('map.zoomOut')} title={t('map.zoomOut')}><MinusIcon size={17} /></button>

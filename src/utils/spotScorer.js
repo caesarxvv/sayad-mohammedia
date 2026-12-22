@@ -73,6 +73,15 @@ export function tideScore(bestTide, tideState) {
 }
 
 export function evaluateSafety(spot, marine, weather) {
+  const periodValue = marine?.swellWavePeriod ?? marine?.wavePeriod;
+  const required = [marine?.waveHeight, marine?.swellWaveHeight, periodValue, weather?.windSpeed, weather?.windGusts];
+  if (required.some((value) => !Number.isFinite(value))) {
+    return {
+      safetyLevel: "UNKNOWN",
+      flags: [{ key: "dataUnavailable", values: {} }],
+      reasons: ["Safety cannot be assessed because one or more required wave, swell or wind measurements are unavailable. Treat conditions as unverified."],
+    };
+  }
   const wave = num(marine?.waveHeight);
   const period = num(marine?.swellWavePeriod, num(marine?.wavePeriod));
   const gust = num(weather?.windGusts);
@@ -131,9 +140,18 @@ function monthOf(weather) {
 }
 
 export function scoreSpeciesForSpot(spot, fish, marine, weather, tideState) {
-  const wave = num(marine?.waveHeight);
+  const wave = num(marine?.swellWaveHeight, Number.NaN);
   const tod = classifyTimeOfDay(weather);
   const state = tideState?.state || "rising";
+  if (![marine?.waveHeight, marine?.swellWaveHeight, marine?.swellWavePeriod ?? marine?.wavePeriod, weather?.windSpeed, weather?.windGusts].every(Number.isFinite)) {
+    const [min, max] = fish.idealSwell || [0.5, 1.8];
+    return {
+      speciesId: fish.id, name: fish.nameEn, localName: `${fish.nameDarija} · ${fish.nameFr}`,
+      emoji: fish.emoji || "🐟", score: 0,
+      reason: "Live wave, swell or wind measurements are incomplete; target suitability cannot be assessed.",
+      factors: { swellFit: false, swellValue: 0, swellMin: min, swellMax: max, timeFit: false, tod, tideFit: false, tideState: state, waterFit: false, waterValue: 0, monthFit: false, monthValue: monthOf(weather) },
+    };
+  }
   const [min, max] = fish.idealSwell || [0.5, 1.8];
   const swellFit = rangeFit(wave, min, max, fish.tolerance || 0.8);
   const timeFit = timeScore(fish.bestTimes, tod);
@@ -237,8 +255,21 @@ export function formatSpeciesReason(candidate, lang = "en") {
 }
 
 export function calculateSpotScore(spot, currentMarine, currentWeather, tideState) {
+  const safety = evaluateSafety(spot, currentMarine, currentWeather);
+  if (safety.safetyLevel === "UNKNOWN") {
+    return {
+      overallScore: 0,
+      safetyLevel: "UNKNOWN",
+      tier: "red",
+      parts: { swell: 0, wind: 0, tide: 0, time: 0 },
+      safetyFlags: safety.flags,
+      safetyReasons: safety.reasons,
+      activeSpecies: [],
+      verdict: "Data unavailable",
+    };
+  }
   const tod = classifyTimeOfDay(currentWeather);
-  const wave = num(currentMarine?.waveHeight);
+  const wave = num(currentMarine?.swellWaveHeight);
   const period = num(currentMarine?.swellWavePeriod, num(currentMarine?.wavePeriod));
   const periods = spot.idealSwell || { min: 0.5, max: 1.8 };
 
@@ -256,8 +287,6 @@ export function calculateSpotScore(spot, currentMarine, currentWeather, tideStat
     tide: Math.round(tide),
     time: Math.round(time),
   };
-
-  const safety = evaluateSafety(spot, currentMarine, currentWeather);
 
   const activeSpecies = (spot.species || [])
     .map((id) => FISH_INDEX.get(id))

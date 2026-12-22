@@ -17,6 +17,8 @@ import { MOHAMMEDIA_SPOTS } from './data/mohammediaSpots';
 import { FISH_SPECIES } from './data/fishSpecies';
 import { fetchFlowGrid, fetchMarineBundle, fetchSpotsForecast, loadCache, saveCache } from './services/openMeteo';
 import { supabase } from './services/supabase';
+import { fetchCommunityStats, loadCommunityCache, type CommunityMap } from './services/community';
+import { mergeFishRows, type FishRow } from './utils/fishOverrides';
 import { getConditionsAt } from './utils/conditions';
 import { calculateSpotScore } from './utils/spotScorer.js';
 import { makeCustomSpot, pinIdFor } from './utils/lookup.js';
@@ -30,9 +32,9 @@ const DEFAULT_BASE_SPOTS = MOHAMMEDIA_SPOTS as Spot[];
 
 function loadJSON<T>(key: string, fallback: T): T { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) as T : fallback; } catch { return fallback; } }
 function saveJSON(key: string, v: unknown) { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* ignore */ } }
-function scoreForecast(forecast: SpotForecast, offset: number): ScoredSpot {
+function scoreForecast(forecast: SpotForecast, offset: number, community?: CommunityMap | null): ScoredSpot {
   const conditions = getConditionsAt(forecast, offset);
-  const score = calculateSpotScore(forecast.spot, conditions.marine, conditions.weather, conditions.tide);
+  const score = calculateSpotScore(forecast.spot, conditions.marine, conditions.weather, conditions.tide, community ?? null);
   return { spot: forecast.spot, forecast, conditions, score: score as any, offset };
 }
 
@@ -47,6 +49,9 @@ export default function App() {
   const [spotsOpen, setSpotsOpen] = useState(() => typeof window === 'undefined' || window.innerWidth > 900);
   const [savedPins, setSavedPins] = useState<SavedPin[]>(() => loadJSON('sayad.pins.v1', []));
   const [baseSpots, setBaseSpots] = useState<Spot[]>(DEFAULT_BASE_SPOTS);
+  const [fishRows, setFishRows] = useState<FishRow[]>([]);
+  const [community, setCommunity] = useState<CommunityMap>(() => loadCommunityCache());
+  const fishList = useMemo(() => mergeFishRows(FISH, fishRows), [fishRows]);
   const [depthBySpot, setDepthBySpot] = useState<Record<string, number>>(() => loadJSON('sayad.depthBySpot.v2', {}));
   const [depthFilter, setDepthFilter] = useState<'all' | DepthBand>('all');
   const [customName, setCustomName] = useState('');
@@ -141,6 +146,29 @@ export default function App() {
     })();
     return () => { cancelled = true; };
   }, [user?.id]);
+  // Pooled community catch stats give the fish ranking a real-world signal.
+  useEffect(() => {
+    if (!supabase) return;
+    let alive = true;
+    const pull = () => { void fetchCommunityStats().then((m) => { if (alive && m) setCommunity(m); }); };
+    pull();
+    const id = window.setInterval(pull, 5 * 60 * 1000);
+    return () => { alive = false; window.clearInterval(id); };
+  }, []);
+
+  // Admin-edited fish species from Supabase override the built-in database.
+  useEffect(() => {
+    if (!supabase) return;
+    let alive = true;
+    (async () => {
+      try {
+        const { data, error } = await supabase.from('fish_species').select('*').order('id');
+        if (alive && !error && data) setFishRows(data as FishRow[]);
+      } catch { /* keep built-in list */ }
+    })();
+    return () => { alive = false; };
+  }, []);
+
   // Load base spots from Supabase (editable), fallback to code list
   useEffect(() => {
     if (!supabase) return;
@@ -151,6 +179,8 @@ export default function App() {
         if (cancelled || error || !data) return;
         const mapped: Spot[] = (data as any[]).map((r) => {
           const seed = DEFAULT_BASE_SPOTS.find((s) => s.id === r.id);
+          const swellMax = r.max_safe_swell_m ?? seed?.hazard_thresholds?.max_safe_swell_m;
+          const periodMax = r.max_safe_period_s ?? seed?.hazard_thresholds?.max_safe_period_s;
           return {
           id: r.id,
           order: r.ord ?? 0,
@@ -176,17 +206,18 @@ export default function App() {
           preferredWindDirs: r.preferred_wind_dirs ? r.preferred_wind_dirs.split(',') : [],
           species: r.species ? r.species.split(',') : (seed?.species ?? []),
           description: { en: r.description_en ?? seed?.description?.en ?? '', fr: r.description_fr ?? seed?.description?.fr ?? '', ar: r.description_ar ?? seed?.description?.ar ?? '' },
-          safetyNote: { en: '', fr: '', ar: '' },
-          tip: { en: '', fr: '', ar: '' },
-          // Safety seed fields are not in the old Supabase table yet: reuse them when ids match.
-          sector_id: seed?.sector_id,
-          cell_id: seed?.cell_id,
-          shore_face_deg: seed?.shore_face_deg,
-          bottom_type: seed?.bottom_type,
-          access_risk: seed?.access_risk,
-          best_tide_stage: seed?.best_tide_stage,
-          hazard_thresholds: seed?.hazard_thresholds,
-          coastFacingDeg: seed?.coastFacingDeg,
+          safetyNote: { en: r.safety_note_en ?? seed?.safetyNote?.en ?? '', fr: r.safety_note_fr ?? seed?.safetyNote?.fr ?? '', ar: r.safety_note_ar ?? seed?.safetyNote?.ar ?? '' },
+          tip: { en: r.tip_en ?? seed?.tip?.en ?? '', fr: r.tip_fr ?? seed?.tip?.fr ?? '', ar: r.tip_ar ?? seed?.tip?.ar ?? '' },
+          sector_id: r.sector_id ?? seed?.sector_id,
+          cell_id: r.cell_id ?? seed?.cell_id,
+          shore_face_deg: r.shore_face_deg ?? seed?.shore_face_deg,
+          bottom_type: r.bottom_type ?? seed?.bottom_type,
+          access_risk: r.access_risk ?? seed?.access_risk,
+          best_tide_stage: r.best_tide_stage ?? seed?.best_tide_stage,
+          hazard_thresholds: (swellMax != null || periodMax != null)
+            ? { max_safe_swell_m: swellMax ?? seed?.hazard_thresholds?.max_safe_swell_m, max_safe_period_s: periodMax ?? seed?.hazard_thresholds?.max_safe_period_s }
+            : seed?.hazard_thresholds,
+          coastFacingDeg: r.shore_face_deg ?? seed?.coastFacingDeg,
         };
         });
         // Merge code spots with DB spots so new code spots show even when the DB is stale.
@@ -284,6 +315,17 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Real-time refresh when the user comes back to the tab and data is older than 15 min.
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      const at = bundleRef.current?.fetchedAt ? new Date(bundleRef.current.fetchedAt).getTime() : 0;
+      if (!at || Date.now() - at > 15 * 60 * 1000) void load(true);
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [load]);
+
   // Load the swell grid only when the swell layer is first used.
   useEffect(() => {
     if (layerMode !== 'swell') return;
@@ -304,7 +346,7 @@ export default function App() {
     const seen = new Set<string>(); return list.filter((f) => !seen.has(f.spot.id) && seen.add(f.spot.id));
   }, [bundle, extraTick]);
 
-  const scored = useMemo(() => forecasts.map((f) => scoreForecast(f, offset)), [forecasts, offset]);
+  const scored = useMemo(() => forecasts.map((f) => scoreForecast(f, offset, community)), [forecasts, offset, community]);
   const ranked = useMemo(() => scored.filter((s) => !s.spot.custom).slice().sort((a, b) => {
     const ah = (a.score.fishability_status ?? a.score.safetyLevel) === 'HAZARDOUS' || a.score.safetyLevel === 'DANGEROUS';
     const bh = (b.score.fishability_status ?? b.score.safetyLevel) === 'HAZARDOUS' || b.score.safetyLevel === 'DANGEROUS';
@@ -410,17 +452,17 @@ export default function App() {
   }
 
   return (
-    <div className={`app ${spotsOpen ? 'spots-open' : ''}`}>
+    <div className={`app ${spotsOpen ? 'spots-open' : ''}`} style={{ ['--hud-top' as any]: `${hudTop}px` }}>
       <Suspense fallback={<div className="map-loading glass" role="status">{t('status.loading')}</div>}>
         <MapView ref={mapRef} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={(id) => { const s = scored.find((e) => e.spot.id === id)?.spot ?? allSpots.find((x) => x.id === id); if (s) selectSpot(s, false); else setSelectedId(id); }} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} layerMode={layerMode} hourOffset={offset} hudTop={hudTop} t={t} />
       </Suspense>
       <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => { window.location.href = '/tide-tackle.html'; }} onRefresh={() => void load(true)} onImportTide={handleImportTide} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} userEmail={user?.email ?? null} onAccount={() => setAuthOpen(true)} canInstall={!!installPrompt} onInstall={() => { const p = installPrompt; setInstallPrompt(null); void p?.prompt?.(); }} />
       {!online && <div className="offline-banner glass" role="status">{t('status.offlineBanner')}</div>}
-      {spotsOpen && <aside className="spots-panel"><SpotList lang={lang} t={t} ranked={ranked} saved={savedScored} fishList={FISH} selectedId={selectedId} onSelect={(spot) => selectSpot(spot)} onClose={() => setSpotsOpen(false)} depthBySpot={depthBySpot} depthFilter={depthFilter} onDepthFilter={setDepthFilter} /></aside>}
+      {spotsOpen && <aside className="spots-panel"><SpotList lang={lang} t={t} ranked={ranked} saved={savedScored} fishList={fishList} selectedId={selectedId} onSelect={(spot) => selectSpot(spot)} onClose={() => setSpotsOpen(false)} depthBySpot={depthBySpot} depthFilter={depthFilter} onDepthFilter={setDepthFilter} /></aside>}
       {selectedSpotObj && (
         <Suspense fallback={<aside className="detail-panel"><div className="card detail-card"><span className="spinner" aria-hidden="true" /></div></aside>}>
           <aside className="detail-panel">
-            <SpotDetail lang={lang} t={t} fishList={FISH} spot={selectedSpotObj} forecast={forecasts.find((f) => f.spot.id === selectedSpotObj.id) ?? null} entry={selectedEntry} offset={offset} pendingPin={pendingPin} pinError={pinError} onRetryPin={() => { if (selectedEntry?.spot.custom) void ensureCustomForecast(selectedEntry.spot).catch(() => setPinError('load')); }} onClose={() => setSelectedId('')} onOffset={setOffset} customName={customName} onCustomName={setCustomName} customNotes={customNotes} onCustomNotes={setCustomNotes} onSavePin={savePin} onDeletePin={deletePin} isSavedPin={isSavedPin} customDirty={customDirty} />
+            <SpotDetail lang={lang} t={t} fishList={fishList} community={community} spot={selectedSpotObj} forecast={forecasts.find((f) => f.spot.id === selectedSpotObj.id) ?? null} entry={selectedEntry} offset={offset} pendingPin={pendingPin} pinError={pinError} onRetryPin={() => { if (selectedEntry?.spot.custom) void ensureCustomForecast(selectedEntry.spot).catch(() => setPinError('load')); }} onClose={() => setSelectedId('')} onOffset={setOffset} customName={customName} onCustomName={setCustomName} customNotes={customNotes} onCustomNotes={setCustomNotes} onSavePin={savePin} onDeletePin={deletePin} isSavedPin={isSavedPin} customDirty={customDirty} />
           </aside>
         </Suspense>
       )}

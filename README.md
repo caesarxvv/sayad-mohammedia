@@ -43,6 +43,8 @@ select id from auth.users where email = 'you@example.com'
 on conflict (user_id) do nothing;
 ```
 
+- The admin panel edits spots (names, safety limits, scoring values, species list, text in 3 languages), fish species (names, seasons, tide, swell, water temperature, baits, rigs), rules text, catches and saved pins. It also has a dashboard, CSV export and admin management. Edit a row by clicking it; a side panel opens with Save and Delete. `Sync built-in spots` and `Sync all 60 built-in species` copy the code data into the database.
+- Admin-only database functions: `admin_list()`, `admin_add(email)`, `admin_remove(user_id)`. Every function checks `public.is_admin()`.
 - Apply the full schema with [supabase-schema.sql](supabase-schema.sql) (safe to run again).
 - Email sign-in uses the Supabase built-in email service. Its default limit is 2 emails per hour. Connect a custom SMTP provider in Supabase before a public launch.
 - Supabase Auth settings: Site URL is the production URL. Redirect URLs include production, preview and `http://localhost:3000/**`.
@@ -54,6 +56,8 @@ on conflict (user_id) do nothing;
 - Tap the sea or coast to drop a custom pin, get live conditions for that point, name it and save it.
 - Timeline: now to +72 h with wind, swell, sea temperature and cloud shading. Tide state is derived from sea level height. You can import a tide table.
 - Two separate scores per spot: sea safety (hard cap: hazardous when swell, period, wind or access limits are exceeded) and fish activity. They are never merged.
+- Spot popup: one clear verdict (go / caution / no-go), separate bite and safety scores, and five tabs: Now (best 24 h window, live conditions, 72 h charts, "Why this score?"), Fish, Safety, Catch log, Details.
+- Fish ranking per spot: habitat and season model (month, dawn/dusk, tide, swell window, water temperature) plus anonymous catch totals from the community. When real catches exist for a spot and species, they move the score slowly (Beta-Binomial shrinkage) and show a "N caught here" tag.
 - Fish guide: 60 Moroccan coastal species with seasons, rigs, baits and rules (`tide-tackle.html`).
 - Share a spot: the selected spot is kept in the link (`?spot=<id>`), so WhatsApp links open the same spot.
 - First-run screen: choose language and city, and install the app.
@@ -65,8 +69,16 @@ on conflict (user_id) do nothing;
 - Weather and marine forecast: Open-Meteo (`timezone=Africa/Casablanca`, 72 hours).
 - Map: Esri World Imagery and labels, OpenSeaMap seamarks, EMODnet bathymetry, OpenWaters contours.
 - Water depth: GEBCO.
-- Fish database: `docs/Moroccan_Coastal_Fishing_Database.md` (60 species).
+- Fish database: `docs/Moroccan_Coastal_Fishing_Database.md` (60 species). Admin edits in `fish_species` override it in the app.
+- Community catch stats: `spot_species_stats()` returns pooled counts only, never raw catches or user ids.
+- Score weights: the bite score puts most weight on light (26%) and sea temperature (30%), then tide (20%), rain/turbidity (16%) and pressure trend (8%). Moon phase is a small species factor (3%).
 - Accounts and sync: Supabase (optional).
+
+### Next data upgrades (researched, not built yet)
+- Copernicus Marine IBI wave product (about 3 km, hourly, free) as a nearshore physics feed, cached in Supabase.
+- Tide harmonics (Neaps / TICON-4) or WorldTides for official tide extremes. Validate against SHOM Mohammedia tables.
+- Log blank trips and effort hours so the community signal can become a true catch-per-hour model.
+- Species priors from FishBase spawning seasons and SeaAroundUs Morocco EEZ catch share. GBIF and OBIS have too few local shore records to use directly.
 
 ## Safety
 

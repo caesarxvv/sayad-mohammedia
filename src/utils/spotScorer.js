@@ -182,16 +182,19 @@ export function scoreSpeciesForSpot(spot, fish, marine, weather, tideState) {
   let windSpeciesFit = 100;
   if (wSpeed > (fish.windMax || 28)) windSpeciesFit = clamp(100 - (wSpeed - (fish.windMax||28)) * 4, 0, 60);
 
+  // Weights follow the evidence review: light (diel) and water temperature are the
+  // strongest signals, season is strong, swell fits the species' usable window,
+  // moon phase and pressure are small adjustments (pressure <= 4%, moon <= 3%).
   const raw = affinity * (
-    swellFit * 0.28 +
-    timeFit * 0.18 +
+    swellFit * 0.24 +
+    timeFit * 0.20 +
     tideFit * 0.15 +
-    waterFit * 0.10 +
-    wf * 0.07 +
-    monthFit * 0.07 +
-    windSpeciesFit * 0.05 +
-    moonFit * 0.05 +
-    pressureFit * 0.05
+    waterFit * 0.14 +
+    wf * 0.06 +
+    monthFit * 0.10 +
+    windSpeciesFit * 0.04 +
+    moonFit * 0.03 +
+    pressureFit * 0.04
   );
 
   // harsh: if several core factors fail, penalise further
@@ -427,7 +430,9 @@ export function evaluateBite(spot, marine, weather, tideState) {
     pressureFit = pressure < 1008 ? 95 : pressure < 1015 ? 85 : 70;
     pressureNote = "3-hour trend unavailable; using the pressure level as a fallback.";
   }
-  const weights = { tide: 0.25, light: 0.3, sst: 0.15, turbidity: 0.15, pressure: 0.15 };
+  // Evidence review: solar window 26%, sea temperature 30%, tide 20%, rain/turbidity 16%,
+  // pressure trend 8% (the weakest signal in field studies, kept as a small adjustment).
+  const weights = { tide: 0.20, light: 0.26, sst: 0.30, turbidity: 0.16, pressure: 0.08 };
   const raw = [
     { key: "tide_stage", label: "Tide stage alignment", value: tideState?.state ? `${tideState.state}${tideState.nextHigh?.hoursAway >= 0 ? ` · next high in ${tideState.nextHigh.hoursAway} h` : ""}` : "unknown", weight: weights.tide, contribution: tide * weights.tide, note: tide >= 90 ? "The tide stage is in this spot's best window." : "The tide stage is not ideal for this spot." },
     { key: "solar_window", label: "Dawn / dusk solar window", value: tod, weight: weights.light, contribution: lightFit * weights.light, note: tod === "dawn" || tod === "dusk" ? "Low light is a prime feeding window." : tod === "night" ? "Night feeding windows depend on lights and moon." : "Daylight is usually a weaker window." },
@@ -439,7 +444,40 @@ export function evaluateBite(spot, marine, weather, tideState) {
   return { bite_score: score, factors: raw, weights };
 }
 
-export function calculateSpotScore(spot, currentMarine, currentWeather, tideState) {
+/**
+ * Community catch signal: pooled catch logs from the database (spot + species).
+ * Uses Beta-Binomial shrinkage: the model score is the prior with m pseudo-reports,
+ * real catch reports move it slowly. Without reports the score is unchanged.
+ */
+export function communitySignal(candidate, stat) {
+  const reports = Math.max(0, Math.floor(num(stat?.reports)));
+  const catches = Math.max(0, Math.floor(num(stat?.catches)));
+  if (!reports) {
+    return { ...candidate, modelScore: candidate.score, evidence: { reports: 0, catches: 0, lastCaught: null, adjusted: false, strength: "none" } };
+  }
+  const prior = clamp(candidate.score, 0, 100) / 100;
+  const m = 6; // pseudo-reports: 6 model reports weigh as much as 1 real report at first
+  const n = Math.min(24, reports); // cap so old data cannot freeze the score
+  const k = Math.min(n, catches > 0 ? Math.max(1, reports) : 0);
+  const posterior = (prior * m + k) / (m + n);
+  const score = Math.round(clamp(posterior * 100, 0, 100));
+  const strength = reports >= 8 ? "strong" : reports >= 3 ? "fair" : "early";
+  return {
+    ...candidate,
+    score,
+    modelScore: candidate.score,
+    evidence: {
+      reports,
+      catches,
+      lastCaught: stat?.lastCaught ?? null,
+      adjusted: true,
+      strength,
+      delta: score - candidate.score,
+    },
+  };
+}
+
+export function calculateSpotScore(spot, currentMarine, currentWeather, tideState, community) {
   const tod = classifyTimeOfDay(currentWeather);
   const wave = num(currentMarine?.waveHeight);
   const period = num(currentMarine?.swellWavePeriod, num(currentMarine?.wavePeriod));
@@ -467,10 +505,11 @@ export function calculateSpotScore(spot, currentMarine, currentWeather, tideStat
   const safety = evaluateSeaSafety(spot, currentMarine, currentWeather);
   const bite = evaluateBite(spot, currentMarine, currentWeather, tideState);
 
+  const stats = community && spot?.id ? community : null;
   const rankedSpecies = (spot.species || [])
     .map((id) => FISH_INDEX.get(id))
     .filter(Boolean)
-    .map((fish) => scoreSpeciesForSpot(spot, fish, currentMarine, currentWeather, tideState))
+    .map((fish) => communitySignal(scoreSpeciesForSpot(spot, fish, currentMarine, currentWeather, tideState), stats ? stats[`${spot.id}|${fish.id}`] : null))
     .sort((a, b) => b.score - a.score || String(a.speciesId).localeCompare(String(b.speciesId)));
   const activeSpecies = rankedSpecies.slice(0, 3);
   const species_match = rankedSpecies.slice(0, 5);

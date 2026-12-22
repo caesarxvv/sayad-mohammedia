@@ -71,7 +71,7 @@ export default function SpotDetail({ lang, t, fishList, spot, forecast, entry, o
           </div>
         )}
         <div className={`score-hero tier-${score.tier}`}>
-          <div className="score-ring"><span className="score-num">{score.safetyLevel === 'UNKNOWN' ? '—' : score.overallScore}</span><span className="score-den">/100</span></div>
+          <div className="score-ring"><span className="score-num">{score.safetyLevel === 'UNKNOWN' ? '—' : score.overallScore}</span><span className="score-den">{score.safetyLevel === "UNKNOWN" ? "" : "/100"}</span></div>
           <div className="score-meta"><div className="score-badges"><span className={`verdict-chip tier-${score.tier}`}>{tierLabel}</span><span className={`safety-badge ${safetyTone}`}>{score.safetyLevel}</span></div><span className="hero-note">{t('detail.forecastAt', { time: fmtDateTime(iso, lang) })}</span></div>
         </div>
         <div className="metrics">

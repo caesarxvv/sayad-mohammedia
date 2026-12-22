@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateSpotScore, evaluateSafety, scoreSpeciesForSpot } from '../src/utils/spotScorer.js';
+import { calculateSpotScore, compass, evaluateSafety, scoreSpeciesForSpot } from '../src/utils/spotScorer.js';
 import { MOHAMMEDIA_SPOTS } from '../src/data/mohammediaSpots.js';
 import { FISH_SPECIES } from '../src/data/fishSpecies.js';
 
@@ -38,4 +38,8 @@ test('species suitability is unranked when required data is missing', () => {
   const result = scoreSpeciesForSpot(spot, fish, { ...marine, swellWaveHeight: Number.NaN }, weather, tide);
   assert.equal(result.score, 0);
   assert.match(result.reason, /cannot be assessed/i);
+});
+
+test('missing direction is not silently reported as north', () => {
+  assert.equal(compass(Number.NaN), '—');
 });

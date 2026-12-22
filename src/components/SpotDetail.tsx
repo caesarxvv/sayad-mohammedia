@@ -72,7 +72,7 @@ export default function SpotDetail({ lang, t, fishList, spot, forecast, entry, o
         )}
         <div className={`score-hero tier-${score.tier}`}>
           <div className="score-ring"><span className="score-num">{score.safetyLevel === 'UNKNOWN' ? '—' : score.overallScore}</span><span className="score-den">{score.safetyLevel === "UNKNOWN" ? "" : "/100"}</span></div>
-          <div className="score-meta"><div className="score-badges"><span className={`verdict-chip tier-${score.tier}`}>{tierLabel}</span><span className={`safety-badge ${safetyTone}`}>{score.safetyLevel}</span></div><span className="hero-note">{t('detail.forecastAt', { time: fmtDateTime(iso, lang) })}</span></div>
+          <div className="score-meta"><div className="score-badges"><span className={`verdict-chip tier-${score.tier}`}>{tierLabel}</span><span className={`safety-badge ${safetyTone}`}>{score.safetyLevel === 'SAFE' ? t('safety.noFlags') : score.safetyLevel}</span></div><span className="hero-note">{t('detail.forecastAt', { time: fmtDateTime(iso, lang) })}</span></div>
         </div>
         <div className="metrics">
           <div className={`metric${goodWind ? ' good' : ''}`}><span className="metric-label">{t('detail.wind')}</span><span className="metric-value">{Number.isFinite(w.windSpeed) ? Math.round(w.windSpeed) : '—'} <small>{t('unit.kmh')}</small></span><span className="metric-sub">{compass(w.windDirection)} · {t('detail.gusts')} {Number.isFinite(w.windGusts) ? Math.round(w.windGusts) : '—'}</span></div>

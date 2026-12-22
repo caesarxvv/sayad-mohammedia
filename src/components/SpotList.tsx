@@ -37,7 +37,7 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
       <div className="list-scroll">
         {ranked.length === 0 && saved.length === 0 && <div className="empty">{t('list.empty')}</div>}
         {ranked.map((entry, i) => renderRow(entry, i + 1))}
-        {saved.length > 0 && (<><div className="list-subhead"><PinIcon size={13} /><span>{t('list.pins')}</span></div>{saved.map((entry) => renderRow(entry, null))}</>)}
+        {saved.length > 0 && (<><div className="list-subhead"><PinIcon size={13} /><span>{t('list.pins')}</span><button type="button" className="ghost-btn tiny" onClick={() => exportSavedPins(saved)}>{t('btn.exportGpx')}</button></div>{saved.map((entry) => renderRow(entry, null))}</>)}
       </div>
       <div className="list-foot">
         <div className="legend-row"><span className="dot green" /> <span>75+</span><span className="dot amber" /> <span>45–74</span><span className="dot red" /> <span>&lt;45</span></div>

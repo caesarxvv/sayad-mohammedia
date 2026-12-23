@@ -38,16 +38,7 @@ type Props = {
   customDirty: boolean;
 };
 
-type TabId = 'overview' | 'fish' | 'safety' | 'log' | 'info';
-
-function beaufortFromKmh(kmh: number): number {
-  const kt = kmh / 1.852;
-  const thresholds = [1, 4, 7, 11, 17, 22, 28, 34, 41, 48, 56, 64];
-  for (let i = 0; i < thresholds.length; i++) {
-    if (kt < thresholds[i]) return i;
-  }
-  return 12;
-}
+type TabId = 'fish' | 'conditions' | 'rig';
 
 function coordText(lat: number, lon: number): string {
   const ns = lat >= 0 ? 'N' : 'S';
@@ -76,51 +67,61 @@ const D = {
     cautionText: 'Marginal conditions. Go with care and keep an escape route.',
     nogoText: 'Poor conditions. Pick another time or spot.',
     hazardText: 'A safety limit is exceeded. Do not go out on the rocks or jetty.',
-    tabs: { overview: 'Now', fish: 'Fish', safety: 'Safety', log: 'Catch log', info: 'Details' } as Record<TabId, string>,
-    bestWindow: 'Best window in the next 24 h',
-    noWindow: 'No safe window in the next 24 h. Check again later.',
-    windowAvg: '{score}/100 average',
-    tapBar: 'Tap a bar to move the forecast slider.',
-    conditions: 'Conditions at this hour',
-    trend: '72-hour trend',
-    trendHint: 'Tap a chart to move the slider',
-    fishTitle: 'Fish likely here now',
-    fishSub: 'Match score for this spot, hour and tide',
+    tabs: { fish: 'Fish', conditions: 'Sea & sky', rig: 'Rig & Spot' } as Record<TabId, string>,
+    live: 'Live hour',
+    inH: '+{h} h',
+    bestWindow: 'Best window',
+    noWindow: 'No safe window in the next 24 h',
+    windowAvg: '{score}/100',
+    tapBar: 'Tap a bar to move the hour',
+    fishTitle: 'Fish in this area',
+    fishSub: 'Match for this spot, hour and tide',
+    topPick: 'Top pick now',
+    rigTitle: 'Your rig for this hour',
+    rigSub: 'Tackle that suits the top species and this spot',
+    gearTitle: 'Gear checklist',
+    gearSub: 'Tick what you packed',
+    gearDone: '{n}/{total} ready',
+    prepTitle: 'Before you go',
     strong: 'Strong match', good: 'Good match', possible: 'Possible', weak: 'Low chance',
     modelled: 'Model estimate',
     observed: '{n} caught here',
-    hide: 'Hide', details: 'Details',
-    moreFish: 'Other possible fish',
-    evidenceNote: 'The match score blends the habitat model with anonymous catch logs from this spot. Real logs move it slowly, so one report does not dominate.',
-    moreInfo: 'Open guide →',
     bait: 'Baits', rig: 'Rig', habitat: 'Habitat', depth: 'Depth',
+    moreFish: 'Also possible',
+    moreInfo: 'Open guide →',
+    evidenceNote: 'Match score blends the habitat model with anonymous catch logs from this spot.',
+    seaSky: 'Sea and sky now',
+    wind: 'Wind', swell: 'Swell', waves: 'Waves', tide: 'Tide', sea: 'Sea', pressure: 'Pressure',
+    gust: 'gusts', air: 'Air', cloud: 'Cloud', period: 'period',
+    windFrom: 'blowing from',
+    tide24: 'Tide height, next 24 h',
     safetyTitle: 'Safety check',
-    limits: 'Safe limits for this spot',
-    swellNow: 'Swell now', periodNow: 'Period now',
-    accessRisk: 'Access risk', bottom: 'Bottom',
+    limits: 'Safe limits here',
+    swellNow: 'Swell', periodNow: 'Period', accessRisk: 'Access risk', bottom: 'Bottom',
     risk: { LOW: 'Low', MODERATE: 'Moderate', HIGH_SURGE_RISK: 'High surge risk' } as Record<string, string>,
     seaFloor: { SAND: 'Sand', FLAT_ROCK: 'Flat rock', REEF: 'Reef', BREAKWATER: 'Breakwater', ESTUARY_MOUTH: 'Estuary mouth', MIXED: 'Mixed' } as Record<string, string>,
     localRules: 'Local rules',
+    bestTimes: 'Best time', bestTides: 'Best tide', moon: 'Moon',
+    springTide: 'Spring tide', illumination: 'illumination',
     logTitle: 'My catches here',
-    logSub: 'Your log is private and follows your account',
-    addCatch: '+ Log catch', cancel: 'Cancel', save: 'Save',
+    logSub: 'Private, linked to your account',
+    addCatch: '+ Log a catch', cancel: 'Cancel', save: 'Save',
     species: 'Species', count: 'Count', notes: 'Notes', result: 'Result',
     resultGood: 'Good', resultFair: 'Fair', resultPoor: 'Poor',
-    noCatches: 'No catches logged here yet. Logging a catch improves the fish ranking for everyone.',
-    communityHere: 'Community: {reports} logged catches at this spot',
+    noCatches: 'No catches logged here yet.',
+    community: '{reports} community catches',
     communityLast: ' · last {when}',
     myStats: '{n} catches · {species} species · avg predicted {avg}/100',
     saveError: 'Save error: ',
-    about: 'About this spot', moon: 'Moon phase', illumination: 'illumination', springTide: 'Spring tide',
-    bestTimes: 'Best times of day', bestTides: 'Best tide', peakMonths: 'Peak season',
-    rulesFallback: 'Check size limits, seasons, and protected species before keeping a fish.',
     howTitle: 'How this score works',
-    howBody: 'The score is split into two layers: sea safety (0–100) and fish bite activity (0–100). They are never blended. If swell, period or wind exceeds the limit for the spot, the status becomes hazardous whatever the bite activity is. Open “Why this score?” on the Now tab to see every input and weight.',
-    sources: 'Data: Open-Meteo marine and weather models · GEBCO depth · Sayad community catch logs.',
+    howBody: 'The score is split into two layers: sea safety (0–100) and fish bite activity (0–100). They are never blended. If swell, period or wind exceeds the limit for the spot, the status becomes hazardous whatever the bite activity is.',
+    sources: 'Data: Open-Meteo marine and weather models · GEBCO depth · Sayad catch logs.',
     updated: 'Updated {when}',
     shareSpot: 'Share spot',
-    bestTimesOfDay: 'Best time of day', tidesLabel: 'Best tide',
     tips: 'Local tip',
+    safety: 'Safety',
+    safetyShort: 'Safety',
+    bite: 'Bite',
   },
   fr: {
     go: 'Y aller', caution: 'Prudence', nogo: 'Ne pas y aller', hazard: 'Dangereux',
@@ -128,51 +129,61 @@ const D = {
     cautionText: 'Conditions moyennes. Avancez avec prudence et gardez une issue.',
     nogoText: 'Conditions faibles. Choisissez un autre moment ou spot.',
     hazardText: "Le plafond de sécurité est dépassé. Ne sortez pas sur les rochers ou la digue.",
-    tabs: { overview: 'Maintenant', fish: 'Poissons', safety: 'Sécurité', log: 'Carnet', info: 'Infos' } as Record<TabId, string>,
-    bestWindow: 'Meilleure fenêtre dans les 24 h',
-    noWindow: 'Aucune fenêtre sûre dans les 24 h. Revenez plus tard.',
-    windowAvg: '{score}/100 en moyenne',
-    tapBar: 'Touchez une barre pour déplacer le curseur.',
-    conditions: 'Conditions à cette heure',
-    trend: 'Tendance 72 heures',
-    trendHint: 'Touchez une courbe pour déplacer le curseur',
-    fishTitle: 'Poissons probables maintenant',
-    fishSub: 'Score de correspondance pour ce spot, cette heure et cette marée',
+    tabs: { fish: 'Poissons', conditions: 'Mer & ciel', rig: 'Montage & spot' } as Record<TabId, string>,
+    live: 'Heure choisie',
+    inH: '+{h} h',
+    bestWindow: 'Meilleure fenêtre',
+    noWindow: 'Aucune fenêtre sûre dans les 24 h',
+    windowAvg: '{score}/100',
+    tapBar: 'Touchez une barre pour changer d’heure',
+    fishTitle: 'Poissons de cette zone',
+    fishSub: 'Correspondance pour ce spot, cette heure et cette marée',
+    topPick: 'Meilleur choix',
+    rigTitle: 'Votre montage pour cette heure',
+    rigSub: "Le matériel qui va à l'espèce du moment et au spot",
+    gearTitle: 'Liste du matériel',
+    gearSub: 'Cochez ce que vous emportez',
+    gearDone: '{n}/{total} prêt',
+    prepTitle: 'Avant de partir',
     strong: 'Très probable', good: 'Probable', possible: 'Possible', weak: 'Peu probable',
     modelled: 'Estimation du modèle',
     observed: '{n} prises ici',
-    hide: 'Masquer', details: 'Détails',
-    moreFish: 'Autres poissons possibles',
-    evidenceNote: "Le score mélange le modèle d'habitat et les prises anonymes enregistrées ici. Les vraies prises le font bouger lentement, pour qu'un seul relevé ne domine pas.",
-    moreInfo: 'Ouvrir la fiche →',
     bait: 'Appâts', rig: 'Montage', habitat: 'Habitat', depth: 'Profondeur',
+    moreFish: 'Aussi possibles',
+    moreInfo: 'Ouvrir la fiche →',
+    evidenceNote: "Le score mélange le modèle d'habitat et les prises anonymes enregistrées ici.",
+    seaSky: 'Mer et ciel maintenant',
+    wind: 'Vent', swell: 'Houle', waves: 'Vagues', tide: 'Marée', sea: 'Mer', pressure: 'Pression',
+    gust: 'rafales', air: 'Air', cloud: 'Nuages', period: 'période',
+    windFrom: 'vient de',
+    tide24: 'Hauteur de marée, 24 h à venir',
     safetyTitle: 'Sécurité',
-    limits: 'Limites sûres pour ce spot',
-    swellNow: 'Houle actuelle', periodNow: 'Période actuelle',
-    accessRisk: "Risque d'accès", bottom: 'Fond',
+    limits: 'Limites sûres ici',
+    swellNow: 'Houle', periodNow: 'Période', accessRisk: "Risque d'accès", bottom: 'Fond',
     risk: { LOW: 'Faible', MODERATE: 'Modéré', HIGH_SURGE_RISK: 'Fort risque de paquets de mer' } as Record<string, string>,
     seaFloor: { SAND: 'Sable', FLAT_ROCK: 'Roche plate', REEF: 'Récif', BREAKWATER: 'Digue', ESTUARY_MOUTH: 'Embouchure', MIXED: 'Mixte' } as Record<string, string>,
     localRules: 'Règles locales',
+    bestTimes: 'Meilleur moment', bestTides: 'Meilleure marée', moon: 'Lune',
+    springTide: 'Marée de vive-eau', illumination: "d'illumination",
     logTitle: 'Mes prises ici',
-    logSub: 'Votre carnet est privé et lié à votre compte',
+    logSub: 'Privé, lié à votre compte',
     addCatch: '+ Ajouter une prise', cancel: 'Annuler', save: 'Enregistrer',
     species: 'Espèce', count: 'Nombre', notes: 'Notes', result: 'Résultat',
     resultGood: 'Bon', resultFair: 'Moyen', resultPoor: 'Faible',
-    noCatches: 'Aucune prise enregistrée ici. Enregistrer une prise améliore le classement des poissons pour tous.',
-    communityHere: 'Communauté : {reports} prises enregistrées ici',
+    noCatches: 'Aucune prise enregistrée ici.',
+    community: '{reports} prises de la communauté',
     communityLast: ' · dernière {when}',
     myStats: '{n} prises · {species} espèces · prédit moyen {avg}/100',
     saveError: 'Erreur de sauvegarde : ',
-    about: 'À propos de ce spot', moon: 'Phase lunaire', illumination: "d'illumination", springTide: 'Marée de vive-eau',
-    bestTimes: 'Meilleurs moments', bestTides: 'Meilleure marée', peakMonths: 'Pic de saison',
-    rulesFallback: 'Vérifiez les tailles minimales, les saisons et les espèces protégées avant de garder un poisson.',
     howTitle: 'Comment ce score fonctionne',
-    howBody: "Le score est séparé en deux couches : sécurité en mer (0–100) et activité de morsure (0–100). Elles ne sont jamais mélangées. Si houle, période ou vent dépassent la limite du poste, le statut devient dangereux quelle que soit l'activité. Ouvrez « Pourquoi ce score ? » dans l'onglet Maintenant pour voir chaque entrée et poids.",
-    sources: 'Données : modèles marins et météo Open-Meteo · profondeur GEBCO · prises de la communauté Sayad.',
+    howBody: "Le score est séparé en deux couches : sécurité en mer (0–100) et activité de morsure (0–100). Elles ne sont jamais mélangées. Si houle, période ou vent dépassent la limite du poste, le statut devient dangereux quelle que soit l'activité.",
+    sources: 'Données : modèles marins et météo Open-Meteo · profondeur GEBCO · prises Sayad.',
     updated: 'Mis à jour {when}',
     shareSpot: 'Partager le spot',
-    bestTimesOfDay: 'Meilleur moment', tidesLabel: 'Meilleure marée',
     tips: 'Conseil local',
+    safety: 'Sécurité',
+    safetyShort: 'Sécurité',
+    bite: 'Morsure',
   },
   ar: {
     go: 'اذهب', caution: 'توخّ الحذر', nogo: 'لا تذهب', hazard: 'خطر',
@@ -180,51 +191,61 @@ const D = {
     cautionText: 'ظروف متوسطة. توخّ الحذر واحتفظ بمخرج آمن.',
     nogoText: 'ظروف ضعيفة. اختر وقتاً أو مكاناً آخر.',
     hazardText: 'حد الأمان تجاوز الحد. لا تخرج إلى الصخور أو الكسر.',
-    tabs: { overview: 'الآن', fish: 'الأسماك', safety: 'الأمان', log: 'سجل الصيد', info: 'معلومات' } as Record<TabId, string>,
-    bestWindow: 'أفضل وقت خلال 24 ساعة القادمة',
-    noWindow: 'لا يوجد وقت آمن خلال 24 ساعة القادمة. تحقق لاحقاً.',
-    windowAvg: '{score}/100 في المتوسط',
-    tapBar: 'اضغط على عمود لتحريك مؤشر الوقت.',
-    conditions: 'الأحوال في هذه الساعة',
-    trend: 'تطور 72 ساعة',
-    trendHint: 'اضغط على المنحنى لتحريك المؤشر',
-    fishTitle: 'الأسماك المرجحة الآن',
-    fishSub: 'درجة الملاءمة لهذا المكان وهذه الساعة وهذا المد',
+    tabs: { fish: 'الأسماك', conditions: 'البحر والجو', rig: 'العدة والمكان' } as Record<TabId, string>,
+    live: 'الساعة المختارة',
+    inH: '+{h} س',
+    bestWindow: 'أفضل وقت',
+    noWindow: 'لا يوجد وقت آمن خلال 24 ساعة',
+    windowAvg: '{score}/100',
+    tapBar: 'اضغط على عمود لتغيير الساعة',
+    fishTitle: 'أسماك هذه المنطقة',
+    fishSub: 'ملاءمة هذا المكان وهذه الساعة وهذا المد',
+    topPick: 'الخيار الأول الآن',
+    rigTitle: 'تركيبتك لهذه الساعة',
+    rigSub: 'عدة تناسب أفضل سمكة وهذا المكان',
+    gearTitle: 'قائمة العدة',
+    gearSub: 'علّم ما أخذته معك',
+    gearDone: '{n}/{total} جاهز',
+    prepTitle: 'قبل الخروج',
     strong: 'ملاءمة قوية', good: 'ملاءمة جيدة', possible: 'ممكن', weak: 'فرصة ضعيفة',
     modelled: 'تقدير النموذج',
     observed: '{n} صيد مسجل هنا',
-    hide: 'إخفاء', details: 'التفاصيل',
-    moreFish: 'أسماك محتملة أخرى',
-    evidenceNote: 'درجة الملاءمة تمزج نموذج الموطن مع سجلات الصيد المجهولة في هذا المكان. السجلات الحقيقية تحركها ببطء حتى لا تسيطر ملاحظة واحدة.',
-    moreInfo: 'افتح الدليل ←',
     bait: 'الطعم', rig: 'التركيبة', habitat: 'الموطن', depth: 'العمق',
+    moreFish: 'أسماك محتملة أخرى',
+    moreInfo: 'افتح الدليل ←',
+    evidenceNote: 'درجة الملاءمة تمزج نموذج الموطن مع سجلات الصيد المجهولة في هذا المكان.',
+    seaSky: 'البحر والجو الآن',
+    wind: 'الريح',     swell: 'الموج', waves: 'الأمواج', tide: 'المد والجزر', sea: 'البحر', pressure: 'الضغط',
+    gust: 'هبات', air: 'الهواء', cloud: 'السحاب', period: 'الدوران',
+    windFrom: 'تهب من',
+    tide24: 'ارتفاع المد خلال 24 ساعة',
     safetyTitle: 'فحص الأمان',
-    limits: 'الحدود الآمنة لهذا المكان',
-    swellNow: 'المد الآن', periodNow: 'الدوران الآن',
-    accessRisk: 'خطر الوصول', bottom: 'القاع',
+    limits: 'الحدود الآمنة هنا',
+    swellNow: 'المد', periodNow: 'الدوران', accessRisk: 'خطر الوصول', bottom: 'القاع',
     risk: { LOW: 'منخفض', MODERATE: 'متوسط', HIGH_SURGE_RISK: 'خطر أمواج مرتفع' } as Record<string, string>,
     seaFloor: { SAND: 'رمل', FLAT_ROCK: 'صخور مسطحة', REEF: 'شعاب', BREAKWATER: 'كسر أمواج', ESTUARY_MOUTH: 'مصب واد', MIXED: 'مختلط' } as Record<string, string>,
     localRules: 'القواعد المحلية',
+    bestTimes: 'أفضل وقت', bestTides: 'أفضل مد', moon: 'القمر',
+    springTide: 'مد كبير', illumination: 'إضاءة',
     logTitle: 'صيداتي هنا',
-    logSub: 'سجلك خاص ومرتبط بحسابك',
+    logSub: 'خاص ومرتبط بحسابك',
     addCatch: '+ أضف صيداً', cancel: 'إلغاء', save: 'حفظ',
     species: 'النوع', count: 'العدد', notes: 'ملاحظات', result: 'النتيجة',
     resultGood: 'جيد', resultFair: 'متوسط', resultPoor: 'ضعيف',
-    noCatches: 'لا توجد صيدات مسجلة هنا بعد. تسجيل صيد يحسّن ترتيب الأسماك للجميع.',
-    communityHere: 'المجتمع: {reports} صيد مسجل في هذا المكان',
+    noCatches: 'لا توجد صيدات مسجلة هنا بعد.',
+    community: '{reports} صيد من المجتمع',
     communityLast: ' · آخرها {when}',
     myStats: '{n} صيدات · {species} أنواع · متوسط التوقع {avg}/100',
     saveError: 'خطأ في الحفظ: ',
-    about: 'عن هذا المكان', moon: 'طور القمر', illumination: 'إضاءة', springTide: 'مد كبير',
-    bestTimes: 'أفضل الأوقات', bestTides: 'أفضل مد', peakMonths: 'ذروة الموسم',
-    rulesFallback: 'تحقق من حدود الحجم والمواسم والأنواع المحمية قبل الاحتفاظ بالسمك.',
     howTitle: 'كيف تعمل هذه النتيجة',
-    howBody: 'النتيجة مفصولة إلى طبقتين: أمان البحر (0–100) ونشاط عض السمك (0–100). لا نخلطهما أبدا. إذا تجاوز المد أو الدوران أو الريح حد الأمان الخاص بالمكان، يصبح الوضع خطيرا مهما كان نشاط السمك. افتح «لماذا هذه النتيجة؟» في تبويب الآن لرؤية كل المدخلات والأوزان.',
-    sources: 'البيانات: نماذج أوبن-ميتيو البحرية والجوية · عمق GEBCO · سجلات صيد مجتمع صياد.',
+    howBody: 'النتيجة مفصولة إلى طبقتين: أمان البحر (0–100) ونشاط عض السمك (0–100). لا نخلطهما أبدا. إذا تجاوز المد أو الدوران أو الريح حد الأمان الخاص بالمكان، يصبح الوضع خطيرا مهما كان نشاط السمك.',
+    sources: 'البيانات: نماذج أوبن-ميتيو البحرية والجوية · عمق GEBCO · سجلات صيد صياد.',
     updated: 'آخر تحديث {when}',
     shareSpot: 'شارك المكان',
-    bestTimesOfDay: 'أفضل وقت', tidesLabel: 'أفضل مد',
     tips: 'نصيحة محلية',
+    safety: 'الأمان',
+    safetyShort: 'أمان',
+    bite: 'العض',
   },
 } as const;
 
@@ -238,6 +259,20 @@ const TIDE_LABEL: Record<string, { en: string; fr: string; ar: string }> = {
   dusk: { en: 'Dusk', fr: 'Crépuscule', ar: 'الغروب' },
   night: { en: 'Night', fr: 'Nuit', ar: 'الليل' },
 };
+
+/** Packing list. The tick state is stored per spot on this device. */
+const GEAR: { id: string; en: string; fr: string; ar: string }[] = [
+  { id: 'rod', en: 'Rod', fr: 'Canne', ar: 'قصبة' },
+  { id: 'reel', en: 'Reel', fr: 'Moulinet', ar: 'بكرة' },
+  { id: 'line', en: 'Line 0.30', fr: 'Fil 0.30', ar: 'خيط 0.30' },
+  { id: 'hooks', en: 'Hooks', fr: 'Hameçons', ar: 'صنارات' },
+  { id: 'weights', en: 'Weights', fr: 'Plombs', ar: 'أثقال' },
+  { id: 'bait', en: 'Bait', fr: 'Appâts', ar: 'طعم' },
+  { id: 'lamp', en: 'Headlamp', fr: 'Lampe', ar: 'مصباح' },
+  { id: 'pliers', en: 'Pliers', fr: 'Pince', ar: 'كماشة' },
+  { id: 'towel', en: 'Towel', fr: 'Serviette', ar: 'منشفة' },
+  { id: 'bucket', en: 'Bucket', fr: 'Seau', ar: 'دلو' },
+];
 
 function word(key: string, lang: Lang): string {
   const w = TIDE_LABEL[key];
@@ -253,7 +288,72 @@ function monthShort(m: number, lang: Lang): string {
   }
 }
 
-/** Spot popup: verdict header, score bars, tabbed details, best-window strip and data-backed fish ranking. */
+/** Wind compass dial: arrow points downwind, the label gives the compass the wind comes from. */
+function WindDial({ deg, speed, label }: { deg: number; speed: number; label: string }) {
+  return (
+    <div className="dx-dial" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" className="dx-dial-face" />
+        <circle cx="50" cy="50" r="37" className="dx-dial-inner" />
+        {Array.from({ length: 12 }).map((_, i) => {
+          const a = (i * 30 * Math.PI) / 180;
+          const long = i % 3 === 0;
+          return (
+            <line
+              key={i}
+              x1={50 + Math.sin(a) * (long ? 36 : 39)}
+              y1={50 - Math.cos(a) * (long ? 36 : 39)}
+              x2={50 + Math.sin(a) * 44}
+              y2={50 - Math.cos(a) * 44}
+              className={long ? 'dx-dial-tick major' : 'dx-dial-tick'}
+            />
+          );
+        })}
+        <g transform={`rotate(${deg + 180} 50 50)`} className="dx-dial-arrow">
+          <path d="M50 20 L56 47 L50 43 L44 47 Z" />
+          <line x1="50" y1="45" x2="50" y2="74" />
+        </g>
+        <circle cx="50" cy="50" r="4.5" className="dx-dial-hub" />
+      </svg>
+      <div className="dx-dial-read">
+        <strong>{Math.round(speed)}</strong>
+        <span>{label}</span>
+      </div>
+    </div>
+  );
+}
+
+/** Tide line for the next 24 h, with a dot at the selected hour. */
+function TideCurve({ values, offset, label }: { values: number[]; offset: number; label: string }) {
+  const vals = values.length > 1 ? values : [0, 0];
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+  const span = max - min || 1;
+  const W = 300;
+  const H = 56;
+  const x = (i: number) => (i / (vals.length - 1)) * W;
+  const y = (v: number) => H - 8 - ((v - min) / span) * (H - 20);
+  let d = `M ${x(0).toFixed(1)} ${y(vals[0]).toFixed(1)}`;
+  for (let i = 1; i < vals.length; i++) d += ` L ${x(i).toFixed(1)} ${y(vals[i]).toFixed(1)}`;
+  const area = `${d} L ${W} ${H} L 0 ${H} Z`;
+  const idx = Math.max(0, Math.min(vals.length - 1, offset));
+  return (
+    <svg className="dx-curve" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={label}>
+      <defs>
+        <linearGradient id="dxCurveFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.38" />
+          <stop offset="100%" stopColor="#14b8a6" stopOpacity="0.03" />
+        </linearGradient>
+      </defs>
+      <path d={area} fill="url(#dxCurveFill)" />
+      <path d={d} className="dx-curve-line" />
+      <line x1={x(idx)} y1="2" x2={x(idx)} y2={H} className="dx-curve-needle" />
+      <circle cx={x(idx)} cy={y(vals[idx])} r="3.4" className="dx-curve-dot" />
+    </svg>
+  );
+}
+
+/** Spot popup: ocean hero, live hour scrubber, then only two pages: Fish and Sea & sky. */
 export default function SpotDetail({
   lang,
   t,
@@ -262,7 +362,6 @@ export default function SpotDetail({
   spot,
   forecast,
   entry,
-  offset: _offset,
   pendingPin,
   pinError,
   onRetryPin,
@@ -278,8 +377,9 @@ export default function SpotDetail({
   customDirty,
 }: Props) {
   const c = D[lang] ?? D.en;
-  const [tab, setTab] = useState<TabId>('overview');
+  const [tab, setTab] = useState<TabId>('fish');
   const [openFish, setOpenFish] = useState<string | null>(null);
+  const [logOpen, setLogOpen] = useState(false);
   const [showCatchForm, setShowCatchForm] = useState(false);
   const [catchSpecies, setCatchSpecies] = useState<string>(fishList[0]?.id ?? '');
   const [catchCount, setCatchCount] = useState<number>(1);
@@ -288,12 +388,14 @@ export default function SpotDetail({
   const [catches, setCatches] = useState<CatchEntry[]>([]);
   const [catchError, setCatchError] = useState<string | null>(null);
   const [savingCatch, setSavingCatch] = useState(false);
+  const [gear, setGear] = useState<Record<string, boolean>>({});
   const [rulesText, setRulesText] = useState<{ en: string; fr: string; ar: string }>({
     en: 'Check size limits, seasons, and protected species before keeping a fish.',
     fr: 'Vérifiez les tailles minimales, les saisons et les espèces protégées avant de garder un poisson.',
     ar: 'تحقق من حدود الحجم والمواسم والأنواع المحمية قبل الاحتفاظ بالسمك.',
   });
   const scrollRef = useRef<HTMLDivElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!supabase) return;
@@ -324,11 +426,27 @@ export default function SpotDetail({
     }
   }, [fishList, catchSpecies]);
 
+  // Packing list survives reloads, but stays tied to this spot.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(`sayad-gear-${spot.id}`);
+      setGear(raw ? JSON.parse(raw) : {});
+    } catch {
+      setGear({});
+    }
+  }, [spot.id]);
+
+  // A new language restarts the sheet at the hero.
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [lang]);
+
   // Reset the open fish and scroll when the selected spot changes.
   useEffect(() => {
     setOpenFish(null);
     setCatchError(null);
     setShowCatchForm(false);
+    setLogOpen(false);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   }, [spot.id]);
 
@@ -345,7 +463,7 @@ export default function SpotDetail({
   const custom = Boolean(displaySpot.custom);
   const totals = useMemo(() => spotTotals(community ?? {}, displaySpot.id), [community, displaySpot.id]);
 
-  // Hourly bite scores for the next 24 h, used by the best-window strip.
+  // Hourly bite scores for the next 24 h, used by the live hour strip.
   const dayPlan = useMemo(() => {
     if (!forecast) return null;
     const total = Math.min(24, forecast.weatherSeries.time.length);
@@ -368,17 +486,26 @@ export default function SpotDetail({
 
   const switchTab = (id: TabId) => {
     setTab(id);
-    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+    // Park the page just under the docked scrubber and tabs.
+    const body = scrollRef.current;
+    const dock = dockRef.current;
+    if (body && dock) {
+      body.scrollTop += dock.getBoundingClientRect().top - body.getBoundingClientRect().top;
+    }
+  };
+
+  const toggleGear = (id: string) => {
+    setGear((prev) => {
+      const next = { ...prev, [id]: !prev[id] };
+      try { localStorage.setItem(`sayad-gear-${spot.id}`, JSON.stringify(next)); } catch { /* private mode */ }
+      return next;
+    });
   };
 
   const head = (
     <div className="dx-head">
-      <div className="dx-head-top">
-        <span className="dx-type">
-          {custom ? <PinIcon size={12} /> : null}
-          {typeText}
-          {displaySpot.zoneName ? <span className="dx-zone">· {displaySpot.zoneName}</span> : null}
-        </span>
+      <div className="dx-head-title">
+        <h2>{title}</h2>
         <div className="dx-head-actions">
           <button
             type="button"
@@ -399,11 +526,14 @@ export default function SpotDetail({
           </button>
         </div>
       </div>
-      <h2>{title}</h2>
       <div className="dx-meta">
+        <span className="dx-type">
+          {custom ? <PinIcon size={12} /> : null}
+          {typeText}
+          {displaySpot.zoneName ? <span className="dx-zone"> · {displaySpot.zoneName}</span> : null}
+        </span>
         <span>{coordText(displaySpot.lat, displaySpot.lon)}</span>
         <span>{c.updated.replace('{when}', fmtTime(entry?.forecast?.weatherSeries.time[entry.offset] ?? entry?.conditions?.iso ?? '', lang))}</span>
-        {entry?.score?.fishability_status === 'HAZARDOUS' ? <span className="dx-meta-hazard">{c.hazard}</span> : null}
       </div>
     </div>
   );
@@ -436,7 +566,6 @@ export default function SpotDetail({
   const m = conditions.marine;
   const tide = conditions.tide;
   const iso = entry.forecast.weatherSeries.time[entry.offset] ?? conditions.iso;
-  const goodWind = w.windSpeed <= 22 && w.windGusts <= 35;
   const goodSwell = m.swellWaveHeight >= 0.4 && m.swellWaveHeight <= 1.9 && m.swellWavePeriod >= 8 && m.swellWavePeriod <= 16;
   const goodWaves = m.waveHeight <= 1.8;
   const goodTide = (displaySpot.bestTide || []).includes(tide.state);
@@ -460,13 +589,19 @@ export default function SpotDetail({
     bottom: String(score.inputs?.bottom_type ?? displaySpot.bottom_type ?? 'SAND'),
   };
   const fishRanked = (score.species_match?.length ? score.species_match : score.activeSpecies) as any[];
-  const fishTop = fishRanked.slice(0, 3);
-  const fishRest = fishRanked.slice(3, 5);
+  const fishTop = fishRanked.slice(0, 2);
+  const fishRest = fishRanked.slice(2, 6);
+  const topFish = fishRanked[0] ? fishById(fishList, fishRanked[0].speciesId) : null;
+  const gearDone = GEAR.filter((g) => gear[g.id]).length;
 
   const ws = forecast.weatherSeries;
   const ms = applyImportedTide(forecast.marineSeries);
   const moon = moonPhase(iso);
-  const maxBite = 100;
+  const ringR = 22;
+  const ringC = 2 * Math.PI * ringR;
+  const tideValues = ms.seaLevelHeightMsl.slice(0, Math.min(24, ms.seaLevelHeightMsl.length));
+  const bestFrom = dayPlan?.best ? fmtTime(dayPlan.hours[dayPlan.best.start].iso, lang) : '';
+  const bestTo = dayPlan?.best ? fmtTime(dayPlan.hours[dayPlan.best.end - 1].iso, lang) : '';
 
   const catchForm = (
     <div className="catch-form dx-catch-form">
@@ -533,76 +668,89 @@ export default function SpotDetail({
     </div>
   );
 
-  const catchList = (
-    <>
-      {catchError && (
-        <p className="dx-error" role="alert">{c.saveError}{catchError}</p>
-      )}
-      {catches.length === 0 ? (
-        <p className="dx-empty">{c.noCatches}</p>
-      ) : (
-        <>
-          <ul className="dx-catch-list">
-            {catches.slice(0, 8).map((k) => {
-              const f = fishList.find((x) => x.id === k.speciesId);
-              return (
-                <li key={k.id}>
-                  <span className="dx-catch-name">
-                    {f ? fishName(f, lang) : k.speciesId}
-                    {k.count > 1 ? <b> ×{k.count}</b> : null}
-                  </span>
-                  <span className="dx-catch-meta">{k.date}{k.result ? ` · ${k.result === 'good' ? c.resultGood : k.result === 'fair' ? c.resultFair : c.resultPoor}` : ''}</span>
-                  <span className="dx-catch-score">{k.predictedScore}/100</span>
-                  <button
-                    type="button"
-                    className="dx-trash"
-                    aria-label={t('btn.delete')}
-                    title={t('btn.delete')}
-                    onClick={async () => {
-                      const { list, error } = await deleteCatch(k.id);
-                      setCatchError(error);
-                      setCatches(list.filter((x) => x.spotId === spot.id));
-                    }}
-                  >
-                    <TrashIcon size={13} />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="dx-stat-line">
-            {c.myStats
-              .replace('{n}', String(catches.length))
-              .replace('{species}', String(new Set(catches.map((k) => k.speciesId)).size))
-              .replace('{avg}', String(Math.round(catches.reduce((a, k) => a + k.predictedScore, 0) / catches.length)))}
-          </p>
-        </>
-      )}
-    </>
-  );
-
   return (
     <section className="card detail-card dx-card" aria-label={title}>
       {head}
 
-      {/* One clear verdict: color, words and the two separate scores. */}
-      <div className={`dx-verdict tier-${biteTier}${hazard ? ' hazard' : ''}`}>
-        <div className="dx-verdict-main">
-          <div className="dx-verdict-row">
-            <span className={`dx-verdict-chip tier-${biteTier}`}>{verdictLabel}</span>
-            <span className={`dx-band ${hazard ? 'dangerous' : safetyBand.toLowerCase()}`}>{safetyBand}</span>
+      <div className="dx-body" ref={scrollRef}>
+
+      {/* Ocean hero: one look gives the verdict, the bite ring and the safety score. */}
+      <div className={`dx-hero tier-${biteTier}${hazard ? ' hazard' : ''}`}>
+        <div className="dx-hero-glow" aria-hidden="true" />
+        <div className="dx-hero-top">
+          <span className="dx-hero-chip">{verdictLabel}</span>
+          <span className="dx-hero-place">{displaySpot.zoneName || typeText}</span>
+        </div>
+        <div className="dx-hero-main">
+          <div className="dx-hero-value">
+            <span>{c.bite}</span>
+            <strong>
+              {biteScore}
+              <small>/100</small>
+            </strong>
           </div>
-          <p>{verdictText}</p>
-          <div className="dx-mini-row" title={t('score.safety')}>
-            <span className="dx-mini-label">{t('score.safety')}</span>
-            <span className="dx-mini-track"><i className={`safety ${hazard ? 'hazardous' : safetyBand.toLowerCase()}`} style={{ width: `${Math.max(3, Math.min(100, safetyScore))}%` }} /></span>
-            <strong>{safetyScore}/100</strong>
+          <div className="dx-hero-side">
+            <div className="dx-donut" title={`${c.safety} ${safetyScore}/100`}>
+              <svg viewBox="0 0 56 56" aria-hidden="true">
+                <circle cx="28" cy="28" r={ringR} className="dx-donut-bg" />
+                <circle
+                  cx="28"
+                  cy="28"
+                  r={ringR}
+                  className="dx-donut-fill"
+                  strokeDasharray={`${(Math.max(0, Math.min(100, safetyScore)) / 100) * ringC} ${ringC}`}
+                  transform="rotate(-90 28 28)"
+                />
+              </svg>
+              <div className="dx-donut-text">
+                <strong>{safetyScore}</strong>
+                <span>{c.safetyShort}</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div className={`dx-ring tier-${biteTier}`} title={t('score.bite')}>
-          <span className="dx-ring-num">{biteScore}</span>
-          <span className="dx-ring-den">/100</span>
-          <span className="dx-ring-label">{t('score.bite')}</span>
+        <p>{verdictText}</p>
+        {fishRanked.length > 0 && (() => {
+          const top = fishRanked[0];
+          const topFish = fishById(fishList, top.speciesId);
+          if (!topFish) return null;
+          return (
+            <button
+              type="button"
+              className="dx-hero-match"
+              onClick={() => { setOpenFish(top.speciesId); switchTab('fish'); }}
+            >
+              <span className="dx-hero-match-main">
+                <small>{c.topPick}</small>
+                <strong>{fishName(topFish, lang)}</strong>
+              </span>
+              <span className="dx-hero-match-score" dir="ltr">
+                <b>{top.score}<small>/100</small></b>
+                <i aria-hidden="true">↗</i>
+              </span>
+            </button>
+          );
+        })()}
+      </div>
+
+      {/* Four live numbers, template style: one flat row under the hero. */}
+      <div className="dx-kpi" aria-label={c.seaSky}>
+        <div className={`dx-kpi-item${w.windSpeed <= 25 ? ' good' : ' warn'}`}>
+          <span>{c.wind}</span>
+          <strong>{Math.round(w.windSpeed)}<small>{t('unit.kmh')}</small></strong>
+        </div>
+        <div className={`dx-kpi-item${goodSwell ? ' good' : ' warn'}`}>
+          <span>{c.swell}</span>
+          <strong>{m.swellWaveHeight.toFixed(1)}<small>{t('unit.m')}</small></strong>
+        </div>
+        <div className={`dx-kpi-item${goodTide ? ' good' : ' warn'}`}>
+          <span>{c.tide}</span>
+          {/* Arabic keeps the short state word here, so the tile stays on one line. */}
+          <strong>{lang === 'ar' ? word(tide.state, lang) : t(`tide.${tide.state}`)}</strong>
+        </div>
+        <div className={`dx-kpi-item${goodSea ? ' good' : ' warn'}`}>
+          <span>{c.sea}</span>
+          <strong>{m.seaSurfaceTemperature > 0 ? Math.round(m.seaSurfaceTemperature) : '–'}<small>{t('unit.c')}</small></strong>
         </div>
       </div>
 
@@ -645,172 +793,91 @@ export default function SpotDetail({
         </div>
       )}
 
-      <nav className="dx-tabs" role="tablist" aria-label={title}>
-        {(['overview', 'fish', 'safety', 'log', 'info'] as TabId[]).map((id) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            id={`dx-tab-${id}`}
-            aria-selected={tab === id}
-            aria-controls={`dx-panel-${id}`}
-            className={`dx-tab${tab === id ? ' active' : ''}`}
-            onClick={() => switchTab(id)}
-          >
-            {c.tabs[id]}
-            {id === 'fish' && fishTop.length > 0 ? <span className="dx-tab-count">{fishTop.length}</span> : null}
-          </button>
-        ))}
+      <div className="dx-dock" ref={dockRef}>
+      {/* Live hour scrubber: stays on screen on both pages and moves the whole popup. */}
+      {dayPlan && dayPlan.hours.length > 0 && (
+        <section className="dx-strip" aria-label={c.live}>
+          <div className="dx-strip-head">
+            <span className="dx-strip-when">
+              <strong dir="ltr">{fmtTime(iso, lang)}</strong>
+              <small>{fmtDateTime(iso, lang)}</small>
+            </span>
+            <span className="dx-strip-side">
+              {dayPlan.best && (
+                <span className="dx-strip-best" title={c.bestWindow}>
+                  ★ <b dir="ltr">{bestFrom}–{bestTo}</b> · {c.windowAvg.replace('{score}', String(dayPlan.best.avg))}
+                </span>
+              )}
+              <span className={`dx-strip-rel${entry.offset === 0 ? ' now' : ''}`}>
+                {entry.offset === 0 ? t('timeline.now') : c.inH.replace('{h}', String(entry.offset))}
+              </span>
+            </span>
+          </div>
+          <div className="dx-strip-bars" role="group" aria-label={c.tapBar} dir="ltr">
+            {dayPlan.hours.map((h) => {
+              const tier = h.hazard || h.bite < 45 ? 'red' : h.bite >= 75 ? 'green' : 'amber';
+              const selected = entry.offset === h.i;
+              const best = !!dayPlan.best && h.i >= dayPlan.best.start && h.i < dayPlan.best.end;
+              return (
+                <button
+                  key={h.i}
+                  type="button"
+                  className={`dx-bar${selected ? ' active' : ''}${h.hazard ? ' hazard' : ''}${best ? ' best' : ''}`}
+                  title={`${fmtTime(h.iso, lang)} · ${h.bite}/100`}
+                  aria-label={`${fmtTime(h.iso, lang)} · ${h.bite}/100`}
+                  aria-pressed={selected}
+                  onClick={() => onOffset(h.i)}
+                >
+                  <span className="dx-bar-col"><i className={`tier-${tier}`} style={{ height: `${Math.max(8, Math.min(100, h.bite))}%` }} /></span>
+                  <span className="dx-bar-lbl">{h.i % 4 === 0 ? fmtTime(h.iso, lang).slice(0, 2) : ''}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Only two pages: Fish and Sea & sky. */}
+      <nav className="dx-seg" role="tablist" aria-label={title}>
+        <button
+          type="button"
+          role="tab"
+          id="dx-tab-fish"
+          aria-selected={tab === 'fish'}
+          aria-controls="dx-panel-fish"
+          className={tab === 'fish' ? 'active' : ''}
+          onClick={() => switchTab('fish')}
+        >
+          {c.tabs.fish}
+          {fishRanked.length > 0 && <b>{fishRanked.length}</b>}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="dx-tab-conditions"
+          aria-selected={tab === 'conditions'}
+          aria-controls="dx-panel-conditions"
+          className={tab === 'conditions' ? 'active' : ''}
+          onClick={() => switchTab('conditions')}
+        >
+          {c.tabs.conditions}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="dx-tab-rig"
+          aria-selected={tab === 'rig'}
+          aria-controls="dx-panel-rig"
+          className={tab === 'rig' ? 'active' : ''}
+          onClick={() => switchTab('rig')}
+        >
+          {c.tabs.rig}
+          {gearDone > 0 && <b>{gearDone}</b>}
+        </button>
       </nav>
+      </div>
 
-      <div className="dx-scroll" ref={scrollRef} role="tabpanel" id={`dx-panel-${tab}`} aria-labelledby={`dx-tab-${tab}`}>
-        {tab === 'overview' && (
-          <>
-            {summary && <p className="dx-summary">{summary}</p>}
-
-            {/* Best window in the next 24 h: one look, one tap. */}
-            {dayPlan && dayPlan.hours.length > 0 && (
-              <section className="dx-section" aria-label={c.bestWindow}>
-                <div className="dx-section-head">
-                  <h3>{c.bestWindow}</h3>
-                </div>
-                {dayPlan.best ? (
-                  <p className="dx-window">
-                    <strong dir="ltr">{fmtTime(dayPlan.hours[dayPlan.best.start].iso, lang)}–{fmtTime(dayPlan.hours[dayPlan.best.end - 1].iso, lang)}</strong>
-                    <span>{c.windowAvg.replace('{score}', String(dayPlan.best.avg))}</span>
-                  </p>
-                ) : (
-                  <p className="dx-window dx-window-bad">{c.noWindow}</p>
-                )}
-                <div className="dx-hours" role="group" aria-label={c.bestWindow}>
-                  {dayPlan.hours.map((h, idx) => {
-                    const tier = h.hazard || h.bite < 45 ? 'red' : h.bite >= 75 ? 'green' : 'amber';
-                    const selected = entry.offset === h.i;
-                    return (
-                      <button
-                        key={h.i}
-                        type="button"
-                        className={`dx-hour${selected ? ' active' : ''}${h.hazard ? ' hazard' : ''}`}
-                        title={`${fmtTime(h.iso, lang)} · ${h.bite}/100`}
-                        aria-label={`${fmtTime(h.iso, lang)} · ${h.bite}/100`}
-                        aria-pressed={selected}
-                        onClick={() => onOffset(h.i)}
-                      >
-                        <span className="dx-hour-bar"><i className={`tier-${tier}`} style={{ height: `${Math.max(10, Math.min(100, (h.bite / maxBite) * 100))}%` }} /></span>
-                        {(idx % 3 === 0 || selected) && <span className="dx-hour-label">{fmtTime(h.iso, lang).slice(0, 2)}</span>}
-                      </button>
-                    );
-                  })}
-                </div>
-                <p className="dx-hint">{c.tapBar}</p>
-              </section>
-            )}
-
-            <section className="dx-section" aria-label={c.conditions}>
-              <div className="dx-section-head">
-                <h3>{c.conditions}</h3>
-                <span>{t('detail.forecastAt', { time: fmtDateTime(iso, lang) })}</span>
-              </div>
-              <div className="metrics">
-                <div className={`metric${goodWind ? ' good' : ''}`}>
-                  <span className="metric-label">{t('detail.wind')}</span>
-                  <span className="metric-value">
-                    {Math.round(w.windSpeed)} <small>{t('unit.kmh')}</small>
-                  </span>
-                  <span className="metric-sub">
-                    {compass(w.windDirection)} · {t('detail.gusts')} {Math.round(w.windGusts)}
-                  </span>
-                </div>
-                <div className={`metric${goodSwell ? ' good' : ''}`}>
-                  <span className="metric-label">{t('detail.swell')}</span>
-                  <span className="metric-value">
-                    {m.swellWaveHeight.toFixed(1)} <small>{t('unit.m')}</small>
-                    <em>{Math.round(m.swellWavePeriod)} {t('unit.s')}</em>
-                  </span>
-                  <span className="metric-sub">
-                    {compass(m.swellWaveDirection)} · {t('detail.period')}
-                  </span>
-                </div>
-                <div className={`metric${goodWaves ? ' good' : ''}`}>
-                  <span className="metric-label">{t('detail.waves')}</span>
-                  <span className="metric-value">
-                    {m.waveHeight.toFixed(1)} <small>{t('unit.m')}</small>
-                    <em>{Math.round(m.wavePeriod)} {t('unit.s')}</em>
-                  </span>
-                  <span className="metric-sub">{compass(m.waveDirection)}</span>
-                </div>
-                <div className={`metric${goodTide ? ' good' : ''}`}>
-                  <span className="metric-label">{t('detail.tide')}</span>
-                  <span className={`metric-value tide-${tide.state}`}>
-                    {t(`tide.${tide.state}`)}
-                    <em>{tide.level.toFixed(2)} {t('unit.m')}</em>
-                  </span>
-                  <span className="metric-sub">
-                    {tide.nextHigh
-                      ? `${t('detail.nextHigh')} ${fmtTime(tide.nextHigh.timeIso, lang)} (${t('detail.inHours', { h: tide.nextHigh.hoursAway })})`
-                      : tide.nextLow
-                        ? `${t('detail.nextLow')} ${fmtTime(tide.nextLow.timeIso, lang)}`
-                        : '—'}
-                  </span>
-                </div>
-                <div className={`metric${goodSea ? ' good' : ''}`}>
-                  <span className="metric-label">{t('detail.sea')}</span>
-                  <span className="metric-value">
-                    {m.seaSurfaceTemperature > 0 ? Math.round(m.seaSurfaceTemperature) : '–'} <small>{t('unit.c')}</small>
-                  </span>
-                  <span className="metric-sub">
-                    {t('detail.air')} {Math.round(w.temperature)} {t('unit.c')} · Beaufort {beaufortFromKmh(w.windSpeed)}
-                  </span>
-                </div>
-                <div className={`metric${goodPressure ? ' good' : ''}`}>
-                  <span className="metric-label">{t('detail.pressure')}</span>
-                  <span className="metric-value">
-                    {Math.round(w.pressure)} <small>{t('unit.hpa')}</small>
-                  </span>
-                  <span className="metric-sub">
-                    {t('detail.cloud')} {Math.round(w.cloudCover)}
-                    {t('unit.pct')}
-                    {typeof w.pressureTrendHpa === 'number' ? ` · ${w.pressureTrendHpa > 0 ? '+' : ''}${w.pressureTrendHpa.toFixed(1)} hPa/3h` : ''}
-                  </span>
-                </div>
-              </div>
-            </section>
-
-            <div className="charts">
-              <div className="section-line">
-                <h3>{c.trend}</h3>
-                <span>{c.trendHint}</span>
-              </div>
-              <Sparkline
-                values={ws.windSpeed}
-                offset={entry.offset}
-                color="#38bdf8"
-                label={`${t('detail.wind')} (${t('unit.kmh')})`}
-                valueText={`${Math.round(w.windSpeed)} ${t('unit.kmh')}`}
-                onClickOffset={onOffset}
-              />
-              <Sparkline
-                values={ms.swellWaveHeight}
-                offset={entry.offset}
-                color="#2dd4bf"
-                label={`${t('detail.swell')} (${t('unit.m')})`}
-                valueText={`${m.swellWaveHeight.toFixed(1)} ${t('unit.m')} · ${Math.round(m.swellWavePeriod)} ${t('unit.s')}`}
-                onClickOffset={onOffset}
-              />
-              <Sparkline
-                values={ms.seaLevelHeightMsl}
-                offset={entry.offset}
-                color="#fbbf24"
-                label={`${t('detail.tide')} (${t('unit.m')})`}
-                valueText={`${tide.level.toFixed(2)} ${t('unit.m')}`}
-                onClickOffset={onOffset}
-              />
-            </div>
-
-            <WhyScore lang={lang} t={t} entry={entry} fetchedAt={iso} />
-          </>
-        )}
-
+      <div className="dx-scroll" role="tabpanel" id={`dx-panel-${tab}`} aria-labelledby={`dx-tab-${tab}`}>
         {tab === 'fish' && (
           <>
             <div className="dx-section-head">
@@ -819,7 +886,7 @@ export default function SpotDetail({
             </div>
             {totals.reports > 0 && (
               <p className="dx-community">
-                {c.communityHere.replace('{reports}', String(totals.reports))}
+                {c.community.replace('{reports}', String(totals.reports))}
                 {totals.lastCaught ? c.communityLast.replace('{when}', timeAgo(totals.lastCaught, lang)) : ''}
               </p>
             )}
@@ -828,17 +895,18 @@ export default function SpotDetail({
                 {lang === 'ar' ? 'لا توجد أنواع مسجلة لهذا المكان بعد.' : lang === 'fr' ? 'Aucune espèce correspondante pour ce spot.' : 'No species match for this spot yet.'}
               </p>
             )}
+
             {fishTop.map((cand, i) => {
               const fish = fishById(fishList, cand.speciesId);
               if (!fish) return null;
               const isTop = i === 0;
-              const open = openFish === null ? isTop : openFish === cand.speciesId;
+              const open = openFish === cand.speciesId || (isTop && openFish === null);
               const tier = cand.score >= 75 ? c.strong : cand.score >= 55 ? c.good : cand.score >= 35 ? c.possible : c.weak;
               const f = cand.factors;
               const chips: string[] = [];
               if (f?.swellFit) chips.push(`${t('detail.swell')} ${f.swellMin.toFixed(1)}–${f.swellMax.toFixed(1)} m`);
-              if (f?.timeFit) chips.push(`${word(f.tod, lang)}`);
-              if (f?.tideFit) chips.push(`${word(f.tideState, lang)}`);
+              if (f?.timeFit) chips.push(word(f.tod, lang));
+              if (f?.tideFit) chips.push(word(f.tideState, lang));
               if (f?.monthFit) chips.push(monthShort(f.monthValue, lang));
               const ev = cand.evidence;
               return (
@@ -847,20 +915,20 @@ export default function SpotDetail({
                     type="button"
                     className="dx-fish-head"
                     aria-expanded={open}
-                    onClick={() => setOpenFish(open ? '' : cand.speciesId)}
+                    onClick={() => setOpenFish(open && !isTop ? null : isTop && openFish === cand.speciesId ? '' : cand.speciesId)}
                   >
-                    <span className="fish-emoji" aria-hidden="true">{fish.emoji}</span>
+                    <span className="dx-fish-emoji" aria-hidden="true">{fish.emoji}</span>
                     <span className="dx-fish-names">
+                      {isTop && <small className="dx-fish-pick">{c.topPick}</small>}
                       <strong>{fishName(fish, lang)}</strong>
-                      <span>{fishAlt(fish, lang)}</span>
+                      <span>{isTop ? tier : `${tier} · ${fishAlt(fish, lang)}`}</span>
                     </span>
-                    <span className="dx-fish-score">
+                    <span className="dx-fish-score" dir="ltr">
                       <strong>{cand.score}</strong>
-                      <small>{tier}</small>
+                      <small>/100</small>
                     </span>
                   </button>
                   <div className="dx-fish-bar"><i style={{ width: `${Math.max(4, Math.min(100, cand.score))}%` }} /></div>
-                  <p className="dx-fish-reason">{formatSpeciesReason(cand, lang)}</p>
                   <div className="dx-fish-tags">
                     {chips.map((chip) => <span className="dx-tag" key={chip}>{chip}</span>)}
                     {ev?.adjusted
@@ -869,6 +937,7 @@ export default function SpotDetail({
                   </div>
                   {open && (
                     <div className="fish-advice dx-fish-advice">
+                      <p className="dx-fish-reason">{formatSpeciesReason(cand, lang)}</p>
                       <div className="dx-advice-grid">
                         <div className="advice-row">
                           <span className="advice-label">{c.habitat}</span>
@@ -892,7 +961,7 @@ export default function SpotDetail({
                         </div>
                         {fish.tip?.en && (
                           <div className="advice-row dx-advice-wide">
-                            <span className="advice-label">{t('detail.tip')}</span>
+                            <span className="advice-label">{c.tips}</span>
                             <p className="advice-text">{loc(fish.tip, lang)}</p>
                           </div>
                         )}
@@ -905,39 +974,163 @@ export default function SpotDetail({
                 </article>
               );
             })}
+
             {fishRest.length > 0 && (
               <>
                 <p className="dx-subhead">{c.moreFish}</p>
-                <ul className="dx-fish-rest">
+                <ul className="dx-fish-grid">
                   {fishRest.map((cand) => {
                     const fish = fishById(fishList, cand.speciesId);
                     if (!fish) return null;
                     const ev = cand.evidence;
                     return (
                       <li key={cand.speciesId}>
-                        <span className="fish-emoji sm" aria-hidden="true">{fish.emoji}</span>
-                        <span className="dx-fish-rest-name">
-                          <strong>{fishName(fish, lang)}</strong>
-                          <small>{ev?.adjusted ? c.observed.replace('{n}', String(ev.reports)) : c.modelled}</small>
-                        </span>
-                        <span className="dx-fish-rest-score">{cand.score}<small>/100</small></span>
-                        <a className="dx-rest-link" href={`/tide-tackle.html?fish=${fish.id}`} aria-label={`${fishName(fish, lang)} — ${c.moreInfo}`}>→</a>
+                        <a href={`/tide-tackle.html?fish=${fish.id}`}>
+                          <span className="dx-fish-grid-emoji" aria-hidden="true">{fish.emoji}</span>
+                          <span className="dx-fish-grid-main">
+                            <strong>{fishName(fish, lang)}</strong>
+                            <small>{ev?.adjusted ? c.observed.replace('{n}', String(ev.reports)) : c.modelled}</small>
+                          </span>
+                          <span className="dx-fish-grid-score">{cand.score}</span>
+                        </a>
                       </li>
                     );
                   })}
                 </ul>
               </>
             )}
+
             <p className="dx-note">{c.evidenceNote}</p>
+
+            <section className="dx-log">
+              <button type="button" className="dx-log-toggle" aria-expanded={logOpen} onClick={() => setLogOpen((v) => !v)}>
+                <span className="dx-log-ico" aria-hidden="true">📓</span>
+                <span className="dx-log-main">
+                  <strong>{c.logTitle}</strong>
+                  <small>{c.logSub}</small>
+                </span>
+                <span className="dx-log-count">{catches.length > 0 ? catches.reduce((a, k) => a + k.count, 0) : '＋'}</span>
+              </button>
+              {logOpen && (
+                <div className="dx-log-body">
+                  {totals.reports > 0 && (
+                    <p className="dx-community">
+                      {c.community.replace('{reports}', String(totals.reports))}
+                      {totals.lastCaught ? c.communityLast.replace('{when}', timeAgo(totals.lastCaught, lang)) : ''}
+                    </p>
+                  )}
+                  <div className="dx-log-actions">
+                    <button type="button" className="ghost-btn tiny accent" onClick={() => setShowCatchForm((v) => !v)}>
+                      {showCatchForm ? c.cancel : c.addCatch}
+                    </button>
+                  </div>
+                  {showCatchForm && catchForm}
+                  {catchError && <p className="dx-error" role="alert">{c.saveError}{catchError}</p>}
+                  {catches.length === 0 ? (
+                    <p className="dx-empty">{c.noCatches}</p>
+                  ) : (
+                    <>
+                      <ul className="dx-catch-list">
+                        {catches.slice(0, 8).map((k) => {
+                          const f = fishList.find((x) => x.id === k.speciesId);
+                          return (
+                            <li key={k.id}>
+                              <span className="dx-catch-name">
+                                {f ? fishName(f, lang) : k.speciesId}
+                                {k.count > 1 ? <b> ×{k.count}</b> : null}
+                              </span>
+                              <span className="dx-catch-meta">{k.date}</span>
+                              <span className="dx-catch-score">{k.predictedScore}/100</span>
+                              <button
+                                type="button"
+                                className="dx-trash"
+                                aria-label={t('btn.delete')}
+                                title={t('btn.delete')}
+                                onClick={async () => {
+                                  const { list, error } = await deleteCatch(k.id);
+                                  setCatchError(error);
+                                  setCatches(list.filter((x) => x.spotId === spot.id));
+                                }}
+                              >
+                                <TrashIcon size={13} />
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      <p className="dx-stat-line">
+                        {c.myStats
+                          .replace('{n}', String(catches.length))
+                          .replace('{species}', String(new Set(catches.map((k) => k.speciesId)).size))
+                          .replace('{avg}', String(Math.round(catches.reduce((a, k) => a + k.predictedScore, 0) / catches.length)))}
+                      </p>
+                    </>
+                  )}
+                </div>
+              )}
+            </section>
           </>
         )}
 
-        {tab === 'safety' && (
+        {tab === 'conditions' && (
           <>
-            <div className={`safety-box ${hazard ? 'dangerous' : safetyBand.toLowerCase()}`} role="status">
-              <div className="safety-box-title">
-                <span className="safety-ico" aria-hidden="true">{safetyBand === 'SAFE' ? '✓' : '!'}</span>
-                {c.safetyTitle} <small style={{ opacity: 0.8, fontWeight: 700 }}>{safetyBand} · {safetyScore}/100</small>
+            {summary && <p className="dx-summary">{summary}</p>}
+
+            {/* Sky and sea: wind dial beside the six live numbers. */}
+            <div className="dx-sky">
+              <div className="dx-sky-left">
+                <WindDial deg={w.windDirection} speed={w.windSpeed} label={c.wind} />
+                <p className="dx-sky-wind">
+                  {c.windFrom} {compass(w.windDirection)} · {c.gust} {Math.round(w.windGusts)} {t('unit.kmh')}
+                </p>
+              </div>
+              <div className="dx-metric-grid">
+                <div className={`dx-metric${goodSwell ? ' good' : ''}`}>
+                  <span>{c.swell}</span>
+                  <strong>{m.swellWaveHeight.toFixed(1)}<small>{t('unit.m')}</small></strong>
+                  <em>{Math.round(m.swellWavePeriod)} {t('unit.s')}</em>
+                </div>
+                <div className={`dx-metric${goodWaves ? ' good' : ''}`}>
+                  <span>{c.waves}</span>
+                  <strong>{m.waveHeight.toFixed(1)}<small>{t('unit.m')}</small></strong>
+                  <em>{compass(m.waveDirection)}</em>
+                </div>
+                <div className={`dx-metric${goodSea ? ' good' : ''}`}>
+                  <span>{c.sea}</span>
+                  <strong>{m.seaSurfaceTemperature > 0 ? Math.round(m.seaSurfaceTemperature) : '–'}<small>{t('unit.c')}</small></strong>
+                  <em>{c.air} {Math.round(w.temperature)}{t('unit.c')}</em>
+                </div>
+                <div className={`dx-metric${goodPressure ? ' good' : ''}`}>
+                  <span>{c.pressure}</span>
+                  <strong>{Math.round(w.pressure)}<small>{t('unit.hpa')}</small></strong>
+                  <em>{c.cloud} {Math.round(w.cloudCover)}{t('unit.pct')}</em>
+                </div>
+                <div className={`dx-metric${goodTide ? ' good' : ''}`}>
+                  <span>{c.tide}</span>
+                  <strong className={`tide-${tide.state}`}>{t(`tide.${tide.state}`)}</strong>
+                  <em>{tide.level.toFixed(2)} {t('unit.m')}</em>
+                </div>
+                <div className="dx-metric">
+                  <span>{t('detail.nextHigh')}</span>
+                  <strong>{tide.nextHigh ? fmtTime(tide.nextHigh.timeIso, lang) : '—'}</strong>
+                  <em>{tide.nextHigh ? t('detail.inHours', { h: tide.nextHigh.hoursAway }) : ''}</em>
+                </div>
+              </div>
+            </div>
+
+            <section className="dx-section" aria-label={c.tide24}>
+              <div className="dx-section-head">
+                <h3>{c.tide24}</h3>
+                <span dir="ltr">{tide.level.toFixed(2)} {t('unit.m')}</span>
+              </div>
+              <TideCurve values={tideValues} offset={entry.offset} label={c.tide24} />
+            </section>
+
+            <section className={`dx-safe${hazard ? ' danger' : safetyBand === 'CAUTION' ? ' caution' : ''}`} role="status">
+              <div className="dx-safe-head">
+                <span className="dx-safe-ico" aria-hidden="true">{safetyBand === 'SAFE' ? '✓' : '!'}</span>
+                <strong>{c.safetyTitle}</strong>
+                <span className="dx-safe-score">{safetyBand} · {safetyScore}/100</span>
               </div>
               {safetyTexts.length > 0 ? (
                 <ul>
@@ -948,121 +1141,181 @@ export default function SpotDetail({
               )}
               {hazard && <p className="safety-strong">{c.hazardText}</p>}
               {safetyNote && <p className="dx-safety-note">{safetyNote}</p>}
-            </div>
-
-            <section className="dx-section">
-              <div className="dx-section-head"><h3>{c.limits}</h3></div>
-              <div className="dx-limits">
-                <div className={`dx-limit${m.swellWaveHeight > limits.swell ? ' over' : m.swellWaveHeight > limits.swell * 0.8 ? ' near' : ''}`}>
-                  <span className="metric-label">{c.swellNow}</span>
-                  <strong>{m.swellWaveHeight.toFixed(1)} m <small>/ {limits.swell.toFixed(1)} m</small></strong>
-                </div>
-                <div className={`dx-limit${m.swellWavePeriod > limits.period ? ' over' : m.swellWavePeriod > limits.period * 0.8 ? ' near' : ''}`}>
-                  <span className="metric-label">{c.periodNow}</span>
-                  <strong>{Math.round(m.swellWavePeriod)} s <small>/ {Math.round(limits.period)} s</small></strong>
-                </div>
-                <div className={`dx-limit${limits.access === 'HIGH_SURGE_RISK' ? ' near' : ''}`}>
-                  <span className="metric-label">{c.accessRisk}</span>
-                  <strong>{c.risk[limits.access] ?? limits.access}</strong>
-                </div>
-                <div className="dx-limit">
-                  <span className="metric-label">{c.bottom}</span>
-                  <strong>{c.seaFloor[limits.bottom] ?? limits.bottom}</strong>
-                </div>
-              </div>
             </section>
 
-            <div className="rules-card dx-rules">
-              <strong>{c.localRules}</strong>
-              <p>{lang === 'ar' ? rulesText.ar : lang === 'fr' ? rulesText.fr : rulesText.en}</p>
-              {score.activeSpecies.length > 0 && (
-                <ul className="rules-list">
-                  {score.activeSpecies.slice(0, 4).map((s) => {
-                    const info = fishList.find((f) => f.id === s.speciesId) as any;
-                    const safety = String(info?.safety || '');
-                    const minSize = safety.match(/Min legal size ([^;]+)/i)?.[1] || safety.match(/min size \(([^)]+)\)/i)?.[1];
-                    const special = /protected|regulated/i.test(safety) ? (lang === 'ar' ? 'منظم أو محمي' : lang === 'fr' ? 'réglementé ou protégé' : 'regulated or protected') : '';
-                    return (
-                      <li key={s.speciesId}>
-                        {s.name}
-                        {minSize ? ` — min ${minSize}` : ''}
-                        {info?.peak ? ` · ${info.peak}` : ''}
-                        {special ? ` · ${special}` : ''}
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
+            <div className="dx-limits">
+              <div className={`dx-limit${m.swellWaveHeight > limits.swell ? ' over' : m.swellWaveHeight > limits.swell * 0.8 ? ' near' : ''}`}>
+                <span>{c.swellNow}</span>
+                <strong>{m.swellWaveHeight.toFixed(1)} <small>/ {limits.swell.toFixed(1)} m</small></strong>
+              </div>
+              <div className={`dx-limit${m.swellWavePeriod > limits.period ? ' over' : m.swellWavePeriod > limits.period * 0.8 ? ' near' : ''}`}>
+                <span>{c.periodNow}</span>
+                <strong>{Math.round(m.swellWavePeriod)} <small>/ {Math.round(limits.period)} s</small></strong>
+              </div>
+              <div className={`dx-limit${limits.access === 'HIGH_SURGE_RISK' ? ' near' : ''}`}>
+                <span>{c.accessRisk}</span>
+                <strong>{c.risk[limits.access] ?? limits.access}</strong>
+              </div>
+              <div className="dx-limit">
+                <span>{c.bottom}</span>
+                <strong>{c.seaFloor[limits.bottom] ?? limits.bottom}</strong>
+              </div>
             </div>
 
-            <p className="safety-disclaimer">
-              {t('legal.disclaimer')} <a href="/safety">{t('legal.safety')}</a>
-            </p>
-          </>
-        )}
-
-        {tab === 'log' && (
-          <>
-            <div className="dx-section-head">
-              <h3>{c.logTitle}</h3>
-              <button type="button" className="ghost-btn tiny accent" onClick={() => setShowCatchForm((v) => !v)}>
-                {showCatchForm ? c.cancel : c.addCatch}
-              </button>
+            <div className="dx-chips">
+              <span className="dx-chip-sep">{c.bestTimes}</span>
+              {(displaySpot.bestTimes || []).map((bt) => <span className="chip" key={bt}>{word(bt, lang)}</span>)}
+              <span className="dx-chip-sep">{c.bestTides}</span>
+              {(displaySpot.bestTide || []).map((bt) => <span className="chip alt" key={bt}>{word(bt, lang)}</span>)}
             </div>
-            <p className="dx-note">{c.logSub}</p>
-            {totals.reports > 0 && (
-              <p className="dx-community">
-                {c.communityHere.replace('{reports}', String(totals.reports))}
-                {totals.lastCaught ? c.communityLast.replace('{when}', timeAgo(totals.lastCaught, lang)) : ''}
-              </p>
+
+            {tip && (
+              <div className="tip-box dx-tip">
+                <span className="tip-title">{c.tips}</span>
+                <p>{tip}</p>
+              </div>
             )}
-            {showCatchForm && catchForm}
-            {catchList}
-          </>
-        )}
 
-        {tab === 'info' && (
-          <>
-            <section className="dx-section">
-              <div className="dx-section-head"><h3>{c.about}</h3></div>
-              {summary && <p className="dx-summary">{summary}</p>}
-              {tip && (
-                <div className="tip-box dx-tip">
-                  <span className="tip-title">{c.tips}</span>
-                  <p>{tip}</p>
-                </div>
-              )}
-            </section>
+            <div className="dx-moon">
+              <strong>{moon.name.replace(/_/g, ' ')}</strong>
+              <span>{Math.round(moon.illumination * 100)}% {c.illumination}</span>
+              {moon.springTide && <span>{c.springTide}</span>}
+            </div>
 
-            <section className="dx-section">
-              <div className="dx-section-head"><h3>{c.bestTimesOfDay}</h3></div>
-              <div className="dx-chips">
-                {(displaySpot.bestTimes || []).length
-                  ? displaySpot.bestTimes.map((bt) => <span className="chip" key={bt}>{word(bt, lang)}</span>)
-                  : <span className="dx-empty">—</span>}
-                <span className="dx-chip-sep">{c.tidesLabel}</span>
-                {(displaySpot.bestTide || []).length
-                  ? displaySpot.bestTide.map((bt) => <span className="chip alt" key={bt}>{word(bt, lang)}</span>)
-                  : <span className="dx-empty">—</span>}
+            <div className="charts">
+              <div className="section-line">
+                <h3>{t('detail.trend')}</h3>
+                <span>{c.tapBar}</span>
               </div>
-            </section>
+              <Sparkline
+                values={ws.windSpeed}
+                offset={entry.offset}
+                color="#38bdf8"
+                label={`${t('detail.wind')} (${t('unit.kmh')})`}
+                valueText={`${Math.round(w.windSpeed)} ${t('unit.kmh')}`}
+                onClickOffset={onOffset}
+              />
+              <Sparkline
+                values={ms.swellWaveHeight}
+                offset={entry.offset}
+                color="#2dd4bf"
+                label={`${t('detail.swell')} (${t('unit.m')})`}
+                valueText={`${m.swellWaveHeight.toFixed(1)} ${t('unit.m')} · ${Math.round(m.swellWavePeriod)} ${t('unit.s')}`}
+                onClickOffset={onOffset}
+              />
+            </div>
 
-            <section className="dx-section">
-              <div className="dx-section-head"><h3>{c.moon}</h3></div>
-              <div className="dx-moon">
-                <strong>{moon.name.replace(/_/g, ' ')}</strong>
-                <span>{Math.round(moon.illumination * 100)}% {c.illumination}</span>
-                {moon.springTide && <span>{c.springTide}</span>}
-              </div>
-            </section>
+            <WhyScore lang={lang} t={t} entry={entry} fetchedAt={iso} />
 
             <details className="explain-box dx-explain">
               <summary>{c.howTitle}</summary>
               <p>{c.howBody}</p>
             </details>
+            <p className="safety-disclaimer">
+              {t('legal.disclaimer')} <a href="/safety">{t('legal.safety')}</a>
+            </p>
             <p className="dx-note">{c.sources}</p>
           </>
         )}
+
+        {tab === 'rig' && (
+          <>
+            <div className="dx-section-head">
+              <h3>{c.rigTitle}</h3>
+              <span>{c.rigSub}</span>
+            </div>
+
+            {topFish && (
+              <div className="dx-rig">
+                <div className="dx-rig-head">
+                  <span className="dx-rig-emoji" aria-hidden="true">{topFish.emoji}</span>
+                  <span className="dx-rig-name">
+                    <strong>{fishName(topFish, lang)}</strong>
+                    <small>{fishAlt(topFish, lang)}</small>
+                  </span>
+                  <span className="dx-fish-score" dir="ltr">
+                    <strong>{fishRanked[0].score}</strong>
+                    <small>/100</small>
+                  </span>
+                </div>
+                <div className="dx-rig-row">
+                  <span>{c.rig}</span>
+                  <p>{loc(topFish.rig, lang)}</p>
+                </div>
+                <div className="dx-rig-row">
+                  <span>{c.bait}</span>
+                  <div className="chips">
+                    {locList(topFish.baits, lang).slice(0, 4).map((b: string) => (
+                      <span className="chip" key={b}>{b}</span>
+                    ))}
+                  </div>
+                </div>
+                <a className="dx-more" href={`/tide-tackle.html?fish=${topFish.id}`}>{c.moreInfo}</a>
+              </div>
+            )}
+
+            <section className="dx-gear" aria-label={c.gearTitle}>
+              <div className="dx-gear-head">
+                <span className="dx-gear-title">
+                  <strong>{c.gearTitle}</strong>
+                  <small>{c.gearSub}</small>
+                </span>
+                <span className="dx-gear-progress">{c.gearDone.replace('{n}', String(gearDone)).replace('{total}', String(GEAR.length))}</span>
+              </div>
+              <ul className="dx-gear-list">
+                {GEAR.map((g) => (
+                  <li key={g.id} className={`dx-gear-item${gear[g.id] ? ' on' : ''}`}>
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={Boolean(gear[g.id])}
+                      onClick={() => toggleGear(g.id)}
+                    >
+                      <span className="dx-gear-box" aria-hidden="true">{gear[g.id] ? '✓' : ''}</span>
+                      <span className="dx-gear-label">{g[lang]}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <p className="dx-subhead">{c.prepTitle}</p>
+            <div className="dx-limits">
+              <div className={`dx-limit${limits.access === 'HIGH_SURGE_RISK' ? ' near' : ''}`}>
+                <span>{c.accessRisk}</span>
+                <strong>{c.risk[limits.access] ?? limits.access}</strong>
+              </div>
+              <div className="dx-limit">
+                <span>{c.bottom}</span>
+                <strong>{c.seaFloor[limits.bottom] ?? limits.bottom}</strong>
+              </div>
+              <div className={`dx-limit${m.swellWaveHeight > limits.swell ? ' over' : m.swellWaveHeight > limits.swell * 0.8 ? ' near' : ''}`}>
+                <span>{c.swellNow}</span>
+                <strong>{m.swellWaveHeight.toFixed(1)} <small>/ {limits.swell.toFixed(1)} m</small></strong>
+              </div>
+              <div className="dx-limit">
+                <span>{c.bestTides}</span>
+                <strong>{(displaySpot.bestTide || []).map((bt) => word(bt, lang)).join(' · ') || '—'}</strong>
+              </div>
+            </div>
+
+            <div className="dx-rules">
+              <strong>{c.localRules}</strong>
+              <p>{lang === 'ar' ? rulesText.ar : lang === 'fr' ? rulesText.fr : rulesText.en}</p>
+            </div>
+
+            {tip && (
+              <div className="tip-box dx-tip">
+                <span className="tip-title">{c.tips}</span>
+                <p>{tip}</p>
+              </div>
+            )}
+
+            {safetyNote && <p className="dx-note">{safetyNote}</p>}
+            <p className="dx-note">{c.evidenceNote}</p>
+          </>
+        )}
+      </div>
       </div>
     </section>
   );

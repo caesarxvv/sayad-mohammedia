@@ -44,18 +44,21 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
         className={`spot-row tier-${score.tier}${selectedId === spot.id ? ' active' : ''}`}
         onClick={() => onSelect(spot)}
       >
-        <span className={`spot-rank${rank == null ? ' pin' : ''}`}>{rank == null ? <PinIcon size={14} /> : rank}</span>
+        <span className={`spot-rank${rank == null ? ' pin' : ''}`}>
+          <span className="spot-rank-emoji" aria-hidden="true">{fish ? fish.emoji : '🐟'}</span>
+          <em className="spot-rank-no">{rank == null ? <PinIcon size={10} /> : rank}</em>
+        </span>
         <span className="spot-row-main">
           <span className="spot-row-name">{spotShort(spot, lang)}</span>
           <span className="spot-row-sub">
-            {fish ? `${fish.emoji} ${fishName(fish, lang)}` : spot.shortName}
-            <i>·</i>
+            {fish ? fishName(fish, lang) : spot.shortName}
+            <i className="sep" aria-hidden="true" />
             {Math.round(conditions.weather.windSpeed)} {t('unit.kmh')}
-            <i>·</i>
+            <i className="sep" aria-hidden="true" />
             {conditions.marine.swellWaveHeight.toFixed(1)} {t('unit.m')}
             {depth != null && (
               <>
-                <i>·</i>
+                <i className="sep" aria-hidden="true" />
                 <span className={`depth-badge depth-${band}`}>{depth}m</span>
               </>
             )}

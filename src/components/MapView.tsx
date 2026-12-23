@@ -154,11 +154,11 @@ const MAP_STYLE: StyleSpecification = {
       source: 'seascapeVector',
       'source-layer': 'contours',
       filter: ['!=', ['get', 'sys'], 'ft'],
-      minzoom: 9,
+      minzoom: 8,
       layout: {
         visibility: 'none',
         'text-field': ['concat', ['to-string', ['round', ['get', 'depth_m']]], ' m'],
-        'text-size': 10,
+        'text-size': ['interpolate', ['linear'], ['zoom'], 8, 9, 11, 10.5, 14, 13],
         'symbol-placement': 'line',
         'text-rotation-alignment': 'map',
       },
@@ -534,34 +534,41 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     applyZoomVisibility(map.getZoom());
   }, [markersKey]);
 
-  // Toggle the depth layer on top of the satellite base.
+  // Toggle the depth layer on top of the satellite base. Zoom-aware: the closer the
+  // camera gets, the more the high-res bathymetry, seamark and contours show so
+  // small shore details (reefs, shoals, breakwaters) become readable.
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
     const apply = () => {
       const isDepth = layerMode === 'depth';
-      if (map.getLayer('depth')) map.setPaintProperty('depth', 'raster-opacity', isDepth ? 0.6 : 0);
+      const z = map.getZoom();
+      if (map.getLayer('depth')) map.setPaintProperty('depth', 'raster-opacity', isDepth ? 0.55 : 0);
       if (map.getLayer('emodnet-depth')) {
         // Hidden means MapLibre does not download the bathymetry tiles at all.
         map.setLayoutProperty('emodnet-depth', 'visibility', isDepth ? 'visible' : 'none');
-        map.setPaintProperty('emodnet-depth', 'raster-opacity', isDepth ? 0.35 : 0);
+        map.setPaintProperty('emodnet-depth', 'raster-opacity', isDepth ? (z >= 11 ? 0.62 : 0.3) : 0);
       }
-      if (map.getLayer('seamark')) map.setPaintProperty('seamark', 'raster-opacity', isDepth ? 0.5 : 0.85);
+      if (map.getLayer('seamark')) map.setPaintProperty('seamark', 'raster-opacity', isDepth ? (z >= 11 ? 0.95 : 0.55) : 0.85);
       if (map.getLayer('seascape-shading')) {
         map.setLayoutProperty('seascape-shading', 'visibility', isDepth ? 'visible' : 'none');
-        map.setPaintProperty('seascape-shading', 'color-relief-opacity', isDepth ? 0.5 : 0);
+        map.setPaintProperty('seascape-shading', 'color-relief-opacity', isDepth ? (z >= 12 ? 0.28 : 0.5) : 0);
       }
       if (map.getLayer('seascape-contours')) {
         map.setLayoutProperty('seascape-contours', 'visibility', isDepth ? 'visible' : 'none');
-        map.setPaintProperty('seascape-contours', 'line-opacity', isDepth ? 0.9 : 0);
+        map.setPaintProperty('seascape-contours', 'line-opacity', isDepth ? (z >= 11 ? 0.95 : 0.75) : 0);
+        map.setPaintProperty('seascape-contours', 'line-width', ['interpolate', ['linear'], ['zoom'], 8, 0.6, 11, 1.2, 14, 2.2]);
       }
       if (map.getLayer('seascape-contour-labels')) {
         map.setLayoutProperty('seascape-contour-labels', 'visibility', isDepth ? 'visible' : 'none');
         map.setPaintProperty('seascape-contour-labels', 'text-opacity', isDepth ? 1 : 0);
       }
     };
+    const onZoom = () => { if (map.isStyleLoaded()) apply(); };
     if (map.isStyleLoaded()) apply();
     else map.on('load', apply);
+    map.on('zoom', onZoom);
+    return () => { map.off('zoom', onZoom); };
   }, [layerMode]);
 
   // Update the fishing-likelihood heatmap from current spot scores.
@@ -620,6 +627,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
               {markers.some((m) => (m.depthBand ?? 'unknown') === 'unknown') && (
                 <div className="depth-legend-row"><span className="depth-swatch unknown" /> {t('depth.unknown')}</div>
               )}
+              <div className="depth-legend-row depth-legend-hint">{t('depth.zoomHint')}</div>
             </div>
           )}
           <div className="map-zoom glass" role="group" aria-label="Map controls">

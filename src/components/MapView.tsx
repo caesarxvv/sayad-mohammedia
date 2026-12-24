@@ -26,6 +26,7 @@ type Props = {
   layerMode: FlowLayerMode;
   hourOffset: number;
   hudTop: number;
+  aiOpen?: boolean;
   t: TFunc;
 };
 

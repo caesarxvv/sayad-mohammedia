@@ -30,6 +30,7 @@ function findExtreme(levels: number[], from: number, type: 'high' | 'low'): numb
   return -1;
 }
 
+/** Derive rising/falling tide and the next high/low peaks from hourly sea_level_height_msl. */
 export function buildTideState(series: MarineSeries, offset: number): TideState {
   const levels = series.seaLevelHeightMsl;
   const n = levels.length;
@@ -75,13 +76,64 @@ export function buildTideState(series: MarineSeries, offset: number): TideState 
   };
 }
 
+// Parsed tide tables and merged series are cached so scoring every spot does not
+// re-parse localStorage on each pass.
+let cachedTideRaw: string | null = null;
+let cachedTideLevels: number[] | null = null;
+const tideSeriesCache = new WeakMap<MarineSeries, { raw: string; out: MarineSeries }>();
+
+function parseTideLevels(raw: string): number[] | null {
+  if (raw === cachedTideRaw) return cachedTideLevels;
+  cachedTideRaw = raw;
+  cachedTideLevels = null;
+  if (raw) {
+    try {
+      const levels = JSON.parse(raw) as number[];
+      if (Array.isArray(levels) && levels.length >= 12) cachedTideLevels = levels;
+    } catch { /* ignore */ }
+  }
+  return cachedTideLevels;
+}
+
+/** Apply a user-imported tide table (localStorage) to a marine series, if present. */
+export function applyImportedTide(series: MarineSeries): MarineSeries {
+  try {
+    const raw = localStorage.getItem('sayad.tideTable') ?? '';
+    const hit = tideSeriesCache.get(series);
+    if (hit && hit.raw === raw) return hit.out;
+    let out = series;
+    const levels = parseTideLevels(raw);
+    if (levels) {
+      const values = series.seaLevelHeightMsl.slice();
+      if (values.length >= 12) {
+        const n = Math.min(levels.length, values.length);
+        for (let i = 0; i < n; i++) {
+          if (Number.isFinite(levels[i])) values[i] = levels[i];
+        }
+        out = { ...series, seaLevelHeightMsl: values };
+      }
+    }
+    tideSeriesCache.set(series, { raw, out });
+    return out;
+  } catch {
+    return series;
+  }
+}
+
+/** Current weather + marine + tide snapshot for one forecast hour of one spot. */
 export function getConditionsAt(forecast: SpotForecast, offset: number): Conditions {
   const ws: WeatherSeries = forecast.weatherSeries;
-  const ms: MarineSeries = forecast.marineSeries;
+  const ms: MarineSeries = applyImportedTide(forecast.marineSeries);
   const n = ws.time.length;
   const o = clampIndex(offset, n);
   const iso = ws.time[o] ?? '';
   const sun = findSunTimes(forecast.daily, iso);
+
+  // 3-hour pressure trend and recent rain (sum of this hour and the 2 hours before it).
+  const pressureNow = val(ws.pressure, o);
+  const pressurePrev = val(ws.pressure, Math.max(0, o - 3), pressureNow);
+  let recentRain = 0;
+  for (let k = Math.max(0, o - 2); k <= o; k++) recentRain += Math.max(0, val(ws.precipitation, k));
 
   const weather: CurrentWeather = {
     timeIso: iso,
@@ -92,10 +144,12 @@ export function getConditionsAt(forecast: SpotForecast, offset: number): Conditi
     windSpeed: val(ws.windSpeed, o),
     windDirection: val(ws.windDirection, o),
     windGusts: val(ws.windGusts, o),
-    pressure: val(ws.pressure, o),
+    pressure: pressureNow,
     cloudCover: val(ws.cloudCover, o),
     precipitation: val(ws.precipitation, o),
     weatherCode: val(ws.weatherCode, o),
+    pressureTrendHpa: Math.round((pressureNow - pressurePrev) * 10) / 10,
+    recentRainMm: Math.round(recentRain * 10) / 10,
   };
   weather.timeOfDay = classifyTimeOfDay(weather);
 
@@ -121,6 +175,7 @@ export function getConditionsAt(forecast: SpotForecast, offset: number): Conditi
   };
 }
 
+/** First hour on a given day offset (1 = tomorrow) closest to a target hour, as a timeline offset. */
 export function offsetForDayHour(times: string[], dayOffset: number, hour = 6): number {
   if (!times.length) return 0;
   const targetDate = addDays(times[0].slice(0, 10), dayOffset);

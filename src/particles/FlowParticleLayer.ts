@@ -87,6 +87,11 @@ export class FlowParticleLayer {
   }
 
   start(): void {
+    this.kick();
+  }
+
+  /** Start the animation loop again after the layer was paused or newly enabled. */
+  kick(): void {
     if (this.raf) return;
     this.lastTime = performance.now();
     this.raf = requestAnimationFrame(this.frame);
@@ -131,7 +136,7 @@ export class FlowParticleLayer {
   }
 
   private frame = (now: number): void => {
-    this.raf = requestAnimationFrame(this.frame);
+    this.raf = 0;
     const ctx = this.ctx;
     if (!ctx) return;
     let dt = (now - this.lastTime) / 1000;
@@ -143,7 +148,8 @@ export class FlowParticleLayer {
     const grid = this.getters.getGrid();
     const hour = this.getters.getHour();
 
-    if (mode === 'off' || !grid || document.hidden) {
+    // Sleep when there is nothing to draw. kick() wakes the loop again.
+    if (mode === 'off' || mode === 'depth' || !grid || document.hidden) {
       if (this.active) {
         this.clear();
         this.active = false;
@@ -152,8 +158,10 @@ export class FlowParticleLayer {
       this.grid = null;
       return;
     }
+    this.raf = requestAnimationFrame(this.frame);
 
     if (mode !== this.mode || grid !== this.grid) {
+      // New layer or new data: restart the stream cleanly.
       this.mode = mode;
       this.grid = grid;
       this.clear();
@@ -165,6 +173,7 @@ export class FlowParticleLayer {
     const height = this.height;
     if (!width || !height) return;
 
+    // Trail fade.
     ctx.globalCompositeOperation = 'destination-in';
     ctx.fillStyle = mode === 'wind' ? 'rgba(0,0,0,0.90)' : 'rgba(0,0,0,0.92)';
     ctx.fillRect(0, 0, width, height);
@@ -188,6 +197,7 @@ export class FlowParticleLayer {
     const fieldH = Math.abs(se.y - nw.y);
     if (fieldW < 8 || fieldH < 8) return;
 
+    // Pixels per degree at the centre of the visible grid area.
     const cLon = (west + east) / 2;
     const cLat = (south + north) / 2;
     const d = 0.01;
@@ -198,7 +208,8 @@ export class FlowParticleLayer {
     const pxPerLon = Math.max(1, (pEast.x - pWest.x) / (2 * d));
     const pxPerLat = Math.max(1, (pSouth.y - pNorth.y) / (2 * d));
 
-    const target = Math.round(clamp((fieldW * fieldH) / 820, 160, 2100));
+    // Keep the particle count tied to the visible grid area so density stays even at any zoom.
+    const target = Math.round(clamp((fieldW * fieldH) / 900, 140, 1400));
     const particles = this.particles;
     if (particles.length > target) particles.length = target;
     while (particles.length < target) {

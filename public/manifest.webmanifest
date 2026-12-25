@@ -1,19 +1,53 @@
 {
   "name": "Sayad Mohammedia",
-  "short_name": "Sayad Mohammedia",
+  "short_name": "Sayad",
+  "id": "/",
   "description": "Live wind, swell, tide and spot scores for Mohammedia shore fishing, with an AI fishing guide.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "background_color": "#020617",
   "theme_color": "#020617",
+  "categories": ["weather", "sports", "travel"],
   "icons": [
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
+  ],
+  "screenshots": [
+    {
+      "src": "/store/screenshots/phone-1-spot.png",
+      "sizes": "360x640",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Spot panel with bite score, safety and 72 hour forecast"
+    },
+    {
+      "src": "/store/screenshots/phone-2-rig.png",
+      "sizes": "360x640",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Rig and bait for the top fish at this spot"
+    },
+    {
+      "src": "/store/screenshots/phone-3-ar.png",
+      "sizes": "360x640",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Full Arabic right-to-left layout"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "id": "ma.sayad.mohammedia",
+      "url": "https://play.google.com/store/apps/details?id=ma.sayad.mohammedia"
+    }
+  ],
+  "prefer_related_applications": false
 }

@@ -71,7 +71,7 @@ checklist, fish guide in three languages.
 
 ## Other Play Console text
 
-- Privacy policy: `https://<your-domain>/privacy`
+- Privacy policy: `https://<your-domain>/privacy.html`
 - Support email: `<your email>`
 - Category: Weather (or Sports)
 - Tags: fishing, sea, weather, Morocco

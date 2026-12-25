@@ -1214,7 +1214,7 @@ export default function SpotDetail({
               <p>{c.howBody}</p>
             </details>
             <p className="safety-disclaimer">
-              {t('legal.disclaimer')} <a href="/safety">{t('legal.safety')}</a>
+              {t('legal.disclaimer')} <a href="/safety.html">{t('legal.safety')}</a>
             </p>
             <p className="dx-note">{c.sources}</p>
           </>

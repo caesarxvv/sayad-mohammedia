@@ -60,6 +60,11 @@ export default function SettingsModal({ open, lang, t: _t, settings, onClose, on
             {isGemini ? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">{tt('settings.getGemini')} ↗</a> : isNvidia ? <a href="https://build.nvidia.com/settings/api-keys" target="_blank" rel="noreferrer">{tt('settings.getNvidia')} ↗</a> : <a href="https://openrouter.ai/keys" target="_blank" rel="noreferrer">{tt('settings.getOpenRouter')} ↗</a>}
           </div>
           <p className="privacy-note">{tt('settings.privacy')}</p>
+          <div className="key-links legal-links">
+            <a href="/privacy.html">{tt('legal.privacy')}</a>
+            <a href="/terms.html">{tt('legal.terms')}</a>
+            <a href="/safety.html">{tt('legal.safety')}</a>
+          </div>
         </div>
         <footer className="modal-foot">
           <button type="button" className="ghost-btn" onClick={onClose}>{tt('btn.cancel')}</button>

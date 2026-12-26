@@ -155,7 +155,7 @@ function moonAltitude(dateStr: string, minLocal: number, lat: number, lon: numbe
   const utcMin = minLocal - tzOffsetMin;
   const d = julianDays2000(dateStr, 0) + utcMin / 1440;
   const { ra, dec } = moonCoords(d);
-  const gmst = (280.1600 + 360.9856235 * d) * DEG;
+  const gmst = (280.46061837 + 360.98564736629 * d) * DEG;
   const lst = gmst + lon * DEG;
   const H = lst - ra;
   return Math.asin(Math.sin(lat * DEG) * Math.sin(dec) + Math.cos(lat * DEG) * Math.cos(dec) * Math.cos(H));
@@ -204,7 +204,7 @@ export function getSolunarDay(dateStr: string, lat: number, lon: number): Soluna
 
   const moon = moonPhase(`${dateStr}T12:00:00Z`);
   // Solunar theory: New & Full moon = highest activity; Quarters = lower; plus bonus if major overlaps dawn/dusk
-  const springness = Math.abs(moon.illumination - 0.5) * 2; // 1 at New/Full, 0 at Quarter
+  const springness = Math.abs(moon.illumination - 0.5) * 2;
   const baseScore = Math.round(45 + springness * 45);
   const sun = getSunData(dateStr, lat, lon);
   const hasDawnDuskOverlap = majors.some(
@@ -230,18 +230,63 @@ export function getSolunarDay(dateStr: string, lat: number, lon: number): Soluna
   };
 }
 
-/** French/Moroccan Atlantic tide coefficient (20–120) from lunar phase & lunar distance. */
-export function computeTideCoefficient(dateStr: string, hourLocal = 12): number {
-  const d = julianDays2000(dateStr, hourLocal - 1);
-  const moon = moonPhase(`${dateStr}T${pad2(hourLocal)}:00:00Z`);
-  const { distKm } = moonCoords(d);
-  // Spring/neap factor from illumination (0 at quarter, 1 at new/full)
-  const springFactor = Math.abs(moon.illumination - 0.5) * 2;
-  // Perigee/apogee modulation (~356k to 406k km)
-  const distFactor = Math.max(-1, Math.min(1, (384400 - distKm) / 22000));
-  // Casablanca / Atlantic lag: peak spring ~1.5 days after New/Full moon
-  const coeff = 46 + springFactor * 48 + distFactor * 14;
-  return Math.max(20, Math.min(118, Math.round(coeff)));
+/** Hours since J2000.0 (2000-01-01 12:00 UTC) for Morocco local dateStr + hourLocal (UTC+1). */
+function j2000HoursLocal(dateStr: string, hourLocal: number): number {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const utcMs = Date.UTC(y, m - 1, d, 0, 0, 0);
+  const j2000Ms = Date.UTC(2000, 0, 1, 12, 0, 0);
+  return (utcMs - j2000Ms) / 3600000 + (hourLocal - 1);
+}
+
+/**
+ * 6-constituent harmonic tide predictor (M2, S2, N2, K2, K1, O1) calibrated to
+ * Casablanca-Mohammedia Atlantic coast (BMI chart datum, Z0 = 2.18 m).
+ */
+export function predictHarmonicTideHeight(dateStr: string, hourLocal: number, lon = -7.38): number {
+  // Small coastal phase adjustment relative to Casablanca (-7.62°): ~4 min per degree
+  const lonOffsetHours = (lon + 7.62) / 15;
+  const tUtc = j2000HoursLocal(dateStr, hourLocal) + lonOffsetHours;
+  const s = 218.3164 + 0.54901653 * tUtc;
+  const h = 280.4661 + 0.04106864 * tUtc;
+  const p = 83.3532 + 0.00464183 * tUtc;
+  const T = (tUtc + 12) * 15;
+
+  const argM2 = 2 * T - 2 * s + 2 * h;
+  const argS2 = 2 * T;
+  const argN2 = 2 * T - 3 * s + 2 * h + p;
+  const argK2 = 2 * T + 2 * h;
+  const argK1 = T + h + 90;
+  const argO1 = T - 2 * s + h - 90;
+
+  let val = 2.18;
+  val += 1.01 * Math.cos((argM2 - 22) * DEG);
+  val += 0.35 * Math.cos((argS2 - 48) * DEG);
+  val += 0.21 * Math.cos((argN2 - 4) * DEG);
+  val += 0.10 * Math.cos((argK2 - 48) * DEG);
+  val += 0.08 * Math.cos((argK1 - 31) * DEG);
+  val += 0.06 * Math.cos((argO1 - 286) * DEG);
+  return Math.max(0.2, val);
+}
+
+/** Predict harmonic tide height for an ISO local timestamp (YYYY-MM-DDTHH:MM). */
+export function predictHarmonicTideAtIso(iso: string, lon = -7.38): number {
+  const dateStr = iso.slice(0, 10);
+  const hh = Number(iso.slice(11, 13)) || 0;
+  const mm = Number(iso.slice(14, 16)) || 0;
+  return Number(predictHarmonicTideHeight(dateStr, hh + mm / 60, lon).toFixed(2));
+}
+
+/** French/Moroccan Atlantic tide coefficient (20–120) from harmonic semi-diurnal tidal range. */
+export function computeTideCoefficient(dateStr: string, hourLocal = 12, lon = -7.38): number {
+  let minH = 99;
+  let maxH = -99;
+  for (let dh = -6.5; dh <= 6.5; dh += 0.25) {
+    const v = predictHarmonicTideHeight(dateStr, hourLocal + dh, lon);
+    if (v < minH) minH = v;
+    if (v > maxH) maxH = v;
+  }
+  const coeff = Math.round(((maxH - minH) / 3.12) * 100);
+  return Math.max(20, Math.min(120, coeff));
 }
 
 export function coeffTier(c: number): CoeffTier {
@@ -251,7 +296,7 @@ export function coeffTier(c: number): CoeffTier {
   return 'low';
 }
 
-/** Extract high/low tide extremes for `dateStr` from forecast or harmonic fallback calibrated to Casablanca (0.3m–4.1m). */
+/** Extract high/low tide extremes for `dateStr` using the calibrated harmonic model (or user-imported tide table). */
 export function getTideDay(
   dateStr: string,
   lat: number,
@@ -260,18 +305,23 @@ export function getTideDay(
 ): TideDaySummary {
   const sun = getSunData(dateStr, lat, lon, forecast?.daily);
   const solunar = getSolunarDay(dateStr, lat, lon);
-  const coeffMorning = computeTideCoefficient(dateStr, 0);
-  const coeffMidday = computeTideCoefficient(dateStr, 12);
-  const coeffEvening = computeTideCoefficient(dateStr, 23);
+  const coeffMorning = computeTideCoefficient(dateStr, 0, lon);
+  const coeffMidday = computeTideCoefficient(dateStr, 12, lon);
+  const coeffEvening = computeTideCoefficient(dateStr, 23, lon);
 
   const extremes: TideExtremeItem[] = [];
-  if (forecast) {
+  // Check if user explicitly imported a custom tide table in localStorage
+  let hasCustomImport = false;
+  try {
+    hasCustomImport = Boolean(localStorage.getItem('sayad.tideTable'));
+  } catch { /* ignore */ }
+
+  if (hasCustomImport && forecast) {
     const ms = applyImportedTide(forecast.marineSeries);
     const times = ms.time;
     const levels = ms.seaLevelHeightMsl;
-    // Shift MSL to Chart Datum (BMI ~ +2.2m for Casablanca/Mohammedia) if values are centered near 0
     const avg = levels.length ? levels.reduce((a, b) => a + b, 0) / levels.length : 0;
-    const datumShift = Math.abs(avg) < 1.2 ? 2.2 : 0;
+    const datumShift = Math.abs(avg) < 1.2 ? 2.18 : 0;
 
     for (let i = 1; i < levels.length - 1; i++) {
       if (!times[i]?.startsWith(dateStr)) continue;
@@ -292,38 +342,25 @@ export function getTideDay(
     }
   }
 
-  // Fallback harmonic semidiurnal tide (12h 25m period) synced to Moon Transit if date is outside 3-day forecast
+  // Calibrated 6-constituent harmonic tide extremes (2-minute resolution)
   if (extremes.length < 2) {
     extremes.length = 0;
-    const range = 1.2 + (coeffMidday / 100) * 2.2; // 1.2m neap to 3.4m spring
-    const mean = 2.2;
-    const half = range / 2;
-    // Casablanca high tide lags lunar transit by ~2h 15m (135 min)
-    const transitMin = isoToMin(`${dateStr}T${solunar.transitStr}:00`);
-    const firstHigh = (transitMin + 135) % 745;
-    const events: TideExtremeItem[] = [];
-    for (let k = -1; k <= 3; k++) {
-      const hMin = firstHigh + k * 745;
-      if (hMin >= 0 && hMin < 1440) {
-        events.push({
-          timeStr: minToHHMM(hMin),
-          minutes: hMin,
-          heightM: Number((mean + half).toFixed(1)),
-          kind: 'high',
-        });
-      }
-      const lMin = hMin + 372;
-      if (lMin >= 0 && lMin < 1440) {
-        events.push({
-          timeStr: minToHHMM(lMin),
-          minutes: lMin,
-          heightM: Number(Math.max(0.3, mean - half).toFixed(1)),
-          kind: 'low',
-        });
+    const samples: number[] = [];
+    for (let m = -2; m <= 1442; m += 2) {
+      samples.push(predictHarmonicTideHeight(dateStr, m / 60, lon));
+    }
+    for (let i = 1; i < samples.length - 1; i++) {
+      const m = (i - 1) * 2;
+      if (m < 0 || m >= 1440) continue;
+      const prev = samples[i - 1];
+      const cur = samples[i];
+      const next = samples[i + 1];
+      if (cur >= prev && cur > next) {
+        extremes.push({ timeStr: minToHHMM(m), minutes: m, heightM: Number(cur.toFixed(1)), kind: 'high' });
+      } else if (cur <= prev && cur < next) {
+        extremes.push({ timeStr: minToHHMM(m), minutes: m, heightM: Number(cur.toFixed(1)), kind: 'low' });
       }
     }
-    events.sort((a, b) => a.minutes - b.minutes);
-    extremes.push(...events.slice(0, 4));
   }
 
   return {

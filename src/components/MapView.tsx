@@ -31,8 +31,18 @@ type Props = {
 
 type MarkerEntry = { marker: MlMarker; el: HTMLElement; label: HTMLElement; score: HTMLElement };
 
-const ESRI_IMAGERY = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-const ESRI_LABELS = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+const SAT_TILES = [
+  'https://mt0.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',
+  'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',
+  'https://mt2.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',
+  'https://mt3.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',
+];
+const LABEL_TILES = [
+  'https://mt0.google.com/vt/lyrs=h&x={x}&y={y}&z={z}',
+  'https://mt1.google.com/vt/lyrs=h&x={x}&y={y}&z={z}',
+  'https://mt2.google.com/vt/lyrs=h&x={x}&y={y}&z={z}',
+  'https://mt3.google.com/vt/lyrs=h&x={x}&y={y}&z={z}',
+];
 
 const CITY_ZOOM_THRESHOLD = 8;
 
@@ -41,16 +51,16 @@ const MAP_STYLE: StyleSpecification = {
   sources: {
     satellite: {
       type: 'raster',
-      tiles: [ESRI_IMAGERY],
+      tiles: SAT_TILES,
       tileSize: 256,
-      maxzoom: 19,
-      attribution: 'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics',
+      maxzoom: 21,
+      attribution: 'Imagery © Google / CNES / Airbus / Maxar',
     },
     coastalLabels: {
       type: 'raster',
-      tiles: [ESRI_LABELS],
+      tiles: LABEL_TILES,
       tileSize: 256,
-      maxzoom: 19,
+      maxzoom: 21,
     },
     seamark: {
       type: 'raster',
@@ -272,7 +282,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
         [Math.min(...lons) - 0.05, Math.min(...lats) - 0.05],
         [Math.max(...lons) + 0.05, Math.max(...lats) + 0.05],
       ],
-      { padding: cameraPadding(), duration: 900, maxZoom: 13 },
+      { padding: cameraPadding(), duration: 900, maxZoom: 14.5 },
     );
   };
   zoomToCityRef.current = zoomToCity;
@@ -291,10 +301,10 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     flyTo(lat: number, lon: number, zoom?: number) {
       const map = mapRef.current;
       if (!map) return;
-      const targetZoom = zoom != null && Number.isFinite(zoom) ? zoom : Math.max(map.getZoom(), 12.2);
+      const targetZoom = zoom != null && Number.isFinite(zoom) ? zoom : Math.max(map.getZoom(), 14.2);
       map.flyTo({
         center: [lon, lat],
-        zoom: Math.max(10.8, Math.min(15.2, targetZoom)),
+        zoom: Math.max(10.8, Math.min(19.5, targetZoom)),
         padding: cameraPadding(),
         duration: 1250,
         essential: true,
@@ -318,7 +328,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
         center: [MOHAMMEDIA_CENTER.lon, MOHAMMEDIA_CENTER.lat],
         zoom: 10.8,
         minZoom: 3.0,
-        maxZoom: 15.5,
+        maxZoom: 20.5,
         attributionControl: false,
         dragRotate: false,
         pitchWithRotate: false,

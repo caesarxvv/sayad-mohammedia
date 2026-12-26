@@ -1,5 +1,6 @@
 import { MOHAMMEDIA_BOUNDS } from '../data/mohammediaSpots';
 import { debugLog } from '../utils/debug';
+import { predictHarmonicTideAtIso } from '../utils/solunar';
 import type {
   DailySeries,
   FlowCell,
@@ -193,7 +194,7 @@ function parseSpotsForecast(
       swellWavePeriod: mIdx.map((idx, k) => numAt(mh, 'swell_wave_period', idx, wavePeriod[k])),
       swellWaveDirection: mIdx.map((idx, k) => numAt(mh, 'swell_wave_direction', idx, waveDirection[k])),
       seaSurfaceTemperature: mIdx.map((idx) => numAt(mh, 'sea_surface_temperature', idx, 0)),
-      seaLevelHeightMsl: mIdx.map((idx) => numAt(mh, 'sea_level_height_msl', idx, 0)),
+      seaLevelHeightMsl: time.map((t) => predictHarmonicTideAtIso(t, spot.lon)),
       oceanCurrentVelocity: mIdx.map((idx) => numAt(mh, 'ocean_current_velocity', idx, 0)),
       oceanCurrentDirection: mIdx.map((idx) => numAt(mh, 'ocean_current_direction', idx, 0)),
     };

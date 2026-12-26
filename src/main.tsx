@@ -1,5 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
+import { inject } from '@vercel/analytics'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import './fonts.css'
 import './styles.css'
@@ -8,6 +9,8 @@ import './premium.css'
 import App from './App'
 import ErrorBoundary from './components/ErrorBoundary'
 import UpdateNotice from './components/UpdateNotice'
+
+inject()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

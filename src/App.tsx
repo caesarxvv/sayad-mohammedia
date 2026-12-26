@@ -596,12 +596,28 @@ export default function App() {
             <button
               type="button"
               className="sheet-grab-bar"
-              aria-label="Resize spot details"
-              onClick={() => setSheetSnap((s) => (s === 'peek' ? 'half' : s === 'half' ? 'full' : 'peek'))}
+              aria-label={lang === 'ar' ? 'تغيير حجم نافذة المصيد' : lang === 'fr' ? 'Redimensionner la fiche du spot' : 'Resize spot details'}
+              onPointerDown={(e) => {
+                (e.currentTarget as any)._dragY = e.clientY;
+              }}
+              onPointerUp={(e) => {
+                const startY = (e.currentTarget as any)._dragY;
+                if (typeof startY !== 'number') return;
+                const dy = e.clientY - startY;
+                if (Math.abs(dy) < 12) {
+                  setSheetSnap((s) => (s === 'peek' ? 'half' : s === 'half' ? 'full' : 'peek'));
+                } else if (dy < -24) {
+                  setSheetSnap((s) => (s === 'peek' ? 'half' : 'full'));
+                } else if (dy > 24) {
+                  if (sheetSnap === 'full') setSheetSnap('half');
+                  else if (sheetSnap === 'half') setSheetSnap('peek');
+                  else setSelectedId('');
+                }
+              }}
             >
               <span className="sheet-grab-pill" />
             </button>
-            <SpotDetail lang={lang} t={t} fishList={fishList} community={community} spot={selectedSpotObj} forecast={forecasts.find((f) => f.spot.id === selectedSpotObj.id) ?? null} entry={selectedEntry} offset={offset} pendingPin={pendingPin} pinError={pinError} onRetryPin={() => { if (selectedEntry?.spot.custom) void ensureCustomForecast(selectedEntry.spot).catch(() => setPinError('load')); }} onClose={() => setSelectedId('')} onOffset={setOffset} customName={customName} onCustomName={setCustomName} customNotes={customNotes} onCustomNotes={setCustomNotes} onSavePin={savePin} onDeletePin={deletePin} isSavedPin={isSavedPin} customDirty={customDirty} />
+            <SpotDetail lang={lang} t={t} fishList={fishList} community={community} spot={selectedSpotObj} forecast={forecasts.find((f) => f.spot.id === selectedSpotObj.id) ?? null} entry={selectedEntry} offset={offset} pendingPin={pendingPin} pinError={pinError} onRetryPin={() => { if (selectedEntry?.spot.custom) void ensureCustomForecast(selectedEntry.spot).catch(() => setPinError('load')); }} onClose={() => setSelectedId('')} onOffset={setOffset} customName={customName} onCustomName={setCustomName} customNotes={customNotes} onCustomNotes={setCustomNotes} onSavePin={savePin} onDeletePin={deletePin} isSavedPin={isSavedPin} customDirty={customDirty} onOpenSpecies={(id) => navigate(`/fish/${encodeURIComponent(id)}`)} />
           </aside>
         </Suspense>
       )}

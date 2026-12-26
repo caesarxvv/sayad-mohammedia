@@ -36,6 +36,7 @@ type Props = {
   onDeletePin: () => void;
   isSavedPin: boolean;
   customDirty: boolean;
+  onOpenSpecies?: (id: string) => void;
 };
 
 type TabId = 'fish' | 'conditions' | 'rig';
@@ -375,6 +376,7 @@ export default function SpotDetail({
   onDeletePin,
   isSavedPin,
   customDirty,
+  onOpenSpecies,
 }: Props) {
   const c = D[lang] ?? D.en;
   const [tab, setTab] = useState<TabId>('fish');
@@ -966,7 +968,11 @@ export default function SpotDetail({
                           </div>
                         )}
                       </div>
-                      <a className="fish-more-link dx-more" href={`/tide-tackle.html?fish=${fish.id}`}>
+                      <a
+                        className="fish-more-link dx-more"
+                        href={`/fish/${encodeURIComponent(fish.id)}`}
+                        onClick={(e) => { if (onOpenSpecies) { e.preventDefault(); onOpenSpecies(fish.id); } }}
+                      >
                         {c.moreInfo}
                       </a>
                     </div>
@@ -974,7 +980,6 @@ export default function SpotDetail({
                 </article>
               );
             })}
-
             {fishRest.length > 0 && (
               <>
                 <p className="dx-subhead">{c.moreFish}</p>
@@ -985,7 +990,10 @@ export default function SpotDetail({
                     const ev = cand.evidence;
                     return (
                       <li key={cand.speciesId}>
-                        <a href={`/tide-tackle.html?fish=${fish.id}`}>
+                        <a
+                          href={`/fish/${encodeURIComponent(fish.id)}`}
+                          onClick={(e) => { if (onOpenSpecies) { e.preventDefault(); onOpenSpecies(fish.id); } }}
+                        >
                           <span className="dx-fish-grid-emoji" aria-hidden="true">{fish.emoji}</span>
                           <span className="dx-fish-grid-main">
                             <strong>{fishName(fish, lang)}</strong>
@@ -1250,7 +1258,13 @@ export default function SpotDetail({
                     ))}
                   </div>
                 </div>
-                <a className="dx-more" href={`/tide-tackle.html?fish=${topFish.id}`}>{c.moreInfo}</a>
+                <a
+                  className="dx-more"
+                  href={`/fish/${encodeURIComponent(topFish.id)}`}
+                  onClick={(e) => { if (onOpenSpecies) { e.preventDefault(); onOpenSpecies(topFish.id); } }}
+                >
+                  {c.moreInfo}
+                </a>
               </div>
             )}
 

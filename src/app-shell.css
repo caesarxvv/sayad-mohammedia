@@ -194,13 +194,36 @@ body,
   }
 }
 
-/* Spot Popup / Inspector Menu (SpotDetail) UI upgrades */
+/* Spot Popup / Inspector Menu (SpotDetail) UI upgrades + interactive animations */
 .app .detail-panel {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border: 1px solid rgba(15, 28, 46, 0.08);
-  box-shadow: 0 22px 48px -20px rgba(15, 28, 46, 0.28);
+  box-shadow: 0 24px 52px -18px rgba(15, 28, 46, 0.3);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, max-height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@starting-style {
+  .app .detail-panel {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+}
+
+@media (min-width: 1024px) {
+  .app .detail-panel {
+    width: min(410px, calc(100vw - 110px)) !important;
+  }
+
+  @starting-style {
+    .app .detail-panel {
+      opacity: 0;
+      transform: translate3d(24px, 0, 0);
+    }
+  }
 }
 
 .app .dx-card {
@@ -215,7 +238,7 @@ body,
 }
 
 .app .dx-head h2 {
-  font-size: 18px;
+  font-size: 17.5px;
   font-weight: 800;
   letter-spacing: -0.015em;
   color: #162432;
@@ -229,6 +252,23 @@ body,
   border-radius: 18px;
   padding: 16px 18px;
   box-shadow: 0 14px 30px -18px rgba(11, 135, 120, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app .dx-donut-fill {
+  transition: stroke-dasharray 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app .dx-hero-match {
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.app .dx-hero-match:hover {
+  transform: translateY(-1px);
+}
+
+.app .dx-hero-match:active {
+  transform: scale(0.98);
 }
 
 .app .dx-hero-value strong,
@@ -244,23 +284,72 @@ body,
   padding: 8px 6px;
 }
 
-.app .dx-tabs {
+.app .dx-bar {
+  transition: transform 0.14s ease;
+}
+
+.app .dx-bar:hover {
+  transform: translateY(-2px);
+}
+
+.app .dx-bar.active i {
+  box-shadow: 0 0 0 2px rgba(11, 135, 120, 0.25);
+}
+
+.app .dx-seg {
   background: #eef2f6;
   padding: 4px;
   border-radius: 14px;
   gap: 4px;
 }
 
-.app .dx-tabs button {
+.app .dx-seg button {
   min-height: 38px;
   border-radius: 10px;
   font-weight: 700;
   font-size: 13px;
-  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
 }
 
-.app .dx-tabs button.active {
+.app .dx-seg button:active {
+  transform: scale(0.97);
+}
+
+.app .dx-seg button.active {
   background: #ffffff;
   color: #0b8778;
-  box-shadow: 0 2px 8px -2px rgba(15, 28, 46, 0.14);
+  box-shadow: 0 3px 10px -2px rgba(15, 28, 46, 0.14);
+}
+
+.app .dx-fish {
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.app .dx-fish:hover {
+  border-color: rgba(11, 135, 120, 0.35);
+  box-shadow: 0 8px 20px -14px rgba(15, 28, 46, 0.25);
+}
+
+.app .dx-fish-bar i {
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app .dx-fish-guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 135, 120, 0.3);
+  background: rgba(11, 135, 120, 0.08);
+  color: #0b8778;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.app .dx-fish-guide-link:hover {
+  background: #0b8778;
+  color: #ffffff;
 }

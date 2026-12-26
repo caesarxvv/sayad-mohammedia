@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Lang } from '../../types';
-import { ENC_I18N, MONTHS_SHORT } from './i18n';
+import { ENC_I18N, MONTHS_SHORT, trBait, trCategory, trTech, trTides, trTimes } from './i18n';
 import MoroccoMap from './MoroccoMap';
 
 type SpeciesLike = Record<string, any>;
@@ -39,12 +39,20 @@ export default function SpeciesPage({
   onNavigate,
   prevId,
   nextId,
+  isFav,
+  inCmp,
+  onToggleFav,
+  onToggleCmp,
 }: {
   species: SpeciesLike;
   lang: Lang;
   onNavigate: (path: string) => void;
   prevId: string | null;
   nextId: string | null;
+  isFav: boolean;
+  inCmp: boolean;
+  onToggleFav: () => void;
+  onToggleCmp: () => void;
 }) {
   const copy = ENC_I18N[lang];
   const months = MONTHS_SHORT[lang];
@@ -64,7 +72,8 @@ export default function SpeciesPage({
   const rawDesc = locText(species.description, lang) || locText(species.behaviorLoc, lang);
   const desc = cleanCopy(rawDesc);
   const rigText = isOffshore ? species.method || '—' : locText(species.rigLoc || species.rig, lang) || '—';
-  const baitsList = isOffshore ? [] : locList(species.baitsLoc || species.baits, lang);
+  const baitsList = isOffshore ? [] : locList(species.baitsLoc || species.baits, lang).map((b) => trBait(b, lang));
+  const techList = Array.isArray(species.techniques) ? species.techniques.map((t: string) => trTech(t, lang)) : [];
   const safetyText = isOffshore
     ? species.legalNotes || copy.offshoreBadge
     : species.safety || locText(species.tipLoc, lang) || '—';
@@ -77,7 +86,6 @@ export default function SpeciesPage({
 
   const peakMonths: number[] = Array.isArray(species.peakMonths) ? species.peakMonths : [];
 
-  // Reference-style 2-column paired rows separated by hairline rules + vertical divider
   const factPairs: Array<[string, string, string, string]> = isOffshore
     ? [
         [copy.depth, species.depth || '—', copy.method, species.method || '—'],
@@ -98,22 +106,20 @@ export default function SpeciesPage({
         ],
         [
           copy.bestTide,
-          Array.isArray(species.preferredTide) ? species.preferredTide.join(', ') : '—',
+          Array.isArray(species.preferredTide) ? trTides(species.preferredTide, lang) : '—',
           copy.bestTime,
-          Array.isArray(species.bestTimes) ? species.bestTimes.join(', ') : '—',
+          Array.isArray(species.bestTimes) ? trTimes(species.bestTimes, lang) : '—',
         ],
       ];
 
   return (
     <article className="enc-sheet">
       <div className="enc-hero-grid">
-        {/* Left column on Desktop: Editorial title, subtitle, paragraphs, and hairline table */}
         <div className="enc-info-col">
-          {isOffshore && (
-            <div className="enc-badge-row">
-              <span className="enc-badge offshore">{copy.offshoreBadge}</span>
-            </div>
-          )}
+          <div className="enc-badge-row">
+            {isOffshore && <span className="enc-badge offshore">{copy.offshoreBadge}</span>}
+            {species.category && <span className="enc-badge cat">{trCategory(species.category, lang)}</span>}
+          </div>
 
           <h1 id="enc-detail-heading" tabIndex={-1} className="enc-species-title">
             {primaryTitle}
@@ -144,7 +150,6 @@ export default function SpeciesPage({
           </div>
         </div>
 
-        {/* Right column on Desktop (Hero first on Mobile): Cut-out fish floating over faint Morocco map */}
         <div className="enc-visual-col">
           <MoroccoMap hotspots={hotspots} hotspotLabel={copy.hotspot} />
           {!imgFailed ? (
@@ -168,7 +173,6 @@ export default function SpeciesPage({
         </div>
       </div>
 
-      {/* 3 Editorial Feature Columns matching reference dual-tone line icons */}
       <div className="enc-features">
         <div className="enc-feat-card">
           <svg className="enc-feat-icon" viewBox="0 0 36 36" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -179,9 +183,7 @@ export default function SpeciesPage({
           </svg>
           <h2 className="enc-feat-title">{copy.techniqueHeading}</h2>
           <p className="enc-feat-body">
-            {Array.isArray(species.techniques) && species.techniques.length > 0
-              ? `${species.techniques.join(' · ')} — ${rigText}`
-              : rigText}
+            {techList.length > 0 ? `${techList.join(' · ')} — ${rigText}` : rigText}
           </p>
         </div>
 
@@ -209,7 +211,6 @@ export default function SpeciesPage({
         </div>
       </div>
 
-      {/* Minimal 12-Month Season Strip */}
       {!isOffshore && (
         <div className="enc-season-box">
           <div className="enc-season-label">{copy.seasonTitle} {species.peak ? `· ${species.peak}` : ''}</div>
@@ -228,7 +229,6 @@ export default function SpeciesPage({
         </div>
       )}
 
-      {/* Clean Actions & Prev/Next */}
       <div className="enc-footer-actions">
         {!isOffshore && (
           <button
@@ -239,6 +239,12 @@ export default function SpeciesPage({
             {copy.spotsAction} →
           </button>
         )}
+        <button type="button" className={`enc-nav-btn${isFav ? ' active' : ''}`} onClick={onToggleFav} aria-pressed={isFav}>
+          {isFav ? `★ ${copy.favRemove}` : `☆ ${copy.favAdd}`}
+        </button>
+        <button type="button" className={`enc-nav-btn${inCmp ? ' active' : ''}`} onClick={onToggleCmp} aria-pressed={inCmp}>
+          ⚖ {inCmp ? copy.cmpAdded : copy.cmpAdd}
+        </button>
         {species.wiki && (
           <a href={species.wiki} target="_blank" rel="noreferrer" className="enc-nav-btn" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>
             {copy.wiki} ↗

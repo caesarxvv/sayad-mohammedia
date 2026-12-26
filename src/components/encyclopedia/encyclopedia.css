@@ -624,3 +624,340 @@
   border-color: var(--enc-teal);
   color: var(--enc-teal);
 }
+
+/* Sub-views, Advanced Filters, Favorites, Compare Tray, Wizard, Methods, Baits, Calendar */
+.enc-view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.enc-view-tab {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--enc-rule);
+  background: var(--enc-surface);
+  color: var(--enc-muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.enc-view-tab.active {
+  background: var(--enc-teal);
+  border-color: var(--enc-teal);
+  color: #ffffff;
+}
+
+.enc-search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.enc-filter-toggle {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid var(--enc-rule);
+  background: var(--enc-surface);
+  color: var(--enc-ink);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.enc-filter-toggle.active {
+  border-color: var(--enc-teal);
+  color: var(--enc-teal);
+}
+
+.enc-adv-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: var(--enc-surface);
+  border: 1px solid var(--enc-rule);
+  border-radius: 16px;
+}
+
+.enc-select {
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--enc-rule);
+  background: var(--enc-bg);
+  color: var(--enc-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.enc-card-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.enc-card-wrap .enc-card {
+  flex: 1;
+}
+
+.enc-card-actions {
+  position: absolute;
+  top: 18px;
+  inset-inline-start: 18px;
+  display: flex;
+  gap: 4px;
+  z-index: 3;
+}
+
+.enc-mini-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 28, 46, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--enc-muted);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.enc-mini-btn.active {
+  background: var(--enc-teal);
+  color: #ffffff;
+  border-color: var(--enc-teal);
+}
+
+.enc-panel-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.enc-panel-sub {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--enc-muted);
+}
+
+.enc-wiz-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.enc-match-badge {
+  position: absolute;
+  bottom: 8px;
+  inset-inline-end: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--enc-teal);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.enc-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.enc-method-card {
+  background: var(--enc-surface);
+  border: 1px solid var(--enc-rule);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.enc-method-card h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--enc-teal);
+}
+
+.enc-method-targets {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--enc-muted);
+}
+
+.enc-method-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.enc-method-dl dt {
+  font-weight: 700;
+  color: var(--enc-ink);
+}
+
+.enc-method-dl dd {
+  margin: 2px 0 0;
+  color: var(--enc-muted);
+}
+
+.enc-baits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.enc-bait-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: start;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--enc-rule);
+  background: var(--enc-surface);
+  cursor: pointer;
+}
+
+.enc-bait-card:hover {
+  border-color: var(--enc-teal);
+}
+
+.enc-bait-card span {
+  font-size: 12px;
+  color: var(--enc-teal);
+  font-weight: 700;
+}
+
+.enc-cal-bars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .enc-cal-bars {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+.enc-cal-bar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 6px;
+  border-radius: 14px;
+  border: 1px solid var(--enc-rule);
+  background: var(--enc-surface);
+  cursor: pointer;
+}
+
+.enc-cal-bar-btn.now {
+  border-color: var(--enc-teal);
+  box-shadow: 0 0 0 2px rgba(11, 135, 120, 0.16);
+}
+
+.enc-cal-track {
+  width: 14px;
+  height: 90px;
+  border-radius: 999px;
+  background: #e9edf3;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.enc-cal-track i {
+  display: block;
+  width: 100%;
+  background: var(--enc-teal);
+  border-radius: 999px;
+}
+
+.enc-nav-btn.active {
+  background: var(--enc-teal-soft);
+  border-color: var(--enc-teal);
+  color: var(--enc-teal);
+}
+
+.enc-cmp-tray {
+  position: fixed;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--enc-rule);
+  box-shadow: 0 18px 38px -14px rgba(15, 28, 46, 0.3);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.enc-cmp-tray-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.enc-cmp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 28, 46, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.enc-cmp-modal {
+  width: min(760px, 100%);
+  max-height: 86dvh;
+  overflow: auto;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.enc-cmp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.enc-cmp-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.enc-cmp-table-wrap {
+  overflow-x: auto;
+}
+
+.enc-cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.enc-cmp-table th,
+.enc-cmp-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--enc-rule);
+  text-align: start;
+}

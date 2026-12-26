@@ -13,8 +13,6 @@
   background: var(--enc-bg);
   color: var(--enc-ink);
   padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .enc-root[dir='rtl'] * {

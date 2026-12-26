@@ -1,10 +1,45 @@
 /* App Shell rework: Native-feel Mobile bottom tab bar + draggable sheet; Desktop OS left rail & 3-pane workspace */
 /* Preserves light UI (#eef1f7), teal/mint palette, and zero Arabic letter-spacing */
 
-html,
-body,
-#root {
-  overscroll-behavior: none;
+.app {
+  overscroll-behavior: contain;
+}
+
+.app-shell-enc {
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+.app .dx-body,
+.app .list-scroll,
+.app .detail-scroll,
+.adm-main {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+.app .detail-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.app .dx-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app .dx-body {
+  flex: 1;
+  min-height: 0;
 }
 
 /* Mobile-first (< 768px): Bottom tab bar + floating grabber sheet */

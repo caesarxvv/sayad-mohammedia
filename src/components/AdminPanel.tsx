@@ -1,13 +1,14 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { supabase } from '../services/supabase';
 import { checkIsAdmin, sendSignInLink, signOut } from '../services/auth';
 import { MOHAMMEDIA_SPOTS } from '../data/mohammediaSpots';
 import { FISH_SPECIES } from '../data/fishSpecies';
 import { fishToRow } from '../utils/fishOverrides';
+import { clearDebug, debugLog, getDebugEntries, subscribeDebug, type DebugLevel } from '../utils/debug';
 import { CloseIcon, RefreshIcon } from './Icons';
 
-type View = 'overview' | 'spots' | 'fish' | 'catches' | 'pins' | 'content' | 'admins';
+type View = 'overview' | 'spots' | 'fish' | 'catches' | 'pins' | 'content' | 'admins' | 'terminal';
 type Toast = { text: string; kind: 'ok' | 'err' } | null;
 
 type SpotRow = Record<string, any>;
@@ -252,6 +253,12 @@ export default function AdminPanel() {
   const [catchResult, setCatchResult] = useState('all');
   const [newAdminEmail, setNewAdminEmail] = useState('');
   const [adminBusy, setAdminBusy] = useState(false);
+
+  // Terminal console state.
+  const debugLogs = useSyncExternalStore(subscribeDebug, getDebugEntries, getDebugEntries);
+  const [termLevel, setTermLevel] = useState<'all' | DebugLevel>('all');
+  const [termSearch, setTermSearch] = useState('');
+  const [healthBusy, setHealthBusy] = useState(false);
 
   const notify = useCallback((text: string, kind: 'ok' | 'err' = 'ok') => {
     setToast({ text, kind });
@@ -671,6 +678,7 @@ on conflict (user_id) do nothing;`}
     { id: 'pins', label: 'User pins', icon: '⚑', count: pins.length },
     { id: 'content', label: 'Content', icon: '✎' },
     { id: 'admins', label: 'Admins', icon: '★', count: admins.length },
+    { id: 'terminal', label: 'Console', icon: '>_', count: debugLogs.filter((d) => d.level === 'error').length || undefined },
   ];
 
   /* ---------------- editor drawers ---------------- */
@@ -1161,6 +1169,92 @@ on conflict (user_id) do nothing;`}
             </section>
           </>
         )}
+        {view === 'terminal' && (() => {
+          const termQ = termSearch.trim().toLowerCase();
+          const filteredLogs = debugLogs.filter((entry) => {
+            if (termLevel !== 'all' && entry.level !== termLevel) return false;
+            if (!termQ) return true;
+            return `${entry.scope} ${entry.message} ${entry.data ?? ''}`.toLowerCase().includes(termQ);
+          });
+          const runHealthCheck = async () => {
+            setHealthBusy(true);
+            debugLog('health', 'Starting diagnostics check…');
+            try {
+              const t0 = performance.now();
+              const r = await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=33.7&longitude=-7.38&hourly=wave_height&forecast_days=1');
+              debugLog('health', `Open-Meteo Marine HTTP ${r.status} in ${Math.round(performance.now() - t0)}ms`, undefined, r.ok ? 'info' : 'error');
+            } catch (e) {
+              debugLog('health', 'Open-Meteo check failed', e instanceof Error ? e.message : String(e), 'error');
+            }
+            if (supabase) {
+              try {
+                const t1 = performance.now();
+                const { error } = await supabase.from('spots').select('id', { count: 'exact', head: true });
+                debugLog('health', error ? `Supabase error: ${error.message}` : `Supabase spots OK (${Math.round(performance.now() - t1)}ms)`, undefined, error ? 'error' : 'info');
+              } catch (e) {
+                debugLog('health', 'Supabase check failed', e instanceof Error ? e.message : String(e), 'error');
+              }
+            }
+            const swReg = typeof navigator !== 'undefined' && 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
+            debugLog('health', `SW: ${swReg?.active ? 'active' : 'none'} · Online: ${navigator.onLine} · Viewport: ${window.innerWidth}x${window.innerHeight}`);
+            setHealthBusy(false);
+          };
+          const copyLogs = async () => {
+            const text = filteredLogs.map((e) => `${e.time} [${e.level.toUpperCase()}] ${e.scope}: ${e.message}${e.data ? ' ' + e.data : ''}`).join('\n');
+            try { await navigator.clipboard.writeText(text); notify('Logs copied to clipboard'); } catch { notify('Clipboard blocked', 'err'); }
+          };
+          return (
+            <section className="adm-card">
+              <div className="adm-term-head">
+                <div>
+                  <h2>System Terminal &amp; Debugger</h2>
+                  <p className="adm-hint">Live runtime errors, warnings, slow/failed network calls, and diagnostics.</p>
+                </div>
+                <div className="adm-term-actions">
+                  <button type="button" className="adm-btn primary" onClick={() => void runHealthCheck()} disabled={healthBusy}>
+                    {healthBusy ? 'Checking…' : 'Run Health Check'}
+                  </button>
+                  <button type="button" className="adm-btn" onClick={() => void copyLogs()}>Copy</button>
+                  <button type="button" className="adm-btn danger" onClick={() => clearDebug()}>Clear</button>
+                </div>
+              </div>
+
+              <div className="adm-term-bar">
+                <div className="adm-choices">
+                  {(['all', 'info', 'warn', 'error'] as const).map((lvl) => (
+                    <button key={lvl} type="button" className={`adm-choice${termLevel === lvl ? ' on' : ''}`} onClick={() => setTermLevel(lvl)}>
+                      {lvl.toUpperCase()} ({lvl === 'all' ? debugLogs.length : debugLogs.filter((d) => d.level === lvl).length})
+                    </button>
+                  ))}
+                </div>
+                <input
+                  type="search"
+                  className="adm-term-search"
+                  value={termSearch}
+                  onChange={(e) => setTermSearch(e.target.value)}
+                  placeholder="Filter scope, error, URL…"
+                  aria-label="Filter terminal logs"
+                />
+              </div>
+
+              <div className="adm-terminal" role="log" aria-live="polite">
+                {filteredLogs.length === 0 ? (
+                  <div className="adm-term-empty">$ waiting for events… (errors, warnings, and network issues appear here)</div>
+                ) : (
+                  filteredLogs.slice().reverse().map((e) => (
+                    <div key={e.id} className={`adm-term-line ${e.level}`}>
+                      <span className="t-time">{e.time}</span>
+                      <span className={`t-lvl ${e.level}`}>{e.level.toUpperCase()}</span>
+                      <span className="t-scope">[{e.scope}]</span>
+                      <span className="t-msg">{e.message}</span>
+                      {e.data ? <span className="t-data">{e.data}</span> : null}
+                    </div>
+                  ))
+                )}
+              </div>
+            </section>
+          );
+        })()}
       </main>
 
       {spotDrawer}

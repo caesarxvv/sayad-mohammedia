@@ -131,6 +131,7 @@ export default function Encyclopedia({
   const [tideFilter, setTideFilter] = useState<string>('all');
   const [techFilter, setTechFilter] = useState<string>('all');
   const [sortMode, setSortMode] = useState<SortMode>('default');
+  const [calMonth, setCalMonth] = useState<number>(() => new Date().getMonth() + 1);
 
   // Wizard state ("Find my fish")
   const [wizSwell, setWizSwell] = useState<'calm' | 'mod' | 'rough'>('mod');
@@ -555,32 +556,101 @@ export default function Encyclopedia({
               </section>
             )}
 
-            {view === 'cal' && (
-              <section className="enc-panel">
-                <p className="enc-panel-sub">{copy.calHint}</p>
-                <div className="enc-cal-bars">
-                  {monthsShort.map((m, idx) => {
-                    const count = monthCounts[idx];
-                    const pct = Math.round((count / Math.max(1, ...monthCounts)) * 100);
-                    return (
+            {view === 'cal' && (() => {
+              const shoreSpecies = ALL_LIST.filter((s) => s.availability !== 'offshore');
+              const peakThisMonth = shoreSpecies
+                .filter((s) => Array.isArray(s.peakMonths) && s.peakMonths.includes(calMonth))
+                .sort((a, b) => (b.suitability ?? 0) - (a.suitability ?? 0))
+                .slice(0, 10);
+              return (
+                <section className="enc-panel">
+                  <p className="enc-panel-sub">{copy.calHint}</p>
+                  <div className="enc-cal-bars">
+                    {monthsShort.map((m, idx) => {
+                      const mNum = idx + 1;
+                      const count = monthCounts[idx];
+                      const pct = Math.round((count / Math.max(1, ...monthCounts)) * 100);
+                      return (
+                        <button
+                          key={m}
+                          type="button"
+                          className={`enc-cal-bar-btn${mNum === currentMonth ? ' now' : ''}${mNum === calMonth ? ' selected' : ''}`}
+                          onClick={() => setCalMonth(mNum)}
+                        >
+                          <div className="enc-cal-track"><i style={{ height: `${pct}%` }} /></div>
+                          <strong>{m}</strong>
+                          <small>{count}</small>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="enc-cal-picks-head">
+                    <h2 className="enc-panel-title">{copy.calPeakIn} {monthsShort[calMonth - 1]}</h2>
+                    <span className="enc-count">{peakThisMonth.length} / {shoreSpecies.length}</span>
+                  </div>
+                  <div className="enc-cal-picks">
+                    {peakThisMonth.map((sp) => (
                       <button
-                        key={m}
+                        key={sp.id}
                         type="button"
-                        className={`enc-cal-bar-btn${idx + 1 === currentMonth ? ' now' : ''}`}
-                        onClick={() => {
-                          setMonthFilter(idx + 1);
-                          setView('browse');
-                        }}
+                        className="enc-cal-pick-card"
+                        onClick={() => onNavigate(`/fish/${encodeURIComponent(sp.id)}`)}
                       >
-                        <div className="enc-cal-track"><i style={{ height: `${pct}%` }} /></div>
-                        <strong>{m}</strong>
-                        <small>{count}</small>
+                        <img src={sp.image || `/img/fish/${sp.id}.webp`} alt={speciesTitle(sp, lang)} loading="lazy" />
+                        <div>
+                          <strong>{speciesTitle(sp, lang)}</strong>
+                          <small>{sp.nameDarija || sp.scientific}</small>
+                        </div>
                       </button>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
+                    ))}
+                  </div>
+
+                  <h3 className="enc-cal-matrix-title">{copy.calMatrixTitle}</h3>
+                  <div className="enc-cal-matrix-wrap">
+                    <table className="enc-cal-matrix">
+                      <thead>
+                        <tr>
+                          <th>{copy.viewBrowse}</th>
+                          {monthsShort.map((m, idx) => (
+                            <th key={m} className={idx + 1 === calMonth ? 'sel' : idx + 1 === currentMonth ? 'now' : ''}>
+                              {m}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {shoreSpecies.map((sp) => {
+                          const peaks: number[] = Array.isArray(sp.peakMonths) ? sp.peakMonths : [];
+                          return (
+                            <tr key={sp.id} onClick={() => onNavigate(`/fish/${encodeURIComponent(sp.id)}`)}>
+                              <td>
+                                <span className="enc-cal-row-sp">
+                                  <img src={sp.image || `/img/fish/${sp.id}.webp`} alt="" loading="lazy" />
+                                  <span>
+                                    <strong>{speciesTitle(sp, lang)}</strong>
+                                    <small>{trCategory(sp.category, lang)}</small>
+                                  </span>
+                                </span>
+                              </td>
+                              {monthsShort.map((m, idx) => {
+                                const mNum = idx + 1;
+                                const isPeak = peaks.includes(mNum);
+                                return (
+                                  <td key={m} className={mNum === calMonth ? 'sel' : ''}>
+                                    <span className={`enc-cal-cell${isPeak ? ' peak' : ''}`} aria-label={isPeak ? 'Peak' : 'Quiet'} />
+                                  </td>
+                                );
+                              })}
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              );
+            })()}
           </>
         )}
       </main>

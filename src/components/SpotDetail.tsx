@@ -806,9 +806,14 @@ export default function SpotDetail({
             </span>
             <span className="dx-strip-side">
               {dayPlan.best && (
-                <span className="dx-strip-best" title={c.bestWindow}>
+                <button
+                  type="button"
+                  className="dx-strip-best"
+                  title={c.bestWindow}
+                  onClick={() => dayPlan.best && onOffset(dayPlan.best.start)}
+                >
                   ★ <b dir="ltr">{bestFrom}–{bestTo}</b> · {c.windowAvg.replace('{score}', String(dayPlan.best.avg))}
-                </span>
+                </button>
               )}
               <span className={`dx-strip-rel${entry.offset === 0 ? ' now' : ''}`}>
                 {entry.offset === 0 ? t('timeline.now') : c.inH.replace('{h}', String(entry.offset))}
@@ -919,7 +924,15 @@ export default function SpotDetail({
                     aria-expanded={open}
                     onClick={() => setOpenFish(open && !isTop ? null : isTop && openFish === cand.speciesId ? '' : cand.speciesId)}
                   >
-                    <span className="dx-fish-emoji" aria-hidden="true">{fish.emoji}</span>
+                    <span className="dx-fish-emoji" aria-hidden="true">
+                      <img
+                        src={`/img/fish/${encodeURIComponent(fish.id)}.webp`}
+                        alt=""
+                        className="dx-fish-thumb"
+                        loading="lazy"
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                      />
+                    </span>
                     <span className="dx-fish-names">
                       {isTop && <small className="dx-fish-pick">{c.topPick}</small>}
                       <strong>{fishName(fish, lang)}</strong>

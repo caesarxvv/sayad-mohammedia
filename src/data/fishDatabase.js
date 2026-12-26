@@ -7,7 +7,7 @@ export const FISH_DATABASE = [
     "nameEn": "White Seabream",
     "nameFr": "Sar commun",
     "nameDarija": "Chargho",
-    "nameAr": "شرغو",
+    "nameAr": "Chargho",
     "scientific": "Diplodus sargus",
     "emoji": "🐟",
     "image": "/img/fish/SP-01.webp",
@@ -130,7 +130,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "White Seabream (Diplodus sargus) is found along both coasts (abundant atlantic) in rocky reefs, surf foam, platins at depths of 0.5-12 m. Most abundant Atlantic sparid (~30% of shore catch). Mixed schools w/ SP-04. Best bait: sardine pelote + sand. Fish straight in foam.",
       "fr": "Sar commun (Diplodus sargus) fréquente both coasts (abundant atlantic) sur des fonds de type rocky reefs, surf foam, platins entre 0.5-12 m. Techniques recommandées : Pelote, Surfcasting, Float. Meilleure période : Year-round (peak Oct-Apr).",
-      "ar": "يُعد شرغو (Diplodus sargus) من الأنواع الساحلية المنتشرة في المغرب ضمن Rocky reefs, surf foam, platins على أعماق 0.5-12 m. يُصاد من الشاطئ بطرق Pelote, Surfcasting, Float. ذروة النشاط: Year-round (peak Oct-Apr)."
+      "ar": "يُعد Chargho (Diplodus sargus) من الأنواع الساحلية المنتشرة في المغرب ضمن Rocky reefs, surf foam, platins على أعماق 0.5-12 m. يُصاد من الشاطئ بطرق Pelote, Surfcasting, Float. ذروة النشاط: Year-round (peak Oct-Apr)."
     },
     "peak": "Year-round (peak Oct-Apr)",
     "peakMonths": [
@@ -172,7 +172,7 @@ export const FISH_DATABASE = [
       "White Seabream",
       "Sar commun",
       "Chargho",
-      "شرغو",
+      "Chargho",
       "Diplodus sargus",
       "SP-01",
       "Sparidae",
@@ -204,7 +204,7 @@ export const FISH_DATABASE = [
     "nameEn": "Gilthead Seabream",
     "nameFr": "Dorade royale",
     "nameDarija": "Zrika / Ourata",
-    "nameAr": "زريقة / وراطة",
+    "nameAr": "Zrika / Ourata",
     "scientific": "Sparus aurata",
     "emoji": "🐟",
     "image": "/img/fish/SP-02.webp",
@@ -325,7 +325,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Gilthead Seabream (Sparus aurata) is found along both coasts (lagoons) in sand near rocks, lagoons, shellfish beds at depths of 1-15 m. Top lagoon & beach target. Euryhaline (4-70‰). Best bait: whole akrich crab. Night high tide peak. Strong jaws—tight drag.",
       "fr": "Dorade royale (Sparus aurata) fréquente both coasts (lagoons) sur des fonds de type sand near rocks, lagoons, shellfish beds entre 1-15 m. Techniques recommandées : Surfcasting, Heavy float. Meilleure période : Apr-Nov (peak Aug-Nov).",
-      "ar": "يُعد زريقة / وراطة (Sparus aurata) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand near rocks, lagoons, shellfish beds على أعماق 1-15 m. يُصاد من الشاطئ بطرق Surfcasting, Heavy float. ذروة النشاط: Apr-Nov (peak Aug-Nov)."
+      "ar": "يُعد Zrika / Ourata (Sparus aurata) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand near rocks, lagoons, shellfish beds على أعماق 1-15 m. يُصاد من الشاطئ بطرق Surfcasting, Heavy float. ذروة النشاط: Apr-Nov (peak Aug-Nov)."
     },
     "peak": "Apr-Nov (peak Aug-Nov)",
     "peakMonths": [
@@ -367,7 +367,7 @@ export const FISH_DATABASE = [
       "Gilthead Seabream",
       "Dorade royale",
       "Zrika / Ourata",
-      "زريقة / وراطة",
+      "Zrika / Ourata",
       "Sparus aurata",
       "SP-02",
       "Sparidae",
@@ -399,7 +399,7 @@ export const FISH_DATABASE = [
     "nameEn": "Zebra Seabream",
     "nameFr": "Sar tambour",
     "nameDarija": "Haddad",
-    "nameAr": "حداد",
+    "nameAr": "Haddad",
     "scientific": "Diplodus cervinus",
     "emoji": "🐟",
     "image": "/img/fish/SP-03.webp",
@@ -521,7 +521,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Zebra Seabream (Diplodus cervinus) is found along both coasts in deep crevices, boulders, cliff drop-offs at depths of 3-20 m. Strong fighter that bolts to caves. Mixed schools w/ SP-01. Winter cliff target.",
       "fr": "Sar tambour (Diplodus cervinus) fréquente both coasts sur des fonds de type deep crevices, boulders, cliff drop-offs entre 3-20 m. Techniques recommandées : Heavy float, Pelote, Bottom. Meilleure période : Sep-Mar.",
-      "ar": "يُعد حداد (Diplodus cervinus) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep crevices, boulders, cliff drop-offs على أعماق 3-20 m. يُصاد من الشاطئ بطرق Heavy float, Pelote, Bottom. ذروة النشاط: Sep-Mar."
+      "ar": "يُعد Haddad (Diplodus cervinus) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep crevices, boulders, cliff drop-offs على أعماق 3-20 m. يُصاد من الشاطئ بطرق Heavy float, Pelote, Bottom. ذروة النشاط: Sep-Mar."
     },
     "peak": "Sep-Mar",
     "peakMonths": [
@@ -563,7 +563,7 @@ export const FISH_DATABASE = [
       "Zebra Seabream",
       "Sar tambour",
       "Haddad",
-      "حداد",
+      "Haddad",
       "Diplodus cervinus",
       "SP-03",
       "Sparidae",
@@ -592,7 +592,7 @@ export const FISH_DATABASE = [
     "nameEn": "Two-banded Seabream",
     "nameFr": "Sar à tête noire",
     "nameDarija": "Chargho khel ras",
-    "nameAr": "Chargho khel ras",
+    "nameAr": "شرغو كحل الراس",
     "scientific": "Diplodus vulgaris",
     "emoji": "🐟",
     "image": "/img/fish/SP-04.webp",
@@ -714,7 +714,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Two-banded Seabream (Diplodus vulgaris) is found along both coasts in shallow rock flats, seagrass, sand-rock edges at depths of 1-12 m. Widespread; tolerates lower salinity. Great for beginners on rising tide.",
       "fr": "Sar à tête noire (Diplodus vulgaris) fréquente both coasts sur des fonds de type shallow rock flats, seagrass, sand-rock edges entre 1-12 m. Techniques recommandées : Bolognese, Light surf, Pelote. Meilleure période : Year-round.",
-      "ar": "يُعد Chargho khel ras (Diplodus vulgaris) من الأنواع الساحلية المنتشرة في المغرب ضمن Shallow rock flats, seagrass, sand-rock edges على أعماق 1-12 m. يُصاد من الشاطئ بطرق Bolognese, Light surf, Pelote. ذروة النشاط: Year-round."
+      "ar": "يُعد شرغو كحل الراس (Diplodus vulgaris) من الأنواع الساحلية المنتشرة في المغرب ضمن Shallow rock flats, seagrass, sand-rock edges على أعماق 1-12 m. يُصاد من الشاطئ بطرق Bolognese, Light surf, Pelote. ذروة النشاط: Year-round."
     },
     "peak": "Year-round",
     "peakMonths": [
@@ -761,7 +761,7 @@ export const FISH_DATABASE = [
       "Two-banded Seabream",
       "Sar à tête noire",
       "Chargho khel ras",
-      "Chargho khel ras",
+      "شرغو كحل الراس",
       "Diplodus vulgaris",
       "SP-04",
       "Sparidae",
@@ -788,7 +788,7 @@ export const FISH_DATABASE = [
     "nameEn": "Annular Seabream",
     "nameFr": "Sparaillon",
     "nameDarija": "Batakli",
-    "nameAr": "Batakli",
+    "nameAr": "باتاكلي / شرغو حلقي",
     "scientific": "Diplodus annularis",
     "emoji": "🐟",
     "image": "/img/fish/SP-05.webp",
@@ -884,7 +884,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Annular Seabream (Diplodus annularis) is found along med & n. atlantic in shallow sand-mud bays, seagrass, harbors at depths of 1-8 m. Small but abundant. Great for LRF & light float inside harbors.",
       "fr": "Sparaillon (Diplodus annularis) fréquente med & n. atlantic sur des fonds de type shallow sand-mud bays, seagrass, harbors entre 1-8 m. Techniques recommandées : Light float. Meilleure période : Apr-Oct.",
-      "ar": "يُعد Batakli (Diplodus annularis) من الأنواع الساحلية المنتشرة في المغرب ضمن Shallow sand-mud bays, seagrass, harbors على أعماق 1-8 m. يُصاد من الشاطئ بطرق Light float. ذروة النشاط: Apr-Oct."
+      "ar": "يُعد باتاكلي / شرغو حلقي (Diplodus annularis) من الأنواع الساحلية المنتشرة في المغرب ضمن Shallow sand-mud bays, seagrass, harbors على أعماق 1-8 m. يُصاد من الشاطئ بطرق Light float. ذروة النشاط: Apr-Oct."
     },
     "peak": "Apr-Oct",
     "peakMonths": [
@@ -925,7 +925,7 @@ export const FISH_DATABASE = [
       "Annular Seabream",
       "Sparaillon",
       "Batakli",
-      "Batakli",
+      "باتاكلي / شرغو حلقي",
       "Diplodus annularis",
       "SP-05",
       "Sparidae",
@@ -952,7 +952,7 @@ export const FISH_DATABASE = [
     "nameEn": "Sharp-snout Seabream",
     "nameFr": "Sar à museau pointu",
     "nameDarija": "Chargho bouz / picas",
-    "nameAr": "Chargho bouz / picas",
+    "nameAr": "شرغو بوز / بيكاس",
     "scientific": "Diplodus puntazzo",
     "emoji": "🐟",
     "image": "/img/fish/SP-06.webp",
@@ -1074,7 +1074,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Sharp-snout Seabream (Diplodus puntazzo) is found along med & strait in rocky reefs, algae ledges, clear cliffs at depths of 1-15 m. Distinct pointed snout. Strong fighter; prefers moving water.",
       "fr": "Sar à museau pointu (Diplodus puntazzo) fréquente med & strait sur des fonds de type rocky reefs, algae ledges, clear cliffs entre 1-15 m. Techniques recommandées : Bolognese, Pelote, Light bottom. Meilleure période : Sep-Apr.",
-      "ar": "يُعد Chargho bouz / picas (Diplodus puntazzo) من الأنواع الساحلية المنتشرة في المغرب ضمن Rocky reefs, algae ledges, clear cliffs على أعماق 1-15 m. يُصاد من الشاطئ بطرق Bolognese, Pelote, Light bottom. ذروة النشاط: Sep-Apr."
+      "ar": "يُعد شرغو بوز / بيكاس (Diplodus puntazzo) من الأنواع الساحلية المنتشرة في المغرب ضمن Rocky reefs, algae ledges, clear cliffs على أعماق 1-15 m. يُصاد من الشاطئ بطرق Bolognese, Pelote, Light bottom. ذروة النشاط: Sep-Apr."
     },
     "peak": "Sep-Apr",
     "peakMonths": [
@@ -1117,7 +1117,7 @@ export const FISH_DATABASE = [
       "Sharp-snout Seabream",
       "Sar à museau pointu",
       "Chargho bouz / picas",
-      "Chargho bouz / picas",
+      "شرغو بوز / بيكاس",
       "Diplodus puntazzo",
       "SP-06",
       "Sparidae",
@@ -1143,7 +1143,7 @@ export const FISH_DATABASE = [
     "nameEn": "Sand Steenbras",
     "nameFr": "Marbré",
     "nameDarija": "Hanbal",
-    "nameAr": "حنبل",
+    "nameAr": "Hanbal",
     "scientific": "Lithognathus mormyrus",
     "emoji": "🐟",
     "image": "/img/fish/SP-07.webp",
@@ -1264,7 +1264,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Sand Steenbras (Lithognathus mormyrus) is found along both coasts in flat sandy beaches, first/second baïnes at depths of 0.5-8 m. Top sandy-beach surfcasting target. Feeds right in the first surf trough.",
       "fr": "Marbré (Lithognathus mormyrus) fréquente both coasts sur des fonds de type flat sandy beaches, first/second baïnes entre 0.5-8 m. Techniques recommandées : Light-med surfcasting. Meilleure période : May-Oct.",
-      "ar": "يُعد حنبل (Lithognathus mormyrus) من الأنواع الساحلية المنتشرة في المغرب ضمن Flat sandy beaches, first/second baïnes على أعماق 0.5-8 m. يُصاد من الشاطئ بطرق Light-med surfcasting. ذروة النشاط: May-Oct."
+      "ar": "يُعد Hanbal (Lithognathus mormyrus) من الأنواع الساحلية المنتشرة في المغرب ضمن Flat sandy beaches, first/second baïnes على أعماق 0.5-8 m. يُصاد من الشاطئ بطرق Light-med surfcasting. ذروة النشاط: May-Oct."
     },
     "peak": "May-Oct",
     "peakMonths": [
@@ -1304,7 +1304,7 @@ export const FISH_DATABASE = [
       "Sand Steenbras",
       "Marbré",
       "Hanbal",
-      "حنبل",
+      "Hanbal",
       "Lithognathus mormyrus",
       "SP-07",
       "Sparidae",
@@ -1336,7 +1336,7 @@ export const FISH_DATABASE = [
     "nameEn": "Saddled Seabream",
     "nameFr": "Oblade",
     "nameDarija": "Kahlaya",
-    "nameAr": "كحلاية",
+    "nameAr": "Kahlaya",
     "scientific": "Oblada melanura",
     "emoji": "🐟",
     "image": "/img/fish/SP-08.webp",
@@ -1457,7 +1457,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Saddled Seabream (Oblada melanura) is found along med & strait in midwater over rocky points & harbor edges at depths of 1-10 m. Very line-shy; needs thin fluorocarbon. Surface/midwater.",
       "fr": "Oblade (Oblada melanura) fréquente med & strait sur des fonds de type midwater over rocky points & harbor edges entre 1-10 m. Techniques recommandées : Surface float, Light spin/bombarda. Meilleure période : Apr-Oct.",
-      "ar": "يُعد كحلاية (Oblada melanura) من الأنواع الساحلية المنتشرة في المغرب ضمن Midwater over rocky points & harbor edges على أعماق 1-10 m. يُصاد من الشاطئ بطرق Surface float, Light spin/bombarda. ذروة النشاط: Apr-Oct."
+      "ar": "يُعد Kahlaya (Oblada melanura) من الأنواع الساحلية المنتشرة في المغرب ضمن Midwater over rocky points & harbor edges على أعماق 1-10 m. يُصاد من الشاطئ بطرق Surface float, Light spin/bombarda. ذروة النشاط: Apr-Oct."
     },
     "peak": "Apr-Oct",
     "peakMonths": [
@@ -1500,7 +1500,7 @@ export const FISH_DATABASE = [
       "Saddled Seabream",
       "Oblade",
       "Kahlaya",
-      "كحلاية",
+      "Kahlaya",
       "Oblada melanura",
       "SP-08",
       "Sparidae",
@@ -1527,7 +1527,7 @@ export const FISH_DATABASE = [
     "nameEn": "Salema Porgy",
     "nameFr": "Saupe",
     "nameDarija": "Hallama / Chelba",
-    "nameAr": "حلامة / شلبة",
+    "nameAr": "Hallama / Chelba",
     "scientific": "Sarpa salpa",
     "emoji": "🐟",
     "image": "/img/fish/SP-09.webp",
@@ -1635,7 +1635,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Salema Porgy (Sarpa salpa) is found along both coasts in algae-covered flat rocks (platins) at depths of 0.5-6 m. Warning: Gut immediately (summer toxic algae risk). Herbivorous; daytime only.",
       "fr": "Saupe (Sarpa salpa) fréquente both coasts sur des fonds de type algae-covered flat rocks (platins) entre 0.5-6 m. Techniques recommandées : Float w/ algae-wrapped hook. Meilleure période : Year-round (peak spring-summer).",
-      "ar": "يُعد حلامة / شلبة (Sarpa salpa) من الأنواع الساحلية المنتشرة في المغرب ضمن Algae-covered flat rocks (platins) على أعماق 0.5-6 m. يُصاد من الشاطئ بطرق Float w/ algae-wrapped hook. ذروة النشاط: Year-round (peak spring-summer)."
+      "ar": "يُعد Hallama / Chelba (Sarpa salpa) من الأنواع الساحلية المنتشرة في المغرب ضمن Algae-covered flat rocks (platins) على أعماق 0.5-6 m. يُصاد من الشاطئ بطرق Float w/ algae-wrapped hook. ذروة النشاط: Year-round (peak spring-summer)."
     },
     "peak": "Year-round (peak spring-summer)",
     "peakMonths": [
@@ -1680,7 +1680,7 @@ export const FISH_DATABASE = [
       "Salema Porgy",
       "Saupe",
       "Hallama / Chelba",
-      "حلامة / شلبة",
+      "Hallama / Chelba",
       "Sarpa salpa",
       "SP-09",
       "Sparidae",
@@ -1708,7 +1708,7 @@ export const FISH_DATABASE = [
     "nameEn": "Black Seabream",
     "nameFr": "Dorade grise",
     "nameDarija": "Barkik / Chouka",
-    "nameAr": "Barkik / Chouka",
+    "nameAr": "بركيك / شوكة / دوراد رمادي",
     "scientific": "Spondyliosoma cantharus",
     "emoji": "🐟",
     "image": "/img/fish/SP-10.webp",
@@ -1829,7 +1829,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Black Seabream (Spondyliosoma cantharus) is found along atlantic (safi-dakhla) in mixed sand-rock, kelp, deep channels at depths of 3-20 m. Cold-season fish. Bold bite.",
       "fr": "Dorade grise (Spondyliosoma cantharus) fréquente atlantic (safi-dakhla) sur des fonds de type mixed sand-rock, kelp, deep channels entre 3-20 m. Techniques recommandées : Surfcasting, Bottom. Meilleure période : Oct-Mar.",
-      "ar": "يُعد Barkik / Chouka (Spondyliosoma cantharus) من الأنواع الساحلية المنتشرة في المغرب ضمن Mixed sand-rock, kelp, deep channels على أعماق 3-20 m. يُصاد من الشاطئ بطرق Surfcasting, Bottom. ذروة النشاط: Oct-Mar."
+      "ar": "يُعد بركيك / شوكة / دوراد رمادي (Spondyliosoma cantharus) من الأنواع الساحلية المنتشرة في المغرب ضمن Mixed sand-rock, kelp, deep channels على أعماق 3-20 m. يُصاد من الشاطئ بطرق Surfcasting, Bottom. ذروة النشاط: Oct-Mar."
     },
     "peak": "Oct-Mar",
     "peakMonths": [
@@ -1870,7 +1870,7 @@ export const FISH_DATABASE = [
       "Black Seabream",
       "Dorade grise",
       "Barkik / Chouka",
-      "Barkik / Chouka",
+      "بركيك / شوكة / دوراد رمادي",
       "Spondyliosoma cantharus",
       "SP-10",
       "Sparidae",
@@ -1898,7 +1898,7 @@ export const FISH_DATABASE = [
     "nameEn": "Common Pandora",
     "nameFr": "Pageot commun",
     "nameDarija": "Bajel / Boukhlala",
-    "nameAr": "Bajel / Boukhlala",
+    "nameAr": "باجو / بوخلالة",
     "scientific": "Pagellus erythrinus",
     "emoji": "🐟",
     "image": "/img/fish/SP-11.webp",
@@ -2018,7 +2018,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Common Pandora (Pagellus erythrinus) is found along both coasts in sand/gravel near reefs & deep breakwaters at depths of 5-25 m. Needs long casts (+100m). Best from breakwaters & cliffs.",
       "fr": "Pageot commun (Pagellus erythrinus) fréquente both coasts sur des fonds de type sand/gravel near reefs & deep breakwaters entre 5-25 m. Techniques recommandées : Long-range surfcasting. Meilleure période : Apr-Oct.",
-      "ar": "يُعد Bajel / Boukhlala (Pagellus erythrinus) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand/gravel near reefs & deep breakwaters على أعماق 5-25 m. يُصاد من الشاطئ بطرق Long-range surfcasting. ذروة النشاط: Apr-Oct."
+      "ar": "يُعد باجو / بوخلالة (Pagellus erythrinus) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand/gravel near reefs & deep breakwaters على أعماق 5-25 m. يُصاد من الشاطئ بطرق Long-range surfcasting. ذروة النشاط: Apr-Oct."
     },
     "peak": "Apr-Oct",
     "peakMonths": [
@@ -2059,7 +2059,7 @@ export const FISH_DATABASE = [
       "Common Pandora",
       "Pageot commun",
       "Bajel / Boukhlala",
-      "Bajel / Boukhlala",
+      "باجو / بوخلالة",
       "Pagellus erythrinus",
       "SP-11",
       "Sparidae",
@@ -2087,7 +2087,7 @@ export const FISH_DATABASE = [
     "nameEn": "Axillary & Blackspot Seabream",
     "nameFr": "Pageot acarné / Besugue",
     "nameDarija": "Boukhlala / Bezoug",
-    "nameAr": "Boukhlala / Bezoug",
+    "nameAr": "بوخلالة / بزوق",
     "scientific": "Pagellus acarne / bogaraveo",
     "emoji": "🐟",
     "image": "/img/fish/SP-12.webp",
@@ -2208,7 +2208,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Axillary & Blackspot Seabream (Pagellus acarne / bogaraveo) is found along both coasts in deep sandy-mud near ports at depths of 5-25 m. Juveniles enter ports at night.",
       "fr": "Pageot acarné / Besugue (Pagellus acarne / bogaraveo) fréquente both coasts sur des fonds de type deep sandy-mud near ports entre 5-25 m. Techniques recommandées : Long surf, Port bottom. Meilleure période : Sep-Apr.",
-      "ar": "يُعد Boukhlala / Bezoug (Pagellus acarne / bogaraveo) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep sandy-mud near ports على أعماق 5-25 m. يُصاد من الشاطئ بطرق Long surf, Port bottom. ذروة النشاط: Sep-Apr."
+      "ar": "يُعد بوخلالة / بزوق (Pagellus acarne / bogaraveo) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep sandy-mud near ports على أعماق 5-25 m. يُصاد من الشاطئ بطرق Long surf, Port bottom. ذروة النشاط: Sep-Apr."
     },
     "peak": "Sep-Apr",
     "peakMonths": [
@@ -2250,7 +2250,7 @@ export const FISH_DATABASE = [
       "Axillary & Blackspot Seabream",
       "Pageot acarné / Besugue",
       "Boukhlala / Bezoug",
-      "Boukhlala / Bezoug",
+      "بوخلالة / بزوق",
       "Pagellus acarne / bogaraveo",
       "SP-12",
       "Sparidae"
@@ -2274,7 +2274,7 @@ export const FISH_DATABASE = [
     "nameEn": "Red Porgy",
     "nameFr": "Pagre commun",
     "nameDarija": "Pajer / El Far",
-    "nameAr": "Pajer / El Far",
+    "nameAr": "باجر / الفار",
     "scientific": "Pagrus pagrus",
     "emoji": "🐟",
     "image": "/img/fish/SP-13.webp",
@@ -2395,7 +2395,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Red Porgy (Pagrus pagrus) is found along s. atlantic & strait in deep reefs & steep cliffs at depths of 8-30 m. Deep-cliff sport target. Strong fight.",
       "fr": "Pagre commun (Pagrus pagrus) fréquente s. atlantic & strait sur des fonds de type deep reefs & steep cliffs entre 8-30 m. Techniques recommandées : Shore jigging, Heavy cliff surf. Meilleure période : Apr-Jun & Sep-Nov.",
-      "ar": "يُعد Pajer / El Far (Pagrus pagrus) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep reefs & steep cliffs على أعماق 8-30 m. يُصاد من الشاطئ بطرق Shore jigging, Heavy cliff surf. ذروة النشاط: Apr-Jun & Sep-Nov."
+      "ar": "يُعد باجر / الفار (Pagrus pagrus) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep reefs & steep cliffs على أعماق 8-30 m. يُصاد من الشاطئ بطرق Shore jigging, Heavy cliff surf. ذروة النشاط: Apr-Jun & Sep-Nov."
     },
     "peak": "Apr-Jun & Sep-Nov",
     "peakMonths": [
@@ -2436,7 +2436,7 @@ export const FISH_DATABASE = [
       "Red Porgy",
       "Pagre commun",
       "Pajer / El Far",
-      "Pajer / El Far",
+      "باجر / الفار",
       "Pagrus pagrus",
       "SP-13",
       "Sparidae"
@@ -2460,7 +2460,7 @@ export const FISH_DATABASE = [
     "nameEn": "Common Dentex",
     "nameFr": "Denti",
     "nameDarija": "Kourouj",
-    "nameAr": "كوروج",
+    "nameAr": "Kourouj",
     "scientific": "Dentex dentex",
     "emoji": "🐟",
     "image": "/img/fish/SP-14.webp",
@@ -2569,7 +2569,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Common Dentex (Dentex dentex) is found along med, strait & s. atlantic in steep cliffs & submerged rocks at depths of 5-25 m. Apex reef predator. Hard first run. Live bait excels.",
       "fr": "Denti (Dentex dentex) fréquente med, strait & s. atlantic sur des fonds de type steep cliffs & submerged rocks entre 5-25 m. Techniques recommandées : Shore jigging, Live bait. Meilleure période : May-Oct.",
-      "ar": "يُعد كوروج (Dentex dentex) من الأنواع الساحلية المنتشرة في المغرب ضمن Steep cliffs & submerged rocks على أعماق 5-25 m. يُصاد من الشاطئ بطرق Shore jigging, Live bait. ذروة النشاط: May-Oct."
+      "ar": "يُعد Kourouj (Dentex dentex) من الأنواع الساحلية المنتشرة في المغرب ضمن Steep cliffs & submerged rocks على أعماق 5-25 m. يُصاد من الشاطئ بطرق Shore jigging, Live bait. ذروة النشاط: May-Oct."
     },
     "peak": "May-Oct",
     "peakMonths": [
@@ -2609,7 +2609,7 @@ export const FISH_DATABASE = [
       "Common Dentex",
       "Denti",
       "Kourouj",
-      "كوروج",
+      "Kourouj",
       "Dentex dentex",
       "SP-14",
       "Sparidae"
@@ -2633,7 +2633,7 @@ export const FISH_DATABASE = [
     "nameEn": "Pink Dentex",
     "nameFr": "Denté bossu",
     "nameDarija": "Dentex bossu / Sma",
-    "nameAr": "Dentex bossu / Sma",
+    "nameAr": "دنتي أحدب / سما",
     "scientific": "Dentex gibbosus",
     "emoji": "🐟",
     "image": "/img/fish/SP-15.webp",
@@ -2730,7 +2730,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Pink Dentex (Dentex gibbosus) is found along s. atlantic (agadir-dakhla) in deep cliffs & sand-rock edges at depths of 10-30 m. Large southern specialist.",
       "fr": "Denté bossu (Dentex gibbosus) fréquente s. atlantic (agadir-dakhla) sur des fonds de type deep cliffs & sand-rock edges entre 10-30 m. Techniques recommandées : Heavy cliff surf, Shore jigging. Meilleure période : May-Nov.",
-      "ar": "يُعد Dentex bossu / Sma (Dentex gibbosus) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep cliffs & sand-rock edges على أعماق 10-30 m. يُصاد من الشاطئ بطرق Heavy cliff surf, Shore jigging. ذروة النشاط: May-Nov."
+      "ar": "يُعد دنتي أحدب / سما (Dentex gibbosus) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep cliffs & sand-rock edges على أعماق 10-30 m. يُصاد من الشاطئ بطرق Heavy cliff surf, Shore jigging. ذروة النشاط: May-Nov."
     },
     "peak": "May-Nov",
     "peakMonths": [
@@ -2771,7 +2771,7 @@ export const FISH_DATABASE = [
       "Pink Dentex",
       "Denté bossu",
       "Dentex bossu / Sma",
-      "Dentex bossu / Sma",
+      "دنتي أحدب / سما",
       "Dentex gibbosus",
       "SP-15",
       "Sparidae"
@@ -2795,7 +2795,7 @@ export const FISH_DATABASE = [
     "nameEn": "Bogue",
     "nameFr": "Bogue",
     "nameDarija": "Bouga",
-    "nameAr": "بوكا",
+    "nameAr": "Bouga",
     "scientific": "Boops boops",
     "emoji": "🐟",
     "image": "/img/fish/SP-16.webp",
@@ -2900,7 +2900,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Bogue (Boops boops) is found along both coasts in midwater schools near ports & coves at depths of 1-15 m. Prime live bait. Very abundant.",
       "fr": "Bogue (Boops boops) fréquente both coasts sur des fonds de type midwater schools near ports & coves entre 1-15 m. Techniques recommandées : Float, Sabiki. Meilleure période : Year-round.",
-      "ar": "يُعد بوكا (Boops boops) من الأنواع الساحلية المنتشرة في المغرب ضمن Midwater schools near ports & coves على أعماق 1-15 m. يُصاد من الشاطئ بطرق Float, Sabiki. ذروة النشاط: Year-round."
+      "ar": "يُعد Bouga (Boops boops) من الأنواع الساحلية المنتشرة في المغرب ضمن Midwater schools near ports & coves على أعماق 1-15 m. يُصاد من الشاطئ بطرق Float, Sabiki. ذروة النشاط: Year-round."
     },
     "peak": "Year-round",
     "peakMonths": [
@@ -2947,7 +2947,7 @@ export const FISH_DATABASE = [
       "Bogue",
       "Bogue",
       "Bouga",
-      "بوكا",
+      "Bouga",
       "Boops boops",
       "SP-16",
       "Sparidae"
@@ -2971,7 +2971,7 @@ export const FISH_DATABASE = [
     "nameEn": "European Seabass",
     "nameFr": "Bar franc / Loup",
     "nameDarija": "Darâi / Bouchouk",
-    "nameAr": "الدرعي / بوشوك",
+    "nameAr": "Darâi / Bouchouk",
     "scientific": "Dicentrarchus labrax",
     "emoji": "🐟",
     "image": "/img/fish/PR-01.webp",
@@ -3106,7 +3106,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "European Seabass (Dicentrarchus labrax) is found along both coasts in foam surf, river mouths, reefs, lagoons at depths of 0.5-10 m. #1 shore gamefish in Morocco. Active in winter storms. Euryhaline (7-90‰).",
       "fr": "Bar franc / Loup (Dicentrarchus labrax) fréquente both coasts sur des fonds de type foam surf, river mouths, reefs, lagoons entre 0.5-10 m. Techniques recommandées : Spinning, Surfcasting, Pelote. Meilleure période : Oct-Apr (storm peaks).",
-      "ar": "يُعد الدرعي / بوشوك (Dicentrarchus labrax) من الأنواع الساحلية المنتشرة في المغرب ضمن Foam surf, river mouths, reefs, lagoons على أعماق 0.5-10 m. يُصاد من الشاطئ بطرق Spinning, Surfcasting, Pelote. ذروة النشاط: Oct-Apr (storm peaks)."
+      "ar": "يُعد Darâi / Bouchouk (Dicentrarchus labrax) من الأنواع الساحلية المنتشرة في المغرب ضمن Foam surf, river mouths, reefs, lagoons على أعماق 0.5-10 m. يُصاد من الشاطئ بطرق Spinning, Surfcasting, Pelote. ذروة النشاط: Oct-Apr (storm peaks)."
     },
     "peak": "Oct-Apr (storm peaks)",
     "peakMonths": [
@@ -3148,7 +3148,7 @@ export const FISH_DATABASE = [
       "European Seabass",
       "Bar franc / Loup",
       "Darâi / Bouchouk",
-      "الدرعي / بوشوك",
+      "Darâi / Bouchouk",
       "Dicentrarchus labrax",
       "PR-01",
       "Large Coastal Predator",
@@ -3185,7 +3185,7 @@ export const FISH_DATABASE = [
     "nameEn": "Spotted Seabass",
     "nameFr": "Bar moucheté",
     "nameDarija": "Ablagh",
-    "nameAr": "ابلاغ",
+    "nameAr": "Ablagh",
     "scientific": "Dicentrarchus punctatus",
     "emoji": "🐟",
     "image": "/img/fish/PR-02.webp",
@@ -3306,7 +3306,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Spotted Seabass (Dicentrarchus punctatus) is found along atlantic (casa-dakhla) in rolling sand beaches, lagoons, tidal channels at depths of 0.5-8 m. Great southern alternative to European seabass.",
       "fr": "Bar moucheté (Dicentrarchus punctatus) fréquente atlantic (casa-dakhla) sur des fonds de type rolling sand beaches, lagoons, tidal channels entre 0.5-8 m. Techniques recommandées : Light spin, Light surf. Meilleure période : Year-round (spring/autumn).",
-      "ar": "يُعد ابلاغ (Dicentrarchus punctatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Rolling sand beaches, lagoons, tidal channels على أعماق 0.5-8 m. يُصاد من الشاطئ بطرق Light spin, Light surf. ذروة النشاط: Year-round (spring/autumn)."
+      "ar": "يُعد Ablagh (Dicentrarchus punctatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Rolling sand beaches, lagoons, tidal channels على أعماق 0.5-8 m. يُصاد من الشاطئ بطرق Light spin, Light surf. ذروة النشاط: Year-round (spring/autumn)."
     },
     "peak": "Year-round (spring/autumn)",
     "peakMonths": [
@@ -3352,7 +3352,7 @@ export const FISH_DATABASE = [
       "Spotted Seabass",
       "Bar moucheté",
       "Ablagh",
-      "ابلاغ",
+      "Ablagh",
       "Dicentrarchus punctatus",
       "PR-02",
       "Large Coastal Predator"
@@ -3376,7 +3376,7 @@ export const FISH_DATABASE = [
     "nameEn": "Meagre",
     "nameFr": "Courbine / Maigre",
     "nameDarija": "Courbine / Azelmza",
-    "nameAr": "القرب / أزلمزا",
+    "nameAr": "Courbine / Azelmza",
     "scientific": "Argyrosomus regius",
     "emoji": "🐟",
     "image": "/img/fish/PR-03.webp",
@@ -3488,7 +3488,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Meagre (Argyrosomus regius) is found along atlantic (larache-dakhla) in deep beach troughs, estuaries, sand-rock ledges at depths of 2-20 m. Massive fish (10-50+ kg). Best on big spring tides & warm nights.",
       "fr": "Courbine / Maigre (Argyrosomus regius) fréquente atlantic (larache-dakhla) sur des fonds de type deep beach troughs, estuaries, sand-rock ledges entre 2-20 m. Techniques recommandées : Heavy surf, Live bait, Shore jigging. Meilleure période : Apr-Oct (peak Jun-Sep).",
-      "ar": "يُعد القرب / أزلمزا (Argyrosomus regius) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep beach troughs, estuaries, sand-rock ledges على أعماق 2-20 m. يُصاد من الشاطئ بطرق Heavy surf, Live bait, Shore jigging. ذروة النشاط: Apr-Oct (peak Jun-Sep)."
+      "ar": "يُعد Courbine / Azelmza (Argyrosomus regius) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep beach troughs, estuaries, sand-rock ledges على أعماق 2-20 m. يُصاد من الشاطئ بطرق Heavy surf, Live bait, Shore jigging. ذروة النشاط: Apr-Oct (peak Jun-Sep)."
     },
     "peak": "Apr-Oct (peak Jun-Sep)",
     "peakMonths": [
@@ -3528,7 +3528,7 @@ export const FISH_DATABASE = [
       "Meagre",
       "Courbine / Maigre",
       "Courbine / Azelmza",
-      "القرب / أزلمزا",
+      "Courbine / Azelmza",
       "Argyrosomus regius",
       "PR-03",
       "Large Coastal Predator",
@@ -3560,7 +3560,7 @@ export const FISH_DATABASE = [
     "nameEn": "Bluefish",
     "nameFr": "Tassergal",
     "nameDarija": "Sargala / Qorrad",
-    "nameAr": "سركالة / قراض",
+    "nameAr": "Sargala / Qorrad",
     "scientific": "Pomatomus saltatrix",
     "emoji": "🐟",
     "image": "/img/fish/PR-04.webp",
@@ -3682,7 +3682,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Bluefish (Pomatomus saltatrix) is found along both coasts in surf, estuaries, rocky points, harbor mouths at depths of 1-12 m. Warning: Razor teeth. Steel wire trace mandatory. Fast predator.",
       "fr": "Tassergal (Pomatomus saltatrix) fréquente both coasts sur des fonds de type surf, estuaries, rocky points, harbor mouths entre 1-12 m. Techniques recommandées : Fast spinning, Heavy surf. Meilleure période : Apr-May & Sep-Nov.",
-      "ar": "يُعد سركالة / قراض (Pomatomus saltatrix) من الأنواع الساحلية المنتشرة في المغرب ضمن Surf, estuaries, rocky points, harbor mouths على أعماق 1-12 m. يُصاد من الشاطئ بطرق Fast spinning, Heavy surf. ذروة النشاط: Apr-May & Sep-Nov."
+      "ar": "يُعد Sargala / Qorrad (Pomatomus saltatrix) من الأنواع الساحلية المنتشرة في المغرب ضمن Surf, estuaries, rocky points, harbor mouths على أعماق 1-12 m. يُصاد من الشاطئ بطرق Fast spinning, Heavy surf. ذروة النشاط: Apr-May & Sep-Nov."
     },
     "peak": "Apr-May & Sep-Nov",
     "peakMonths": [
@@ -3721,7 +3721,7 @@ export const FISH_DATABASE = [
       "Bluefish",
       "Tassergal",
       "Sargala / Qorrad",
-      "سركالة / قراض",
+      "Sargala / Qorrad",
       "Pomatomus saltatrix",
       "PR-04",
       "Large Coastal Predator",
@@ -3752,7 +3752,7 @@ export const FISH_DATABASE = [
     "nameEn": "Leerfish",
     "nameFr": "Liche amie",
     "nameDarija": "Oulah / Liche",
-    "nameAr": "أولاح",
+    "nameAr": "Oulah / Liche",
     "scientific": "Lichia amia",
     "emoji": "🐟",
     "image": "/img/fish/PR-05.webp",
@@ -3849,7 +3849,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Leerfish (Lichia amia) is found along both coasts in shallow sand beaches, river mouths, bays at depths of 1-10 m. Explosive topwater strikes. Summer species.",
       "fr": "Liche amie (Lichia amia) fréquente both coasts sur des fonds de type shallow sand beaches, river mouths, bays entre 1-10 m. Techniques recommandées : Topwater spinning, Live bait. Meilleure période : May-Oct.",
-      "ar": "يُعد أولاح (Lichia amia) من الأنواع الساحلية المنتشرة في المغرب ضمن Shallow sand beaches, river mouths, bays على أعماق 1-10 m. يُصاد من الشاطئ بطرق Topwater spinning, Live bait. ذروة النشاط: May-Oct."
+      "ar": "يُعد Oulah / Liche (Lichia amia) من الأنواع الساحلية المنتشرة في المغرب ضمن Shallow sand beaches, river mouths, bays على أعماق 1-10 m. يُصاد من الشاطئ بطرق Topwater spinning, Live bait. ذروة النشاط: May-Oct."
     },
     "peak": "May-Oct",
     "peakMonths": [
@@ -3889,7 +3889,7 @@ export const FISH_DATABASE = [
       "Leerfish",
       "Liche amie",
       "Oulah / Liche",
-      "أولاح",
+      "Oulah / Liche",
       "Lichia amia",
       "PR-05",
       "Large Coastal Predator",
@@ -3918,7 +3918,7 @@ export const FISH_DATABASE = [
     "nameEn": "Greater Amberjack",
     "nameFr": "Sériole",
     "nameDarija": "Sériole / Limon",
-    "nameAr": "Sériole / Limon",
+    "nameAr": "سيريول / ليمون",
     "scientific": "Seriola dumerili",
     "emoji": "🐟",
     "image": "/img/fish/PR-06.webp",
@@ -4015,7 +4015,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Greater Amberjack (Seriola dumerili) is found along med, strait & s. atlantic in deep rocky points, cliffs, deep quays at depths of 8-30 m. Trophy cliff catch. Blistering first run.",
       "fr": "Sériole (Seriola dumerili) fréquente med, strait & s. atlantic sur des fonds de type deep rocky points, cliffs, deep quays entre 8-30 m. Techniques recommandées : Shore jigging, Live bait. Meilleure période : May-Oct.",
-      "ar": "يُعد Sériole / Limon (Seriola dumerili) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep rocky points, cliffs, deep quays على أعماق 8-30 m. يُصاد من الشاطئ بطرق Shore jigging, Live bait. ذروة النشاط: May-Oct."
+      "ar": "يُعد سيريول / ليمون (Seriola dumerili) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep rocky points, cliffs, deep quays على أعماق 8-30 m. يُصاد من الشاطئ بطرق Shore jigging, Live bait. ذروة النشاط: May-Oct."
     },
     "peak": "May-Oct",
     "peakMonths": [
@@ -4055,7 +4055,7 @@ export const FISH_DATABASE = [
       "Greater Amberjack",
       "Sériole",
       "Sériole / Limon",
-      "Sériole / Limon",
+      "سيريول / ليمون",
       "Seriola dumerili",
       "PR-06",
       "Large Coastal Predator"
@@ -4079,7 +4079,7 @@ export const FISH_DATABASE = [
     "nameEn": "European Barracuda",
     "nameFr": "Bécune / Barracuda",
     "nameDarija": "Brochet de mer",
-    "nameAr": "Brochet de mer",
+    "nameAr": "باراكودا أوروبي / كراش",
     "scientific": "Sphyraena sphyraena",
     "emoji": "🐟",
     "image": "/img/fish/PR-07.webp",
@@ -4177,7 +4177,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "European Barracuda (Sphyraena sphyraena) is found along med & strait in harbors, breakwaters, coves, estuaries at depths of 1-15 m. Nocturnal predator under harbor lights. Slow twitch retrieve.",
       "fr": "Bécune / Barracuda (Sphyraena sphyraena) fréquente med & strait sur des fonds de type harbors, breakwaters, coves, estuaries entre 1-15 m. Techniques recommandées : Spinning, Live bait. Meilleure période : Year-round (peak Oct-Feb).",
-      "ar": "يُعد Brochet de mer (Sphyraena sphyraena) من الأنواع الساحلية المنتشرة في المغرب ضمن Harbors, breakwaters, coves, estuaries على أعماق 1-15 m. يُصاد من الشاطئ بطرق Spinning, Live bait. ذروة النشاط: Year-round (peak Oct-Feb)."
+      "ar": "يُعد باراكودا أوروبي / كراش (Sphyraena sphyraena) من الأنواع الساحلية المنتشرة في المغرب ضمن Harbors, breakwaters, coves, estuaries على أعماق 1-15 m. يُصاد من الشاطئ بطرق Spinning, Live bait. ذروة النشاط: Year-round (peak Oct-Feb)."
     },
     "peak": "Year-round (peak Oct-Feb)",
     "peakMonths": [
@@ -4217,7 +4217,7 @@ export const FISH_DATABASE = [
       "European Barracuda",
       "Bécune / Barracuda",
       "Brochet de mer",
-      "Brochet de mer",
+      "باراكودا أوروبي / كراش",
       "Sphyraena sphyraena",
       "PR-07",
       "Large Coastal Predator"
@@ -4241,7 +4241,7 @@ export const FISH_DATABASE = [
     "nameEn": "Atlantic Bonito",
     "nameFr": "Bonite à dos rayé",
     "nameDarija": "Bonite / Palamida",
-    "nameAr": "Bonite / Palamida",
+    "nameAr": "بونيتو / بالاميدا",
     "scientific": "Sarda sarda",
     "emoji": "🐟",
     "image": "/img/fish/PR-08.webp",
@@ -4349,7 +4349,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Atlantic Bonito (Sarda sarda) is found along both coasts in open coastal points, deep breakwaters at depths of 3-20 m. Watch diving gulls. Seasonal migrator.",
       "fr": "Bonite à dos rayé (Sarda sarda) fréquente both coasts sur des fonds de type open coastal points, deep breakwaters entre 3-20 m. Techniques recommandées : Shore jigging, Fast spin. Meilleure période : Mar-May & Sep-Nov.",
-      "ar": "يُعد Bonite / Palamida (Sarda sarda) من الأنواع الساحلية المنتشرة في المغرب ضمن Open coastal points, deep breakwaters على أعماق 3-20 m. يُصاد من الشاطئ بطرق Shore jigging, Fast spin. ذروة النشاط: Mar-May & Sep-Nov."
+      "ar": "يُعد بونيتو / بالاميدا (Sarda sarda) من الأنواع الساحلية المنتشرة في المغرب ضمن Open coastal points, deep breakwaters على أعماق 3-20 m. يُصاد من الشاطئ بطرق Shore jigging, Fast spin. ذروة النشاط: Mar-May & Sep-Nov."
     },
     "peak": "Mar-May & Sep-Nov",
     "peakMonths": [
@@ -4391,7 +4391,7 @@ export const FISH_DATABASE = [
       "Atlantic Bonito",
       "Bonite à dos rayé",
       "Bonite / Palamida",
-      "Bonite / Palamida",
+      "بونيتو / بالاميدا",
       "Sarda sarda",
       "PR-08",
       "Large Coastal Predator"
@@ -4415,7 +4415,7 @@ export const FISH_DATABASE = [
     "nameEn": "Little Tunny",
     "nameFr": "Thonine commune",
     "nameDarija": "Palamida / Thonine",
-    "nameAr": "Palamida / Thonine",
+    "nameAr": "بونيت صغير / تونين",
     "scientific": "Euthynnus alletteratus",
     "emoji": "🐟",
     "image": "/img/fish/PR-09.webp",
@@ -4512,7 +4512,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Little Tunny (Euthynnus alletteratus) is found along med, strait & s. atlantic in deep points & long breakwaters at depths of 5-25 m. Very fast runs; keep drag smooth.",
       "fr": "Thonine commune (Euthynnus alletteratus) fréquente med, strait & s. atlantic sur des fonds de type deep points & long breakwaters entre 5-25 m. Techniques recommandées : Shore jigging, Heavy spin. Meilleure période : May-Oct.",
-      "ar": "يُعد Palamida / Thonine (Euthynnus alletteratus) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep points & long breakwaters على أعماق 5-25 m. يُصاد من الشاطئ بطرق Shore jigging, Heavy spin. ذروة النشاط: May-Oct."
+      "ar": "يُعد بونيت صغير / تونين (Euthynnus alletteratus) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep points & long breakwaters على أعماق 5-25 m. يُصاد من الشاطئ بطرق Shore jigging, Heavy spin. ذروة النشاط: May-Oct."
     },
     "peak": "May-Oct",
     "peakMonths": [
@@ -4553,7 +4553,7 @@ export const FISH_DATABASE = [
       "Little Tunny",
       "Thonine commune",
       "Palamida / Thonine",
-      "Palamida / Thonine",
+      "بونيت صغير / تونين",
       "Euthynnus alletteratus",
       "PR-09",
       "Large Coastal Predator"
@@ -4577,7 +4577,7 @@ export const FISH_DATABASE = [
     "nameEn": "White Trevally",
     "nameFr": "Carangue dentue",
     "nameDarija": "Azlim / Carangue",
-    "nameAr": "Azlim / Carangue",
+    "nameAr": "أزليم / كارانج أبيض",
     "scientific": "Pseudocaranx dentex",
     "emoji": "🐟",
     "image": "/img/fish/PR-10.webp",
@@ -4699,7 +4699,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "White Trevally (Pseudocaranx dentex) is found along s. atlantic & strait in reefs, deep piers, sand-rock channels at depths of 3-20 m. Strong fighter, soft mouth—lighter drag.",
       "fr": "Carangue dentue (Pseudocaranx dentex) fréquente s. atlantic & strait sur des fonds de type reefs, deep piers, sand-rock channels entre 3-20 m. Techniques recommandées : Shore jigging, Light spin, Surf. Meilleure période : May-Nov.",
-      "ar": "يُعد Azlim / Carangue (Pseudocaranx dentex) من الأنواع الساحلية المنتشرة في المغرب ضمن Reefs, deep piers, sand-rock channels على أعماق 3-20 m. يُصاد من الشاطئ بطرق Shore jigging, Light spin, Surf. ذروة النشاط: May-Nov."
+      "ar": "يُعد أزليم / كارانج أبيض (Pseudocaranx dentex) من الأنواع الساحلية المنتشرة في المغرب ضمن Reefs, deep piers, sand-rock channels على أعماق 3-20 m. يُصاد من الشاطئ بطرق Shore jigging, Light spin, Surf. ذروة النشاط: May-Nov."
     },
     "peak": "May-Nov",
     "peakMonths": [
@@ -4740,7 +4740,7 @@ export const FISH_DATABASE = [
       "White Trevally",
       "Carangue dentue",
       "Azlim / Carangue",
-      "Azlim / Carangue",
+      "أزليم / كارانج أبيض",
       "Pseudocaranx dentex",
       "PR-10",
       "Large Coastal Predator"
@@ -4764,7 +4764,7 @@ export const FISH_DATABASE = [
     "nameEn": "Flathead & Thinlip Mullet",
     "nameFr": "Mulet cabot / porc",
     "nameDarija": "Bouri",
-    "nameAr": "بوري",
+    "nameAr": "Bouri",
     "scientific": "Mugil cephalus / Chelon ramada",
     "emoji": "🐟",
     "image": "/img/fish/PL-01.webp",
@@ -4857,7 +4857,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Flathead & Thinlip Mullet (Mugil cephalus / Chelon ramada) is found along all coasts in ports, estuaries, lagoons, rock surf at depths of 0.3-5 m. Best live bait. Euryhaline (7-90‰).",
       "fr": "Mulet cabot / porc (Mugil cephalus / Chelon ramada) fréquente all coasts sur des fonds de type ports, estuaries, lagoons, rock surf entre 0.3-5 m. Techniques recommandées : Multi-hook float, Pelote. Meilleure période : Year-round.",
-      "ar": "يُعد بوري (Mugil cephalus / Chelon ramada) من الأنواع الساحلية المنتشرة في المغرب ضمن Ports, estuaries, lagoons, rock surf على أعماق 0.3-5 m. يُصاد من الشاطئ بطرق Multi-hook float, Pelote. ذروة النشاط: Year-round."
+      "ar": "يُعد Bouri (Mugil cephalus / Chelon ramada) من الأنواع الساحلية المنتشرة في المغرب ضمن Ports, estuaries, lagoons, rock surf على أعماق 0.3-5 m. يُصاد من الشاطئ بطرق Multi-hook float, Pelote. ذروة النشاط: Year-round."
     },
     "peak": "Year-round",
     "peakMonths": [
@@ -4903,7 +4903,7 @@ export const FISH_DATABASE = [
       "Flathead & Thinlip Mullet",
       "Mulet cabot / porc",
       "Bouri",
-      "بوري",
+      "Bouri",
       "Mugil cephalus / Chelon ramada",
       "PL-01",
       "Mullet & Pelagic",
@@ -4931,7 +4931,7 @@ export const FISH_DATABASE = [
     "nameEn": "Horse Mackerel",
     "nameFr": "Chinchard",
     "nameDarija": "Chren",
-    "nameAr": "الشرن",
+    "nameAr": "Chren",
     "scientific": "Trachurus trachurus",
     "emoji": "🐟",
     "image": "/img/fish/PL-02.webp",
@@ -5042,7 +5042,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Horse Mackerel (Trachurus trachurus) is found along both coasts in bays, deep breakwaters, rocky points at depths of 2-15 m. Excellent bait. Schools under harbor lights.",
       "fr": "Chinchard (Trachurus trachurus) fréquente both coasts sur des fonds de type bays, deep breakwaters, rocky points entre 2-15 m. Techniques recommandées : Sabiki, LRF, Float. Meilleure période : Apr-Nov.",
-      "ar": "يُعد الشرن (Trachurus trachurus) من الأنواع الساحلية المنتشرة في المغرب ضمن Bays, deep breakwaters, rocky points على أعماق 2-15 m. يُصاد من الشاطئ بطرق Sabiki, LRF, Float. ذروة النشاط: Apr-Nov."
+      "ar": "يُعد Chren (Trachurus trachurus) من الأنواع الساحلية المنتشرة في المغرب ضمن Bays, deep breakwaters, rocky points على أعماق 2-15 m. يُصاد من الشاطئ بطرق Sabiki, LRF, Float. ذروة النشاط: Apr-Nov."
     },
     "peak": "Apr-Nov",
     "peakMonths": [
@@ -5084,7 +5084,7 @@ export const FISH_DATABASE = [
       "Horse Mackerel",
       "Chinchard",
       "Chren",
-      "الشرن",
+      "Chren",
       "Trachurus trachurus",
       "PL-02",
       "Mullet & Pelagic"
@@ -5108,7 +5108,7 @@ export const FISH_DATABASE = [
     "nameEn": "Chub Mackerel",
     "nameFr": "Maquereau espagnol",
     "nameDarija": "Skombri / Caballa",
-    "nameAr": "سكمبري",
+    "nameAr": "Skombri / Caballa",
     "scientific": "Scomber colias",
     "emoji": "🐟",
     "image": "/img/fish/PL-03.webp",
@@ -5217,7 +5217,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Chub Mackerel (Scomber colias) is found along both coasts in deep points, current-swept harbor mouths at depths of 2-15 m. Warning: Main catch is by boat/industrial fleet; occasionally caught from shore.",
       "fr": "Maquereau espagnol (Scomber colias) fréquente both coasts sur des fonds de type deep points, current-swept harbor mouths entre 2-15 m. Techniques recommandées : Sabiki, Light shore jigging. Meilleure période : Jun-Nov.",
-      "ar": "يُعد سكمبري (Scomber colias) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep points, current-swept harbor mouths على أعماق 2-15 m. يُصاد من الشاطئ بطرق Sabiki, Light shore jigging. ذروة النشاط: Jun-Nov."
+      "ar": "يُعد Skombri / Caballa (Scomber colias) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep points, current-swept harbor mouths على أعماق 2-15 m. يُصاد من الشاطئ بطرق Sabiki, Light shore jigging. ذروة النشاط: Jun-Nov."
     },
     "peak": "Jun-Nov",
     "peakMonths": [
@@ -5258,7 +5258,7 @@ export const FISH_DATABASE = [
       "Chub Mackerel",
       "Maquereau espagnol",
       "Skombri / Caballa",
-      "سكمبري",
+      "Skombri / Caballa",
       "Scomber colias",
       "PL-03",
       "Mullet & Pelagic"
@@ -5282,7 +5282,7 @@ export const FISH_DATABASE = [
     "nameEn": "Garfish",
     "nameFr": "Orphie",
     "nameDarija": "Boumekhyet",
-    "nameAr": "Boumekhyet",
+    "nameAr": "بومخيط / سمكة الإبرة",
     "scientific": "Belone belone",
     "emoji": "🐟",
     "image": "/img/fish/PL-04.webp",
@@ -5391,7 +5391,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Garfish (Belone belone) is found along both coasts in surface over clear reefs & port edges at depths of 0-3 m. Green bones are natural. Surface feeder.",
       "fr": "Orphie (Belone belone) fréquente both coasts sur des fonds de type surface over clear reefs & port edges entre 0-3 m. Techniques recommandées : Bombarda float, Light spin. Meilleure période : Apr-Oct.",
-      "ar": "يُعد Boumekhyet (Belone belone) من الأنواع الساحلية المنتشرة في المغرب ضمن Surface over clear reefs & port edges على أعماق 0-3 m. يُصاد من الشاطئ بطرق Bombarda float, Light spin. ذروة النشاط: Apr-Oct."
+      "ar": "يُعد بومخيط / سمكة الإبرة (Belone belone) من الأنواع الساحلية المنتشرة في المغرب ضمن Surface over clear reefs & port edges على أعماق 0-3 m. يُصاد من الشاطئ بطرق Bombarda float, Light spin. ذروة النشاط: Apr-Oct."
     },
     "peak": "Apr-Oct",
     "peakMonths": [
@@ -5432,7 +5432,7 @@ export const FISH_DATABASE = [
       "Garfish",
       "Orphie",
       "Boumekhyet",
-      "Boumekhyet",
+      "بومخيط / سمكة الإبرة",
       "Belone belone",
       "PL-04",
       "Mullet & Pelagic"
@@ -5456,7 +5456,7 @@ export const FISH_DATABASE = [
     "nameEn": "Pompano",
     "nameFr": "Palomine",
     "nameDarija": "Palomine",
-    "nameAr": "Palomine",
+    "nameAr": "بالومين / بومبانو",
     "scientific": "Trachinotus ovatus",
     "emoji": "🐟",
     "image": "/img/fish/PL-05.webp",
@@ -5565,7 +5565,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Pompano (Trachinotus ovatus) is found along med & s. atlantic in shallow sandy surf & clear beaches at depths of 0.5-5 m. Summer surface fighter.",
       "fr": "Palomine (Trachinotus ovatus) fréquente med & s. atlantic sur des fonds de type shallow sandy surf & clear beaches entre 0.5-5 m. Techniques recommandées : Light surf, Light spin. Meilleure période : Jun-Oct.",
-      "ar": "يُعد Palomine (Trachinotus ovatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Shallow sandy surf & clear beaches على أعماق 0.5-5 m. يُصاد من الشاطئ بطرق Light surf, Light spin. ذروة النشاط: Jun-Oct."
+      "ar": "يُعد بالومين / بومبانو (Trachinotus ovatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Shallow sandy surf & clear beaches على أعماق 0.5-5 m. يُصاد من الشاطئ بطرق Light surf, Light spin. ذروة النشاط: Jun-Oct."
     },
     "peak": "Jun-Oct",
     "peakMonths": [
@@ -5604,7 +5604,7 @@ export const FISH_DATABASE = [
       "Pompano",
       "Palomine",
       "Palomine",
-      "Palomine",
+      "بالومين / بومبانو",
       "Trachinotus ovatus",
       "PL-05",
       "Mullet & Pelagic"
@@ -5628,7 +5628,7 @@ export const FISH_DATABASE = [
     "nameEn": "Sardine / Pilchard",
     "nameFr": "Sardine",
     "nameDarija": "Sardine",
-    "nameAr": "السردين",
+    "nameAr": "Sardine",
     "scientific": "Sardina pilchardus",
     "emoji": "🐟",
     "image": "/img/fish/PL-06.webp",
@@ -5724,7 +5724,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Sardine / Pilchard (Sardina pilchardus) is found along both coasts in harbors & sheltered bays at depths of 1-10 m. Target it from shore using fine sabiki / cast net (licensed).",
       "fr": "Sardine (Sardina pilchardus) fréquente both coasts sur des fonds de type harbors & sheltered bays entre 1-10 m. Techniques recommandées : Fine sabiki / cast net (licensed). Meilleure période : Year-round.",
-      "ar": "يُعد السردين (Sardina pilchardus) من الأنواع الساحلية المنتشرة في المغرب ضمن Harbors & sheltered bays على أعماق 1-10 m. يُصاد من الشاطئ بطرق Fine sabiki / cast net (licensed). ذروة النشاط: Year-round."
+      "ar": "يُعد Sardine (Sardina pilchardus) من الأنواع الساحلية المنتشرة في المغرب ضمن Harbors & sheltered bays على أعماق 1-10 m. يُصاد من الشاطئ بطرق Fine sabiki / cast net (licensed). ذروة النشاط: Year-round."
     },
     "peak": "Year-round",
     "peakMonths": [
@@ -5770,7 +5770,7 @@ export const FISH_DATABASE = [
       "Sardine / Pilchard",
       "Sardine",
       "Sardine",
-      "السردين",
+      "Sardine",
       "Sardina pilchardus",
       "PL-06",
       "Mullet & Pelagic"
@@ -5794,7 +5794,7 @@ export const FISH_DATABASE = [
     "nameEn": "Sand Smelt",
     "nameFr": "Athérine",
     "nameDarija": "Chitoun",
-    "nameAr": "Chitoun",
+    "nameAr": "شيتون / سمك الرمل",
     "scientific": "Atherina presbyter / boyeri",
     "emoji": "🐟",
     "image": "/img/fish/PL-07.webp",
@@ -5890,7 +5890,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Sand Smelt (Atherina presbyter / boyeri) is found along both coasts & lagoons in harbors, estuaries, calm shallows at depths of 0.2-3 m. Target it from shore using micro sabiki / dipnet.",
       "fr": "Athérine (Atherina presbyter / boyeri) fréquente both coasts & lagoons sur des fonds de type harbors, estuaries, calm shallows entre 0.2-3 m. Techniques recommandées : Micro sabiki / dipnet. Meilleure période : Year-round.",
-      "ar": "يُعد Chitoun (Atherina presbyter / boyeri) من الأنواع الساحلية المنتشرة في المغرب ضمن Harbors, estuaries, calm shallows على أعماق 0.2-3 m. يُصاد من الشاطئ بطرق Micro sabiki / dipnet. ذروة النشاط: Year-round."
+      "ar": "يُعد شيتون / سمك الرمل (Atherina presbyter / boyeri) من الأنواع الساحلية المنتشرة في المغرب ضمن Harbors, estuaries, calm shallows على أعماق 0.2-3 m. يُصاد من الشاطئ بطرق Micro sabiki / dipnet. ذروة النشاط: Year-round."
     },
     "peak": "Year-round",
     "peakMonths": [
@@ -5935,7 +5935,7 @@ export const FISH_DATABASE = [
       "Sand Smelt",
       "Athérine",
       "Chitoun",
-      "Chitoun",
+      "شيتون / سمك الرمل",
       "Atherina presbyter / boyeri",
       "PL-07",
       "Mullet & Pelagic"
@@ -5959,7 +5959,7 @@ export const FISH_DATABASE = [
     "nameEn": "Common Sole",
     "nameFr": "Sole commune",
     "nameDarija": "Moussa",
-    "nameAr": "موسى",
+    "nameAr": "Moussa",
     "scientific": "Solea solea",
     "emoji": "🐟",
     "image": "/img/fish/FL-01.webp",
@@ -6055,7 +6055,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Common Sole (Solea solea) is found along atlantic & med lagoons in sand/mud, estuaries, calm bays at depths of 1-12 m. Target it from shore using light surf (bottom-drag).",
       "fr": "Sole commune (Solea solea) fréquente atlantic & med lagoons sur des fonds de type sand/mud, estuaries, calm bays entre 1-12 m. Techniques recommandées : Light surf (bottom-drag). Meilleure période : Oct-Mar.",
-      "ar": "يُعد موسى (Solea solea) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand/mud, estuaries, calm bays على أعماق 1-12 m. يُصاد من الشاطئ بطرق Light surf (bottom-drag). ذروة النشاط: Oct-Mar."
+      "ar": "يُعد Moussa (Solea solea) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand/mud, estuaries, calm bays على أعماق 1-12 m. يُصاد من الشاطئ بطرق Light surf (bottom-drag). ذروة النشاط: Oct-Mar."
     },
     "peak": "Oct-Mar",
     "peakMonths": [
@@ -6094,7 +6094,7 @@ export const FISH_DATABASE = [
       "Common Sole",
       "Sole commune",
       "Moussa",
-      "موسى",
+      "Moussa",
       "Solea solea",
       "FL-01",
       "Flatfish & Sandy",
@@ -6122,7 +6122,7 @@ export const FISH_DATABASE = [
     "nameEn": "Turbot & Brill",
     "nameFr": "Turbot / Barbue",
     "nameDarija": "Turbot",
-    "nameAr": "Turbot",
+    "nameAr": "تيربو / بريل",
     "scientific": "Scophthalmus maximus / rhombus",
     "emoji": "🐟",
     "image": "/img/fish/FL-02.webp",
@@ -6230,7 +6230,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Turbot & Brill (Scophthalmus maximus / rhombus) is found along atlantic in sand/gravel troughs at depths of 1-10 m. Target it from shore using surfcasting.",
       "fr": "Turbot / Barbue (Scophthalmus maximus / rhombus) fréquente atlantic sur des fonds de type sand/gravel troughs entre 1-10 m. Techniques recommandées : Surfcasting. Meilleure période : Nov-Apr.",
-      "ar": "يُعد Turbot (Scophthalmus maximus / rhombus) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand/gravel troughs على أعماق 1-10 m. يُصاد من الشاطئ بطرق Surfcasting. ذروة النشاط: Nov-Apr."
+      "ar": "يُعد تيربو / بريل (Scophthalmus maximus / rhombus) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand/gravel troughs على أعماق 1-10 m. يُصاد من الشاطئ بطرق Surfcasting. ذروة النشاط: Nov-Apr."
     },
     "peak": "Nov-Apr",
     "peakMonths": [
@@ -6270,7 +6270,7 @@ export const FISH_DATABASE = [
       "Turbot & Brill",
       "Turbot / Barbue",
       "Turbot",
-      "Turbot",
+      "تيربو / بريل",
       "Scophthalmus maximus / rhombus",
       "FL-02",
       "Flatfish & Sandy"
@@ -6294,7 +6294,7 @@ export const FISH_DATABASE = [
     "nameEn": "European Flounder",
     "nameFr": "Flet commun",
     "nameDarija": "Flet / Moussa",
-    "nameAr": "Flet / Moussa",
+    "nameAr": "فليت / موسى",
     "scientific": "Platichthys flesus",
     "emoji": "🐟",
     "image": "/img/fish/FL-03.webp",
@@ -6388,7 +6388,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "European Flounder (Platichthys flesus) is found along n. atlantic estuaries in brackish mud-sand flats at depths of 0.5-8 m. Target it from shore using light surf.",
       "fr": "Flet commun (Platichthys flesus) fréquente n. atlantic estuaries sur des fonds de type brackish mud-sand flats entre 0.5-8 m. Techniques recommandées : Light surf. Meilleure période : Oct-Mar.",
-      "ar": "يُعد Flet / Moussa (Platichthys flesus) من الأنواع الساحلية المنتشرة في المغرب ضمن Brackish mud-sand flats على أعماق 0.5-8 m. يُصاد من الشاطئ بطرق Light surf. ذروة النشاط: Oct-Mar."
+      "ar": "يُعد فليت / موسى (Platichthys flesus) من الأنواع الساحلية المنتشرة في المغرب ضمن Brackish mud-sand flats على أعماق 0.5-8 m. يُصاد من الشاطئ بطرق Light surf. ذروة النشاط: Oct-Mar."
     },
     "peak": "Oct-Mar",
     "peakMonths": [
@@ -6427,7 +6427,7 @@ export const FISH_DATABASE = [
       "European Flounder",
       "Flet commun",
       "Flet / Moussa",
-      "Flet / Moussa",
+      "فليت / موسى",
       "Platichthys flesus",
       "FL-03",
       "Flatfish & Sandy"
@@ -6451,7 +6451,7 @@ export const FISH_DATABASE = [
     "nameEn": "Shi Drum",
     "nameFr": "Ombrine côtière",
     "nameDarija": "Bgrina",
-    "nameAr": "بكرينة",
+    "nameAr": "Bgrina",
     "scientific": "Umbrina cirrosa",
     "emoji": "🐟",
     "image": "/img/fish/DR-01.webp",
@@ -6571,7 +6571,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Shi Drum (Umbrina cirrosa) is found along both coasts in sand w/ scattered rocks at depths of 1-12 m. Target it from shore using surfcasting.",
       "fr": "Ombrine côtière (Umbrina cirrosa) fréquente both coasts sur des fonds de type sand w/ scattered rocks entre 1-12 m. Techniques recommandées : Surfcasting. Meilleure période : Apr-Oct.",
-      "ar": "يُعد بكرينة (Umbrina cirrosa) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand w/ scattered rocks على أعماق 1-12 m. يُصاد من الشاطئ بطرق Surfcasting. ذروة النشاط: Apr-Oct."
+      "ar": "يُعد Bgrina (Umbrina cirrosa) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand w/ scattered rocks على أعماق 1-12 m. يُصاد من الشاطئ بطرق Surfcasting. ذروة النشاط: Apr-Oct."
     },
     "peak": "Apr-Oct",
     "peakMonths": [
@@ -6612,7 +6612,7 @@ export const FISH_DATABASE = [
       "Shi Drum",
       "Ombrine côtière",
       "Bgrina",
-      "بكرينة",
+      "Bgrina",
       "Umbrina cirrosa",
       "DR-01",
       "Flatfish & Sandy"
@@ -6636,7 +6636,7 @@ export const FISH_DATABASE = [
     "nameEn": "Brown Meagre",
     "nameFr": "Corb",
     "nameDarija": "Corb",
-    "nameAr": "Corb",
+    "nameAr": "كورب / غراب البحر",
     "scientific": "Sciaena umbra",
     "emoji": "🐟",
     "image": "/img/fish/DR-02.webp",
@@ -6744,7 +6744,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Brown Meagre (Sciaena umbra) is found along med & strait in caves, boulders, deep breakwaters at depths of 2-15 m. Target it from shore using night float, bottom.",
       "fr": "Corb (Sciaena umbra) fréquente med & strait sur des fonds de type caves, boulders, deep breakwaters entre 2-15 m. Techniques recommandées : Night float, Bottom. Meilleure période : May-Oct.",
-      "ar": "يُعد Corb (Sciaena umbra) من الأنواع الساحلية المنتشرة في المغرب ضمن Caves, boulders, deep breakwaters على أعماق 2-15 m. يُصاد من الشاطئ بطرق Night float, Bottom. ذروة النشاط: May-Oct."
+      "ar": "يُعد كورب / غراب البحر (Sciaena umbra) من الأنواع الساحلية المنتشرة في المغرب ضمن Caves, boulders, deep breakwaters على أعماق 2-15 m. يُصاد من الشاطئ بطرق Night float, Bottom. ذروة النشاط: May-Oct."
     },
     "peak": "May-Oct",
     "peakMonths": [
@@ -6783,7 +6783,7 @@ export const FISH_DATABASE = [
       "Brown Meagre",
       "Corb",
       "Corb",
-      "Corb",
+      "كورب / غراب البحر",
       "Sciaena umbra",
       "DR-02",
       "Flatfish & Sandy"
@@ -6807,7 +6807,7 @@ export const FISH_DATABASE = [
     "nameEn": "Red Mullet",
     "nameFr": "Rouget de roche / vase",
     "nameDarija": "Rouget",
-    "nameAr": "Rouget",
+    "nameAr": "روجي / سلطان إبراهيم",
     "scientific": "Mullus surmuletus / barbatus",
     "emoji": "🐟",
     "image": "/img/fish/SD-01.webp",
@@ -6904,7 +6904,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Red Mullet (Mullus surmuletus / barbatus) is found along both coasts in sand/mud near rocks & seagrass at depths of 1-15 m. Target it from shore using light surf, lrf.",
       "fr": "Rouget de roche / vase (Mullus surmuletus / barbatus) fréquente both coasts sur des fonds de type sand/mud near rocks & seagrass entre 1-15 m. Techniques recommandées : Light surf, LRF. Meilleure période : Apr-Oct.",
-      "ar": "يُعد Rouget (Mullus surmuletus / barbatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand/mud near rocks & seagrass على أعماق 1-15 m. يُصاد من الشاطئ بطرق Light surf, LRF. ذروة النشاط: Apr-Oct."
+      "ar": "يُعد روجي / سلطان إبراهيم (Mullus surmuletus / barbatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand/mud near rocks & seagrass على أعماق 1-15 m. يُصاد من الشاطئ بطرق Light surf, LRF. ذروة النشاط: Apr-Oct."
     },
     "peak": "Apr-Oct",
     "peakMonths": [
@@ -6944,7 +6944,7 @@ export const FISH_DATABASE = [
       "Red Mullet",
       "Rouget de roche / vase",
       "Rouget",
-      "Rouget",
+      "روجي / سلطان إبراهيم",
       "Mullus surmuletus / barbatus",
       "SD-01",
       "Flatfish & Sandy"
@@ -6968,7 +6968,7 @@ export const FISH_DATABASE = [
     "nameEn": "Greater & Lesser Weever",
     "nameFr": "Vive",
     "nameDarija": "Akrab",
-    "nameAr": "عقرب البحر",
+    "nameAr": "Akrab",
     "scientific": "Trachinus draco / vipera",
     "emoji": "🐟",
     "image": "/img/fish/SD-02.webp",
@@ -7072,7 +7072,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Greater & Lesser Weever (Trachinus draco / vipera) is found along both coasts in buried in shallow surf sand at depths of 0.3-10 m. Target it from shore using incidental surf.",
       "fr": "Vive (Trachinus draco / vipera) fréquente both coasts sur des fonds de type buried in shallow surf sand entre 0.3-10 m. Techniques recommandées : Incidental surf. Meilleure période : May-Oct.",
-      "ar": "يُعد عقرب البحر (Trachinus draco / vipera) من الأنواع الساحلية المنتشرة في المغرب ضمن Buried in shallow surf sand على أعماق 0.3-10 m. يُصاد من الشاطئ بطرق Incidental surf. ذروة النشاط: May-Oct."
+      "ar": "يُعد Akrab (Trachinus draco / vipera) من الأنواع الساحلية المنتشرة في المغرب ضمن Buried in shallow surf sand على أعماق 0.3-10 m. يُصاد من الشاطئ بطرق Incidental surf. ذروة النشاط: May-Oct."
     },
     "peak": "May-Oct",
     "peakMonths": [
@@ -7112,7 +7112,7 @@ export const FISH_DATABASE = [
       "Greater & Lesser Weever",
       "Vive",
       "Akrab",
-      "عقرب البحر",
+      "Akrab",
       "Trachinus draco / vipera",
       "SD-02",
       "Flatfish & Sandy"
@@ -7136,7 +7136,7 @@ export const FISH_DATABASE = [
     "nameEn": "Dusky Grouper",
     "nameFr": "Mérou brun",
     "nameDarija": "Mérou",
-    "nameAr": "ميرنو",
+    "nameAr": "Mérou",
     "scientific": "Epinephelus marginatus",
     "emoji": "🐟",
     "image": "/img/fish/RK-01.webp",
@@ -7245,7 +7245,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Dusky Grouper (Epinephelus marginatus) is found along med, strait & s. atlantic in caves, deep reefs, cliff bases at depths of 3-25 m. Target it from shore using heavy bottom, shore jigging.",
       "fr": "Mérou brun (Epinephelus marginatus) fréquente med, strait & s. atlantic sur des fonds de type caves, deep reefs, cliff bases entre 3-25 m. Techniques recommandées : Heavy bottom, Shore jigging. Meilleure période : May-Oct.",
-      "ar": "يُعد ميرنو (Epinephelus marginatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Caves, deep reefs, cliff bases على أعماق 3-25 m. يُصاد من الشاطئ بطرق Heavy bottom, Shore jigging. ذروة النشاط: May-Oct."
+      "ar": "يُعد Mérou (Epinephelus marginatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Caves, deep reefs, cliff bases على أعماق 3-25 m. يُصاد من الشاطئ بطرق Heavy bottom, Shore jigging. ذروة النشاط: May-Oct."
     },
     "peak": "May-Oct",
     "peakMonths": [
@@ -7285,7 +7285,7 @@ export const FISH_DATABASE = [
       "Dusky Grouper",
       "Mérou brun",
       "Mérou",
-      "ميرنو",
+      "Mérou",
       "Epinephelus marginatus",
       "RK-01",
       "Rockfish & Eels"
@@ -7309,7 +7309,7 @@ export const FISH_DATABASE = [
     "nameEn": "Comber",
     "nameFr": "Serran",
     "nameDarija": "Boukhlala",
-    "nameAr": "Boukhlala",
+    "nameAr": "بوخلالة الصخور",
     "scientific": "Serranus cabrilla / scriba",
     "emoji": "🐟",
     "image": "/img/fish/RK-02.webp",
@@ -7427,7 +7427,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Comber (Serranus cabrilla / scriba) is found along both coasts in shallow reefs, caves, harbor walls at depths of 1-15 m. Target it from shore using lrf, float, bottom.",
       "fr": "Serran (Serranus cabrilla / scriba) fréquente both coasts sur des fonds de type shallow reefs, caves, harbor walls entre 1-15 m. Techniques recommandées : LRF, Float, Bottom. Meilleure période : Year-round.",
-      "ar": "يُعد Boukhlala (Serranus cabrilla / scriba) من الأنواع الساحلية المنتشرة في المغرب ضمن Shallow reefs, caves, harbor walls على أعماق 1-15 m. يُصاد من الشاطئ بطرق LRF, Float, Bottom. ذروة النشاط: Year-round."
+      "ar": "يُعد بوخلالة الصخور (Serranus cabrilla / scriba) من الأنواع الساحلية المنتشرة في المغرب ضمن Shallow reefs, caves, harbor walls على أعماق 1-15 m. يُصاد من الشاطئ بطرق LRF, Float, Bottom. ذروة النشاط: Year-round."
     },
     "peak": "Year-round",
     "peakMonths": [
@@ -7473,7 +7473,7 @@ export const FISH_DATABASE = [
       "Comber",
       "Serran",
       "Boukhlala",
-      "Boukhlala",
+      "بوخلالة الصخور",
       "Serranus cabrilla / scriba",
       "RK-02",
       "Rockfish & Eels"
@@ -7497,7 +7497,7 @@ export const FISH_DATABASE = [
     "nameEn": "Ballan & Rainbow Wrasse",
     "nameFr": "Vieille & Girelle",
     "nameDarija": "Rocher / Labre",
-    "nameAr": "Rocher / Labre",
+    "nameAr": "حراشة / فيي",
     "scientific": "Labrus bergylta / Coris julis",
     "emoji": "🐟",
     "image": "/img/fish/RK-03.webp",
@@ -7620,7 +7620,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Ballan & Rainbow Wrasse (Labrus bergylta / Coris julis) is found along both coasts in rocky reefs, kelp, port rocks at depths of 1-15 m. Target it from shore using float, lrf, bottom.",
       "fr": "Vieille & Girelle (Labrus bergylta / Coris julis) fréquente both coasts sur des fonds de type rocky reefs, kelp, port rocks entre 1-15 m. Techniques recommandées : Float, LRF, Bottom. Meilleure période : Year-round.",
-      "ar": "يُعد Rocher / Labre (Labrus bergylta / Coris julis) من الأنواع الساحلية المنتشرة في المغرب ضمن Rocky reefs, kelp, port rocks على أعماق 1-15 m. يُصاد من الشاطئ بطرق Float, LRF, Bottom. ذروة النشاط: Year-round."
+      "ar": "يُعد حراشة / فيي (Labrus bergylta / Coris julis) من الأنواع الساحلية المنتشرة في المغرب ضمن Rocky reefs, kelp, port rocks على أعماق 1-15 m. يُصاد من الشاطئ بطرق Float, LRF, Bottom. ذروة النشاط: Year-round."
     },
     "peak": "Year-round",
     "peakMonths": [
@@ -7665,7 +7665,7 @@ export const FISH_DATABASE = [
       "Ballan & Rainbow Wrasse",
       "Vieille & Girelle",
       "Rocher / Labre",
-      "Rocher / Labre",
+      "حراشة / فيي",
       "Labrus bergylta / Coris julis",
       "RK-03",
       "Rockfish & Eels",
@@ -7694,7 +7694,7 @@ export const FISH_DATABASE = [
     "nameEn": "Black & Red Scorpionfish",
     "nameFr": "Rascasse brune / rouge",
     "nameDarija": "Rascasse",
-    "nameAr": "Rascasse",
+    "nameAr": "عقرب البحر",
     "scientific": "Scorpaena porcus / scrofa",
     "emoji": "🐟",
     "image": "/img/fish/RK-04.webp",
@@ -7811,7 +7811,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Black & Red Scorpionfish (Scorpaena porcus / scrofa) is found along both coasts in crevices, algae rocks, port walls at depths of 1-15 m. Target it from shore using lrf, night bottom.",
       "fr": "Rascasse brune / rouge (Scorpaena porcus / scrofa) fréquente both coasts sur des fonds de type crevices, algae rocks, port walls entre 1-15 m. Techniques recommandées : LRF, Night bottom. Meilleure période : Year-round.",
-      "ar": "يُعد Rascasse (Scorpaena porcus / scrofa) من الأنواع الساحلية المنتشرة في المغرب ضمن Crevices, algae rocks, port walls على أعماق 1-15 m. يُصاد من الشاطئ بطرق LRF, Night bottom. ذروة النشاط: Year-round."
+      "ar": "يُعد عقرب البحر (Scorpaena porcus / scrofa) من الأنواع الساحلية المنتشرة في المغرب ضمن Crevices, algae rocks, port walls على أعماق 1-15 m. يُصاد من الشاطئ بطرق LRF, Night bottom. ذروة النشاط: Year-round."
     },
     "peak": "Year-round",
     "peakMonths": [
@@ -7857,7 +7857,7 @@ export const FISH_DATABASE = [
       "Black & Red Scorpionfish",
       "Rascasse brune / rouge",
       "Rascasse",
-      "Rascasse",
+      "عقرب البحر",
       "Scorpaena porcus / scrofa",
       "RK-04",
       "Rockfish & Eels"
@@ -7881,7 +7881,7 @@ export const FISH_DATABASE = [
     "nameEn": "Marbled Spinefoot",
     "nameFr": "Sigan",
     "nameDarija": "Batata / Safi",
-    "nameAr": "بطاطا",
+    "nameAr": "Batata / Safi",
     "scientific": "Siganus rivulatus",
     "emoji": "🐟",
     "image": "/img/fish/RK-05.webp",
@@ -7988,7 +7988,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Marbled Spinefoot (Siganus rivulatus) is found along mediterranean in algae rocks & harbor walls at depths of 0.5-6 m. Target it from shore using float.",
       "fr": "Sigan (Siganus rivulatus) fréquente mediterranean sur des fonds de type algae rocks & harbor walls entre 0.5-6 m. Techniques recommandées : Float. Meilleure période : Jun-Oct.",
-      "ar": "يُعد بطاطا (Siganus rivulatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Algae rocks & harbor walls على أعماق 0.5-6 m. يُصاد من الشاطئ بطرق Float. ذروة النشاط: Jun-Oct."
+      "ar": "يُعد Batata / Safi (Siganus rivulatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Algae rocks & harbor walls على أعماق 0.5-6 m. يُصاد من الشاطئ بطرق Float. ذروة النشاط: Jun-Oct."
     },
     "peak": "Jun-Oct",
     "peakMonths": [
@@ -8027,7 +8027,7 @@ export const FISH_DATABASE = [
       "Marbled Spinefoot",
       "Sigan",
       "Batata / Safi",
-      "بطاطا",
+      "Batata / Safi",
       "Siganus rivulatus",
       "RK-05",
       "Rockfish & Eels"
@@ -8051,7 +8051,7 @@ export const FISH_DATABASE = [
     "nameEn": "Grey Triggerfish",
     "nameFr": "Baliste cabri",
     "nameDarija": "Halouf el bahr",
-    "nameAr": "حلوف البحر / الفار",
+    "nameAr": "Halouf el bahr",
     "scientific": "Balistes capriscus",
     "emoji": "🐟",
     "image": "/img/fish/RK-06.webp",
@@ -8172,7 +8172,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Grey Triggerfish (Balistes capriscus) is found along both coasts in reefs, tetrapods, sand-rock edges at depths of 2-15 m. Target it from shore using bottom, float.",
       "fr": "Baliste cabri (Balistes capriscus) fréquente both coasts sur des fonds de type reefs, tetrapods, sand-rock edges entre 2-15 m. Techniques recommandées : Bottom, Float. Meilleure période : Jun-Oct.",
-      "ar": "يُعد حلوف البحر / الفار (Balistes capriscus) من الأنواع الساحلية المنتشرة في المغرب ضمن Reefs, tetrapods, sand-rock edges على أعماق 2-15 m. يُصاد من الشاطئ بطرق Bottom, Float. ذروة النشاط: Jun-Oct."
+      "ar": "يُعد Halouf el bahr (Balistes capriscus) من الأنواع الساحلية المنتشرة في المغرب ضمن Reefs, tetrapods, sand-rock edges على أعماق 2-15 m. يُصاد من الشاطئ بطرق Bottom, Float. ذروة النشاط: Jun-Oct."
     },
     "peak": "Jun-Oct",
     "peakMonths": [
@@ -8210,7 +8210,7 @@ export const FISH_DATABASE = [
       "Grey Triggerfish",
       "Baliste cabri",
       "Halouf el bahr",
-      "حلوف البحر / الفار",
+      "Halouf el bahr",
       "Balistes capriscus",
       "RK-06",
       "Rockfish & Eels"
@@ -8234,7 +8234,7 @@ export const FISH_DATABASE = [
     "nameEn": "European Conger",
     "nameFr": "Congre",
     "nameDarija": "Farkh",
-    "nameAr": "الفرخ / الصنور",
+    "nameAr": "Farkh",
     "scientific": "Conger conger",
     "emoji": "🐟",
     "image": "/img/fish/RK-07.webp",
@@ -8338,7 +8338,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "European Conger (Conger conger) is found along all coasts in deep holes, tetrapods, wrecks at depths of 2-25 m. Target it from shore using heavy night bottom.",
       "fr": "Congre (Conger conger) fréquente all coasts sur des fonds de type deep holes, tetrapods, wrecks entre 2-25 m. Techniques recommandées : Heavy night bottom. Meilleure période : Year-round (peak fall-winter).",
-      "ar": "يُعد الفرخ / الصنور (Conger conger) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep holes, tetrapods, wrecks على أعماق 2-25 m. يُصاد من الشاطئ بطرق Heavy night bottom. ذروة النشاط: Year-round (peak fall-winter)."
+      "ar": "يُعد Farkh (Conger conger) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep holes, tetrapods, wrecks على أعماق 2-25 m. يُصاد من الشاطئ بطرق Heavy night bottom. ذروة النشاط: Year-round (peak fall-winter)."
     },
     "peak": "Year-round (peak fall-winter)",
     "peakMonths": [
@@ -8383,7 +8383,7 @@ export const FISH_DATABASE = [
       "European Conger",
       "Congre",
       "Farkh",
-      "الفرخ / الصنور",
+      "Farkh",
       "Conger conger",
       "RK-07",
       "Rockfish & Eels",
@@ -8412,7 +8412,7 @@ export const FISH_DATABASE = [
     "nameEn": "Mediterranean Moray",
     "nameFr": "Murène",
     "nameDarija": "Zlamit",
-    "nameAr": "Zlamit",
+    "nameAr": "زلاميط / موران متوسطي",
     "scientific": "Muraena helena",
     "emoji": "🐟",
     "image": "/img/fish/RK-08.webp",
@@ -8520,7 +8520,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Mediterranean Moray (Muraena helena) is found along med & atlantic in deep crevices & reef holes at depths of 1-15 m. Target it from shore using heavy bottom.",
       "fr": "Murène (Muraena helena) fréquente med & atlantic sur des fonds de type deep crevices & reef holes entre 1-15 m. Techniques recommandées : Heavy bottom. Meilleure période : Apr-Oct.",
-      "ar": "يُعد Zlamit (Muraena helena) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep crevices & reef holes على أعماق 1-15 m. يُصاد من الشاطئ بطرق Heavy bottom. ذروة النشاط: Apr-Oct."
+      "ar": "يُعد زلاميط / موران متوسطي (Muraena helena) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep crevices & reef holes على أعماق 1-15 m. يُصاد من الشاطئ بطرق Heavy bottom. ذروة النشاط: Apr-Oct."
     },
     "peak": "Apr-Oct",
     "peakMonths": [
@@ -8561,7 +8561,7 @@ export const FISH_DATABASE = [
       "Mediterranean Moray",
       "Murène",
       "Zlamit",
-      "Zlamit",
+      "زلاميط / موران متوسطي",
       "Muraena helena",
       "RK-08",
       "Rockfish & Eels"
@@ -8585,7 +8585,7 @@ export const FISH_DATABASE = [
     "nameEn": "European Squid",
     "nameFr": "Calmar / Encornet",
     "nameDarija": "Calamar",
-    "nameAr": "كلامار",
+    "nameAr": "Calamar",
     "scientific": "Loligo vulgaris",
     "emoji": "🦑",
     "image": "/img/fish/CE-01.webp",
@@ -8672,7 +8672,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "European Squid (Loligo vulgaris) is found along both coasts in breakwaters, deep points, lighted bays at depths of 2-20 m. Target it from shore using eging, float+sardine.",
       "fr": "Calmar / Encornet (Loligo vulgaris) fréquente both coasts sur des fonds de type breakwaters, deep points, lighted bays entre 2-20 m. Techniques recommandées : Eging, Float+sardine. Meilleure période : Oct-Mar.",
-      "ar": "يُعد كلامار (Loligo vulgaris) من الأنواع الساحلية المنتشرة في المغرب ضمن Breakwaters, deep points, lighted bays على أعماق 2-20 m. يُصاد من الشاطئ بطرق Eging, Float+sardine. ذروة النشاط: Oct-Mar."
+      "ar": "يُعد Calamar (Loligo vulgaris) من الأنواع الساحلية المنتشرة في المغرب ضمن Breakwaters, deep points, lighted bays على أعماق 2-20 m. يُصاد من الشاطئ بطرق Eging, Float+sardine. ذروة النشاط: Oct-Mar."
     },
     "peak": "Oct-Mar",
     "peakMonths": [
@@ -8714,7 +8714,7 @@ export const FISH_DATABASE = [
       "European Squid",
       "Calmar / Encornet",
       "Calamar",
-      "كلامار",
+      "Calamar",
       "Loligo vulgaris",
       "CE-01",
       "Cephalopod",
@@ -8744,7 +8744,7 @@ export const FISH_DATABASE = [
     "nameEn": "Shortfin Squid",
     "nameFr": "Encornet rouge",
     "nameDarija": "Bouta",
-    "nameAr": "Bouta",
+    "nameAr": "بوتا / كلامار قصير الزعنفة",
     "scientific": "Illex coindetii / Todarodes sagittatus",
     "emoji": "🦑",
     "image": "/img/fish/CE-02.webp",
@@ -8827,7 +8827,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Shortfin Squid (Illex coindetii / Todarodes sagittatus) is found along atlantic & strait in deep quays & steep ledges at depths of 5-25 m. Target it from shore using deep eging.",
       "fr": "Encornet rouge (Illex coindetii / Todarodes sagittatus) fréquente atlantic & strait sur des fonds de type deep quays & steep ledges entre 5-25 m. Techniques recommandées : Deep eging. Meilleure période : Nov-Mar.",
-      "ar": "يُعد Bouta (Illex coindetii / Todarodes sagittatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep quays & steep ledges على أعماق 5-25 m. يُصاد من الشاطئ بطرق Deep eging. ذروة النشاط: Nov-Mar."
+      "ar": "يُعد بوتا / كلامار قصير الزعنفة (Illex coindetii / Todarodes sagittatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep quays & steep ledges على أعماق 5-25 m. يُصاد من الشاطئ بطرق Deep eging. ذروة النشاط: Nov-Mar."
     },
     "peak": "Nov-Mar",
     "peakMonths": [
@@ -8865,7 +8865,7 @@ export const FISH_DATABASE = [
       "Shortfin Squid",
       "Encornet rouge",
       "Bouta",
-      "Bouta",
+      "بوتا / كلامار قصير الزعنفة",
       "Illex coindetii / Todarodes sagittatus",
       "CE-02",
       "Cephalopod"
@@ -8889,7 +8889,7 @@ export const FISH_DATABASE = [
     "nameEn": "Common Cuttlefish",
     "nameFr": "Seiche commune",
     "nameDarija": "Seiche",
-    "nameAr": "سيبيا",
+    "nameAr": "Seiche",
     "scientific": "Sepia officinalis",
     "emoji": "🦑",
     "image": "/img/fish/CE-03.webp",
@@ -8975,7 +8975,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Common Cuttlefish (Sepia officinalis) is found along both coasts in sandy bays, seagrass, port basins at depths of 1-12 m. Target it from shore using bottom eging, float+sardine.",
       "fr": "Seiche commune (Sepia officinalis) fréquente both coasts sur des fonds de type sandy bays, seagrass, port basins entre 1-12 m. Techniques recommandées : Bottom eging, Float+sardine. Meilleure période : Feb-Jun & Oct-Dec.",
-      "ar": "يُعد سيبيا (Sepia officinalis) من الأنواع الساحلية المنتشرة في المغرب ضمن Sandy bays, seagrass, port basins على أعماق 1-12 m. يُصاد من الشاطئ بطرق Bottom eging, Float+sardine. ذروة النشاط: Feb-Jun & Oct-Dec."
+      "ar": "يُعد Seiche (Sepia officinalis) من الأنواع الساحلية المنتشرة في المغرب ضمن Sandy bays, seagrass, port basins على أعماق 1-12 m. يُصاد من الشاطئ بطرق Bottom eging, Float+sardine. ذروة النشاط: Feb-Jun & Oct-Dec."
     },
     "peak": "Feb-Jun & Oct-Dec",
     "peakMonths": [
@@ -9019,7 +9019,7 @@ export const FISH_DATABASE = [
       "Common Cuttlefish",
       "Seiche commune",
       "Seiche",
-      "سيبيا",
+      "Seiche",
       "Sepia officinalis",
       "CE-03",
       "Cephalopod"
@@ -9043,7 +9043,7 @@ export const FISH_DATABASE = [
     "nameEn": "Common Octopus",
     "nameFr": "Poulpe commun",
     "nameDarija": "Azayz",
-    "nameAr": "أزايز",
+    "nameAr": "Azayz",
     "scientific": "Octopus vulgaris",
     "emoji": "🦑",
     "image": "/img/fish/CE-04.webp",
@@ -9129,7 +9129,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Common Octopus (Octopus vulgaris) is found along both coasts (abundant atlantic) in reefs, boulders, tetrapods, tide pools at depths of 0.5-15 m. Target it from shore using octopus turlutte, crab rig.",
       "fr": "Poulpe commun (Octopus vulgaris) fréquente both coasts (abundant atlantic) sur des fonds de type reefs, boulders, tetrapods, tide pools entre 0.5-15 m. Techniques recommandées : Octopus turlutte, Crab rig. Meilleure période : Year-round.",
-      "ar": "يُعد أزايز (Octopus vulgaris) من الأنواع الساحلية المنتشرة في المغرب ضمن Reefs, boulders, tetrapods, tide pools على أعماق 0.5-15 m. يُصاد من الشاطئ بطرق Octopus turlutte, Crab rig. ذروة النشاط: Year-round."
+      "ar": "يُعد Azayz (Octopus vulgaris) من الأنواع الساحلية المنتشرة في المغرب ضمن Reefs, boulders, tetrapods, tide pools على أعماق 0.5-15 m. يُصاد من الشاطئ بطرق Octopus turlutte, Crab rig. ذروة النشاط: Year-round."
     },
     "peak": "Year-round",
     "peakMonths": [
@@ -9176,7 +9176,7 @@ export const FISH_DATABASE = [
       "Common Octopus",
       "Poulpe commun",
       "Azayz",
-      "أزايز",
+      "Azayz",
       "Octopus vulgaris",
       "CE-04",
       "Cephalopod",
@@ -9206,7 +9206,7 @@ export const FISH_DATABASE = [
     "nameEn": "Shore & Velvet Crab",
     "nameFr": "Crabe vert / Étrille",
     "nameDarija": "Akrich",
-    "nameAr": "أكريش",
+    "nameAr": "Akrich",
     "scientific": "Carcinus maenas / Necora puber",
     "emoji": "🦀",
     "image": "/img/fish/CR-01.webp",
@@ -9298,7 +9298,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Shore & Velvet Crab (Carcinus maenas / Necora puber) is found along both coasts in crevices, port walls, pools, estuaries at depths of 0-3 m. Target it from shore using drop-net (balance) or line.",
       "fr": "Crabe vert / Étrille (Carcinus maenas / Necora puber) fréquente both coasts sur des fonds de type crevices, port walls, pools, estuaries entre 0-3 m. Techniques recommandées : Drop-net (balance) or line. Meilleure période : Year-round.",
-      "ar": "يُعد أكريش (Carcinus maenas / Necora puber) من الأنواع الساحلية المنتشرة في المغرب ضمن Crevices, port walls, pools, estuaries على أعماق 0-3 m. يُصاد من الشاطئ بطرق Drop-net (balance) or line. ذروة النشاط: Year-round."
+      "ar": "يُعد Akrich (Carcinus maenas / Necora puber) من الأنواع الساحلية المنتشرة في المغرب ضمن Crevices, port walls, pools, estuaries على أعماق 0-3 m. يُصاد من الشاطئ بطرق Drop-net (balance) or line. ذروة النشاط: Year-round."
     },
     "peak": "Year-round",
     "peakMonths": [
@@ -9343,7 +9343,7 @@ export const FISH_DATABASE = [
       "Shore & Velvet Crab",
       "Crabe vert / Étrille",
       "Akrich",
-      "أكريش",
+      "Akrich",
       "Carcinus maenas / Necora puber",
       "CR-01",
       "Crustacean/Shellfish"
@@ -9367,7 +9367,7 @@ export const FISH_DATABASE = [
     "nameEn": "Spiny Lobster",
     "nameFr": "Langouste rouge",
     "nameDarija": "Langouste",
-    "nameAr": "لانكوست",
+    "nameAr": "Langouste",
     "scientific": "Palinurus elephas",
     "emoji": "🦀",
     "image": "/img/fish/CR-02.webp",
@@ -9450,7 +9450,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Spiny Lobster (Palinurus elephas) is found along med, strait & s. atlantic in deep caves & cliff cracks at depths of 5-30 m. Target it from shore using licensed traps only.",
       "fr": "Langouste rouge (Palinurus elephas) fréquente med, strait & s. atlantic sur des fonds de type deep caves & cliff cracks entre 5-30 m. Techniques recommandées : Licensed traps only. Meilleure période : May-Sep.",
-      "ar": "يُعد لانكوست (Palinurus elephas) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep caves & cliff cracks على أعماق 5-30 m. يُصاد من الشاطئ بطرق Licensed traps only. ذروة النشاط: May-Sep."
+      "ar": "يُعد Langouste (Palinurus elephas) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep caves & cliff cracks على أعماق 5-30 m. يُصاد من الشاطئ بطرق Licensed traps only. ذروة النشاط: May-Sep."
     },
     "peak": "May-Sep",
     "peakMonths": [
@@ -9488,7 +9488,7 @@ export const FISH_DATABASE = [
       "Spiny Lobster",
       "Langouste rouge",
       "Langouste",
-      "لانكوست",
+      "Langouste",
       "Palinurus elephas",
       "CR-02",
       "Crustacean/Shellfish"
@@ -9512,7 +9512,7 @@ export const FISH_DATABASE = [
     "nameEn": "Mussels",
     "nameFr": "Moule",
     "nameDarija": "Bouzroug",
-    "nameAr": "بوزروك",
+    "nameAr": "Bouzroug",
     "scientific": "Mytilus galloprovincialis / Perna perna",
     "emoji": "🦀",
     "image": "/img/fish/SH-01.webp",
@@ -9597,7 +9597,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Mussels (Mytilus galloprovincialis / Perna perna) is found along both coasts in wave-exposed intertidal rocks at depths of 0-3 m. Target it from shore using hand scraping at low tide.",
       "fr": "Moule (Mytilus galloprovincialis / Perna perna) fréquente both coasts sur des fonds de type wave-exposed intertidal rocks entre 0-3 m. Techniques recommandées : Hand scraping at low tide. Meilleure période : Year-round (peak fall-winter).",
-      "ar": "يُعد بوزروك (Mytilus galloprovincialis / Perna perna) من الأنواع الساحلية المنتشرة في المغرب ضمن Wave-exposed intertidal rocks على أعماق 0-3 m. يُصاد من الشاطئ بطرق Hand scraping at low tide. ذروة النشاط: Year-round (peak fall-winter)."
+      "ar": "يُعد Bouzroug (Mytilus galloprovincialis / Perna perna) من الأنواع الساحلية المنتشرة في المغرب ضمن Wave-exposed intertidal rocks على أعماق 0-3 m. يُصاد من الشاطئ بطرق Hand scraping at low tide. ذروة النشاط: Year-round (peak fall-winter)."
     },
     "peak": "Year-round (peak fall-winter)",
     "peakMonths": [
@@ -9644,7 +9644,7 @@ export const FISH_DATABASE = [
       "Mussels",
       "Moule",
       "Bouzroug",
-      "بوزروك",
+      "Bouzroug",
       "Mytilus galloprovincialis / Perna perna",
       "SH-01",
       "Crustacean/Shellfish"
@@ -9668,7 +9668,7 @@ export const FISH_DATABASE = [
     "nameEn": "Gooseneck Barnacle",
     "nameFr": "Pouce-pied",
     "nameDarija": "Pouce-pied / Akrion",
-    "nameAr": "Pouce-pied / Akrion",
+    "nameAr": "أكريون / بوس بيي",
     "scientific": "Pollicipes pollicipes",
     "emoji": "🦀",
     "image": "/img/fish/SH-02.webp",
@@ -9728,7 +9728,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Gooseneck Barnacle (Pollicipes pollicipes) is found along atlantic cliffs in vertical wave-swept cliff cracks at depths of 0-2 m. Target it from shore using chisel at spring low.",
       "fr": "Pouce-pied (Pollicipes pollicipes) fréquente atlantic cliffs sur des fonds de type vertical wave-swept cliff cracks entre 0-2 m. Techniques recommandées : Chisel at spring low. Meilleure période : Year-round.",
-      "ar": "يُعد Pouce-pied / Akrion (Pollicipes pollicipes) من الأنواع الساحلية المنتشرة في المغرب ضمن Vertical wave-swept cliff cracks على أعماق 0-2 m. يُصاد من الشاطئ بطرق Chisel at spring low. ذروة النشاط: Year-round."
+      "ar": "يُعد أكريون / بوس بيي (Pollicipes pollicipes) من الأنواع الساحلية المنتشرة في المغرب ضمن Vertical wave-swept cliff cracks على أعماق 0-2 m. يُصاد من الشاطئ بطرق Chisel at spring low. ذروة النشاط: Year-round."
     },
     "peak": "Year-round",
     "peakMonths": [
@@ -9775,7 +9775,7 @@ export const FISH_DATABASE = [
       "Gooseneck Barnacle",
       "Pouce-pied",
       "Pouce-pied / Akrion",
-      "Pouce-pied / Akrion",
+      "أكريون / بوس بيي",
       "Pollicipes pollicipes",
       "SH-02",
       "Crustacean/Shellfish"
@@ -9799,7 +9799,7 @@ export const FISH_DATABASE = [
     "nameEn": "Razor Clam & Carpet Shell",
     "nameFr": "Couteau & Palourde",
     "nameDarija": "Couteau / Mhara",
-    "nameAr": "Couteau / Mhara",
+    "nameAr": "السكين / مهارة",
     "scientific": "Solen marginatus / Ruditapes decussatus",
     "emoji": "🦀",
     "image": "/img/fish/SH-03.webp",
@@ -9882,7 +9882,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Razor Clam & Carpet Shell (Solen marginatus / Ruditapes decussatus) is found along atlantic lagoons/estuaries in intertidal mud-sand flats at depths of 0-1 m. Target it from shore using salt extraction / hand dig.",
       "fr": "Couteau & Palourde (Solen marginatus / Ruditapes decussatus) fréquente atlantic lagoons/estuaries sur des fonds de type intertidal mud-sand flats entre 0-1 m. Techniques recommandées : Salt extraction / hand dig. Meilleure période : Year-round.",
-      "ar": "يُعد Couteau / Mhara (Solen marginatus / Ruditapes decussatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Intertidal mud-sand flats على أعماق 0-1 m. يُصاد من الشاطئ بطرق Salt extraction / hand dig. ذروة النشاط: Year-round."
+      "ar": "يُعد السكين / مهارة (Solen marginatus / Ruditapes decussatus) من الأنواع الساحلية المنتشرة في المغرب ضمن Intertidal mud-sand flats على أعماق 0-1 m. يُصاد من الشاطئ بطرق Salt extraction / hand dig. ذروة النشاط: Year-round."
     },
     "peak": "Year-round",
     "peakMonths": [
@@ -9929,7 +9929,7 @@ export const FISH_DATABASE = [
       "Razor Clam & Carpet Shell",
       "Couteau & Palourde",
       "Couteau / Mhara",
-      "Couteau / Mhara",
+      "السكين / مهارة",
       "Solen marginatus / Ruditapes decussatus",
       "SH-03",
       "Crustacean/Shellfish"
@@ -9953,7 +9953,7 @@ export const FISH_DATABASE = [
     "nameEn": "Stingray & Bull Ray",
     "nameFr": "Pastenague / Mourine",
     "nameDarija": "Raya",
-    "nameAr": "رايا",
+    "nameAr": "Raya",
     "scientific": "Dasyatis pastinaca / Pteromylaeus bovinus",
     "emoji": "🦈",
     "image": "/img/fish/RS-01.webp",
@@ -10061,7 +10061,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Stingray & Bull Ray (Dasyatis pastinaca / Pteromylaeus bovinus) is found along atlantic (el jadida-dakhla) in deep sandy beaches, lagoons, channels at depths of 2-15 m. Target it from shore using heavy surf.",
       "fr": "Pastenague / Mourine (Dasyatis pastinaca / Pteromylaeus bovinus) fréquente atlantic (el jadida-dakhla) sur des fonds de type deep sandy beaches, lagoons, channels entre 2-15 m. Techniques recommandées : Heavy surf. Meilleure période : May-Oct.",
-      "ar": "يُعد رايا (Dasyatis pastinaca / Pteromylaeus bovinus) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep sandy beaches, lagoons, channels على أعماق 2-15 m. يُصاد من الشاطئ بطرق Heavy surf. ذروة النشاط: May-Oct."
+      "ar": "يُعد Raya (Dasyatis pastinaca / Pteromylaeus bovinus) من الأنواع الساحلية المنتشرة في المغرب ضمن Deep sandy beaches, lagoons, channels على أعماق 2-15 m. يُصاد من الشاطئ بطرق Heavy surf. ذروة النشاط: May-Oct."
     },
     "peak": "May-Oct",
     "peakMonths": [
@@ -10100,7 +10100,7 @@ export const FISH_DATABASE = [
       "Stingray & Bull Ray",
       "Pastenague / Mourine",
       "Raya",
-      "رايا",
+      "Raya",
       "Dasyatis pastinaca / Pteromylaeus bovinus",
       "RS-01",
       "Ray / Shark"
@@ -10124,7 +10124,7 @@ export const FISH_DATABASE = [
     "nameEn": "Smooth-hound & Catshark",
     "nameFr": "Émissole & Roussette",
     "nameDarija": "Kalb El Bahr",
-    "nameAr": "كلب البحر",
+    "nameAr": "Kalb El Bahr",
     "scientific": "Mustelus mustelus / Scyliorhinus canicula",
     "emoji": "🦈",
     "image": "/img/fish/RS-02.webp",
@@ -10244,7 +10244,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Smooth-hound & Catshark (Mustelus mustelus / Scyliorhinus canicula) is found along atlantic (safi-dakhla) in sand-gravel & mixed edges at depths of 3-20 m. Target it from shore using heavy surf.",
       "fr": "Émissole & Roussette (Mustelus mustelus / Scyliorhinus canicula) fréquente atlantic (safi-dakhla) sur des fonds de type sand-gravel & mixed edges entre 3-20 m. Techniques recommandées : Heavy surf. Meilleure période : Oct-Apr.",
-      "ar": "يُعد كلب البحر (Mustelus mustelus / Scyliorhinus canicula) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand-gravel & mixed edges على أعماق 3-20 m. يُصاد من الشاطئ بطرق Heavy surf. ذروة النشاط: Oct-Apr."
+      "ar": "يُعد Kalb El Bahr (Mustelus mustelus / Scyliorhinus canicula) من الأنواع الساحلية المنتشرة في المغرب ضمن Sand-gravel & mixed edges على أعماق 3-20 m. يُصاد من الشاطئ بطرق Heavy surf. ذروة النشاط: Oct-Apr."
     },
     "peak": "Oct-Apr",
     "peakMonths": [
@@ -10284,7 +10284,7 @@ export const FISH_DATABASE = [
       "Smooth-hound & Catshark",
       "Émissole & Roussette",
       "Kalb El Bahr",
-      "كلب البحر",
+      "Kalb El Bahr",
       "Mustelus mustelus / Scyliorhinus canicula",
       "RS-02",
       "Ray / Shark"
@@ -10308,7 +10308,7 @@ export const FISH_DATABASE = [
     "nameEn": "Common Guitarfish",
     "nameFr": "Poisson-guitare",
     "nameDarija": "Guitare",
-    "nameAr": "Guitare",
+    "nameAr": "غيتار البحر الشائع",
     "scientific": "Rhinobatos rhinobatos",
     "emoji": "🦈",
     "image": "/img/fish/RS-03.webp",
@@ -10415,7 +10415,7 @@ export const FISH_DATABASE = [
     "description": {
       "en": "Common Guitarfish (Rhinobatos rhinobatos) is found along s. atlantic (agadir-dakhla) in shallow sandy bays & bars at depths of 1-10 m. Target it from shore using surfcasting.",
       "fr": "Poisson-guitare (Rhinobatos rhinobatos) fréquente s. atlantic (agadir-dakhla) sur des fonds de type shallow sandy bays & bars entre 1-10 m. Techniques recommandées : Surfcasting. Meilleure période : Apr-Oct.",
-      "ar": "يُعد Guitare (Rhinobatos rhinobatos) من الأنواع الساحلية المنتشرة في المغرب ضمن Shallow sandy bays & bars على أعماق 1-10 m. يُصاد من الشاطئ بطرق Surfcasting. ذروة النشاط: Apr-Oct."
+      "ar": "يُعد غيتار البحر الشائع (Rhinobatos rhinobatos) من الأنواع الساحلية المنتشرة في المغرب ضمن Shallow sandy bays & bars على أعماق 1-10 m. يُصاد من الشاطئ بطرق Surfcasting. ذروة النشاط: Apr-Oct."
     },
     "peak": "Apr-Oct",
     "peakMonths": [
@@ -10456,7 +10456,7 @@ export const FISH_DATABASE = [
       "Common Guitarfish",
       "Poisson-guitare",
       "Guitare",
-      "Guitare",
+      "غيتار البحر الشائع",
       "Rhinobatos rhinobatos",
       "RS-03",
       "Ray / Shark"

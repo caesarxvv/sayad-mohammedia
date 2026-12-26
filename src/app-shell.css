@@ -353,3 +353,71 @@ body,
   background: #0b8778;
   color: #ffffff;
 }
+
+/* Interactive SpotDetail animations, fish cut-out thumbnails, and jump-to-best-hour pill */
+@keyframes dxPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app .dx-page {
+  animation: dxPanelIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app .dx-strip-best {
+  cursor: pointer;
+  border: 1px solid rgba(11, 135, 120, 0.25);
+  font: inherit;
+  transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.app .dx-strip-best:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -4px rgba(11, 135, 120, 0.35);
+}
+
+.app .dx-strip-best:active {
+  transform: scale(0.96);
+}
+
+.app .dx-fish-emoji {
+  width: 44px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.app .dx-fish-thumb {
+  width: 44px;
+  height: 32px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(15, 28, 46, 0.18));
+}
+
+.app .dx-fish-advice {
+  animation: dxPanelIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app .dx-kpi-item {
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.app .dx-kpi-item:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app .dx-page,
+  .app .dx-fish-advice {
+    animation: none !important;
+  }
+}

@@ -961,3 +961,149 @@
   border-bottom: 1px solid var(--enc-rule);
   text-align: start;
 }
+
+/* Fish Seasons Calendar Page: Month Bar + Peak Picks + 12-Month Matrix */
+.enc-cal-bar-btn.selected {
+  background: var(--enc-teal-soft);
+  border-color: var(--enc-teal);
+}
+
+.enc-cal-picks-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 22px;
+  margin-bottom: 10px;
+}
+
+.enc-cal-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.enc-cal-pick-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--enc-rule);
+  background: var(--enc-surface);
+  text-align: start;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.enc-cal-pick-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--enc-teal);
+}
+
+.enc-cal-pick-card img {
+  width: 48px;
+  height: 36px;
+  object-fit: contain;
+  flex: none;
+}
+
+.enc-cal-pick-card strong {
+  display: block;
+  font-size: 13px;
+  color: var(--enc-ink);
+}
+
+.enc-cal-pick-card small {
+  display: block;
+  font-size: 11px;
+  color: var(--enc-muted);
+}
+
+.enc-cal-matrix-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.enc-cal-matrix-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--enc-rule);
+  border-radius: 16px;
+  background: var(--enc-surface);
+}
+
+.enc-cal-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.enc-cal-matrix th,
+.enc-cal-matrix td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--enc-rule);
+  text-align: center;
+}
+
+.enc-cal-matrix th:first-child,
+.enc-cal-matrix td:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  background: var(--enc-surface);
+  text-align: start;
+  min-width: 180px;
+  padding-inline: 12px;
+  border-inline-end: 1px solid var(--enc-rule);
+}
+
+.enc-cal-matrix th.sel,
+.enc-cal-matrix td.sel {
+  background: rgba(11, 135, 120, 0.06);
+}
+
+.enc-cal-matrix tbody tr {
+  cursor: pointer;
+}
+
+.enc-cal-matrix tbody tr:hover td {
+  background: #f6f9fb;
+}
+
+.enc-cal-row-sp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.enc-cal-row-sp img {
+  width: 34px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+}
+
+.enc-cal-row-sp strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--enc-ink);
+}
+
+.enc-cal-row-sp small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--enc-muted);
+}
+
+.enc-cal-cell {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #edf1f5;
+}
+
+.enc-cal-cell.peak {
+  background: var(--enc-teal);
+}

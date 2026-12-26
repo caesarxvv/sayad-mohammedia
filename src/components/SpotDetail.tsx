@@ -383,6 +383,7 @@ export default function SpotDetail({
   const c = D[lang] ?? D.en;
   const [tab, setTab] = useState<TabId>('fish');
   const [openFish, setOpenFish] = useState<string | null>(null);
+  const [heroWhy, setHeroWhy] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
   const [showCatchForm, setShowCatchForm] = useState(false);
   const [catchSpecies, setCatchSpecies] = useState<string>(fishList[0]?.id ?? '');
@@ -678,16 +679,17 @@ export default function SpotDetail({
 
       <div className="dx-body" ref={scrollRef}>
 
-      <WeatherScene
-        windSpeed={w.windSpeed}
-        waveHeight={m.waveHeight}
-        hazard={hazard}
-        iso={iso}
-        lang={lang}
-      />
-
-      {/* Ocean hero: one look gives the verdict, the bite ring and the safety score. */}
+      {/* Ocean hero: coastal photo + animated weather backdrop, verdict, interactive safety ring & top pick. */}
       <div className={`dx-hero tier-${biteTier}${hazard ? ' hazard' : ''}`}>
+        <WeatherScene
+          windSpeed={w.windSpeed}
+          waveHeight={m.waveHeight}
+          hazard={hazard}
+          iso={iso}
+          lang={lang}
+          terrain={displaySpot.terrain}
+          rocky={displaySpot.rocky}
+        />
         <div className="dx-hero-glow" aria-hidden="true" />
         <div className="dx-hero-top">
           <span className="dx-hero-chip">{verdictLabel}</span>
@@ -702,7 +704,13 @@ export default function SpotDetail({
             </strong>
           </div>
           <div className="dx-hero-side">
-            <div className="dx-donut" title={`${c.safety} ${safetyScore}/100`}>
+            <button
+              type="button"
+              className={`dx-donut dx-donut-btn${heroWhy ? ' open' : ''}`}
+              title={`${c.safety} ${safetyScore}/100`}
+              aria-expanded={heroWhy}
+              onClick={() => setHeroWhy((v) => !v)}
+            >
               <svg viewBox="0 0 56 56" aria-hidden="true">
                 <circle cx="28" cy="28" r={ringR} className="dx-donut-bg" />
                 <circle
@@ -718,10 +726,15 @@ export default function SpotDetail({
                 <strong>{safetyScore}</strong>
                 <span>{c.safetyShort}</span>
               </div>
-            </div>
+            </button>
           </div>
         </div>
         <p>{verdictText}</p>
+        {heroWhy && (
+          <div className="dx-hero-why">
+            <WhyScore lang={lang} t={t} entry={entry} />
+          </div>
+        )}
         {fishRanked.length > 0 && (() => {
           const top = fishRanked[0];
           const topFish = fishById(fishList, top.speciesId);
@@ -732,6 +745,13 @@ export default function SpotDetail({
               className="dx-hero-match"
               onClick={() => { setOpenFish(top.speciesId); switchTab('fish'); }}
             >
+              <img
+                src={`/img/fish/${encodeURIComponent(topFish.id)}.webp`}
+                alt=""
+                className="dx-hero-fish-ico"
+                loading="lazy"
+                onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+              />
               <span className="dx-hero-match-main">
                 <small>{c.topPick}</small>
                 <strong>{fishName(topFish, lang)}</strong>

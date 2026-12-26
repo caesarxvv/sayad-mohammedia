@@ -443,7 +443,7 @@
   }
 }
 
-/* WeatherScene & Top-6 FishRankShowcase (Frosted ice-mint reference styling + animations) */
+/* WeatherScene Hero Backdrop & Top-6 FishRankShowcase (Frosted ice-mint aesthetic) */
 @keyframes wxWaveShift {
   0%, 100% { transform: translateX(0); }
   50% { transform: translateX(-12px); }
@@ -452,6 +452,11 @@
 @keyframes wxPulse {
   0%, 100% { transform: scale(1); opacity: 0.45; }
   50% { transform: scale(1.12); opacity: 0.7; }
+}
+
+@keyframes wxPhotoDrift {
+  from { transform: scale(1.06) translate3d(0, 0, 0); }
+  to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
 }
 
 @keyframes fishSlideIn {
@@ -465,19 +470,56 @@
   }
 }
 
-.wx-scene {
-  position: relative;
-  border-radius: 18px;
-  overflow: hidden;
-  margin-bottom: 12px;
-  border: 1px solid rgba(15, 28, 46, 0.08);
-  box-shadow: 0 10px 26px -16px rgba(15, 28, 46, 0.25);
+.app .dx-body {
+  background: linear-gradient(180deg, #e7f4f6 0%, #f1f8fa 28%, #f7f9fb 100%);
 }
 
-.wx-svg {
-  display: block;
+.app .dx-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 18px 38px -20px rgba(8, 38, 46, 0.55);
+}
+
+.app .dx-hero > :not(.wx-hero-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.wx-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wx-hero-photo {
   width: 100%;
-  height: 112px;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  transform: scale(1.06);
+  animation: wxPhotoDrift 18s ease-in-out infinite alternate;
+}
+
+.wx-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(8, 40, 48, 0.72) 0%,
+    rgba(11, 88, 84, 0.56) 52%,
+    rgba(8, 34, 42, 0.84) 100%
+  );
+}
+
+.wx-hero-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
 }
 
 .wx-wave-back {
@@ -498,18 +540,60 @@
   animation: wxPulse 3.5s ease-in-out infinite;
 }
 
-.wx-pill {
-  position: absolute;
-  top: 10px;
-  inset-inline-start: 10px;
-  padding: 4px 10px;
+.app .dx-donut-btn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(8px);
-  color: #162432;
-  font-size: 11.5px;
-  font-weight: 700;
-  box-shadow: 0 4px 12px -4px rgba(15, 28, 46, 0.18);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.app .dx-donut-btn:hover {
+  transform: scale(1.05);
+}
+
+.app .dx-donut-btn:active {
+  transform: scale(0.95);
+}
+
+.app .dx-donut-btn.open {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.app .dx-hero-why {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(7, 28, 34, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  color: #f2fbfa;
+  font-size: 12.5px;
+  animation: dxPanelIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app .dx-hero-fish-ico {
+  width: 36px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+/* Frosted ice-mint cards throughout SpotDetail */
+.app .dx-kpi-item,
+.app .dx-strip,
+.app .dx-fish,
+.app .dx-log,
+.app .dx-rig-card,
+.app .dx-gear {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-color: rgba(11, 135, 120, 0.12);
+  box-shadow: 0 8px 22px -16px rgba(15, 28, 46, 0.18);
 }
 
 /* FishRankShowcase */
@@ -728,10 +812,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wx-hero-photo,
   .wx-wave-back,
   .wx-wave-front,
   .wx-pulse,
-  .rank-hero {
+  .rank-hero,
+  .app .dx-hero-why {
     animation: none !important;
   }
 }

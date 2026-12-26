@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { sendSignInLink, signOut } from '../services/auth';
+import { checkIsAdmin, sendSignInLink, signOut } from '../services/auth';
 import { hasSupabase } from '../services/supabase';
 import type { Lang } from '../types';
 
@@ -19,6 +19,7 @@ export default function AuthModal({ open, t, email, onClose }: Props) {
   const [value, setValue] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     if (open) {
@@ -26,6 +27,13 @@ export default function AuthModal({ open, t, email, onClose }: Props) {
       setError(null);
       setBusy(false);
     }
+  }, [open, email]);
+
+  useEffect(() => {
+    let active = true;
+    if (!open || !email) { setIsAdmin(false); return; }
+    void checkIsAdmin().then((ok) => { if (active) setIsAdmin(ok); });
+    return () => { active = false; };
   }, [open, email]);
 
   useEffect(() => {
@@ -66,6 +74,11 @@ export default function AuthModal({ open, t, email, onClose }: Props) {
             <p className="modal-text">{t('auth.signedInAs')} <strong>{email}</strong></p>
             <p className="modal-note">{t('auth.syncNote')}</p>
             <div className="modal-actions">
+              {isAdmin && (
+                <a className="ghost-btn" href="/admin">
+                  Admin
+                </a>
+              )}
               <button type="button" className="ghost-btn" onClick={() => void signOut().then(onClose)}>
                 {t('auth.signOut')}
               </button>

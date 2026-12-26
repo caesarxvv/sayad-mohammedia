@@ -46,7 +46,10 @@ export default function App() {
   const [layerMode, setLayerMode] = useState<FlowLayerMode>('wind');
   const [loading, setLoading] = useState(true);
   const [errorText, setErrorText] = useState('');
-  const [spotsOpen, setSpotsOpen] = useState(() => typeof window === 'undefined' || window.innerWidth > 900);
+  const pathname = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
+  const isAdminRoute = pathname === '/admin' || (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('admin'));
+  const pathSpotId = pathname.startsWith('/spot/') ? decodeURIComponent(pathname.slice('/spot/'.length)) : null;
+  const [spotsOpen, setSpotsOpen] = useState(() => pathname === '/spots' || typeof window === 'undefined' || window.innerWidth > 900);
   const [savedPins, setSavedPins] = useState<SavedPin[]>(() => loadJSON('sayad.pins.v1', []));
   const [baseSpots, setBaseSpots] = useState<Spot[]>(DEFAULT_BASE_SPOTS);
   const [fishRows, setFishRows] = useState<FishRow[]>([]);
@@ -68,7 +71,7 @@ export default function App() {
     typeof window !== 'undefined' &&
     (window.matchMedia('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone === true),
   );
-  const initialSpotRef = useRef<string | null>(typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('spot') : null);
+  const initialSpotRef = useRef<string | null>(pathSpotId || (typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('spot') : null));
   const prevUserRef = useRef<string | null>(null);
   const legalPage = legalPageFromPath();
   const mapRef = useRef<MapHandle>(null);
@@ -459,16 +462,16 @@ export default function App() {
   }, [scored, allSpots]);
 
   useEffect(() => {
-    if (legalPage) return;
+    if (legalPage || isAdminRoute) return;
     const url = new URL(window.location.href);
     if (selectedId) url.searchParams.set('spot', selectedId); else url.searchParams.delete('spot');
     window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-  }, [selectedId, legalPage]);
+  }, [selectedId, legalPage, isAdminRoute]);
 
   if (legalPage) {
     return <LegalPage page={legalPage} lang={lang} onLang={setLang} />;
   }
-  if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('admin')) {
+  if (isAdminRoute) {
     return <AdminPanel />;
   }
 
@@ -477,7 +480,7 @@ export default function App() {
       <Suspense fallback={<div className="map-loading glass" role="status">{t('status.loading')}</div>}>
         <MapView ref={mapRef} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={(id) => { const s = scored.find((e) => e.spot.id === id)?.spot ?? allSpots.find((x) => x.id === id); if (s) selectSpot(s, false); else setSelectedId(id); }} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} layerMode={layerMode} hourOffset={offset} hudTop={hudTop} t={t} />
       </Suspense>
-      <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => { window.location.href = '/tide-tackle.html'; }} onRefresh={() => void load(true)} onImportTide={handleImportTide} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} userEmail={user?.email ?? null} onAccount={() => setAuthOpen(true)} />
+      <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => { window.location.href = '/tide-tackle'; }} onRefresh={() => void load(true)} onImportTide={handleImportTide} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} userEmail={user?.email ?? null} onAccount={() => setAuthOpen(true)} />
       {!online && <div className="offline-banner glass" role="status">{t('status.offlineBanner')}</div>}
       {spotsOpen && <aside className="spots-panel"><SpotList lang={lang} t={t} ranked={ranked} saved={savedScored} fishList={fishList} selectedId={selectedId} onSelect={(spot) => selectSpot(spot)} onClose={() => setSpotsOpen(false)} depthBySpot={depthBySpot} depthFilter={depthFilter} onDepthFilter={setDepthFilter} onInstall={standalone ? undefined : handleInstall} /></aside>}
       {selectedSpotObj && (

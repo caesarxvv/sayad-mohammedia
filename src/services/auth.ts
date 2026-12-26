@@ -7,9 +7,10 @@ export async function sendSignInLink(email: string): Promise<{ error: string | n
   const clean = email.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) return { error: 'invalid-email' };
   try {
+    const redirectPath = window.location.pathname.replace(/\/+$/, '') === '/admin' ? '/admin' : '/';
     const { error } = await supabase.auth.signInWithOtp({
       email: clean,
-      options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/` },
+      options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}${redirectPath}` },
     });
     return { error: error ? error.message : null };
   } catch (e) {

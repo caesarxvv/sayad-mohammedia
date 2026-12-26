@@ -16,6 +16,9 @@
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/safety", "destination": "/safety.html" },
+    { "source": "/tide-tackle", "destination": "/tide-tackle.html" },
+    { "source": "/tackle", "destination": "/tide-tackle.html" },
+    { "source": "/fish", "destination": "/tide-tackle.html" },
     { "source": "/((?!assets/|fonts/|img/|screenshots/|\\.well-known/|.*\\..*).*)", "destination": "/index.html" }
   ]
 }

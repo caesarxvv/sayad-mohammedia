@@ -83,3 +83,12 @@ on conflict (user_id) do nothing;
 ## Safety
 
 Check the sea yourself before you go out. A forecast is not a guarantee. Watch the waves, keep an escape route clear, and never fish rocky spots in dangerous conditions. Depth colours and contours are not for navigation.
+
+## Live app and Android build
+
+- Live app: https://sayad-mohammedia-gd6870.freebuff.site
+- Android bundle (for Google Play): `android/` builds a Trusted Web Activity shell.
+  Install JDK 17 and the Android SDK, then run `cd android && ./gradlew bundleRelease`.
+  The signing key is not in the repo. Read `PLAYSTORE.md` before you build.
+- Store text and images: `store/`
+- Policy pages: `/privacy`, `/terms`, `/safety`

@@ -2225,5 +2225,69 @@
   }
 }
 
+/* UI/UX Pro Max: TopBar, SpotList, Map HUD & AppNav refinements */
+.app .topbar-main {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.25);
+}
+
+.app .brand-text h1 {
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.app .brand-ar {
+  letter-spacing: 0 !important;
+}
+
+.app .spots-panel .card,
+.app .spot-row {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, border-color 160ms ease;
+}
+
+@media (hover: hover) {
+  .app .spot-row:hover {
+    transform: translateY(-1px);
+    border-color: rgba(11, 135, 120, 0.32);
+    box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.22);
+  }
+}
+
+.app .map-zoom {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.3);
+}
+
+.app .map-zoom button {
+  min-width: 40px;
+  min-height: 40px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.app .map-zoom button:hover {
+  background: rgba(11, 135, 120, 0.12);
+  color: #0b8778;
+}
+
+.app .sayad-nav {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 30px -16px rgba(15, 23, 42, 0.24);
+}
+
+.app .sayad-nav-item {
+  transition: color 150ms ease, background-color 150ms ease, transform 120ms ease;
+}
+
+.app .sayad-nav-item:active {
+  transform: scale(0.94);
+}
+
+
 
 

@@ -155,7 +155,7 @@ export default function LegalPage({ page, lang, onLang }: Props) {
           </section>
         ))}
         <p className="legal-foot">
-          Sayad Mohammedia · {lang === 'ar' ? 'المغرب' : 'Morocco'}
+          Masyad · {lang === 'ar' ? 'المغرب' : 'Morocco'}
         </p>
       </div>
     </div>

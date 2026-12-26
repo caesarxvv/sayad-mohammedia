@@ -99,10 +99,10 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
     <header className="topbar" ref={ref}>
       <div className="topbar-main glass">
         <div className="brand">
-          <img src="/logo.png" alt="Sayad Mohammedia logo" className="logo-mark" width={46} height={46} />
+          <img src="/logo.png" alt="Masyad logo" className="logo-mark" width={46} height={46} />
           <div className="brand-text">
             <h1>
-              {t('app.title')} <span className="brand-ar">صياد المحمدية</span>
+              {t('app.title')} <span className="brand-ar">مصيد</span>
             </h1>
             <p>{t('app.subtitle')}</p>
           </div>

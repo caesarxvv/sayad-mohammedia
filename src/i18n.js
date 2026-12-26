@@ -1,7 +1,7 @@
 // Interface strings for English, French and Moroccan Arabic (Darija in Arabic script).
 
 const en = {
-  "app.title": "Sayad Mohammedia",
+  "app.title": "Masyad",
   "app.subtitle": "Atlantic shore fishing guide",
   "status.live": "Live",
   "status.cached": "Cached",
@@ -245,7 +245,7 @@ const en = {
 };
 
 const fr = {
-  "app.title": "Sayad Mohammedia",
+  "app.title": "Masyad",
   "app.subtitle": "Guide de pêche côtière sur l'Atlantique",
   "status.live": "En direct",
   "status.cached": "En cache",
@@ -462,7 +462,7 @@ const fr = {
 };
 
 const ar = {
-  "app.title": "صياد المحمدية",
+  "app.title": "مصيد",
   "app.subtitle": "دليل الصيد الساحلي على المحيط الأطلسي",
   "status.live": "مباشر",
   "status.cached": "محفوظ",

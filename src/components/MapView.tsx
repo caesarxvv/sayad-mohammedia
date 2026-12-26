@@ -307,7 +307,6 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
         zoom: Math.max(10.8, Math.min(19.5, targetZoom)),
         padding: cameraPadding(),
         duration: 1250,
-        essential: true,
       });
     },
     resetView() {
@@ -329,6 +328,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
         zoom: 10.8,
         minZoom: 3.0,
         maxZoom: 20.5,
+        keyboard: true,
         attributionControl: false,
         dragRotate: false,
         pitchWithRotate: false,
@@ -609,7 +609,12 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
 
   return (
     <div className={`map-root${layerMode === 'depth' ? ' depth-mode' : ''}`}>
-      <div ref={holder} className="map" />
+      <div
+        ref={holder}
+        className="map"
+        role="region"
+        aria-label="Interactive coastal fishing map of Morocco"
+      />
 
       {mapError ? (
         <div className="map-fallback" role="alert">

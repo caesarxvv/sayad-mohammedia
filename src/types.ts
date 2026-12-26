@@ -47,6 +47,11 @@ export interface Spot {
   safetyNote: Localized;
   tip: Localized;
   savedAt?: string;
+  zoneName?: string;
+  access_risk?: 'LOW' | 'MODERATE' | 'HIGH_SURGE_RISK';
+  bottom_type?: 'SAND' | 'FLAT_ROCK' | 'REEF' | 'BREAKWATER' | 'ESTUARY_MOUTH' | 'MIXED';
+  depthBand?: 'shallow' | 'medium' | 'deep' | 'unknown';
+  hazard_thresholds?: { max_safe_swell_m?: number; max_safe_period_s?: number };
 }
 
 export interface FishSpecies {
@@ -225,6 +230,17 @@ export interface SpotScore {
   safetyReasons: string[];
   activeSpecies: SpeciesCandidate[];
   verdict: string;
+  safety_score?: number;
+  safety_band?: 'SAFE' | 'CAUTION' | 'HAZARDOUS';
+  fishability_status?: 'GO' | 'CAUTION' | 'NO_GO' | 'HAZARDOUS';
+  bite_score?: number;
+  species_match?: SpeciesCandidate[];
+  inputs?: {
+    max_safe_swell_m?: number;
+    max_safe_period_s?: number;
+    access_risk?: string;
+    bottom_type?: string;
+  };
 }
 
 export interface ScoredSpot {
@@ -245,6 +261,7 @@ export interface MarkerDatum {
   safetyLevel: SafetyLevel;
   selected: boolean;
   custom: boolean;
+  depthBand?: 'shallow' | 'medium' | 'deep' | 'unknown';
 }
 
 export interface AiSettings {
@@ -276,6 +293,7 @@ export interface ChatMessage {
 export interface SavedPin {
   id: string;
   name: string;
+  notes?: string;
   lat: number;
   lon: number;
   savedAt: string;

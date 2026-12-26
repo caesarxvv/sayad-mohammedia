@@ -10,7 +10,8 @@ if (parts.every(p => fs.existsSync(p))) {
   throw new Error('Database markdown not found');
 }
 const start = md.indexOf('## 1.1 Coastal Species Database');
-const end = md.indexOf('## 1.2');
+const endCandidates = [md.indexOf('## 1.2', start), md.indexOf('# PART 1.2', start)].filter((i) => i > start);
+const end = endCandidates.length ? Math.min(...endCandidates) : md.length;
 const section = md.slice(start, end);
 
 const blocks = section.split(/^### /m).slice(1);

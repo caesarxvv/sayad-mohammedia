@@ -25,6 +25,7 @@ type Props = {
   swellGrid: FlowGrid | null;
   layerMode: FlowLayerMode;
   hourOffset: number;
+  aiOpen?: boolean;
   hudTop: number;
   t: TFunc;
 };

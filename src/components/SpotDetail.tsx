@@ -36,6 +36,7 @@ type Props = {
   onDeletePin: () => void;
   isSavedPin: boolean;
   customDirty: boolean;
+  onOpenFish?: (fishId?: string) => void;
 };
 
 type TabId = 'fish' | 'conditions';
@@ -189,6 +190,7 @@ export default function SpotDetail({
   onDeletePin,
   isSavedPin,
   customDirty,
+  onOpenFish,
 }: Props) {
   const c = D[lang] ?? D.en;
   const [tab, setTab] = useState<TabId>('fish');
@@ -675,9 +677,13 @@ export default function SpotDetail({
                           </div>
                         )}
                       </div>
-                      <a className="fish-more-link dx-more" href={`/tide-tackle.html?fish=${fish.id}`}>
+                      <button
+                        type="button"
+                        className="fish-more-link dx-more"
+                        onClick={() => onOpenFish?.(fish.id)}
+                      >
                         {c.moreInfo}
-                      </a>
+                      </button>
                     </div>
                   )}
                 </article>
@@ -694,14 +700,14 @@ export default function SpotDetail({
                     const ev = cand.evidence;
                     return (
                       <li key={cand.speciesId}>
-                        <a href={`/tide-tackle.html?fish=${fish.id}`}>
+                        <button type="button" className="dx-fish-grid-btn" onClick={() => onOpenFish?.(fish.id)}>
                           <span className="dx-fish-grid-emoji" aria-hidden="true">{fish.emoji}</span>
                           <span className="dx-fish-grid-main">
                             <strong>{fishName(fish, lang)}</strong>
                             <small>{ev?.adjusted ? c.observed.replace('{n}', String(ev.reports)) : c.modelled}</small>
                           </span>
                           <span className="dx-fish-grid-score">{cand.score}</span>
-                        </a>
+                        </button>
                       </li>
                     );
                   })}
@@ -925,7 +931,7 @@ export default function SpotDetail({
               <p>{c.howBody}</p>
             </details>
             <p className="safety-disclaimer">
-              {t('legal.disclaimer')} <a href="/safety">{t('legal.safety')}</a>
+              {t('legal.disclaimer')}
             </p>
             <p className="dx-note">{c.sources}</p>
           </>

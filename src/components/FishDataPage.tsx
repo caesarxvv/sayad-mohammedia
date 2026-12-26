@@ -5,12 +5,12 @@ import SeasonCalendar from './SeasonCalendar';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
 
-type Props = { lang: Lang; t: TFunc; fishList: FishSpecies[] | any[]; onClose: () => void };
+type Props = { lang: Lang; t: TFunc; fishList: FishSpecies[] | any[]; initialFishId?: string | null; onClose: () => void };
 
-export default function FishDataPage({ lang, t, fishList, onClose }: Props) {
+export default function FishDataPage({ lang, t, fishList, initialFishId, onClose }: Props) {
   const [tab, setTab] = useState<'species' | 'season'>('species');
   return (
-    <div className="fish-page" role="dialog" aria-modal="true" aria-label={t('fish.title')}>
+    <div className="fish-page" role="dialog" aria-modal="true" aria-label={t('fish.title')} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="fish-page-inner glass">
         <div className="fish-page-header">
           <div>
@@ -20,11 +20,11 @@ export default function FishDataPage({ lang, t, fishList, onClose }: Props) {
           <button type="button" className="ghost-btn" onClick={onClose} aria-label={t('fish.close')}>{t('fish.close')}</button>
         </div>
         <div className="fish-tabs">
-          <button type="button" className={tab === 'species' ? 'active' : ''} onClick={() => setTab('species')}>{t('fish.tabSpecies')}</button>
-          <button type="button" className={tab === 'season' ? 'active' : ''} onClick={() => setTab('season')}>{t('fish.tabSeason')}</button>
+          <button type="button" className={tab === 'species' ? 'active' : ''} aria-pressed={tab === 'species'} onClick={() => setTab('species')}>{t('fish.tabSpecies')}</button>
+          <button type="button" className={tab === 'season' ? 'active' : ''} aria-pressed={tab === 'season'} onClick={() => setTab('season')}>{t('fish.tabSeason')}</button>
         </div>
         {tab === 'species' ? (
-          <FishEncyclopedia lang={lang} t={t} fishList={fishList} embedded />
+          <FishEncyclopedia lang={lang} t={t} fishList={fishList} initialFishId={initialFishId} embedded />
         ) : (
           <SeasonCalendar lang={lang} t={t} fishList={fishList} />
         )}

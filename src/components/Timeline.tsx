@@ -57,7 +57,7 @@ export default function Timeline({ lang, t, times, offset, onChange, layerMode }
             {safeOffset === 0 ? t('timeline.now') : t('timeline.inHours', { h: safeOffset })}
           </span>
         </div>
-        {layerMode !== 'off' ? (
+        {layerMode === 'wind' || layerMode === 'swell' ? (
           <div className="flow-legend" aria-label={legendTitle}>
             <span className="flow-legend-title">{legendTitle}</span>
             <div className="flow-bar" style={{ background: `linear-gradient(90deg, ${stops.join(', ')})` }} />
@@ -66,7 +66,7 @@ export default function Timeline({ lang, t, times, offset, onChange, layerMode }
             </div>
           </div>
         ) : (
-          <div className="flow-off-note">{t('layer.off')}</div>
+          <div className="flow-off-note">{layerMode === 'depth' ? t('layer.depth') : t('layer.off')}</div>
         )}
       </div>
       <div className="timeline-controls" dir="ltr">

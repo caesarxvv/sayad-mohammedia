@@ -59,3 +59,26 @@ export function timeScore(bestTimes, tod) {
   if (dist === 1) return 74;
   return 48;
 }
+
+const SYNODIC_MONTH_DAYS = 29.53058867;
+const KNOWN_NEW_MOON_MS = Date.UTC(2000, 0, 6, 18, 14, 0);
+
+export function moonPhase(iso) {
+  const parsed = iso ? Date.parse(iso) : Date.now();
+  const ms = Number.isFinite(parsed) ? parsed : Date.now();
+  const days = (ms - KNOWN_NEW_MOON_MS) / 86400000;
+  const age = ((days % SYNODIC_MONTH_DAYS) + SYNODIC_MONTH_DAYS) % SYNODIC_MONTH_DAYS;
+  const phase = age / SYNODIC_MONTH_DAYS;
+  const illumination = (1 - Math.cos(phase * 2 * Math.PI)) / 2;
+  let name = "new_moon";
+  if (phase >= 0.0625 && phase < 0.1875) name = "waxing_crescent";
+  else if (phase >= 0.1875 && phase < 0.3125) name = "first_quarter";
+  else if (phase >= 0.3125 && phase < 0.4375) name = "waxing_gibbous";
+  else if (phase >= 0.4375 && phase < 0.5625) name = "full_moon";
+  else if (phase >= 0.5625 && phase < 0.6875) name = "waning_gibbous";
+  else if (phase >= 0.6875 && phase < 0.8125) name = "last_quarter";
+  else if (phase >= 0.8125 && phase < 0.9375) name = "waning_crescent";
+  const springTide = phase < 0.08 || phase > 0.92 || (phase > 0.42 && phase < 0.58);
+  return { phase, age: Number(age.toFixed(1)), name, illumination, springTide };
+}
+

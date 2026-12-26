@@ -100,6 +100,13 @@ export class FlowParticleLayer {
     this.canvas.remove();
   }
 
+  /** Reset particle trails immediately when layer mode or forecast grid updates. */
+  kick(): void {
+    this.mode = 'off';
+    this.grid = null;
+    this.clear();
+  }
+
   private resize(): void {
     const container = this.map.getContainer();
     const w = Math.round(container.clientWidth || window.innerWidth);

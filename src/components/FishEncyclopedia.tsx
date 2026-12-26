@@ -3,12 +3,12 @@ import type { FishSpecies, Lang } from '../types';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
 
-type Props = { lang: Lang; t: TFunc; fishList: FishSpecies[] | any[]; onClose?: () => void; embedded?: boolean };
+type Props = { lang: Lang; t: TFunc; fishList: FishSpecies[] | any[]; initialFishId?: string | null; onClose?: () => void; embedded?: boolean };
 
-export default function FishEncyclopedia({ lang, t, fishList, onClose, embedded }: Props) {
+export default function FishEncyclopedia({ lang, t, fishList, initialFishId, onClose, embedded }: Props) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>('all');
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(initialFishId ?? null);
 
   const categories = useMemo(() => {
     const set = new Set<string>();

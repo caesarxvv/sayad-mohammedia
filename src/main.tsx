@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import './styles.css'
+import './redesign.css'
 import App from './App'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
@@ -12,6 +13,6 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => { /* offline cache is optional */ })
+    navigator.serviceWorker.register('./sw.js').catch(() => { /* offline cache is optional */ })
   })
 }

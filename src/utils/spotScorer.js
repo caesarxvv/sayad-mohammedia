@@ -146,8 +146,8 @@ export function scoreSpeciesForSpot(spot, fish, marine, weather, tideState) {
     else waterFit = clamp(100 - Math.min(Math.abs(water - tmin), Math.abs(water - tmax)) * 12, 25, 90);
   }
   const wf = windScore(spot, weather?.windSpeed, weather?.windGusts, weather?.windDirection);
-  const idx = (spot.species || []).indexOf(fish.id);
-  const affinity = idx < 0 ? 0.55 : Math.max(0.70, 1 - idx * 0.05);
+  const isLocal = (spot.species || []).includes(fish.id);
+  const affinity = isLocal ? 1.0 : 0.55;
   const m = monthOf(weather);
   const peakMonths = Array.isArray(fish.peakMonths) ? fish.peakMonths : [];
   let monthFit = 70;
@@ -236,10 +236,19 @@ export function formatSpeciesReason(candidate, lang = "en") {
   return `${parts.join("; ")}.`;
 }
 
-export function calculateSpotScore(spot, currentMarine, currentWeather, tideState) {
+/**
+ * @param {any} spot
+ * @param {any} currentMarine
+ * @param {any} currentWeather
+ * @param {any} tideState
+ * @param {any} [_community]
+ */
+export function calculateSpotScore(spot, currentMarine, currentWeather, tideState, _community = null) {
   const tod = classifyTimeOfDay(currentWeather);
   const wave = num(currentMarine?.waveHeight);
   const period = num(currentMarine?.swellWavePeriod, num(currentMarine?.wavePeriod));
+  const windSpeed = num(currentWeather?.windSpeed);
+  const gusts = num(currentWeather?.windGusts);
   const periods = spot.idealSwell || { min: 0.5, max: 1.8 };
 
   let swell = rangeFit(wave, periods.min, periods.max, spot.swellTolerance || 0.8);
@@ -247,7 +256,7 @@ export function calculateSpotScore(spot, currentMarine, currentWeather, tideStat
   if (spot.id === "oued_mellah" && period > 11) swell += 3;
   swell = clamp(swell, 0, 100);
 
-  const wind = windScore(spot, currentWeather?.windSpeed, currentWeather?.windGusts, currentWeather?.windDirection);
+  const wind = windScore(spot, windSpeed, gusts, currentWeather?.windDirection);
   const tide = tideScore(spot.bestTide, tideState);
   const time = timeScore(spot.bestTimes, tod);
   const parts = {
@@ -258,26 +267,47 @@ export function calculateSpotScore(spot, currentMarine, currentWeather, tideStat
   };
 
   const safety = evaluateSafety(spot, currentMarine, currentWeather);
+  const maxSafeSwell = spot.hazard_thresholds?.max_safe_swell_m ?? spot.maxWave ?? (spot.rocky ? 2.0 : 2.3);
+  const maxSafePeriod = spot.hazard_thresholds?.max_safe_period_s ?? 14;
+  const swellSafety = wave <= maxSafeSwell * 0.65
+    ? 100
+    : wave >= maxSafeSwell
+      ? Math.max(0, 35 - (wave - maxSafeSwell) * 35)
+      : 100 - ((wave - maxSafeSwell * 0.65) / Math.max(0.1, maxSafeSwell * 0.35)) * 50;
+  const periodSafety = spot.rocky && period > maxSafePeriod && wave > 1.2
+    ? Math.max(15, 70 - (period - maxSafePeriod) * 14)
+    : 100;
+  const windSafety = gusts > 45 ? 10 : gusts > 32 ? Math.max(40, 88 - (gusts - 32) * 3.5) : 100;
+  const safety_score = Math.round(clamp(
+    safety.safetyLevel === "DANGEROUS"
+      ? Math.min(34, swellSafety * 0.5 + windSafety * 0.3 + periodSafety * 0.2)
+      : swellSafety * 0.45 + windSafety * 0.35 + periodSafety * 0.20,
+    0,
+    100
+  ));
+  const safety_band = safety.safetyLevel === "DANGEROUS" ? "HAZARDOUS" : safety.safetyLevel;
 
-  const activeSpecies = (spot.species || [])
+  const rankedSpecies = (spot.species || [])
     .map((id) => FISH_INDEX.get(id))
     .filter(Boolean)
     .map((fish) => scoreSpeciesForSpot(spot, fish, currentMarine, currentWeather, tideState))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3);
+    .sort((a, b) => b.score - a.score);
+  const activeSpecies = rankedSpecies.slice(0, 3);
 
   const bestFishScore = activeSpecies.length ? activeSpecies[0].score : 0;
   let fishMultiplier = 0.55 + 0.45 * (bestFishScore / 100);
   if (activeSpecies.length === 0) fishMultiplier = 0.5;
   if (bestFishScore < 30) fishMultiplier = Math.min(fishMultiplier, 0.6);
 
-  let overall = (swell * 0.40 + wind * 0.18 + tide * 0.18 + time * 0.14) * fishMultiplier + bestFishScore * 0.10;
-  if (safety.safetyLevel === "DANGEROUS") overall -= 12;
-  else if (safety.safetyLevel === "CAUTION") overall -= 4;
-  overall = Math.round(clamp(overall, 0, 100));
+  const biteRaw = (swell * 0.40 + wind * 0.18 + tide * 0.18 + time * 0.14) * fishMultiplier + bestFishScore * 0.10;
+  const bite_score = Math.round(clamp(biteRaw, 0, 100));
 
-  const tier = safety.safetyLevel === "DANGEROUS" || overall < 45 ? "red" : overall >= 75 ? "green" : "amber";
-  const verdict = safety.safetyLevel === "DANGEROUS" ? "Dangerous" : overall >= 75 ? "Good" : overall >= 45 ? "Fair" : "Poor";
+  // Keep overallScore aligned with bite activity while letting tier/verdict reflect hard safety gates.
+  const overall = bite_score;
+  const fishability_status =
+    safety_band === "HAZARDOUS" ? "HAZARDOUS" : bite_score >= 75 ? "GO" : bite_score >= 45 ? "CAUTION" : "NO_GO";
+  const tier = safety_band === "HAZARDOUS" || bite_score < 45 ? "red" : bite_score >= 75 ? "green" : "amber";
+  const verdict = safety_band === "HAZARDOUS" ? "Dangerous" : bite_score >= 75 ? "Good" : bite_score >= 45 ? "Fair" : "Poor";
 
   return {
     overallScore: overall,
@@ -287,6 +317,17 @@ export function calculateSpotScore(spot, currentMarine, currentWeather, tideStat
     safetyFlags: safety.flags,
     safetyReasons: safety.reasons,
     activeSpecies,
+    species_match: rankedSpecies.slice(0, 6),
     verdict,
+    safety_score,
+    safety_band,
+    fishability_status,
+    bite_score,
+    inputs: {
+      max_safe_swell_m: maxSafeSwell,
+      max_safe_period_s: maxSafePeriod,
+      access_risk: spot.access_risk || (spot.rocky ? "HIGH_SURGE_RISK" : "LOW"),
+      bottom_type: spot.bottom_type || (spot.terrain === "breakwater" ? "BREAKWATER" : spot.terrain === "estuary" ? "ESTUARY_MOUTH" : spot.rocky ? "FLAT_ROCK" : "SAND"),
+    },
   };
 }

@@ -59,8 +59,10 @@ export default function App() {
   const [settings, setSettings] = useState<AiSettings>(() => loadJSON('sayad.aiSettings.v1', DEFAULT_SETTINGS));
   const [savedPins, setSavedPins] = useState<SavedPin[]>(() => loadJSON('sayad.pins.v1', []));
   const [customName, setCustomName] = useState('');
+  const [customNotes, setCustomNotes] = useState('');
   const [pendingPin, setPendingPin] = useState(false);
   const [pinError, setPinError] = useState<string | null>(null);
+  const [focusFishId, setFocusFishId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [aiPending, setAiPending] = useState(false);
   const [hudTop, setHudTop] = useState(76);
@@ -83,7 +85,7 @@ export default function App() {
       try {
         const { data, error } = await supabase.from('custom_spots').select('*').order('created_at', { ascending: true });
         if (cancelled || error || !data) return;
-        const pins: SavedPin[] = data.map((r: any) => ({ id: r.id, name: r.name, lat: r.lat, lon: r.lon, savedAt: r.created_at ?? new Date().toISOString() }));
+        const pins: SavedPin[] = data.map((r: any) => ({ id: r.id, name: r.name, notes: r.notes ?? '', lat: r.lat, lon: r.lon, savedAt: r.created_at ?? new Date().toISOString() }));
         setSavedPins(pins);
         saveJSON('sayad.pins.v1', pins);
       } catch { /* keep localStorage */ }
@@ -91,17 +93,12 @@ export default function App() {
     return () => { cancelled = true; };
   }, []);
   useEffect(() => {
-    if (!supabase) return;
-    (async () => {
-      try {
-        const rows = FISH.map((f: any) => ({ id: f.id, name_en: f.nameEn, name_fr: f.nameFr, name_darija: f.nameDarija, name_ar: f.nameAr, scientific: f.scientific, habitat: (f.spots || []).join(', '), season: (f.bestTimes || []).join(', '), bait: (f.baits?.en || []).join('; '), notes: f.tip?.en || null }));
-        await supabase.from('fish_species').upsert(rows, { onConflict: 'id' });
-      } catch { /* ignore */ }
-    })();
-  }, []);
-  useEffect(() => {
     const el = topRef.current; if (!el) return;
-    const measure = () => setHudTop(el.getBoundingClientRect().height);
+    const measure = () => {
+      const h = Math.round(el.getBoundingClientRect().height);
+      setHudTop(h);
+      document.documentElement.style.setProperty('--hud-top', `${h}px`);
+    };
     measure(); const ro = new ResizeObserver(measure); ro.observe(el); window.addEventListener('resize', measure);
     return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
   }, []);
@@ -153,7 +150,11 @@ export default function App() {
 
   useEffect(() => {
     const sp = scored.find((s) => s.spot.id === selectedId);
-    if (sp?.spot.custom) setCustomName(savedPins.find((p) => p.id === sp.spot.id)?.name ?? sp.spot.name);
+    if (sp?.spot.custom) {
+      const saved = savedPins.find((p) => p.id === sp.spot.id);
+      setCustomName(saved?.name ?? sp.spot.name);
+      setCustomNotes(saved?.notes ?? '');
+    }
     setPinError(null);
   }, [selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -174,23 +175,26 @@ export default function App() {
   const handlePickPoint = useCallback(async (lat: number, lon: number) => {
     const saved = savedPins.find((p) => p.id === pinIdFor(lat, lon));
     const spot = saved ? makeCustomSpot(saved.lat, saved.lon, { id: saved.id, name: saved.name, savedAt: saved.savedAt, species: nearestSpecies(saved.lat, saved.lon) }) as Spot : makeCustomSpot(lat, lon, { species: nearestSpecies(lat, lon) }) as Spot;
-    setSelectedId(spot.id); setCustomName(saved?.name ?? '');
+    setSelectedId(spot.id); setCustomName(saved?.name ?? ''); setCustomNotes(saved?.notes ?? '');
     setPendingPin(true); setPinError(null);
     try { await ensureCustomForecast(spot); }
     catch { setPinError('load'); }
     finally { setPendingPin(false); }
-  }, [savedPins, ensureCustomForecast]);
+  }, [savedPins, ensureCustomForecast, nearestSpecies]);
 
   const savePin = useCallback(() => {
     const sp = scored.find((s) => s.spot.id === selectedId)?.spot ?? allSpots.find((s) => s.id === selectedId);
     if (!sp?.custom || !customName.trim()) return;
-    const pin: SavedPin = { id: sp.id, name: customName.trim(), lat: sp.lat, lon: sp.lon, savedAt: new Date().toISOString() };
+    const pin: SavedPin = { id: sp.id, name: customName.trim(), notes: customNotes.trim(), lat: sp.lat, lon: sp.lon, savedAt: new Date().toISOString() };
     setSavedPins((prev) => { const rest = prev.filter((p) => p.id !== pin.id); return [...rest, pin]; });
-    if (supabase) void supabase.from('custom_spots').upsert({ id: pin.id, name: pin.name, lat: pin.lat, lon: pin.lon, created_at: pin.savedAt });
-    extraForecasts.current.set(sp.id, { ...(extraForecasts.current.get(sp.id) as SpotForecast), spot: makeCustomSpot(sp.lat, sp.lon, { id: sp.id, name: pin.name }) as Spot } as SpotForecast);
-    setExtraTick((n) => n + 1);
+    if (supabase) void supabase.from('custom_spots').upsert({ id: pin.id, name: pin.name, notes: pin.notes || null, lat: pin.lat, lon: pin.lon, created_at: pin.savedAt });
+    const prevFc = extraForecasts.current.get(sp.id);
+    if (prevFc) {
+      extraForecasts.current.set(sp.id, { ...prevFc, spot: makeCustomSpot(sp.lat, sp.lon, { id: sp.id, name: pin.name }) as Spot });
+      setExtraTick((n) => n + 1);
+    }
     void load(true);
-  }, [selectedId, customName, scored, allSpots, load]);
+  }, [selectedId, customName, customNotes, scored, allSpots, load]);
 
   const deletePin = useCallback(() => {
     if (!selectedId) return;
@@ -277,27 +281,27 @@ export default function App() {
     } finally { setAiPending(false); }
   }, [aiPending, messages, hasKey, settings, aiContext, executeTool, times, t]);
 
-  const markers = useMemo(() => scored.map((e) => ({ id: e.spot.id, label: spotShort(e.spot, lang), lat: e.spot.lat, lon: e.spot.lon, score: e.score.overallScore, tier: e.score.tier, safetyLevel: e.score.safetyLevel, selected: e.spot.id === selectedId, custom: !!e.spot.custom })), [scored, lang, selectedId]);
+  const markers = useMemo(() => scored.map((e) => ({ id: e.spot.id, label: spotShort(e.spot, lang), lat: e.spot.lat, lon: e.spot.lon, score: e.score.overallScore, tier: e.score.tier, safetyLevel: e.score.safetyLevel, selected: e.spot.id === selectedId, custom: !!e.spot.custom, depthBand: e.spot.depthBand ?? 'unknown' })), [scored, lang, selectedId]);
   const markersKey = useMemo(() => markers.map((m) => `${m.id}:${m.score}:${m.tier}:${m.selected ? 1 : 0}`).join('|') + `|${lang}`, [markers, lang]);
   const savedSel = savedPins.find((p) => p.id === selectedId);
   const isSavedPin = !!savedSel;
-  const customDirty = !!selectedEntry?.spot.custom && (!savedSel || savedSel.name !== customName.trim());
+  const customDirty = !!selectedEntry?.spot.custom && (!savedSel || savedSel.name !== customName.trim() || (savedSel.notes ?? '') !== customNotes.trim());
 
   return (
     <div className={`app ${aiOpen ? 'ai-open' : ''} ${spotsOpen ? 'spots-open' : ''}`}>
       <MapView ref={mapRef} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={(id) => { const s = scored.find((e) => e.spot.id === id)?.spot ?? allSpots.find((x) => x.id === id); if (s) selectSpot(s, false); else setSelectedId(id); }} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} layerMode={layerMode} hourOffset={offset} aiOpen={aiOpen} hudTop={hudTop} t={t} />
-      <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onOpenSettings={() => setSettingsOpen(true)} onToggleAi={() => setAiOpen((v) => !v)} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => setFishOpen(true)} onRefresh={() => void load(true)} aiOpen={aiOpen} hasKey={hasKey} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} />
+      <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onOpenSettings={() => setSettingsOpen(true)} onToggleAi={() => setAiOpen((v) => !v)} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => { setFocusFishId(null); setFishOpen(true); }} onRefresh={() => void load(true)} aiOpen={aiOpen} hasKey={hasKey} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} />
       {spotsOpen && <aside className="spots-panel"><SpotList lang={lang} t={t} ranked={ranked} saved={savedScored} fishList={FISH} selectedId={selectedId} onSelect={(spot) => selectSpot(spot)} onClose={() => setSpotsOpen(false)} /></aside>}
       {selectedSpotObj && (
         <aside className="detail-panel">
-          <SpotDetail lang={lang} t={t} fishList={FISH} spot={selectedSpotObj} forecast={forecasts.find((f) => f.spot.id === selectedSpotObj.id) ?? null} entry={selectedEntry} offset={offset} pendingPin={pendingPin} pinError={pinError} onRetryPin={() => { if (selectedEntry?.spot.custom) void ensureCustomForecast(selectedEntry.spot).catch(() => setPinError('load')); }} onClose={() => setSelectedId('')} onOffset={setOffset} customName={customName} onCustomName={setCustomName} onSavePin={savePin} onDeletePin={deletePin} isSavedPin={isSavedPin} customDirty={customDirty} />
+          <SpotDetail lang={lang} t={t} fishList={FISH} spot={selectedSpotObj} forecast={forecasts.find((f) => f.spot.id === selectedSpotObj.id) ?? null} entry={selectedEntry} offset={offset} pendingPin={pendingPin} pinError={pinError} onRetryPin={() => { if (selectedEntry?.spot.custom) void ensureCustomForecast(selectedEntry.spot).catch(() => setPinError('load')); }} onClose={() => setSelectedId('')} onOffset={setOffset} customName={customName} onCustomName={setCustomName} customNotes={customNotes} onCustomNotes={setCustomNotes} onSavePin={savePin} onDeletePin={deletePin} isSavedPin={isSavedPin} customDirty={customDirty} onOpenFish={(fishId) => { setFocusFishId(fishId ?? null); setFishOpen(true); }} />
         </aside>
       )}
       {!selectedSpotObj && !loading && <div className="no-data-banner glass">{t('status.noData')} <button type="button" className="ghost-btn" onClick={() => void load(false)}>{t('status.retry')}</button></div>}
       <div className="timeline-wrap"><Timeline lang={lang} t={t} times={times} offset={offset} onChange={setOffset} layerMode={layerMode} /></div>
       <CopilotDrawer open={aiOpen} lang={lang} t={t} messages={messages} pending={aiPending} onClose={() => setAiOpen(false)} onSend={sendChat} onClear={() => setMessages([])} />
       <SettingsModal open={settingsOpen} lang={lang} t={t} settings={settings} onClose={() => setSettingsOpen(false)} onSave={setSettings} />
-      {fishOpen && <FishDataPage lang={lang} t={t} fishList={FISH} onClose={() => setFishOpen(false)} />}
+      {fishOpen && <FishDataPage lang={lang} t={t} fishList={FISH} initialFishId={focusFishId} onClose={() => { setFishOpen(false); setFocusFishId(null); }} />}
     </div>
   );
 }

@@ -137,3 +137,9 @@ export function offsetForDayHour(times: string[], dayOffset: number, hour = 6): 
   }
   return best >= 0 ? best : Math.min(24 * dayOffset, times.length - 1);
 }
+
+/** Pass-through hook where official SHOM / port harmonic tide heights can override Open-Meteo MSL. */
+export function applyImportedTide(series: MarineSeries): MarineSeries {
+  return series;
+}
+

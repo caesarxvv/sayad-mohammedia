@@ -1,19 +1,21 @@
 {
   "name": "Sayad Mohammedia",
-  "short_name": "Sayad Mohammedia",
-  "description": "Live wind, swell, tide and spot scores for Mohammedia shore fishing, with an AI fishing guide.",
-  "lang": "en",
-  "dir": "ltr",
-  "start_url": "./",
-  "scope": "./",
+  "short_name": "Sayad",
+  "description": "Live wind, swell, tide and safe spot scores for shore fishing along the Moroccan coast.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f6f4ee",
-  "theme_color": "#f6f4ee",
+  "background_color": "#eef1f7",
+  "theme_color": "#eef1f7",
   "icons": [
-    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/screenshots/home.png", "sizes": "368x693", "type": "image/png", "form_factor": "narrow", "label": "Morocco coast map with live wind and swell" }
   ]
 }

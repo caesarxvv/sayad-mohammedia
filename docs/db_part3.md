@@ -168,4 +168,97 @@
 - **Tips:** Hook live bait lightly through upper lip or just behind dorsal fin so it swims naturally
 
 ## Light Rock Fishing (LRF)
-- **Terrain:** Port walls, rocky tid
+- **Terrain:** Port walls, rocky tidal pools, shallow boulder coves
+- **Rod/Reel:** 2.10-2.40m ultra-light rod (0.5-7g or 1-10g); 1000-2000 reel
+- **Line/Leader:** PE 0.3-0.6 braid + 14-18/100 fluoro leader
+- **Terminal:** 1-5g tungsten/lead jigheads, micro-dropshot, or Texas rig
+- **Baits/Lures:** Micro soft worms (Isome/Gulp), tiny craws, 2-5g micro-jigs
+- **Targets:** Horse Mackerel, Scorpionfish, Comber, Wrasse, Red Mullet, Juvenile Seabreams
+- **Sea State:** Calm sea (0.1-0.5 m)
+- **Tips:** Ultra-fun finesse method in harbors at night; pinch barb for easy catch-and-release
+
+## MOROCCAN NATURAL BAIT GUIDE (WHERE TO COLLECT, PREPARE & TARGET SPECIES)
+
+### Pelote / Sardine Paste (العجينة)
+- **Collect/Buy:** Local fish market (fresh sardines) + dry beach sand + white flour
+- **Best Time/Tide:** Prepare fresh on the beach before session
+- **Rigging:** Knead filleted sardine + sand + flour into firm dough; mold pear-shaped around treble/single hook
+- **Targets:** White Seabream (Chargho), Zebra Seabream, Seabass, Mullet
+
+### Marine Worms / Doud (الدود / Néréide / Bibi)
+- **Collect/Buy:** Intertidal muddy sand in estuaries (Oualidia, Larache, Mehdia) or tackle shops
+- **Best Time/Tide:** Low tide digging in wet sand/mud
+- **Rigging:** Thread whole worm up leader onto long-shank #4-#6 hook using a baiting needle
+- **Targets:** Sand Steenbras, Gilthead Seabream, Sole, Shi Drum, Red Mullet
+
+### Hard Shore Crab / Akrich (أكريش)
+- **Collect/Buy:** Under rocks in tidal pools and harbor walls at night/low tide
+- **Best Time/Tide:** Low tide or night with flashlight
+- **Rigging:** Break off back legs/claws; hook through rear leg sockets with #1-#2/0 forged hook + elastic
+- **Targets:** Gilthead Seabream (Dorade royale), Zebra Seabream, Triggerfish
+
+### Razor Clam / Couteau (كوطو)
+- **Collect/Buy:** Estuary sandflats (Oualidia, Dakhla, Moulay Bousselham) using table salt
+- **Best Time/Tide:** Spring low tide (pour salt into keyhole burrows)
+- **Rigging:** Fish whole in shell (bound with elastic) or peeled meat on #1-#2 hook
+- **Targets:** Gilthead Seabream, Shi Drum, Sand Steenbras
+
+### Fresh Cuttlefish / Seiche (سيبيا)
+- **Collect/Buy:** Caught via Eging in bays or bought fresh from artisanal boats
+- **Best Time/Tide:** Dawn/Dusk Eging or morning port landing
+- **Rigging:** Rig whole small cuttlefish (or head/mantle strip) on 3/0-5/0 tandem hooks wrapped with elastic
+- **Targets:** Meagre (Courbine), Dusky Grouper, Dentex, Conger, Rays
+
+### Mussels / Bouzroug (بوزروك)
+- **Collect/Buy:** Scraped from wave-exposed rocks at low tide
+- **Best Time/Tide:** Low tide
+- **Rigging:** Cluster 2-3 shelled mussels onto #2-#4 hook wrapped tightly with bait elastic
+- **Targets:** White Seabream, Two-banded Seabream, Ballan Wrasse, Gilthead Seabream
+
+### Live Mullet / Bouri Hay (بوري حي)
+- **Collect/Buy:** Caught with fine bread/float rig in estuaries and port basins
+- **Best Time/Tide:** Daytime / Dusk before predator session
+- **Rigging:** Keep aerated in bucket; hook lightly through upper nostrils or behind dorsal fin
+- **Targets:** Meagre (Courbine), Leerfish (Oulah), Dentex, Trophy Seabass
+
+# PART 1.3 — SEASONAL CALENDAR & ANALYTICS
+
+## Summary metrics
+| Metric | Value |
+|---|---|
+| Total Shore Species Cataloged | 60 |
+| Venomous / Hazardous Species | 8 |
+| Night-Optimal Species | 25 |
+| Rough-Surf Specialists (1.2m+ Swell) | 12 |
+
+## Species breakdown by group
+| Group | Species Count |
+|---|---|
+| Sparids (Sea Breams) | 16 |
+| Apex Coastal Predators | 10 |
+| Rockfish, Groupers & Reef | 9 |
+| Mullets & Pelagic Schooling | 7 |
+| Flatfish, Drums & Sand Dwellers | 7 |
+| Cephalopods (Squid, Cuttlefish, Octopus) | 4 |
+| Rays, Sharks, Crustaceans & Shellfish | 8 |
+| Total | 61 |
+
+## Monthly peak activity matrix (1 = Low/Off-season, 2 = Good, 3 = Peak Season)
+| Target Group / Key Species | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec | Peak Environmental Trigger |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| European Seabass (Darâi) | 3 | 3 | 2 | 2 | 1 | 1 | 1 | 1 | 2 | 3 | 3 | 3 | Winter Atlantic storms, 1.5-2.5m swell, foamy water |
+| White Seabream (Chargho) | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 3 | 3 | 3 | Heavy whitewater foam over rocks on rising tide |
+| Gilthead Seabream (Dorade / Zrika) | 1 | 1 | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 2 | 1 | Warm calm nights (18-23°C) in lagoons & sand-rock edges |
+| Meagre (Courbine) | 1 | 1 | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 2 | 1 | 1 | Spring tides (Full/New moon) at night in deep troughs |
+| Bluefish (Sargala) | 1 | 1 | 1 | 3 | 3 | 2 | 1 | 1 | 3 | 3 | 3 | 1 | Spring & Autumn coastal baitfish migrations |
+| Leerfish & Amberjack | 1 | 1 | 1 | 1 | 2 | 3 | 3 | 3 | 3 | 2 | 1 | 1 | Warm clear water (20-25°C) around river mouths & cliffs |
+| Sand Steenbras (Marbré / Hanbal) | 1 | 1 | 1 | 2 | 3 | 3 | 3 | 3 | 3 | 2 | 1 | 1 | Calm sunny summer surf over sandy beaches |
+| European Squid (Calamar) | 3 | 3 | 2 | 1 | 1 | 1 | 1 | 1 | 2 | 3 | 3 | 3 | Cold clear nights (14-18°C) under port lights |
+| Common Cuttlefish (Seiche) | 2 | 3 | 3 | 3 | 3 | 2 | 1 | 1 | 1 | 2 | 3 | 2 | Spring inshore spawning migration in calm sandy bays |
+| Common Sole & Flounder (Moussa) | 3 | 3 | 2 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 3 | 3 | Calm winter nights in estuaries and muddy-sand bays |
+| Dusky Grouper & Triggerfish | 1 | 1 | 1 | 1 | 2 | 3 | 3 | 3 | 3 | 2 | 1 | 1 | Warm clear summer water around rocky reefs |
+
+
+# PART 2 — ARABIC EDITION (summary)
+
+The Arabic edition (قاعدة_بيانات_الصيد_الساحلي_المغربي_v3_.xlsx) contains the same three sheets in Arabic: coastal species database (60 species), shore techniques/rigs/baits, and seasonal calendar & analytics. Species IDs (SP-01..RS-03) are identical; names, habitats, rigs, baits, seasons, tides, swell, temp, wind and safety notes are provided in Arabic (Darja/Amazigh/French/English retained). Analytics counts differ slightly: Venomous/Hazardous 10, Night-Optimal 23, Rockfish/Reef 8; group breakdown sums to 60 (Total row reads 60). Full Arabic text is preserved in the source workbook; this file condenses the English edition as the canonical structured reference.

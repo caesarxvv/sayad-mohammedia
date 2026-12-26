@@ -21,10 +21,7 @@ const FISH_ALIASES = {
   marbre: ["marbre", "hmir", "sand steenbras", "steenbras", "مربر", "مربرة", "حمير", "الحمير"],
   liche: ["liche", "tassergal", "bluefish", "leerfish", "ليش", "ليشة", "الليشة"],
   calamar: ["calamar", "squid", "calamari", "كلمار", "الربيان", "سيبيا"],
-  mulet: ["mulet", "mullet", "bouri", "بوري", "موليت", "البوري"],
-  "PR-01": ["loubine", "loup", "bar", "sea bass", "bass", "lubina", "لوبينة", "قرب", "القرب", "لوبين", "درعي"],
-  "SP-01": ["sargue", "white seabream", "sargus", "sar", "سرغو", "السرغو", "سرغ", "شرغو"],
-  "SP-02": ["dorade", "dorade royale", "zrika", "gilthead", "seabream", "دوراد", "زريكة", "الدوراد", "وراطة"],
+  mulet: ["mulet", "mullet", "bouri", "بوري", "موлет", "البوري"],
   congre: ["congre", "conger", "كونغر", "الكونغر"],
   anguille: ["anguille", "eel", "ثعبان", "ثعبان البحر", "الانقليس"],
   vieille: ["vieille", "wrasse", "فيي", "الفيي"],
@@ -106,6 +103,7 @@ export function resolveSpot(query, spots) {
   return bestScore >= 20 ? best : null;
 }
 
+/** Accept "33.71,-7.39", "[33.71, -7.39]", "33.71 -7.39", {lat, lon} or [lat, lon]. */
 export function parseCoords(input) {
   if (input == null) return null;
   if (Array.isArray(input) && input.length >= 2) {
@@ -136,6 +134,7 @@ export function pinIdFor(lat, lon) {
   return `pin_${Number(lat).toFixed(5)}_${Number(lon).toFixed(5)}`;
 }
 
+/** Build a full Spot object for a custom map pin, so it works with the same scoring engine. */
 export function makeCustomSpot(lat, lon, options = {}) {
   const id = options.id || pinIdFor(lat, lon);
   const label = String(options.name || "").trim() || `Pin ${Number(lat).toFixed(4)}, ${Number(lon).toFixed(4)}`;

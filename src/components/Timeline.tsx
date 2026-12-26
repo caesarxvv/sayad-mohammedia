@@ -19,6 +19,7 @@ function dayDiff(iso: string, baseDate: string): number {
   return Math.round((b - a) / 86400000);
 }
 
+/** Bottom timeline: Now → +72 h scrubber with a gradient legend for the active flow layer. */
 export default function Timeline({ lang, t, times, offset, onChange, layerMode }: Props) {
   const max = Math.max(1, Math.min(72, times.length - 1));
   const safeOffset = Math.max(0, Math.min(max, offset));
@@ -57,29 +58,50 @@ export default function Timeline({ lang, t, times, offset, onChange, layerMode }
             {safeOffset === 0 ? t('timeline.now') : t('timeline.inHours', { h: safeOffset })}
           </span>
         </div>
-        {layerMode === 'wind' || layerMode === 'swell' ? (
+
+        {layerMode !== 'off' ? (
           <div className="flow-legend" aria-label={legendTitle}>
             <span className="flow-legend-title">{legendTitle}</span>
             <div className="flow-bar" style={{ background: `linear-gradient(90deg, ${stops.join(', ')})` }} />
             <div className="flow-ticks">
-              {ticks.map((v) => <span key={v}>{v}</span>)}
+              {ticks.map((v) => (
+                <span key={v}>{v}</span>
+              ))}
             </div>
           </div>
         ) : (
-          <div className="flow-off-note">{layerMode === 'depth' ? t('layer.depth') : t('layer.off')}</div>
+          <div className="flow-off-note">{t('layer.off')}</div>
         )}
       </div>
+
       <div className="timeline-controls" dir="ltr">
         <button type="button" className={`now-btn${safeOffset === 0 ? ' active' : ''}`} onClick={() => onChange(0)} disabled={!times.length}>
           {t('btn.now')}
         </button>
         <div className="slider-wrap">
-          <input className="timeline-range" type="range" min={0} max={max} step={1} value={safeOffset} style={{ ['--pct' as string]: `${pct}%` }} onChange={(e) => onChange(Number(e.target.value))} disabled={!times.length} aria-label={t('timeline.slider')} aria-valuetext={iso ? fmtDateTime(iso, lang) : ''} />
+          <input
+            className="timeline-range"
+            type="range"
+            min={0}
+            max={max}
+            step={1}
+            value={safeOffset}
+            style={{ ['--pct' as string]: `${pct}%` }}
+            onChange={(e) => onChange(Number(e.target.value))}
+            disabled={!times.length}
+            aria-label={t('timeline.slider')}
+            aria-valuetext={iso ? fmtDateTime(iso, lang) : ''}
+          />
           <div className="range-marks" aria-hidden="true">
-            {marks.map((m, i) => <span key={`${m.label}-${i}`} style={{ left: `${(m.at / max) * 100}%` }}>{m.label}</span>)}
+            {marks.map((m, i) => (
+              <span key={`${m.label}-${i}`} style={{ left: `${(m.at / max) * 100}%` }}>
+                {m.label}
+              </span>
+            ))}
           </div>
         </div>
       </div>
+
       <div className="timeline-foot">
         <span className="timeline-now-time">{fmtTime(iso, lang)} · {iso.slice(0, 10)}</span>
         <span className="timeline-attrib">Satellite © Esri World Imagery · Forecast © Open-Meteo</span>
@@ -87,3 +109,4 @@ export default function Timeline({ lang, t, times, offset, onChange, layerMode }
     </section>
   );
 }
+

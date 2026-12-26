@@ -1,8 +1,8 @@
 # Sayad Mohammedia · صياد المحمدية
 
-A mobile-first PWA for shore, rock, jetty and surf fishermen on the Mohammedia coast (Ain Harrouda → El Mansouria, Morocco). It shows a satellite map with animated wind and swell flow particles, live Open-Meteo marine and weather data for 72 hours, tide state derived from sea level, a local fish knowledge base, spot scoring with safety levels, and an AI Copilot that can read live data through tools.
+A free, installable web app (PWA) for shore, rock, jetty and surf fishermen on the Moroccan Atlantic coast. It shows a satellite map of Morocco with 21 coastal cities and 34 fishing spots, live wind and swell flow particles, a depth mode, a 72-hour forecast timeline, separate sea-safety and fish-activity scores, a fish guide and a catch log. The interface is in English, French and Moroccan Arabic (RTL).
 
-Free data only: Esri World Imagery satellite tiles via MapLibre GL JS (no Google/Mapbox token) and keyless Open-Meteo APIs. The AI key is optional and stays in your browser.
+Free data only: Esri World Imagery via MapLibre GL JS, keyless Open-Meteo weather and marine APIs, OpenSeaMap seamarks, EMODnet bathymetry, OpenWaters contours and GEBCO depth values.
 
 ## Run locally
 
@@ -11,42 +11,84 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints (port 3000). To make a production build:
+Open the URL Vite prints (port 3000). Production build and preview:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Optional: AI Copilot API key (free)
+Tests: `npm test`.
 
-The app works without an AI key — the quick-question chips answer from live data with a local data guide. For open questions in Darija, Arabic, French or English, add a free key:
+## Environment
 
-1. Go to [Google AI Studio](https://aistudio.google.com/apikey) and create a free Gemini API key.
-2. In the app: tap **API key settings** (top bar, key icon), choose **Google Gemini**, paste the key, and save. The default model is `gemini-2.5-flash`.
-3. Or choose **OpenRouter** in the same modal, paste an OpenRouter key, and keep the default model `openai/gpt-4o-mini` (base URL `https://openrouter.ai/api/v1`).
-4. Or choose **NVIDIA NIM** for the Nemotron model (`nvidia/nemotron-3-ultra-550b-a55b`, base URL `https://integrate.api.nvidia.com/v1`). Paste your NVIDIA API key (nvapi-…). This model reads terrain elevation and the fishing database for detailed spot analysis.
+Create `.env` with the Supabase project values (optional for local use):
 
-The key is saved only in `localStorage` on your device and sent only to the provider you chose. Never commit a key to source code.
+```
+VITE_SUPABASE_URL=https://<project-ref>.supabase.co
+VITE_SUPABASE_ANON_KEY=<anon-key>
+```
+
+Without these values the app still works. Pins, catches and settings stay in the browser.
+
+## Accounts, sync and admin
+
+- Users can sign in with an email sign-in link (Supabase Auth). Signed-in users sync their saved pins and catch log across devices.
+- Row Level Security is on for every table. Users can only read and change their own pins and catches. Public data (spots, fish species, rules text) is read-only for users.
+- Admin panel: open `/?admin`, sign in, and your account must be listed in `public.admins`. Add the first admin in the Supabase SQL editor:
+
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = 'you@example.com'
+on conflict (user_id) do nothing;
+```
+
+- The admin panel edits spots (names, safety limits, scoring values, species list, text in 3 languages), fish species (names, seasons, tide, swell, water temperature, baits, rigs), rules text, catches and saved pins. It also has a dashboard, CSV export and admin management. Edit a row by clicking it; a side panel opens with Save and Delete. `Sync built-in spots` and `Sync all 60 built-in species` copy the code data into the database.
+- Admin-only database functions: `admin_list()`, `admin_add(email)`, `admin_remove(user_id)`. Every function checks `public.is_admin()`.
+- Apply the full schema with [supabase-schema.sql](supabase-schema.sql) (safe to run again).
+- Email sign-in uses the Supabase built-in email service. Its default limit is 2 emails per hour. Connect a custom SMTP provider in Supabase before a public launch.
+- Supabase Auth settings: Site URL is the production URL. Redirect URLs include production, preview and `http://localhost:3000/**`.
 
 ## What it does
 
-- Satellite map of lat 33.64–33.76, lon −7.48…−7.28. Toggle **Wind flow / Swell flow / Off**; an animated canvas layer draws particles that follow a 4×4 Open-Meteo vector grid and stay synced when you pan, zoom or resize.
-- The 8 pre-loaded Mohammedia spots (Port Jetty, Oued Mellah, Yasmina/Monica, La Siesta & Mannesmann, Les Sablettes, Pont Blondin/Oued N'Fifikh, Ain Harrouda/Paloma, El Mansouria) with exact coordinates, type, best conditions, target species and safety notes.
-- Click anywhere on the sea or coast to drop a custom pin. It fetches live weather/swell for that exact coordinate, scores it, shows the top species, and can be named and saved locally.
-- Bottom timeline: now → +72 h, with wind, swell, sea temperature and cloud shading. Tide state (Rising/Descendante/البحر طالع vs Falling/البحر نازل) is derived from `sea_level_height_msl`, with the next high and low.
-- Deterministic scoring `calculateSpotScore(spot, currentMarine, currentWeather, tideState)` returns 0–100, a green/amber/red tier, safety `SAFE | CAUTION | DANGEROUS` (dangerous above 2.3 m waves, above 1.8 m with swell period over 14 s on rocky/jetty spots, or gusts over 45 km/h), and the top 3 active species with reasons.
-- Fish guide with Darija/French/Arabic and scientific names, swell/temperature/wind thresholds, bait and lure setups, rigs, behaviour and feeding windows for Loubine (Dicentrarchus labrax), Sargue, Dorade Royale, Courbine, Marbré, Liche, Calamar and more.
-- AI Copilot with 5 real tools — `get_spot_live_report`, `scan_all_mohammedia_spots`, `get_fish_guide`, `control_map`, `set_forecast_hour`. It never guesses sea conditions: it calls the live tools first, flies the map to any spot it recommends, and always answers with Best spot & why / Target fish & tide window / Bait or lure / Safety check.
-- Languages: English, French and Moroccan Arabic (Darija in Arabic script) with RTL layout.
-- Offline: the last successful Open-Meteo fetch is cached in `localStorage` with its timestamp, and a service worker caches the app shell. Live weather and AI calls always go to the network.
+- Map of the Moroccan coast. At country zoom, cities show as pins with ranks. Tap a city to zoom into its spots. Spot pins show the bite score and pulse red when a safety limit is exceeded.
+- Flow layers: wind flow, swell flow, depth, off. Depth mode adds EMODnet bathymetry, OpenWaters contours and a depth-band legend. Depth band colours: shallow &lt; 8 m, medium 8–20 m, deep &gt; 20 m, unknown grey.
+- Tap the sea or coast to drop a custom pin, get live conditions for that point, name it and save it.
+- Timeline: now to +72 h with wind, swell, sea temperature and cloud shading. Tide state is derived from sea level height. You can import a tide table.
+- Two separate scores per spot: sea safety (hard cap: hazardous when swell, period, wind or access limits are exceeded) and fish activity. They are never merged.
+- Spot popup: one clear verdict (go / caution / no-go), separate bite and safety scores, and five tabs: Now (best 24 h window, live conditions, 72 h charts, "Why this score?"), Fish, Safety, Catch log, Details.
+- Fish ranking per spot: habitat and season model (month, dawn/dusk, tide, swell window, water temperature) plus anonymous catch totals from the community. When real catches exist for a spot and species, they move the score slowly (Beta-Binomial shrinkage) and show a "N caught here" tag.
+- Fish guide: 60 Moroccan coastal species with seasons, rigs, baits and rules (`tide-tackle.html`).
+- Share a spot: the selected spot is kept in the link (`?spot=<id>`), so WhatsApp links open the same spot.
+- First-run screen: choose language and city, and install the app.
+- Offline: the last forecast is cached, and a service worker caches the app shell. A banner tells you when you are offline and when a new version is ready.
+- Legal pages: `/privacy`, `/terms`, `/safety` (safety warning and data credits).
 
 ## Data sources
 
-- Weather and marine: Open-Meteo forecast + marine APIs, `timezone=Africa/Casablanca`, current and hourly for 72 hours.
-- Map: MapLibre GL JS with Esri World Imagery tiles and an OpenSeaMap seamark overlay.
-- AI: Google Gemini (`gemini-2.5-flash`) via `generateContent` function calling, OpenRouter/OpenAI-compatible endpoints, or NVIDIA NIM (`nvidia/nemotron-3-ultra-550b-a55b`).
-- Fishing knowledge: `docs/Moroccan_Coastal_Fishing_Database.md` — 60 Moroccan Atlantic species with habitats, hotspots, rigs, baits and seasons (EN + AR).
-- Persistence: optional Supabase database (custom spots, catches, chat, fish species reference). Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env`; without them the app keeps working with `localStorage`.
+- Weather and marine forecast: Open-Meteo (`timezone=Africa/Casablanca`, 72 hours).
+- Map: Esri World Imagery and labels, OpenSeaMap seamarks, EMODnet bathymetry, OpenWaters contours.
+- Water depth: GEBCO.
+- Fish database: `docs/Moroccan_Coastal_Fishing_Database.md` (60 species). Admin edits in `fish_species` override it in the app.
+- Community catch stats: `spot_species_stats()` returns pooled counts only, never raw catches or user ids.
+- Score weights: the bite score puts most weight on light (26%) and sea temperature (30%), then tide (20%), rain/turbidity (16%) and pressure trend (8%). Moon phase is a small species factor (3%).
+- Accounts and sync: Supabase (optional).
 
-Check the sea yourself before you go out. A forecast is not a guarantee — watch the waves, keep an escape route clear, and never fish rocky spots in dangerous conditions.
+### Next data upgrades (researched, not built yet)
+- Copernicus Marine IBI wave product (about 3 km, hourly, free) as a nearshore physics feed, cached in Supabase.
+- Tide harmonics (Neaps / TICON-4) or WorldTides for official tide extremes. Validate against SHOM Mohammedia tables.
+- Log blank trips and effort hours so the community signal can become a true catch-per-hour model.
+- Species priors from FishBase spawning seasons and SeaAroundUs Morocco EEZ catch share. GBIF and OBIS have too few local shore records to use directly.
+
+## Safety
+
+Check the sea yourself before you go out. A forecast is not a guarantee. Watch the waves, keep an escape route clear, and never fish rocky spots in dangerous conditions. Depth colours and contours are not for navigation.
+
+## Live app and Android build
+
+- Live app: https://sayad-mohammedia-gd6870.freebuff.site
+- Android bundle (for Google Play): `android/` builds a Trusted Web Activity shell.
+  Install JDK 17 and the Android SDK, then run `cd android && ./gradlew bundleRelease`.
+  The signing key is not in the repo. Read `PLAYSTORE.md` before you build.
+- Store text and images: `store/`
+- Policy pages: `/privacy`, `/terms`, `/safety`

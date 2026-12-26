@@ -1,131 +1,321 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import MapView, { type MapHandle } from './components/MapView';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { MapHandle } from './components/MapView';
 import TopBar from './components/TopBar';
 import SpotList from './components/SpotList';
-import SpotDetail from './components/SpotDetail';
-import FishDataPage from './components/FishDataPage';
+import AdminPanel from './components/AdminPanel';
 import Timeline from './components/Timeline';
-import CopilotDrawer from './components/CopilotDrawer';
-import SettingsModal from './components/SettingsModal';
-import FishFilterBar from './components/FishFilterBar';
+import AuthModal from './components/AuthModal';
+import InstallWidget from './components/InstallWidget';
+import LegalPage, { legalPageFromPath } from './components/LegalPage';
+import type { User } from '@supabase/supabase-js';
+
+const MapView = lazy(() => import('./components/MapView'));
+const SpotDetail = lazy(() => import('./components/SpotDetail'));
+const DebugPanel = lazy(() => import('./components/DebugPanel'));
+import { debugLog, isDebugMode } from './utils/debug';
 import { MOHAMMEDIA_SPOTS } from './data/mohammediaSpots';
 import { FISH_SPECIES } from './data/fishSpecies';
-import { fetchMarineBundle, fetchSpotsForecast, fetchElevation, loadCache, saveCache } from './services/openMeteo';
+import { fetchFlowGrid, fetchMarineBundle, fetchSpotsForecast, loadCache, saveCache } from './services/openMeteo';
 import { supabase } from './services/supabase';
-import { getConditionsAt, offsetForDayHour } from './utils/conditions';
-import { calculateSpotScore, compass, scoreSpeciesForSpot } from './utils/spotScorer.js';
-import { makeCustomSpot, parseCoords, pinIdFor, resolveFish, resolveSpot } from './utils/lookup.js';
-import { runAgentTurn, runLocalGuide } from './ai/fishingAgent.js';
+import { fetchCommunityStats, loadCommunityCache, type CommunityMap } from './services/community';
+import { mergeFishRows, type FishRow } from './utils/fishOverrides';
+import { getConditionsAt } from './utils/conditions';
+import { calculateSpotScore } from './utils/spotScorer.js';
+import { makeCustomSpot, pinIdFor } from './utils/lookup.js';
+import { fetchDepth, bandForDepth } from './utils/depth';
+import type { DepthBand } from './utils/depth';
 import { spotShort, translate } from './i18n.js';
-import type { AiSettings, ChatMessage, FlowLayerMode, Lang, MarineBundle, SavedPin, ScoredSpot, Spot, SpotForecast } from './types';
+import type { FlowLayerMode, Lang, MarineBundle, SavedPin, ScoredSpot, Spot, SpotForecast } from './types';
 
 const FISH = FISH_SPECIES as any[];
-const BASE_SPOTS = MOHAMMEDIA_SPOTS as Spot[];
-const ENV_NVIDIA_KEY = String((import.meta as any).env?.VITE_NVIDIA_API_KEY || '').trim();
-const DEFAULT_SETTINGS: AiSettings = { provider: ENV_NVIDIA_KEY ? 'nvidia' : 'gemini', geminiKey: '', geminiModel: 'gemini-2.5-flash', openrouterKey: '', openrouterModel: 'openai/gpt-4o-mini', openrouterBaseUrl: 'https://openrouter.ai/api/v1', nvidiaKey: ENV_NVIDIA_KEY, nvidiaModel: 'nvidia/nemotron-3-ultra-550b-a55b', nvidiaBaseUrl: 'https://integrate.api.nvidia.com/v1' };
+const DEFAULT_BASE_SPOTS = MOHAMMEDIA_SPOTS as Spot[];
 
 function loadJSON<T>(key: string, fallback: T): T { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) as T : fallback; } catch { return fallback; } }
 function saveJSON(key: string, v: unknown) { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* ignore */ } }
-function scoreForecast(forecast: SpotForecast, offset: number): ScoredSpot {
+function scoreForecast(forecast: SpotForecast, offset: number, community?: CommunityMap | null): ScoredSpot {
   const conditions = getConditionsAt(forecast, offset);
-  const score = calculateSpotScore(forecast.spot, conditions.marine, conditions.weather, conditions.tide);
+  const score = calculateSpotScore(forecast.spot, conditions.marine, conditions.weather, conditions.tide, community ?? null);
   return { spot: forecast.spot, forecast, conditions, score: score as any, offset };
-}
-function guidePayload(fish: any) {
-  if (!fish) return { ok: false, error: 'Fish not found. Try Loubine, Sargue, Dorade, Courbine, Marbre, Liche or Calamar.' };
-  return { ok: true, id: fish.id, name_en: fish.nameEn, name_fr: fish.nameFr, name_darija: fish.nameDarija, name_ar: fish.nameAr, scientific: fish.scientific, emoji: fish.emoji, ideal_swell_m: fish.idealSwell, best_times: fish.bestTimes, preferred_tide: fish.preferredTide, behavior_en: fish.behavior.en, behavior_fr: fish.behavior.fr, baits_en: fish.baits.en, lures_en: fish.lures.en, baits_fr: fish.baits.fr, lures_fr: fish.lures.fr, rig_en: fish.rig.en, rig_fr: fish.rig.fr, tip_en: fish.tip?.en, spots: fish.spots };
-}
-async function reportPayload(entry: ScoredSpot) {
-  const c = entry.conditions; const fish = FISH.find((f) => f.id === entry.score.activeSpecies[0]?.speciesId);
-  const elevation = await fetchElevation(entry.spot.lat, entry.spot.lon).catch(() => null);
-  return { ok: true, spot: { id: entry.spot.id, name: entry.spot.name, short_name: entry.spot.shortName, lat: entry.spot.lat, lon: entry.spot.lon, type: entry.spot.type, description_en: entry.spot.description.en, safety_note: entry.spot.safetyNote.en, terrain_elevation_m: elevation },
-    forecast: { iso: c.iso, offset_hours: entry.offset }, score: { overall: entry.score.overallScore, tier: entry.score.tier, safety_level: entry.score.safetyLevel, safety_flags: entry.score.safetyFlags, safety_reasons: entry.score.safetyReasons, parts: entry.score.parts },
-    conditions: { wind_kmh: c.weather.windSpeed, wind_dir_compass: compass(c.weather.windDirection), wind_direction_deg: c.weather.windDirection, wind_gusts_kmh: c.weather.windGusts, swell_m: c.marine.swellWaveHeight, swell_period_s: c.marine.swellWavePeriod, swell_dir_compass: compass(c.marine.swellWaveDirection), wave_m: c.marine.waveHeight, wave_period_s: c.marine.wavePeriod, sea_temp_c: c.marine.seaSurfaceTemperature, air_temp_c: c.weather.temperature, pressure_hpa: c.weather.pressure, cloud_pct: c.weather.cloudCover, time_of_day: c.weather.timeOfDay },
-    tide: { state: c.tide.state, level_m: c.tide.level, next_high: c.tide.nextHigh ? { iso: c.tide.nextHigh.timeIso, in_hours: c.tide.nextHigh.hoursAway, height_m: c.tide.nextHigh.height } : null, next_low: c.tide.nextLow ? { iso: c.tide.nextLow.timeIso, in_hours: c.tide.nextLow.hoursAway, height_m: c.tide.nextLow.height } : null },
-    activeSpecies: entry.score.activeSpecies, recommended: fish ? guidePayload(fish) : null };
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>(() => loadJSON<Lang>('sayad.lang', 'en'));
+  const [lang, setLang] = useState<Lang>(() => loadJSON<Lang>('sayad.lang.v2', 'ar'));
   const [bundle, setBundle] = useState<MarineBundle | null>(null);
   const [offset, setOffset] = useState(0);
-  const [selectedId, setSelectedId] = useState<string | null>('port_jetty');
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [layerMode, setLayerMode] = useState<FlowLayerMode>('wind');
   const [loading, setLoading] = useState(true);
   const [errorText, setErrorText] = useState('');
-  const [aiOpen, setAiOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [fishOpen, setFishOpen] = useState(false);
   const [spotsOpen, setSpotsOpen] = useState(() => typeof window === 'undefined' || window.innerWidth > 900);
-  const [settings, setSettings] = useState<AiSettings>(() => loadJSON('sayad.aiSettings.v1', DEFAULT_SETTINGS));
   const [savedPins, setSavedPins] = useState<SavedPin[]>(() => loadJSON('sayad.pins.v1', []));
+  const [baseSpots, setBaseSpots] = useState<Spot[]>(DEFAULT_BASE_SPOTS);
+  const [fishRows, setFishRows] = useState<FishRow[]>([]);
+  const [community, setCommunity] = useState<CommunityMap>(() => loadCommunityCache());
+  const fishList = useMemo(() => mergeFishRows(FISH, fishRows), [fishRows]);
+  const [depthBySpot, setDepthBySpot] = useState<Record<string, number>>(() => loadJSON('sayad.depthBySpot.v2', {}));
+  const [depthFilter, setDepthFilter] = useState<'all' | DepthBand>('all');
   const [customName, setCustomName] = useState('');
   const [customNotes, setCustomNotes] = useState('');
   const [pendingPin, setPendingPin] = useState(false);
   const [pinError, setPinError] = useState<string | null>(null);
-  const [focusFishId, setFocusFishId] = useState<string | null>(null);
-  const [filterFishId, setFilterFishId] = useState<string | null>(null);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [aiPending, setAiPending] = useState(false);
   const [hudTop, setHudTop] = useState(76);
+  const [user, setUser] = useState<User | null>(null);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine));
+  const [installPrompt, setInstallPrompt] = useState<{ prompt?: () => Promise<void> } | null>(null);
+  const [installHelpOpen, setInstallHelpOpen] = useState(false);
+  const [standalone, setStandalone] = useState<boolean>(() =>
+    typeof window !== 'undefined' &&
+    (window.matchMedia('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone === true),
+  );
+  const initialSpotRef = useRef<string | null>(typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('spot') : null);
+  const prevUserRef = useRef<string | null>(null);
+  const legalPage = legalPageFromPath();
   const mapRef = useRef<MapHandle>(null);
   const topRef = useRef<HTMLElement>(null);
   const extraForecasts = useRef(new Map<string, SpotForecast>());
   const [extraTick, setExtraTick] = useState(0);
-  const offsetRef = useRef(offset); offsetRef.current = offset;
   const bundleRef = useRef<MarineBundle | null>(null); bundleRef.current = bundle;
   const selectedRef = useRef(selectedId); selectedRef.current = selectedId;
+  const wantSwellRef = useRef(layerMode === 'swell'); wantSwellRef.current = layerMode === 'swell';
+  const autoRetryRef = useRef(0);
 
   const t = useCallback((key: string, vars?: Record<string, string | number>) => translate(lang, key, vars), [lang]);
-  useEffect(() => { document.documentElement.lang = lang === 'ar' ? 'ar' : lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; saveJSON('sayad.lang', lang); }, [lang]);
-  useEffect(() => { saveJSON('sayad.aiSettings.v1', settings); }, [settings]);
+  useEffect(() => {
+    debugLog('app', 'App started', { lang, baseSpots: DEFAULT_BASE_SPOTS.length, supabase: !!supabase, debugPanel: isDebugMode() });
+    const onErr = (e: ErrorEvent) => debugLog('window', 'Uncaught error', e.message, 'error');
+    const onRej = (e: PromiseRejectionEvent) => debugLog('window', 'Unhandled rejection', e.reason instanceof Error ? e.reason.message : String(e.reason), 'error');
+    const onOffline = () => debugLog('net', 'Browser went offline', undefined, 'warn');
+    const onOnline = () => debugLog('net', 'Browser is back online');
+    window.addEventListener('error', onErr);
+    window.addEventListener('unhandledrejection', onRej);
+    window.addEventListener('offline', onOffline);
+    window.addEventListener('online', onOnline);
+    return () => {
+      window.removeEventListener('error', onErr);
+      window.removeEventListener('unhandledrejection', onRej);
+      window.removeEventListener('offline', onOffline);
+      window.removeEventListener('online', onOnline);
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { document.documentElement.lang = lang === 'ar' ? 'ar' : lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; saveJSON('sayad.lang.v2', lang); }, [lang]);
   useEffect(() => { saveJSON('sayad.pins.v1', savedPins); }, [savedPins]);
+  useEffect(() => { saveJSON('sayad.depthBySpot.v2', depthBySpot); }, [depthBySpot]);
+  // Keep the Supabase session in state.
   useEffect(() => {
     if (!supabase) return;
+    let alive = true;
+    supabase.auth.getSession().then(({ data }) => { if (alive) setUser(data.session?.user ?? null); });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => { setUser(session?.user ?? null); });
+    return () => { alive = false; sub.subscription.unsubscribe(); };
+  }, []);
+
+  // Online/offline state and the install prompt.
+  useEffect(() => {
+    const up = () => setOnline(true);
+    const down = () => setOnline(false);
+    const onInstall = (e: Event) => { e.preventDefault(); setInstallPrompt(e as unknown as { prompt?: () => Promise<void> }); };
+    const onInstalled = () => { setInstallPrompt(null); setStandalone(true); setInstallHelpOpen(false); };
+    window.addEventListener('online', up);
+    window.addEventListener('offline', down);
+    window.addEventListener('beforeinstallprompt', onInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('online', up);
+      window.removeEventListener('offline', down);
+      window.removeEventListener('beforeinstallprompt', onInstall);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+
+  // Saved pins follow the signed-in account. Local pins stay on this device when signed out.
+  useEffect(() => {
+    const uid = user?.id ?? null;
+    if (prevUserRef.current && !uid) {
+      // Signing out: remove synced data from this device.
+      setSavedPins([]);
+      saveJSON('sayad.pins.v1', []);
+      try { localStorage.removeItem('sayad.catches.v1'); } catch { /* ignore */ }
+    }
+    prevUserRef.current = uid;
+    if (!supabase || !uid) return;
     let cancelled = false;
     (async () => {
       try {
-        const { data, error } = await supabase.from('custom_spots').select('*').order('created_at', { ascending: true });
+        // Upload pins created on this device before sign-in.
+        const local = loadJSON<SavedPin[]>('sayad.pins.v1', []);
+        if (local.length) {
+          const rows = local.map((p) => ({ id: p.id, name: p.name, lat: p.lat, lon: p.lon, notes: p.notes ?? null, created_at: p.savedAt, user_id: uid }));
+          await supabase.from('custom_spots').upsert(rows, { onConflict: 'user_id,id' });
+        }
+        const { data, error } = await supabase.from('custom_spots').select('*').eq('user_id', uid).order('created_at', { ascending: true });
         if (cancelled || error || !data) return;
-        const pins: SavedPin[] = data.map((r: any) => ({ id: r.id, name: r.name, notes: r.notes ?? '', lat: r.lat, lon: r.lon, savedAt: r.created_at ?? new Date().toISOString() }));
+        const pins: SavedPin[] = data.map((r: any) => ({ id: r.id, name: r.name, lat: r.lat, lon: r.lon, savedAt: r.created_at ?? new Date().toISOString(), notes: r.notes ?? undefined }));
         setSavedPins(pins);
         saveJSON('sayad.pins.v1', pins);
       } catch { /* keep localStorage */ }
     })();
     return () => { cancelled = true; };
+  }, [user?.id]);
+  // Pooled community catch stats give the fish ranking a real-world signal.
+  useEffect(() => {
+    if (!supabase) return;
+    let alive = true;
+    const pull = () => { void fetchCommunityStats().then((m) => { if (alive && m) setCommunity(m); }); };
+    pull();
+    const id = window.setInterval(pull, 5 * 60 * 1000);
+    return () => { alive = false; window.clearInterval(id); };
+  }, []);
+
+  // Admin-edited fish species from Supabase override the built-in database.
+  useEffect(() => {
+    if (!supabase) return;
+    let alive = true;
+    (async () => {
+      try {
+        const { data, error } = await supabase.from('fish_species').select('*').order('id');
+        if (alive && !error && data) setFishRows(data as FishRow[]);
+      } catch { /* keep built-in list */ }
+    })();
+    return () => { alive = false; };
+  }, []);
+
+  // Load base spots from Supabase (editable), fallback to code list
+  useEffect(() => {
+    if (!supabase) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const { data, error } = await supabase.from('spots').select('*').order('ord', { ascending: true });
+        if (cancelled || error || !data) return;
+        const mapped: Spot[] = (data as any[]).map((r) => {
+          const seed = DEFAULT_BASE_SPOTS.find((s) => s.id === r.id);
+          const swellMax = r.max_safe_swell_m ?? seed?.hazard_thresholds?.max_safe_swell_m;
+          const periodMax = r.max_safe_period_s ?? seed?.hazard_thresholds?.max_safe_period_s;
+          return {
+          id: r.id,
+          order: r.ord ?? 0,
+          name: r.name,
+          nameFr: r.name_fr ?? r.name,
+          nameAr: r.name_ar ?? r.name,
+          shortName: r.short_name ?? r.name,
+          shortFr: r.short_fr ?? r.name,
+          shortAr: r.short_ar ?? r.name,
+          lat: r.lat,
+          lon: r.lon,
+          type: r.type ?? '',
+          typeFr: r.type_fr ?? r.type ?? '',
+          typeAr: r.type_ar ?? r.type ?? '',
+          terrain: r.terrain ?? seed?.terrain ?? '',
+          rocky: r.rocky != null ? !!r.rocky : !!seed?.rocky,
+          maxWave: r.max_wave ?? 2,
+          idealSwell: { min: r.ideal_swell_min ?? 0.5, max: r.ideal_swell_max ?? 1.5 },
+          swellTolerance: r.swell_tolerance ?? 0.9,
+          bestTide: r.best_tide ? r.best_tide.split(',') : [],
+          bestTimes: r.best_times ? r.best_times.split(',') : [],
+          idealWindMax: r.ideal_wind_max ?? 30,
+          preferredWindDirs: r.preferred_wind_dirs ? r.preferred_wind_dirs.split(',') : [],
+          species: r.species ? r.species.split(',') : (seed?.species ?? []),
+          description: { en: r.description_en ?? seed?.description?.en ?? '', fr: r.description_fr ?? seed?.description?.fr ?? '', ar: r.description_ar ?? seed?.description?.ar ?? '' },
+          safetyNote: { en: r.safety_note_en ?? seed?.safetyNote?.en ?? '', fr: r.safety_note_fr ?? seed?.safetyNote?.fr ?? '', ar: r.safety_note_ar ?? seed?.safetyNote?.ar ?? '' },
+          tip: { en: r.tip_en ?? seed?.tip?.en ?? '', fr: r.tip_fr ?? seed?.tip?.fr ?? '', ar: r.tip_ar ?? seed?.tip?.ar ?? '' },
+          sector_id: r.sector_id ?? seed?.sector_id,
+          cell_id: r.cell_id ?? seed?.cell_id,
+          shore_face_deg: r.shore_face_deg ?? seed?.shore_face_deg,
+          bottom_type: r.bottom_type ?? seed?.bottom_type,
+          access_risk: r.access_risk ?? seed?.access_risk,
+          best_tide_stage: r.best_tide_stage ?? seed?.best_tide_stage,
+          hazard_thresholds: (swellMax != null || periodMax != null)
+            ? { max_safe_swell_m: swellMax ?? seed?.hazard_thresholds?.max_safe_swell_m, max_safe_period_s: periodMax ?? seed?.hazard_thresholds?.max_safe_period_s }
+            : seed?.hazard_thresholds,
+          coastFacingDeg: r.shore_face_deg ?? seed?.coastFacingDeg,
+        };
+        });
+        // Merge code spots with DB spots so new code spots show even when the DB is stale.
+        const byId = new Map<string, Spot>();
+        for (const s of DEFAULT_BASE_SPOTS) byId.set(s.id, s);
+        for (const s of mapped) byId.set(s.id, s);
+        const merged = Array.from(byId.values()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+        setBaseSpots(merged);
+      } catch { /* keep code list */ }
+    })();
+    return () => { cancelled = true; };
   }, []);
   useEffect(() => {
     const el = topRef.current; if (!el) return;
-    const measure = () => {
-      const h = Math.round(el.getBoundingClientRect().height);
-      setHudTop(h);
-      document.documentElement.style.setProperty('--hud-top', `${h}px`);
-    };
+    const measure = () => setHudTop(el.getBoundingClientRect().height);
     measure(); const ro = new ResizeObserver(measure); ro.observe(el); window.addEventListener('resize', measure);
     return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
   }, []);
 
   const nearestSpecies = useCallback((lat: number, lon: number) => {
     let best: Spot | null = null; let bestD = Infinity;
-    for (const s of BASE_SPOTS) { const d = (s.lat - lat) ** 2 + (s.lon - lon) ** 2; if (d < bestD) { bestD = d; best = s; } }
+    for (const s of baseSpots) { const d = (s.lat - lat) ** 2 + (s.lon - lon) ** 2; if (d < bestD) { bestD = d; best = s; } }
     return best?.species;
-  }, []);
+  }, [baseSpots]);
   const savedSpots = useMemo(() => savedPins.map((p) => makeCustomSpot(p.lat, p.lon, { id: p.id, name: p.name, savedAt: p.savedAt, species: nearestSpecies(p.lat, p.lon) }) as Spot), [savedPins, nearestSpecies]);
-  const allSpots = useMemo(() => [...BASE_SPOTS, ...savedSpots], [savedSpots]);
+  const allSpots = useMemo(() => [...baseSpots, ...savedSpots], [baseSpots, savedSpots]);
+
+  // Fetch water depth (GEBCO) for each spot, cached by spot id.
+  useEffect(() => {
+    let cancelled = false;
+    const missing = [...baseSpots, ...savedSpots].filter((sp) => depthBySpot[sp.id] == null);
+    if (!missing.length) return;
+    (async () => {
+      const results = await Promise.all(missing.map(async (sp) => {
+        try { return { id: sp.id, d: await fetchDepth(sp.lat, sp.lon) }; }
+        catch { return { id: sp.id, d: 0 }; }
+      }));
+      if (cancelled) return;
+      setDepthBySpot((prev) => {
+        const next = { ...prev };
+        for (const r of results) if (next[r.id] == null) next[r.id] = r.d;
+        return next;
+      });
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [baseSpots, savedPins]);
 
   const load = useCallback(async (keepOffset: boolean) => {
     setLoading(true);
+    const startedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    debugLog('app', keepOffset ? 'Refresh started' : 'Initial load started');
     try {
-      const spots = [...BASE_SPOTS, ...savedSpots];
-      const fresh = await fetchMarineBundle(spots, bundleRef.current?.startIso);
-      setBundle(fresh); saveCache(fresh); setErrorText(''); extraForecasts.current.clear();
+      const spots = [...baseSpots, ...savedSpots];
+      const fresh = await fetchMarineBundle(spots, bundleRef.current?.startIso, { swell: wantSwellRef.current });
+      // Keep a swell grid that was already fetched for the same start hour.
+      if (!fresh.swellGrid && bundleRef.current?.swellGrid && bundleRef.current.startIso === fresh.startIso) {
+        fresh.swellGrid = bundleRef.current.swellGrid;
+      }
+      setBundle(fresh); window.setTimeout(() => saveCache(fresh), 0); setErrorText(''); extraForecasts.current.clear();
+      autoRetryRef.current = 0;
       if (!keepOffset) setOffset(0);
+      const elapsed = Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - startedAt);
+      debugLog('app', `Load ok in ${elapsed} ms`, `${fresh.forecasts.length} forecasts`);
     } catch (e) {
+      const message = e instanceof Error ? e.message : 'Could not load live data';
       const cached = loadCache();
-      if (cached?.forecasts?.length) { setBundle(cached); setErrorText(e instanceof Error ? e.message : 'Offline'); }
-      else setErrorText(e instanceof Error ? e.message : 'Could not load live data');
+      if (cached?.forecasts?.length) {
+        setBundle(cached); setErrorText(message);
+        debugLog('app', 'Load failed — showing cached data', message, 'error');
+      } else {
+        setErrorText(message);
+        debugLog('app', 'Load failed — no cached data', message, 'error');
+      }
     } finally { setLoading(false); }
   }, [savedSpots]);
+
+  // Retry automatically twice when the first load fails and no cache exists.
+  useEffect(() => {
+    if (bundle || loading || !errorText || autoRetryRef.current >= 2) return;
+    const id = window.setTimeout(() => {
+      autoRetryRef.current += 1;
+      debugLog('app', `Auto-retry ${autoRetryRef.current}/2`);
+      void load(false);
+    }, 4000);
+    return () => window.clearTimeout(id);
+  }, [bundle, loading, errorText, load]);
 
   useEffect(() => {
     const cached = loadCache();
@@ -136,29 +326,49 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Real-time refresh when the user comes back to the tab and data is older than 15 min.
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      const at = bundleRef.current?.fetchedAt ? new Date(bundleRef.current.fetchedAt).getTime() : 0;
+      if (!at || Date.now() - at > 15 * 60 * 1000) void load(true);
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [load]);
+
+  // Load the swell grid only when the swell layer is first used.
+  useEffect(() => {
+    if (layerMode !== 'swell') return;
+    const b = bundleRef.current;
+    if (!b || b.swellGrid) return;
+    let cancelled = false;
+    fetchFlowGrid('swell', b.startIso)
+      .then((grid) => {
+        if (cancelled) return;
+        setBundle((prev) => (prev && prev.startIso === b.startIso ? { ...prev, swellGrid: grid } : prev));
+      })
+      .catch(() => { /* the particle layer just stays off for swell */ });
+    return () => { cancelled = true; };
+  }, [layerMode, bundle]);
+
   const forecasts = useMemo(() => {
     const list: SpotForecast[] = [...(bundle?.forecasts ?? []), ...extraForecasts.current.values()];
     const seen = new Set<string>(); return list.filter((f) => !seen.has(f.spot.id) && seen.add(f.spot.id));
   }, [bundle, extraTick]);
 
-  const scored = useMemo(() => forecasts.map((f) => scoreForecast(f, offset)), [forecasts, offset]);
-  const filterFishObj = useMemo(() => (filterFishId ? FISH.find((f) => f.id === filterFishId) ?? null : null), [filterFishId]);
-  const displayScored = useMemo(() => {
-    if (!filterFishObj) return scored;
-    return scored.map((e) => {
-      const match = scoreSpeciesForSpot(e.spot, filterFishObj, e.conditions.marine, e.conditions.weather, e.conditions.tide) as any;
-      const hazard = e.score.safetyLevel === 'DANGEROUS';
-      const tier: 'green' | 'amber' | 'red' = hazard || match.score < 45 ? 'red' : match.score >= 75 ? 'green' : 'amber';
-      return { ...e, score: { ...e.score, overallScore: match.score, tier, activeSpecies: [match, ...e.score.activeSpecies.filter((x) => x.speciesId !== match.speciesId)].slice(0, 3) } };
-    });
-  }, [scored, filterFishObj]);
-  const ranked = useMemo(() => displayScored.filter((s) => !s.spot.custom).slice().sort((a, b) => b.score.overallScore - a.score.overallScore), [displayScored]);
-  const savedScored = useMemo(() => displayScored.filter((s) => s.spot.custom && savedPins.some((p) => p.id === s.spot.id)), [displayScored, savedPins]);
+  const scored = useMemo(() => forecasts.map((f) => scoreForecast(f, offset, community)), [forecasts, offset, community]);
+  const ranked = useMemo(() => scored.filter((s) => !s.spot.custom).slice().sort((a, b) => {
+    const ah = (a.score.fishability_status ?? a.score.safetyLevel) === 'HAZARDOUS' || a.score.safetyLevel === 'DANGEROUS';
+    const bh = (b.score.fishability_status ?? b.score.safetyLevel) === 'HAZARDOUS' || b.score.safetyLevel === 'DANGEROUS';
+    if (ah !== bh) return ah ? 1 : -1;
+    return (b.score.bite_score ?? b.score.overallScore) - (a.score.bite_score ?? a.score.overallScore);
+  }), [scored]);
+  const savedScored = useMemo(() => scored.filter((s) => s.spot.custom && savedPins.some((p) => p.id === s.spot.id)), [scored, savedPins]);
   const selectedEntry = scored.find((s) => s.spot.id === selectedId) ?? null;
   const selectedSpotObj = selectedEntry?.spot ?? allSpots.find((s) => s.id === selectedId) ?? scored.find((s) => s.spot.id === selectedId)?.spot ?? null;
   const times = bundle?.forecasts[0]?.weatherSeries.time ?? [];
   const isStale = !!(bundle && Date.now() - new Date(bundle.fetchedAt).getTime() > 30 * 60 * 1000);
-  const hasKey = !!(settings.provider === 'gemini' ? settings.geminiKey : settings.provider === 'nvidia' ? settings.nvidiaKey : settings.openrouterKey).trim();
 
   useEffect(() => {
     const sp = scored.find((s) => s.spot.id === selectedId);
@@ -169,6 +379,16 @@ export default function App() {
     }
     setPinError(null);
   }, [selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const handleInstall = useCallback(() => {
+    if (installPrompt) {
+      const p = installPrompt;
+      setInstallPrompt(null);
+      void p.prompt?.();
+    } else {
+      setInstallHelpOpen(true);
+    }
+  }, [installPrompt]);
 
   const selectSpot = useCallback((spot: Spot, fly = true) => {
     setSelectedId(spot.id);
@@ -189,132 +409,103 @@ export default function App() {
     const spot = saved ? makeCustomSpot(saved.lat, saved.lon, { id: saved.id, name: saved.name, savedAt: saved.savedAt, species: nearestSpecies(saved.lat, saved.lon) }) as Spot : makeCustomSpot(lat, lon, { species: nearestSpecies(lat, lon) }) as Spot;
     setSelectedId(spot.id); setCustomName(saved?.name ?? ''); setCustomNotes(saved?.notes ?? '');
     setPendingPin(true); setPinError(null);
-    try { await ensureCustomForecast(spot); }
+    try { await ensureCustomForecast(spot); void fetchDepth(lat, lon).then((d) => setDepthBySpot((prev) => ({ ...prev, [spot.id]: d }))).catch(() => {}); }
     catch { setPinError('load'); }
     finally { setPendingPin(false); }
-  }, [savedPins, ensureCustomForecast, nearestSpecies]);
+  }, [savedPins, ensureCustomForecast]);
+
+  const handleImportTide = useCallback(() => {
+    const text = window.prompt('Paste tide levels (one per line or comma-separated).');
+    if (!text) return;
+    const nums = text.split(/[\s,;]+/).map(Number).filter(Number.isFinite);
+    if (nums.length < 12) { window.alert('Need at least 12 levels'); return; }
+    try { localStorage.setItem('sayad.tideTable', JSON.stringify(nums)); } catch { /* ignore */ }
+    void load(true);
+  }, [load]);
 
   const savePin = useCallback(() => {
     const sp = scored.find((s) => s.spot.id === selectedId)?.spot ?? allSpots.find((s) => s.id === selectedId);
     if (!sp?.custom || !customName.trim()) return;
-    const pin: SavedPin = { id: sp.id, name: customName.trim(), notes: customNotes.trim(), lat: sp.lat, lon: sp.lon, savedAt: new Date().toISOString() };
+    const pin: SavedPin = { id: sp.id, name: customName.trim(), notes: customNotes.trim() || undefined, lat: sp.lat, lon: sp.lon, savedAt: new Date().toISOString() };
     setSavedPins((prev) => { const rest = prev.filter((p) => p.id !== pin.id); return [...rest, pin]; });
-    if (supabase) void supabase.from('custom_spots').upsert({ id: pin.id, name: pin.name, notes: pin.notes || null, lat: pin.lat, lon: pin.lon, created_at: pin.savedAt });
-    const prevFc = extraForecasts.current.get(sp.id);
-    if (prevFc) {
-      extraForecasts.current.set(sp.id, { ...prevFc, spot: makeCustomSpot(sp.lat, sp.lon, { id: sp.id, name: pin.name }) as Spot });
-      setExtraTick((n) => n + 1);
-    }
+    if (supabase && user) void supabase.from('custom_spots').upsert({ id: pin.id, user_id: user.id, name: pin.name, lat: pin.lat, lon: pin.lon, notes: pin.notes ?? null, created_at: pin.savedAt }, { onConflict: 'user_id,id' });
+    extraForecasts.current.set(sp.id, { ...(extraForecasts.current.get(sp.id) as SpotForecast), spot: makeCustomSpot(sp.lat, sp.lon, { id: sp.id, name: pin.name }) as Spot } as SpotForecast);
+    setExtraTick((n) => n + 1);
     void load(true);
-  }, [selectedId, customName, customNotes, scored, allSpots, load]);
+  }, [selectedId, customName, customNotes, scored, allSpots, load, user]);
 
   const deletePin = useCallback(() => {
     if (!selectedId) return;
     setSavedPins((prev) => prev.filter((p) => p.id !== selectedId));
-    if (supabase) void supabase.from('custom_spots').delete().eq('id', selectedId);
+    if (supabase && user) void supabase.from('custom_spots').delete().eq('id', selectedId).eq('user_id', user.id);
     extraForecasts.current.delete(selectedId); setExtraTick((n) => n + 1);
-    setSelectedId('port_jetty');
-  }, [selectedId]);
+    setSelectedId(baseSpots[0]?.id ?? '');
+  }, [selectedId, baseSpots, user]);
 
-  // ---- AI tools ----
-  const executeTool = useCallback(async (name: string, args: any) => {
-    if (name === 'set_forecast_hour') {
-      const h = Math.max(0, Math.min(72, Math.round(Number(args?.hour_offset ?? 0) || 0)));
-      setOffset(h); offsetRef.current = h;
-      return { ok: true, hour_offset: h, iso: times[h] ?? null, message: `Timeline set to +${h}h` };
-    }
-    if (name === 'control_map') {
-      const spotId = args?.select_spot_id ? String(args.select_spot_id) : null;
-      const targetSpot = spotId ? (allSpots.find((s) => s.id === spotId) ?? resolveSpot(spotId, allSpots)) : null;
-      const lat = Number(args?.lat ?? targetSpot?.lat); const lon = Number(args?.lon ?? targetSpot?.lon);
-      if (args?.layer_mode === 'wind' || args?.layer_mode === 'swell' || args?.layer_mode === 'off') setLayerMode(args.layer_mode);
-      if (targetSpot) setSelectedId(targetSpot.id);
-      else if (Number.isFinite(lat) && Number.isFinite(lon)) setSelectedId(pinIdFor(lat, lon));
-      if (Number.isFinite(lat) && Number.isFinite(lon)) mapRef.current?.flyTo(lat, lon, Number(args?.zoom) || 12.5);
-      return { ok: true, moved: Number.isFinite(lat) && Number.isFinite(lon), lat: Number.isFinite(lat) ? lat : null, lon: Number.isFinite(lon) ? lon : null, zoom: Number(args?.zoom) || null, layer_mode: args?.layer_mode ?? layerMode, selected_spot_id: targetSpot?.id ?? spotId };
-    }
-    if (name === 'get_fish_guide') {
-      const fish = resolveFish(String(args?.species_name ?? ''), FISH);
-      return guidePayload(fish);
-    }
-    if (name === 'get_spot_live_report') {
-      const raw = String(args?.spot_id_or_coords ?? '');
-      const coords = parseCoords(raw);
-      let spot: Spot | null = null;
-      if (coords) {
-        const id = pinIdFor(coords.lat, coords.lon);
-        spot = (allSpots.find((s) => s.id === id) ?? makeCustomSpot(coords.lat, coords.lon, { id }) as Spot);
-      } else {
-        spot = allSpots.find((s) => s.id === raw) ?? resolveSpot(raw, allSpots);
-      }
-      if (!spot) return { ok: false, error: `Unknown spot "${raw}". Use a spot name or coordinates like "33.7135,-7.386".` };
-      let fc: SpotForecast | null | undefined = forecasts.find((f) => f.spot.id === spot.id);
-      if (!fc) { try { fc = await ensureCustomForecast(spot); } catch { fc = undefined; } }
-      if (!fc) return { ok: false, error: `No live data for ${spot.name}. Check the connection and try again.` };
-      return await reportPayload(scoreForecast(fc, offsetRef.current));
-    }
-    if (name === 'scan_all_mohammedia_spots') {
-      const fish = args?.target_species ? resolveFish(String(args.target_species), FISH) : null;
-      const style = args?.fishing_style ? String(args.fishing_style).toLowerCase() : '';
-      const styleMatch = (s: Spot) => !style || s.terrain.includes(style) || s.type.toLowerCase().includes(style) || (style === 'rock' && s.rocky) || (style === 'breakwater' && s.terrain === 'breakwater');
-      const rows = scored.filter((e) => !e.spot.custom && styleMatch(e.spot)).map((e) => {
-        let speciesMatch: any = null;
-        if (fish) { const cand = scoreSpeciesForSpot(e.spot, fish, e.conditions.marine, e.conditions.weather, e.conditions.tide); speciesMatch = { species_id: fish.id, species: fish.nameEn, score: cand.score, reason: cand.reason }; }
-        return { spot_id: e.spot.id, name: e.spot.name, short_name: e.spot.shortName, coords: { lat: e.spot.lat, lon: e.spot.lon }, terrain: e.spot.terrain, overall_score: e.score.overallScore, tier: e.score.tier, safety_level: e.score.safetyLevel, species_match: speciesMatch, wind_kmh: Math.round(e.conditions.weather.windSpeed), swell_m: Number(e.conditions.marine.swellWaveHeight.toFixed(1)), tide: e.conditions.tide.state };
-      });
-      rows.sort((a, b) => (b.species_match?.score ?? b.overall_score) - (a.species_match?.score ?? a.overall_score));
-      return { ok: true, ranked_for: fish ? fish.nameEn : null, style: style || null, iso: times[offsetRef.current] ?? null, leaderboard: rows };
-    }
-    return { ok: false, error: `Unknown tool ${name}` };
-  }, [allSpots, forecasts, scored, times, ensureCustomForecast, layerMode]);
-
-  const aiContext = useMemo(() => {
-    const top = ranked.slice(0, 3).map((r) => `${r.spot.shortName}: ${r.score.overallScore}/100, ${r.score.safetyLevel}, wind ${Math.round(r.conditions.weather.windSpeed)} km/h, swell ${r.conditions.marine.swellWaveHeight.toFixed(1)} m/${Math.round(r.conditions.marine.swellWavePeriod)} s, tide ${r.conditions.tide.state}`).join('; ');
-    return `Language: ${lang}. Timeline offset: +${offset}h (${times[offset] ?? 'no data'}). Selected spot: ${selectedEntry?.spot.name ?? 'none'}. Data updated: ${bundle?.fetchedAt ?? 'unknown'}. Top spots now: ${top || 'no data yet'}.`;
-  }, [lang, offset, times, ranked, selectedEntry, bundle]);
-
-  const sendChat = useCallback(async (text: string, intent?: string) => {
-    const clean = text.trim(); if (!clean || aiPending) return;
-    const userMsg: ChatMessage = { id: `${Date.now()}-u`, role: 'user', text: clean };
-    const history = messages;
-    setMessages((m) => [...m, userMsg]); setAiPending(true); setAiOpen(true);
-    try {
-      let result: any;
-      if (hasKey) {
-        try { result = await runAgentTurn({ settings, history, userMessage: clean, context: aiContext, executeTool }); }
-        catch (e: any) { if (e?.message === 'NO_API_KEY') result = await (runLocalGuide as any)({ intent, userMessage: clean, executeTool, fishList: FISH, spotList: BASE_SPOTS, tomorrowDawnOffset: offsetForDayHour(times, 1, 6) }); else throw e; }
-      } else {
-        result = await (runLocalGuide as any)({ intent, userMessage: clean, executeTool, fishList: FISH, spotList: BASE_SPOTS, tomorrowDawnOffset: offsetForDayHour(times, 1, 6) });
-      }
-      setMessages((m) => [...m, { id: `${Date.now()}-a`, role: 'assistant', text: String(result?.text ?? ''), trace: result?.trace, local: !!result?.local }]);
-    } catch (e) {
-      const detail = e instanceof Error ? e.message : String(e);
-      setMessages((m) => [...m, { id: `${Date.now()}-e`, role: 'assistant', text: `${t('ai.errorPrefix')} ${detail}`, error: true }]);
-    } finally { setAiPending(false); }
-  }, [aiPending, messages, hasKey, settings, aiContext, executeTool, times, t]);
-
-  const markers = useMemo(() => displayScored.map((e) => ({ id: e.spot.id, label: spotShort(e.spot, lang), lat: e.spot.lat, lon: e.spot.lon, score: e.score.overallScore, tier: e.score.tier, safetyLevel: e.score.safetyLevel, selected: e.spot.id === selectedId, custom: !!e.spot.custom, depthBand: e.spot.depthBand ?? 'unknown' })), [displayScored, lang, selectedId]);
-  const markersKey = useMemo(() => markers.map((m) => `${m.id}:${m.score}:${m.tier}:${m.selected ? 1 : 0}`).join('|') + `|${lang}|${filterFishId || ''}`, [markers, lang, filterFishId]);
+  const markers = useMemo(() => scored.map((e) => ({ id: e.spot.id, label: spotShort(e.spot, lang), lat: e.spot.lat, lon: e.spot.lon, score: e.score.bite_score ?? e.score.overallScore, tier: e.score.tier, safetyLevel: e.score.safetyLevel, selected: e.spot.id === selectedId, custom: !!e.spot.custom, depthBand: bandForDepth(depthBySpot[e.spot.id]) })), [scored, lang, selectedId, depthBySpot]);
+  const markersKey = useMemo(() => markers.map((m) => `${m.id}:${m.score}:${m.tier}:${m.selected ? 1 : 0}:${m.depthBand ?? 'x'}`).join('|') + `|${lang}`, [markers, lang]);
   const savedSel = savedPins.find((p) => p.id === selectedId);
   const isSavedPin = !!savedSel;
   const customDirty = !!selectedEntry?.spot.custom && (!savedSel || savedSel.name !== customName.trim() || (savedSel.notes ?? '') !== customNotes.trim());
 
+  // Open a shared spot from the link (?spot=id), then keep the link in sync.
+  useEffect(() => {
+    if (!initialSpotRef.current) return;
+    const id = initialSpotRef.current;
+    const found = scored.some((s) => s.spot.id === id) || allSpots.some((s) => s.id === id);
+    if (!found) return;
+    initialSpotRef.current = null;
+    setSelectedId(id);
+  }, [scored, allSpots]);
+
+  useEffect(() => {
+    if (legalPage) return;
+    const url = new URL(window.location.href);
+    if (selectedId) url.searchParams.set('spot', selectedId); else url.searchParams.delete('spot');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }, [selectedId, legalPage]);
+
+  if (legalPage) {
+    return <LegalPage page={legalPage} lang={lang} onLang={setLang} />;
+  }
+  if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('admin')) {
+    return <AdminPanel />;
+  }
+
   return (
-    <div className={`app ${aiOpen ? 'ai-open' : ''} ${spotsOpen ? 'spots-open' : ''}`}>
-      <MapView ref={mapRef} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={(id) => { const s = scored.find((e) => e.spot.id === id)?.spot ?? allSpots.find((x) => x.id === id); if (s) selectSpot(s, false); else setSelectedId(id); }} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} layerMode={layerMode} hourOffset={offset} aiOpen={aiOpen} hudTop={hudTop} t={t} />
-      <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onOpenSettings={() => setSettingsOpen(true)} onToggleAi={() => setAiOpen((v) => !v)} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => { setFocusFishId(null); setFishOpen(true); }} onRefresh={() => void load(true)} aiOpen={aiOpen} hasKey={hasKey} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} />
-      <FishFilterBar lang={lang} fishList={FISH} activeFishId={filterFishId} onSelectFish={setFilterFishId} />
-      {spotsOpen && <aside className="spots-panel"><SpotList lang={lang} t={t} ranked={ranked} saved={savedScored} fishList={FISH} selectedId={selectedId} onSelect={(spot) => selectSpot(spot)} onClose={() => setSpotsOpen(false)} /></aside>}
+    <div className={`app ${spotsOpen ? 'spots-open' : ''}`} style={{ ['--hud-top' as any]: `${hudTop}px` }}>
+      <Suspense fallback={<div className="map-loading glass" role="status">{t('status.loading')}</div>}>
+        <MapView ref={mapRef} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={(id) => { const s = scored.find((e) => e.spot.id === id)?.spot ?? allSpots.find((x) => x.id === id); if (s) selectSpot(s, false); else setSelectedId(id); }} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} layerMode={layerMode} hourOffset={offset} hudTop={hudTop} t={t} />
+      </Suspense>
+      <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => { window.location.href = '/tide-tackle.html'; }} onRefresh={() => void load(true)} onImportTide={handleImportTide} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} userEmail={user?.email ?? null} onAccount={() => setAuthOpen(true)} />
+      {!online && <div className="offline-banner glass" role="status">{t('status.offlineBanner')}</div>}
+      {spotsOpen && <aside className="spots-panel"><SpotList lang={lang} t={t} ranked={ranked} saved={savedScored} fishList={fishList} selectedId={selectedId} onSelect={(spot) => selectSpot(spot)} onClose={() => setSpotsOpen(false)} depthBySpot={depthBySpot} depthFilter={depthFilter} onDepthFilter={setDepthFilter} onInstall={standalone ? undefined : handleInstall} /></aside>}
       {selectedSpotObj && (
-        <aside className="detail-panel">
-          <SpotDetail lang={lang} t={t} fishList={FISH} spot={selectedSpotObj} forecast={forecasts.find((f) => f.spot.id === selectedSpotObj.id) ?? null} entry={selectedEntry} offset={offset} pendingPin={pendingPin} pinError={pinError} onRetryPin={() => { if (selectedEntry?.spot.custom) void ensureCustomForecast(selectedEntry.spot).catch(() => setPinError('load')); }} onClose={() => setSelectedId('')} onOffset={setOffset} customName={customName} onCustomName={setCustomName} customNotes={customNotes} onCustomNotes={setCustomNotes} onSavePin={savePin} onDeletePin={deletePin} isSavedPin={isSavedPin} customDirty={customDirty} onOpenFish={(fishId) => { setFocusFishId(fishId ?? null); setFishOpen(true); }} />
-        </aside>
+        <Suspense fallback={<aside className="detail-panel"><div className="card detail-card"><span className="spinner" aria-hidden="true" /></div></aside>}>
+          <aside className="detail-panel">
+            <SpotDetail lang={lang} t={t} fishList={fishList} community={community} spot={selectedSpotObj} forecast={forecasts.find((f) => f.spot.id === selectedSpotObj.id) ?? null} entry={selectedEntry} offset={offset} pendingPin={pendingPin} pinError={pinError} onRetryPin={() => { if (selectedEntry?.spot.custom) void ensureCustomForecast(selectedEntry.spot).catch(() => setPinError('load')); }} onClose={() => setSelectedId('')} onOffset={setOffset} customName={customName} onCustomName={setCustomName} customNotes={customNotes} onCustomNotes={setCustomNotes} onSavePin={savePin} onDeletePin={deletePin} isSavedPin={isSavedPin} customDirty={customDirty} />
+          </aside>
+        </Suspense>
       )}
-      {!selectedSpotObj && !loading && <div className="no-data-banner glass">{t('status.noData')} <button type="button" className="ghost-btn" onClick={() => void load(false)}>{t('status.retry')}</button></div>}
+      {!bundle && !loading && (
+        <div className="no-data-banner glass" role="alert">
+          <span>{t('status.noData')}</span>
+          {errorText && <code title={errorText}>{errorText}</code>}
+          <button type="button" className="ghost-btn accent" onClick={() => { autoRetryRef.current = 0; void load(false); }}>{t('status.retry')}</button>
+        </div>
+      )}
       <div className="timeline-wrap"><Timeline lang={lang} t={t} times={times} offset={offset} onChange={setOffset} layerMode={layerMode} /></div>
-      <CopilotDrawer open={aiOpen} lang={lang} t={t} messages={messages} pending={aiPending} onClose={() => setAiOpen(false)} onSend={sendChat} onClear={() => setMessages([])} />
-      <SettingsModal open={settingsOpen} lang={lang} t={t} settings={settings} onClose={() => setSettingsOpen(false)} onSave={setSettings} />
-      {fishOpen && <FishDataPage lang={lang} t={t} fishList={FISH} initialFishId={focusFishId} onFilterOnMap={(id) => { setFilterFishId(id); setSpotsOpen(true); }} onClose={() => { setFishOpen(false); setFocusFishId(null); }} />}
+      <AuthModal open={authOpen} lang={lang} t={t} email={user?.email ?? null} onClose={() => setAuthOpen(false)} />
+      <InstallWidget
+        t={t}
+        canPrompt={!!installPrompt}
+        helpOpen={installHelpOpen}
+        onOpenHelp={() => setInstallHelpOpen(true)}
+        onCloseHelp={() => setInstallHelpOpen(false)}
+        onPrompt={handleInstall}
+        hidden={standalone}
+      />
+      {import.meta.env.DEV && isDebugMode() && <Suspense fallback={null}><DebugPanel t={t} /></Suspense>}
     </div>
   );
 }

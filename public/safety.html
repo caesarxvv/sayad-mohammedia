@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#020617" />
+    <title>Safety &amp; data · Sayad Mohammedia</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: Manrope; src: url('/fonts/manrope-latin-400.woff2') format('woff2'); font-weight: 400; }
+      @font-face { font-family: Manrope; src: url('/fonts/manrope-latin-700.woff2') format('woff2'); font-weight: 700; }
+      @font-face { font-family: Cairo; src: url('/fonts/cairo-arabic-400.woff2') format('woff2'); font-weight: 400; }
+      :root { color-scheme: dark; }
+      body { margin: 0; padding: 32px 20px 64px; background: #020617; color: #dbe7ea; font-family: Manrope, Cairo, system-ui, sans-serif; font-size: 16px; line-height: 1.65; }
+      main { max-width: 720px; margin: 0 auto; }
+      a { color: #5eead4; }
+      h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; color: #f0fdfa; }
+      h2 { font-size: 19px; margin: 32px 0 8px; color: #99f6e4; }
+      p, li { margin: 8px 0; }
+      ul { padding-inline-start: 20px; }
+      .updated { color: #94a3b8; font-size: 14px; margin: 0 0 24px; }
+      .nav { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; font-size: 14px; }
+      .nav a { text-decoration: none; border: 1px solid rgba(94,234,212,.3); padding: 6px 12px; border-radius: 999px; }
+      .warn { border: 1px solid rgba(248,113,113,.45); background: rgba(127,29,29,.22); border-radius: 16px; padding: 16px 20px; }
+      .ar { font-family: Cairo, sans-serif; direction: rtl; text-align: right; }
+      .lang-label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #64748b; }
+      hr { border: 0; border-top: 1px solid rgba(148,163,184,.2); margin: 40px 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="nav">
+        <a href="/">← Sayad Mohammedia</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </div>
+
+      <span class="lang-label">English</span>
+      <h1>Safety &amp; data</h1>
+      <p class="updated">Last updated: 25 December 2026</p>
+
+      <div class="warn">
+        <p><b>The sea kills careless anglers.</b> This app gives a forecast, not a measurement of the water in front of you. A safe score does not mean the rocks are dry, that a wave cannot wash over the jetty, or that the exit is open.</p>
+      </div>
+
+      <h2>Before you go</h2>
+      <ul>
+        <li>Look at the sea for ten minutes from a high, dry place.</li>
+        <li>Check the swell period, not only the height. Long-period swell sends large sets without warning.</li>
+        <li>Keep an escape route behind you. Never stand where a wave can cut you off.</li>
+        <li>Wear a buoyancy aid on rocks and the jetty, and carry a light and a phone in a dry bag.</li>
+        <li>Tell someone where you go and when you return.</li>
+        <li>Follow local rules: closed areas, protected zones, size and season limits.</li>
+      </ul>
+
+      <h2>What the scores mean</h2>
+      <p><b>Sea safety</b> is a hard check: swell height, swell period, wind and access limits for that spot. If a limit is passed, the spot shows a danger warning even when the fish score is high.</p>
+      <p><b>Fish activity</b> is a separate score from light, sea temperature, tide, rain and pressure. The two scores are never mixed.</p>
+
+      <h2>Data sources and credits</h2>
+      <ul>
+        <li>Weather and marine forecast: <a href="https://open-meteo.com/" rel="noreferrer noopener" target="_blank">Open-Meteo</a>.</li>
+        <li>Satellite imagery: Esri World Imagery. Seamarks: OpenSeaMap.</li>
+        <li>Bathymetry: EMODnet and GEBCO. Contours: OpenWaters.</li>
+        <li>Map rendering: MapLibre GL JS. Base data: OpenStreetMap contributors (ODbL).</li>
+      </ul>
+      <p>Depth colours, contours and depth values are not for navigation. Do not use this app to plan a boat route.</p>
+
+      <hr />
+
+      <div class="ar" lang="ar" dir="rtl">
+        <span class="lang-label">العربية</span>
+        <h1>السلامة والبيانات</h1>
+        <p class="updated">آخر تحديث: 25 دجنبر 2026</p>
+        <div class="warn">
+          <p><b>البحر لا يرحم.</b> هذا التطبيق يعطي توقعا، وليس قياسا للماء أمامك. درجة السلامة لا تعني أن الصخور جافة أو أن الموج لا يمكن أن يغطي الرصيف أو أن طريق الخروج مفتوح.</p>
+        </div>
+        <h2>قبل الخروج</h2>
+        <ul>
+          <li>راقب البحر عشر دقائق من مكان مرتفع وجاف.</li>
+          <li>انظر إلى مدة الموج وليس الارتفاع فقط. الموج الطويل يجلب مجموعات كبيرة بدون إنذار.</li>
+          <li>احتفظ بطريق خروج خلفك، ولا تقف حيث يمكن أن يقطع الموج طريقك.</li>
+          <li>احترم القوانين المحلية والمناطق الممنوعة ومواسم الصيد.</li>
+        </ul>
+        <h2>مصادر البيانات</h2>
+        <p>التوقعات من Open-Meteo. الصور من Esri World Imagery وOpenSeaMap. أعماق المياه من EMODnet وGEBCO. ألوان العمق وحدودها ليست للملاحة.</p>
+      </div>
+    </main>
+  </body>
+</html>

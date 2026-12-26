@@ -6,7 +6,7 @@ import { MOROCCO_MAP_BOUNDS, COAST_CITIES } from '../data/moroccoZones';
 import { DEPTH_SHALLOW_MAX, DEPTH_MEDIUM_MAX } from '../utils/depth';
 import { FlowParticleLayer } from '../particles/FlowParticleLayer';
 import type { FlowGrid, FlowLayerMode, MarkerDatum } from '../types';
-import { LocateIcon, MinusIcon, PinIcon, PlusIcon, ResetIcon } from './Icons';
+import { MinusIcon, PinIcon, PlusIcon, ResetIcon } from './Icons';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -25,7 +25,6 @@ type Props = {
   swellGrid: FlowGrid | null;
   layerMode: FlowLayerMode;
   hourOffset: number;
-  aiOpen?: boolean;
   hudTop: number;
   t: TFunc;
 };
@@ -34,20 +33,12 @@ type MarkerEntry = { marker: MlMarker; el: HTMLElement; label: HTMLElement; scor
 
 const ESRI_IMAGERY = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const ESRI_LABELS = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
-const CARTO_VOYAGER = 'https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png';
 
 const CITY_ZOOM_THRESHOLD = 8;
 
 const MAP_STYLE: StyleSpecification = {
   version: 8,
   sources: {
-    cartoLight: {
-      type: 'raster',
-      tiles: [CARTO_VOYAGER],
-      tileSize: 256,
-      maxzoom: 19,
-      attribution: '© OpenStreetMap contributors · © CARTO',
-    },
     satellite: {
       type: 'raster',
       tiles: [ESRI_IMAGERY],
@@ -92,32 +83,24 @@ const MAP_STYLE: StyleSpecification = {
     },
   },
   layers: [
-    { id: 'ocean-bg', type: 'background', paint: { 'background-color': '#bfd9ea' } },
-    {
-      id: 'carto-light',
-      type: 'raster',
-      source: 'cartoLight',
-      paint: { 'raster-opacity': 1, 'raster-saturation': 0.08, 'raster-contrast': 0.04 },
-    },
+    { id: 'ocean-bg', type: 'background', paint: { 'background-color': '#dfe5f0' } },
     {
       id: 'satellite',
       type: 'raster',
       source: 'satellite',
-      layout: { visibility: 'none' },
-      paint: { 'raster-opacity': 1, 'raster-brightness-max': 0.94, 'raster-saturation': -0.04, 'raster-contrast': 0.05 },
+      paint: { 'raster-opacity': 1, 'raster-brightness-max': 0.9, 'raster-saturation': -0.08, 'raster-contrast': 0.06 },
     },
     {
       id: 'coastal-labels',
       type: 'raster',
       source: 'coastalLabels',
-      layout: { visibility: 'none' },
-      paint: { 'raster-opacity': 0.65, 'raster-brightness-max': 0.95 },
+      paint: { 'raster-opacity': 0.52, 'raster-brightness-max': 0.95 },
     },
     {
       id: 'seamark',
       type: 'raster',
       source: 'seamark',
-      paint: { 'raster-opacity': 0.72 },
+      paint: { 'raster-opacity': 0.85 },
     },
     {
       id: 'depth',
@@ -200,6 +183,7 @@ function coastBounds(): [[number, number], [number, number]] {
   ];
 }
 
+/** Each spot belongs to its nearest coastal city. City pins and city zoom use the same rule. */
 function nearestCityName(lat: number, lon: number): string {
   let best = COAST_CITIES[0];
   let bestD = Infinity;
@@ -217,6 +201,7 @@ function isDanger(level: string | undefined): boolean {
   return level === 'DANGEROUS' || level === 'HAZARDOUS';
 }
 
+/** MapLibre satellite map with animated wind/swell particles, score pins and click-to-drop custom pins. */
 const MapView = forwardRef<MapHandle, Props>(function MapView(
   { markers, markersKey, selectedId, onSelect, onPickPoint, windGrid, swellGrid, layerMode, hourOffset, hudTop, t },
   ref,
@@ -226,7 +211,6 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
   const [mapError, setMapError] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [citiesMode, setCitiesMode] = useState(true);
-  const [basemap, setBasemap] = useState<'map' | 'satellite'>('map');
 
   const selectRef = useRef(onSelect);
   const pickRef = useRef(onPickPoint);
@@ -253,6 +237,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     const w = window.innerWidth;
     const h = window.innerHeight;
     if (isMobileView()) {
+      // Leave the real top bar (plus the pin label height) and timeline space so all of Morocco fits.
       const bottom = Math.min(190, Math.max(140, Math.round(h * 0.24)));
       return { top: Math.min(Math.round(h * 0.45), Math.max(92, hudTopRef.current + 38)), bottom, left: 14, right: 16 };
     }
@@ -273,6 +258,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     const all = markersRef.current;
     let spots = all.filter((m) => nearestCityName(m.lat, m.lon) === cityName);
     if (spots.length === 0) {
+      // Fallback for custom data: use spots near the city center.
       spots = all.filter((m) => Math.abs(m.lat - city.lat) < 0.9 && Math.abs(m.lon - city.lon) < 0.9);
     }
     if (spots.length === 0) {
@@ -295,6 +281,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     const showCities = zoom < CITY_ZOOM_THRESHOLD;
     for (const { el } of cityMarkersRef.current.values()) el.style.display = showCities ? '' : 'none';
     for (const { el } of spotMarkersRef.current.values()) el.style.display = showCities ? 'none' : '';
+    // Near the coast the pins are close together: keep labels for the selected pin only until zoomed in.
     holder.current?.parentElement?.classList.toggle('spot-labels-off', zoom < 13.2);
     setCitiesMode((prev) => (prev === showCities ? prev : showCities));
   };
@@ -320,6 +307,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     },
   }));
 
+  // Create the map and the particle layer once.
   useEffect(() => {
     if (!holder.current) return;
     let map: MlMap;
@@ -343,6 +331,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     }
     mapRef.current = map;
 
+    // City pins show when zoomed out; spot pins show when zoomed in.
     map.on('zoom', () => applyZoomVisibilityRef.current(map.getZoom()));
 
     const canvas = document.createElement('canvas');
@@ -396,6 +385,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       setLoaded(true);
     });
     map.on('error', (ev) => {
+      // Tile or style errors are non-fatal: keep the base map and the HUD alive.
       if (import.meta.env.DEV && ev?.error) console.warn('MapLibre:', ev.error.message || ev.error);
     });
     map.on('click', (ev) => {
@@ -415,12 +405,15 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       mapRef.current = null;
       setLoaded(false);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The particle loop sleeps when idle; wake it when the layer or its data changes.
   useEffect(() => {
     particlesRef.current?.kick();
   }, [layerMode, windGrid, swellGrid, loaded]);
 
+  // City pins: created once, then their rank and color are updated in place.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !loaded || cityMarkersRef.current.size) return;
@@ -451,6 +444,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     applyZoomVisibilityRef.current(map.getZoom());
   }, [loaded]);
 
+  // Update city pins: each city uses only its nearest spot, and the same spot set opens on click.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !loaded) return;
@@ -472,6 +466,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       if (!entry) continue;
       const rank = rankOf.get(city.name) || 0;
       const tier = danger || avg === 0 || avg < 45 ? 'red' : avg >= 75 ? 'green' : 'amber';
+      // Keep the MapLibre marker classes: they hold the absolute positioning.
       entry.el.className = `maplibregl-marker maplibregl-marker-anchor-bottom spot-marker city-spot tier-${tier}${danger ? ' danger' : ''}`;
       entry.el.title = `${city.name} · ${avg}/100 (rank ${rank})`;
       entry.el.setAttribute('aria-label', `${city.name}: rank ${rank}, ${avg} out of 100`);
@@ -480,6 +475,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     applyZoomVisibilityRef.current(map.getZoom());
   }, [loaded, markersKey, markers]);
 
+  // Spot score pins: reuse the same DOM nodes and update them in place on each forecast hour.
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -519,6 +515,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
         entry = { marker, el, label, score };
         pool.set(m.id, entry);
       }
+      // Keep the MapLibre marker classes: they hold the absolute positioning.
       entry.el.className = `maplibregl-marker maplibregl-marker-anchor-bottom spot-marker tier-${m.tier}${m.selected ? ' selected' : ''}${m.custom ? ' custom' : ''}${isDanger(m.safetyLevel) ? ' danger' : ''} depth-${m.depthBand ?? 'unknown'}`;
       entry.el.title = `${m.label} · ${m.score}/100 · ${m.safetyLevel}`;
       entry.el.setAttribute('aria-label', `${m.label}: ${m.score} out of 100, ${m.safetyLevel}`);
@@ -537,6 +534,9 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     applyZoomVisibility(map.getZoom());
   }, [markersKey]);
 
+  // Toggle the depth layer on top of the satellite base. Zoom-aware: the closer the
+  // camera gets, the more the high-res bathymetry, seamark and contours show so
+  // small shore details (reefs, shoals, breakwaters) become readable.
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -545,6 +545,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       const z = map.getZoom();
       if (map.getLayer('depth')) map.setPaintProperty('depth', 'raster-opacity', isDepth ? 0.55 : 0);
       if (map.getLayer('emodnet-depth')) {
+        // Hidden means MapLibre does not download the bathymetry tiles at all.
         map.setLayoutProperty('emodnet-depth', 'visibility', isDepth ? 'visible' : 'none');
         map.setPaintProperty('emodnet-depth', 'raster-opacity', isDepth ? (z >= 11 ? 0.62 : 0.3) : 0);
       }
@@ -570,6 +571,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     return () => { map.off('zoom', onZoom); };
   }, [layerMode]);
 
+  // Update the fishing-likelihood heatmap from current spot scores.
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -587,41 +589,16 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     else map.on('load', update);
   }, [markersKey]);
 
+  // Re-fit Morocco once the top bar height is measured, and when it changes (resize, rotation, language).
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !loaded) return;
     if (map.getZoom() < CITY_ZOOM_THRESHOLD) map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 0 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hudTop, loaded]);
 
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
-    const apply = () => {
-      const sat = basemap === 'satellite';
-      if (map.getLayer('carto-light')) map.setLayoutProperty('carto-light', 'visibility', sat ? 'none' : 'visible');
-      if (map.getLayer('satellite')) map.setLayoutProperty('satellite', 'visibility', sat ? 'visible' : 'none');
-      if (map.getLayer('coastal-labels')) map.setLayoutProperty('coastal-labels', 'visibility', sat ? 'visible' : 'none');
-    };
-    if (map.isStyleLoaded()) apply();
-    else map.on('load', apply);
-  }, [basemap]);
-
-  const locateMe = () => {
-    const map = mapRef.current;
-    if (!map) return;
-    if (!navigator.geolocation) {
-      map.flyTo({ center: [MOHAMMEDIA_CENTER.lon, MOHAMMEDIA_CENTER.lat], zoom: 12.2, padding: cameraPadding(), duration: 800 });
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => map.flyTo({ center: [pos.coords.longitude, pos.coords.latitude], zoom: 12.5, padding: cameraPadding(), duration: 900 }),
-      () => map.flyTo({ center: [MOHAMMEDIA_CENTER.lon, MOHAMMEDIA_CENTER.lat], zoom: 12.2, padding: cameraPadding(), duration: 800 }),
-      { enableHighAccuracy: true, timeout: 6000 },
-    );
-  };
-
   return (
-    <div className={`map-root${layerMode === 'depth' ? ' depth-mode' : ''}${basemap === 'satellite' ? ' is-sat' : ''}`}>
+    <div className={`map-root${layerMode === 'depth' ? ' depth-mode' : ''}`}>
       <div ref={holder} className="map" />
 
       {mapError ? (
@@ -653,43 +630,23 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
               <div className="depth-legend-row depth-legend-hint">{t('depth.zoomHint')}</div>
             </div>
           )}
-          <div className="map-right-controls">
-            <button
-              type="button"
-              className="basemap-toggle glass"
-              onClick={() => setBasemap((b) => (b === 'map' ? 'satellite' : 'map'))}
-              aria-label={basemap === 'map' ? 'Switch to satellite imagery' : 'Switch to light map'}
-              title={basemap === 'map' ? 'Satellite' : 'Map'}
-            >
-              {basemap === 'map' ? 'SAT' : 'MAP'}
+          <div className="map-zoom glass" role="group" aria-label="Map controls">
+            <button type="button" onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t('map.zoomIn')} title={t('map.zoomIn')}>
+              <PlusIcon size={17} />
             </button>
-            <div className="map-zoom glass" role="group" aria-label="Map controls">
-              <button type="button" onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t('map.zoomIn')} title={t('map.zoomIn')}>
-                <PlusIcon size={17} />
-              </button>
-              <button type="button" onClick={() => mapRef.current?.zoomOut({ duration: 300 })} aria-label={t('map.zoomOut')} title={t('map.zoomOut')}>
-                <MinusIcon size={17} />
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const map = mapRef.current;
-                  if (map) map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 900 });
-                }}
-                aria-label={t('map.reset')}
-                title={t('map.reset')}
-              >
-                <ResetIcon size={16} />
-              </button>
-            </div>
+            <button type="button" onClick={() => mapRef.current?.zoomOut({ duration: 300 })} aria-label={t('map.zoomOut')} title={t('map.zoomOut')}>
+              <MinusIcon size={17} />
+            </button>
             <button
               type="button"
-              className="locate-fab"
-              onClick={locateMe}
-              aria-label="Center on my location"
-              title="Center on my location"
+              onClick={() => {
+                const map = mapRef.current;
+                if (map) map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 900 });
+              }}
+              aria-label={t('map.reset')}
+              title={t('map.reset')}
             >
-              <LocateIcon size={18} />
+              <ResetIcon size={16} />
             </button>
           </div>
           <div className="map-selected-pill glass" aria-live="polite">

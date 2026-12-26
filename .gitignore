@@ -5,3 +5,19 @@ dist/
 .DS_Store
 src/data/fishDatabase.js
 scripts/species.json
+
+# local secrets and keys
+keys-backup/
+android/keystore.properties
+android/*.jks
+
+# handoff bundle and deploy output
+sayad-mohammedia-handoff/
+sayad-mohammedia-handoff.zip
+site-dist/
+
+# scratch screenshots and notes
+shots/
+scratchpad/
+.claude/
+skills-lock.json

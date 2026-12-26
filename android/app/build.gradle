@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keystoreProps = new Properties()
+def keystoreFile = rootProject.file('keystore.properties')
+if (keystoreFile.exists()) {
+    keystoreFile.withInputStream { keystoreProps.load(it) }
+}
+
+def host = project.findProperty('sayad.host') ?: 'sayad-mohammedia.vercel.app'
+def startPath = project.findProperty('sayad.startPath') ?: '/'
+def appId = 'ma.sayad.mohammedia'
+
+android {
+    namespace 'ma.sayad.mohammedia'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId appId
+        minSdk 23
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+        manifestPlaceholders = [
+            hostName: host,
+            defaultUrl: "https://${host}${startPath}".toString(),
+        ]
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreProps['storeFile']) {
+                storeFile rootProject.file(keystoreProps['storeFile'] as String)
+                storePassword keystoreProps['storePassword'] as String
+                keyAlias keystoreProps['keyAlias'] as String
+                keyPassword keystoreProps['keyPassword'] as String
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystoreProps['storeFile']) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packagingOptions {
+        resources.excludes += ['META-INF/*.kotlin_module']
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2'
+    implementation 'androidx.core:core:1.15.0'
+}

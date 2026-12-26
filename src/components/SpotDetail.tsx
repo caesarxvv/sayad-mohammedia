@@ -12,6 +12,7 @@ import Sparkline from './Sparkline';
 import WhyScore from './WhyScore';
 import WeatherScene from './WeatherScene';
 import FishRankShowcase from './FishRankShowcase';
+import MareesPecheView from './MareesPecheView';
 import { CheckIcon, CloseIcon, PinIcon, TrashIcon } from './Icons';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
@@ -39,9 +40,10 @@ type Props = {
   isSavedPin: boolean;
   customDirty: boolean;
   onOpenSpecies?: (id: string) => void;
+  onOpenTides?: () => void;
 };
 
-type TabId = 'fish' | 'conditions' | 'rig';
+type TabId = 'fish' | 'tides' | 'conditions' | 'rig';
 
 function coordText(lat: number, lon: number): string {
   const ns = lat >= 0 ? 'N' : 'S';
@@ -70,7 +72,7 @@ const D = {
     cautionText: 'Marginal conditions. Go with care and keep an escape route.',
     nogoText: 'Poor conditions. Pick another time or spot.',
     hazardText: 'A safety limit is exceeded. Do not go out on the rocks or jetty.',
-    tabs: { fish: 'Fish', conditions: 'Sea & sky', rig: 'Rig & Spot' } as Record<TabId, string>,
+    tabs: { fish: 'Fish', tides: 'Tides & Solunar', conditions: 'Sea & sky', rig: 'Rig & Spot' } as Record<TabId, string>,
     live: 'Live hour',
     inH: '+{h} h',
     bestWindow: 'Best window',
@@ -132,7 +134,7 @@ const D = {
     cautionText: 'Conditions moyennes. Avancez avec prudence et gardez une issue.',
     nogoText: 'Conditions faibles. Choisissez un autre moment ou spot.',
     hazardText: "Le plafond de sécurité est dépassé. Ne sortez pas sur les rochers ou la digue.",
-    tabs: { fish: 'Poissons', conditions: 'Mer & ciel', rig: 'Montage & spot' } as Record<TabId, string>,
+    tabs: { fish: 'Poissons', tides: 'Marées & Solunaire', conditions: 'Mer & ciel', rig: 'Montage & spot' } as Record<TabId, string>,
     live: 'Heure choisie',
     inH: '+{h} h',
     bestWindow: 'Meilleure fenêtre',
@@ -194,7 +196,7 @@ const D = {
     cautionText: 'ظروف متوسطة. توخّ الحذر واحتفظ بمخرج آمن.',
     nogoText: 'ظروف ضعيفة. اختر وقتاً أو مكاناً آخر.',
     hazardText: 'حد الأمان تجاوز الحد. لا تخرج إلى الصخور أو الكسر.',
-    tabs: { fish: 'الأسماك', conditions: 'البحر والجو', rig: 'العدة والمكان' } as Record<TabId, string>,
+    tabs: { fish: 'الأسماك', tides: 'المد والقمر', conditions: 'البحر والجو', rig: 'العدة والمكان' } as Record<TabId, string>,
     live: 'الساعة المختارة',
     inH: '+{h} س',
     bestWindow: 'أفضل وقت',
@@ -379,6 +381,7 @@ export default function SpotDetail({
   isSavedPin,
   customDirty,
   onOpenSpecies,
+  onOpenTides,
 }: Props) {
   const c = D[lang] ?? D.en;
   const [tab, setTab] = useState<TabId>('fish');
@@ -891,6 +894,17 @@ export default function SpotDetail({
         <button
           type="button"
           role="tab"
+          id="dx-tab-tides"
+          aria-selected={tab === 'tides'}
+          aria-controls="dx-panel-tides"
+          className={tab === 'tides' ? 'active' : ''}
+          onClick={() => switchTab('tides')}
+        >
+          {c.tabs.tides}
+        </button>
+        <button
+          type="button"
+          role="tab"
           id="dx-tab-conditions"
           aria-selected={tab === 'conditions'}
           aria-controls="dx-panel-conditions"
@@ -915,6 +929,16 @@ export default function SpotDetail({
       </div>
 
       <div className="dx-scroll" role="tabpanel" id={`dx-panel-${tab}`} aria-labelledby={`dx-tab-${tab}`}>
+        {tab === 'tides' && (
+          <MareesPecheView
+            lang={lang}
+            spot={displaySpot}
+            forecast={forecast}
+            conditions={conditions}
+            compact
+            onOpenFullPage={onOpenTides}
+          />
+        )}
         {tab === 'fish' && (
           <>
             <div className="dx-section-head">

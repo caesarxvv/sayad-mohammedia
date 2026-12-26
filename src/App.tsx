@@ -15,6 +15,7 @@ const MapView = lazy(() => import('./components/MapView'));
 const SpotDetail = lazy(() => import('./components/SpotDetail'));
 const DebugPanel = lazy(() => import('./components/DebugPanel'));
 const Encyclopedia = lazy(() => import('./components/encyclopedia/Encyclopedia'));
+const MareesPecheView = lazy(() => import('./components/MareesPecheView'));
 import { debugLog, isDebugMode } from './utils/debug';
 import { MOHAMMEDIA_SPOTS } from './data/mohammediaSpots';
 import { FISH_SPECIES } from './data/fishSpecies';
@@ -56,6 +57,7 @@ export default function App() {
   const pathname = routePath.replace(/\/+$/, '');
   const isAdminRoute = pathname === '/admin' || new URLSearchParams(routeSearch).has('admin');
   const isFishRoute = pathname === '/fish' || pathname.startsWith('/fish/');
+  const isTidesRoute = pathname === '/tides';
   const fishSpeciesId = pathname.startsWith('/fish/') ? decodeURIComponent(pathname.slice('/fish/'.length)) : null;
   const pathSpotId = pathname.startsWith('/spot/') ? decodeURIComponent(pathname.slice('/spot/'.length)) : null;
   const [spotsOpen, setSpotsOpen] = useState(() => pathname === '/spots' || typeof window === 'undefined' || window.innerWidth > 900);
@@ -539,29 +541,57 @@ export default function App() {
     window.history.replaceState(null, '', url.pathname + url.search + url.hash);
   }, [selectedId, legalPage, isAdminRoute, isFishRoute]);
 
-  const activeNavTab: NavTab = isFishRoute ? 'fish' : authOpen ? 'account' : spotsOpen ? 'spots' : 'map';
+  const activeNavTab: NavTab = isFishRoute ? 'fish' : isTidesRoute ? 'tides' : authOpen ? 'account' : spotsOpen ? 'spots' : 'map';
   const handleNavTab = useCallback((tab: NavTab) => {
     if (tab === 'fish') {
       navigate('/fish');
+      return;
+    }
+    if (tab === 'tides') {
+      navigate('/tides');
       return;
     }
     if (tab === 'account') {
       setAuthOpen(true);
       return;
     }
-    if (isFishRoute) navigate('/');
+    if (isFishRoute || isTidesRoute) navigate('/');
     if (tab === 'spots') {
       setSpotsOpen(true);
     } else {
       setSpotsOpen(false);
     }
-  }, [isFishRoute, navigate]);
+  }, [isFishRoute, isTidesRoute, navigate]);
 
   if (legalPage) {
     return <LegalPage page={legalPage} lang={lang} onLang={setLang} />;
   }
   if (isAdminRoute) {
     return <AdminPanel />;
+  }
+  if (isTidesRoute) {
+    const tidesEntry = selectedEntry ?? ranked[0] ?? null;
+    const tidesSpot = tidesEntry?.spot ?? selectedSpotObj ?? allSpots[0];
+    const tidesForecast = tidesEntry?.forecast ?? forecasts.find((f) => f.spot.id === tidesSpot?.id) ?? forecasts[0] ?? null;
+    return (
+      <div className="app-shell-tides" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        <Suspense fallback={<div className="map-loading glass" role="status">{t('status.loading')}</div>}>
+          {tidesSpot && (
+            <MareesPecheView
+              lang={lang}
+              spot={tidesSpot}
+              spots={allSpots}
+              onSelectSpot={(s) => setSelectedId(s.id)}
+              forecast={tidesForecast}
+              conditions={tidesEntry?.conditions ?? null}
+              onBack={() => navigate('/')}
+            />
+          )}
+        </Suspense>
+        <AppNav lang={lang} activeTab="tides" isAdmin={isAdmin} onSelectTab={handleNavTab} onNavigate={navigate} />
+        <AuthModal open={authOpen} lang={lang} t={t} email={user?.email ?? null} onClose={() => setAuthOpen(false)} />
+      </div>
+    );
   }
   if (isFishRoute) {
     return (
@@ -617,7 +647,7 @@ export default function App() {
             >
               <span className="sheet-grab-pill" />
             </button>
-            <SpotDetail lang={lang} t={t} fishList={fishList} community={community} spot={selectedSpotObj} forecast={forecasts.find((f) => f.spot.id === selectedSpotObj.id) ?? null} entry={selectedEntry} offset={offset} pendingPin={pendingPin} pinError={pinError} onRetryPin={() => { if (selectedEntry?.spot.custom) void ensureCustomForecast(selectedEntry.spot).catch(() => setPinError('load')); }} onClose={() => setSelectedId('')} onOffset={setOffset} customName={customName} onCustomName={setCustomName} customNotes={customNotes} onCustomNotes={setCustomNotes} onSavePin={savePin} onDeletePin={deletePin} isSavedPin={isSavedPin} customDirty={customDirty} onOpenSpecies={(id) => navigate(`/fish/${encodeURIComponent(id)}`)} />
+            <SpotDetail lang={lang} t={t} fishList={fishList} community={community} spot={selectedSpotObj} forecast={forecasts.find((f) => f.spot.id === selectedSpotObj.id) ?? null} entry={selectedEntry} offset={offset} pendingPin={pendingPin} pinError={pinError} onRetryPin={() => { if (selectedEntry?.spot.custom) void ensureCustomForecast(selectedEntry.spot).catch(() => setPinError('load')); }} onClose={() => setSelectedId('')} onOffset={setOffset} customName={customName} onCustomName={setCustomName} customNotes={customNotes} onCustomNotes={setCustomNotes} onSavePin={savePin} onDeletePin={deletePin} isSavedPin={isSavedPin} customDirty={customDirty} onOpenSpecies={(id) => navigate(`/fish/${encodeURIComponent(id)}`)} onOpenTides={() => navigate('/tides')} />
           </aside>
         </Suspense>
       )}

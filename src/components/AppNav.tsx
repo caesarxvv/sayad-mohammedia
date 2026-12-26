@@ -1,11 +1,11 @@
 import type { Lang } from '../types';
 
-export type NavTab = 'map' | 'spots' | 'fish' | 'account';
+export type NavTab = 'map' | 'spots' | 'tides' | 'fish' | 'account';
 
-const LABELS: Record<Lang, { map: string; spots: string; fish: string; account: string; admin: string }> = {
-  en: { map: 'Map', spots: 'Spots', fish: 'Fish', account: 'Account', admin: 'Admin' },
-  fr: { map: 'Carte', spots: 'Spots', fish: 'Poissons', account: 'Compte', admin: 'Admin' },
-  ar: { map: 'الخريطة', spots: 'المصايد', fish: 'الأسماك', account: 'الحساب', admin: 'الإدارة' },
+const LABELS: Record<Lang, { map: string; spots: string; tides: string; fish: string; account: string; admin: string }> = {
+  en: { map: 'Map', spots: 'Spots', tides: 'Tides', fish: 'Fish', account: 'Account', admin: 'Admin' },
+  fr: { map: 'Carte', spots: 'Spots', tides: 'Marées', fish: 'Poissons', account: 'Compte', admin: 'Admin' },
+  ar: { map: 'الخريطة', spots: 'المصايد', tides: 'المد', fish: 'الأسماك', account: 'الحساب', admin: 'الإدارة' },
 };
 
 export default function AppNav({
@@ -49,6 +49,20 @@ export default function AppNav({
           <circle cx="12" cy="11" r="2.2" />
         </svg>
         <span>{l.spots}</span>
+      </button>
+
+      <button
+        type="button"
+        className={`sayad-nav-item${activeTab === 'tides' ? ' active' : ''}`}
+        aria-current={activeTab === 'tides' ? 'page' : undefined}
+        onClick={() => onSelectTab('tides')}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M2 12c2-2.2 4-2.2 6 0s4 2.2 6 0 4-2.2 6 0" />
+          <path d="M2 17c2-2.2 4-2.2 6 0s4 2.2 6 0 4-2.2 6 0" />
+          <circle cx="12" cy="6" r="2.5" />
+        </svg>
+        <span>{l.tides}</span>
       </button>
 
       <button

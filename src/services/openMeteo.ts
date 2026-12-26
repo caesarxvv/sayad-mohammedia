@@ -21,7 +21,7 @@ const CACHE_KEY = 'sayad.marine.cache.v1';
 const REQUEST_TIMEOUT_MS = 25000;
 
 const WEATHER_VARS =
-  'temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure,cloud_cover,precipitation';
+  'temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,visibility,uv_index,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure,cloud_cover,precipitation,weather_code';
 const MARINE_VARS =
   'wave_height,wave_direction,wave_period,swell_wave_height,swell_wave_period,swell_wave_direction,sea_surface_temperature,sea_level_height_msl,ocean_current_velocity,ocean_current_direction';
 
@@ -168,6 +168,11 @@ function parseSpotsForecast(
     const weatherSeries: WeatherSeries = {
       time,
       temperature: wIdx.map((idx) => numAt(fh, 'temperature_2m', idx, 0)),
+      apparentTemperature: wIdx.map((idx) => numAt(fh, 'apparent_temperature', idx, numAt(fh, 'temperature_2m', idx, 0))),
+      humidity: wIdx.map((idx) => numAt(fh, 'relative_humidity_2m', idx, 70)),
+      dewPoint: wIdx.map((idx) => numAt(fh, 'dew_point_2m', idx, 12)),
+      visibility: wIdx.map((idx) => Math.round((numAt(fh, 'visibility', idx, 10000) / 1000) * 10) / 10),
+      uvIndex: wIdx.map((idx) => numAt(fh, 'uv_index', idx, 0)),
       windSpeed: wIdx.map((idx) => numAt(fh, 'wind_speed_10m', idx, 0)),
       windDirection: wIdx.map((idx) => numAt(fh, 'wind_direction_10m', idx, 0)),
       windGusts: wIdx.map((idx) => numAt(fh, 'wind_gusts_10m', idx, 0)),

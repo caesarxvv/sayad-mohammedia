@@ -99,6 +99,11 @@ export interface WeatherSeries {
   cloudCover: number[];
   precipitation: number[];
   weatherCode: number[];
+  apparentTemperature?: number[];
+  humidity?: number[];
+  dewPoint?: number[];
+  visibility?: number[];
+  uvIndex?: number[];
 }
 
 export interface MarineSeries {
@@ -167,6 +172,11 @@ export interface CurrentWeather {
   pressureTrendHpa?: number;
   /** Rain sum over the last 3 hours in mm. */
   recentRainMm?: number;
+  apparentTemperature?: number;
+  humidity?: number;
+  dewPoint?: number;
+  visibility?: number;
+  uvIndex?: number;
 }
 
 export interface CurrentMarine {

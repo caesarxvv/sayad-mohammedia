@@ -2095,4 +2095,135 @@
 .mp-coeff-bar i.tier-medium { background: #d97706; }
 .mp-coeff-bar i.tier-low { background: #64748b; }
 
+/* UI/UX Pro Max Design System Polish:
+   Glassmorphism depth, WCAG AA contrast (#475569), touch-action: manipulation,
+   visible focus rings (#0284c7), and tabular-nums on live telemetry */
+:root {
+  --ux-primary: #0284c7;
+  --ux-teal: #0b8778;
+  --ux-accent: #f59e0b;
+  --ux-bg: #f0f9ff;
+  --ux-fg: #0f172a;
+  --ux-muted: #475569;
+  --ux-glass-bg: rgba(255, 255, 255, 0.88);
+  --ux-glass-border: rgba(255, 255, 255, 0.55);
+  --ux-shadow: 0 12px 30px -16px rgba(15, 23, 42, 0.22);
+}
+
+.app button,
+.app a,
+.app select,
+.app input,
+.app-shell-tides button,
+.app-shell-tides a,
+.app-shell-tides select,
+.app-shell-enc button,
+.app-shell-enc a {
+  touch-action: manipulation;
+}
+
+.app button:focus-visible,
+.app a:focus-visible,
+.app select:focus-visible,
+.app-shell-tides button:focus-visible,
+.app-shell-tides select:focus-visible,
+.app-shell-enc button:focus-visible {
+  outline: 2px solid var(--ux-primary);
+  outline-offset: 2px;
+}
+
+.app .glass,
+.app-shell-tides .mp-card,
+.app .dx-kpi-item,
+.app .dx-strip,
+.app .dx-fish {
+  background: var(--ux-glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--ux-glass-border);
+  box-shadow: var(--ux-shadow);
+}
+
+.app .dx-kpi-item strong,
+.app .dx-hero-value strong,
+.app .dx-donut-text strong,
+.app .dx-metric strong,
+.app .dx-limit strong,
+.mp-clock-box strong,
+.mp-extreme-item strong,
+.mp-tri-nums strong,
+.mp-coeff-badge,
+.mp-table td,
+.mp-mini-kpi strong,
+.mp-wave-stat strong,
+.mp-dist-col strong,
+.mp-age-ring strong,
+.mp-illum-pie span {
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-mini-kpi span,
+.mp-note,
+.mp-sublabel,
+.mp-upcoming-item small,
+.mp-dist-col small,
+.mp-wave-stat small,
+.mp-tri-nums small,
+.mp-coeff-cell span {
+  color: var(--ux-muted);
+}
+
+.mp-card,
+.mp-qtile,
+.mp-date-pill,
+.mp-sec-tab,
+.mp-mini-kpi,
+.mp-extreme-item {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+@media (hover: hover) {
+  .mp-qtile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 24px -14px rgba(15, 23, 42, 0.42);
+  }
+  .mp-date-pill:hover:not(.active),
+  .mp-sec-tab:hover:not(.active) {
+    background: #ffffff;
+    border-color: rgba(2, 132, 199, 0.35);
+  }
+  .mp-extreme-item:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.app-shell-tides {
+  overflow-x: hidden;
+}
+
+@media (max-width: 420px) {
+  .mp-wrap.mp-full {
+    padding: 12px 10px 24px;
+  }
+  .mp-cyan-bar {
+    padding: 12px;
+    border-radius: 16px;
+  }
+  .mp-card {
+    padding: 12px;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-card,
+  .mp-qtile,
+  .mp-date-pill,
+  .mp-sec-tab,
+  .mp-extreme-item {
+    transition: none !important;
+  }
+}
+
+
 

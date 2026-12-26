@@ -109,45 +109,31 @@
   .app .timeline-wrap {
     bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
   }
+}
 
-  /* Mobile draggable bottom sheet enhancement for SpotDetail */
-  .app .detail-panel {
-    top: auto !important;
-    bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
-    border-radius: 22px 22px 0 0 !important;
-    transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+/* Mobile & Tablet (< 1024px): Spot detail covers the entire screen like a separate native page */
+@media (max-width: 1023px) {
+  .app .detail-panel,
+  [dir='rtl'] .app .detail-panel {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    z-index: 42 !important;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: #f5f7fa !important;
     overscroll-behavior: contain;
   }
 
-  .app .detail-panel[data-snap='peek'] {
-    max-height: 28dvh !important;
-  }
-
-  .app .detail-panel[data-snap='half'] {
-    max-height: 54dvh !important;
-  }
-
-  .app .detail-panel[data-snap='full'] {
-    max-height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px)) !important;
-  }
-
-  .sheet-grab-bar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 10px 0 6px;
-    cursor: grab;
-    touch-action: none;
-    background: transparent;
-    border: 0;
-  }
-
-  .sheet-grab-pill {
-    width: 40px;
-    height: 4px;
-    border-radius: 999px;
-    background: rgba(15, 28, 46, 0.22);
+  .app .sheet-grab-bar {
+    display: none !important;
   }
 }
 

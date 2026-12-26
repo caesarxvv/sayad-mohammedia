@@ -1,4 +1,4 @@
-const CACHE = 'sayad-mohammedia-v3';
+const CACHE = 'sayad-mohammedia-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 const BYPASS_HOSTS = [
@@ -8,6 +8,7 @@ const BYPASS_HOSTS = [
   'integrate.api.nvidia.com',
   'supabase.co',
   'arcgisonline.com',
+  'basemaps.cartocdn.com',
   'tiles.openseamap.org',
   'wms.gebco.net',
   'ows.emodnet-bathymetry.eu',

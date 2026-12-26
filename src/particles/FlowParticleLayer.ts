@@ -9,9 +9,9 @@ type Getters = {
   getHour: () => number;
 };
 
-export const WIND_COLORS = ['#7dd3fc', '#38bdf8', '#2dd4bf', '#a3e635', '#fde047', '#fb923c', '#f43f5e', '#e879f9'];
+export const WIND_COLORS = ['#38bdf8', '#0284c7', '#0e7490', '#0d9488', '#ca8a04', '#ea580c', '#dc2626', '#9f1239'];
 export const WIND_THRESHOLDS = [0, 6, 12, 20, 28, 38, 50, 65];
-export const SWELL_COLORS = ['#bae6fd', '#7dd3fc', '#38bdf8', '#22d3ee', '#fde047', '#fb923c', '#f43f5e', '#e879f9'];
+export const SWELL_COLORS = ['#7dd3fc', '#0ea5e9', '#0284c7', '#0f766e', '#ca8a04', '#ea580c', '#dc2626', '#9f1239'];
 export const SWELL_THRESHOLDS = [0, 0.4, 0.8, 1.2, 1.6, 2, 2.5, 3.5];
 
 const WIND_PX_PER_UNIT = 1.9; // pixels per second at 1 km/h

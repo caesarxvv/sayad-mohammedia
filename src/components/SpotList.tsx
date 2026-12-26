@@ -1,5 +1,6 @@
 import type { FishSpecies, Lang, ScoredSpot, Spot } from '../types';
 import { fishById, fishName, spotShort } from '../i18n.js';
+import { getFishMedia } from '../utils/fishMedia';
 import { CloseIcon, PinIcon } from './Icons';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
@@ -11,13 +12,16 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
     const { spot, score, conditions } = entry;
     const top = score.activeSpecies[0];
     const fish = top ? fishById(fishList, top.speciesId) : null;
+    const media = fish ? getFishMedia(fish) : null;
     return (
       <button key={spot.id} type="button" className={`spot-row tier-${score.tier}${selectedId === spot.id ? ' active' : ''}`} onClick={() => onSelect(spot)}>
-        <span className={`spot-rank${rank == null ? ' pin' : ''}`}>{rank == null ? <PinIcon size={14} /> : rank}</span>
+        <span className={`spot-rank${rank == null ? ' pin' : ''}`}>
+          {rank == null ? <PinIcon size={13} /> : media ? <img src={media.src} alt="" loading="lazy" /> : rank}
+        </span>
         <span className="spot-row-main">
           <span className="spot-row-name">{spotShort(spot, lang)}</span>
           <span className="spot-row-sub">
-            {fish ? `${fish.emoji} ${fishName(fish, lang)}` : spot.shortName}
+            {fish ? fishName(fish, lang) : spot.shortName}
             <i>·</i>
             {Math.round(conditions.weather.windSpeed)} {t('unit.kmh')}
             <i>·</i>

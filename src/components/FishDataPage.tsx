@@ -5,13 +5,20 @@ import SeasonCalendar from './SeasonCalendar';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
 
-type Props = { lang: Lang; t: TFunc; fishList: FishSpecies[] | any[]; initialFishId?: string | null; onClose: () => void };
+type Props = {
+  lang: Lang;
+  t: TFunc;
+  fishList: FishSpecies[] | any[];
+  initialFishId?: string | null;
+  onFilterOnMap?: (fishId: string) => void;
+  onClose: () => void;
+};
 
-export default function FishDataPage({ lang, t, fishList, initialFishId, onClose }: Props) {
+export default function FishDataPage({ lang, t, fishList, initialFishId, onFilterOnMap, onClose }: Props) {
   const [tab, setTab] = useState<'species' | 'season'>('species');
   return (
     <div className="fish-page" role="dialog" aria-modal="true" aria-label={t('fish.title')} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="fish-page-inner glass">
+      <div className="fish-page-inner">
         <div className="fish-page-header">
           <div>
             <h2>{t('fish.title')}</h2>
@@ -24,7 +31,7 @@ export default function FishDataPage({ lang, t, fishList, initialFishId, onClose
           <button type="button" className={tab === 'season' ? 'active' : ''} aria-pressed={tab === 'season'} onClick={() => setTab('season')}>{t('fish.tabSeason')}</button>
         </div>
         {tab === 'species' ? (
-          <FishEncyclopedia lang={lang} t={t} fishList={fishList} initialFishId={initialFishId} embedded />
+          <FishEncyclopedia lang={lang} t={t} fishList={fishList} initialFishId={initialFishId} onFilterOnMap={onFilterOnMap} onClose={onClose} embedded />
         ) : (
           <SeasonCalendar lang={lang} t={t} fishList={fishList} />
         )}

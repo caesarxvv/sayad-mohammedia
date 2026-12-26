@@ -11,6 +11,7 @@ import { spotTotals, type CommunityMap } from '../services/community';
 import Sparkline from './Sparkline';
 import WhyScore from './WhyScore';
 import { CheckIcon, CloseIcon, PinIcon, TrashIcon } from './Icons';
+import { getFishMedia, getSpotPhotos } from '../utils/fishMedia';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -285,6 +286,7 @@ export default function SpotDetail({
 
   const head = (
     <div className="dx-head">
+      <div className="dx-handle" aria-hidden="true" />
       <div className="dx-head-top">
         <span className="dx-type">
           {custom ? <PinIcon size={12} /> : null}
@@ -591,6 +593,44 @@ export default function SpotDetail({
       <div className="dx-scroll" ref={scrollRef} role="tabpanel" id={`dx-panel-${tab}`} aria-labelledby={`dx-tab-${tab}`}>
         {tab === 'fish' && (
           <>
+            <div className="dx-photos" aria-label={displaySpot.name}>
+              {getSpotPhotos(displaySpot.terrain).map((ph) => (
+                <figure key={ph.src} className="dx-photo">
+                  <img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" />
+                </figure>
+              ))}
+            </div>
+
+            {fishRanked.length > 0 && (
+              <div className="dx-spotted">
+                <div className="dx-section-head">
+                  <h3>{lang === 'ar' ? 'الأسماك النشطة' : lang === 'fr' ? 'Poissons actifs' : 'Spotted fish'}</h3>
+                  <span>{fishRanked.length} {lang === 'ar' ? 'أنواع' : lang === 'fr' ? 'espèces' : 'species'}</span>
+                </div>
+                <div className="dx-spotted-row">
+                  {fishRanked.map((cand) => {
+                    const fish = fishById(fishList, cand.speciesId);
+                    if (!fish) return null;
+                    const media = getFishMedia(fish);
+                    return (
+                      <button
+                        key={cand.speciesId}
+                        type="button"
+                        className="dx-spotted-item"
+                        onClick={() => onOpenFish?.(fish.id)}
+                        title={`${fishName(fish, lang)} · ${cand.score}/100`}
+                      >
+                        <span className="dx-spotted-circle">
+                          <img src={media.src} alt="" loading="lazy" decoding="async" />
+                        </span>
+                        <small>{fishName(fish, lang).split('/')[0].split(' ')[0]}</small>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             <div className="dx-section-head">
               <h3>{c.fishTitle}</h3>
               <span>{c.fishSub}</span>
@@ -610,6 +650,7 @@ export default function SpotDetail({
             {fishTop.map((cand, i) => {
               const fish = fishById(fishList, cand.speciesId);
               if (!fish) return null;
+              const media = getFishMedia(fish);
               const isTop = i === 0;
               const open = openFish === cand.speciesId || (isTop && openFish === null);
               const tier = cand.score >= 75 ? c.strong : cand.score >= 55 ? c.good : cand.score >= 35 ? c.possible : c.weak;
@@ -628,7 +669,9 @@ export default function SpotDetail({
                     aria-expanded={open}
                     onClick={() => setOpenFish(open && !isTop ? null : isTop && openFish === cand.speciesId ? '' : cand.speciesId)}
                   >
-                    <span className="dx-fish-emoji" aria-hidden="true">{fish.emoji}</span>
+                    <span className="dx-fish-emoji dx-fish-art">
+                      <img src={media.src} alt="" loading="lazy" decoding="async" />
+                    </span>
                     <span className="dx-fish-names">
                       {isTop && <small className="dx-fish-pick">{c.topPick}</small>}
                       <strong>{fishName(fish, lang)}</strong>
@@ -697,11 +740,14 @@ export default function SpotDetail({
                   {fishRest.map((cand) => {
                     const fish = fishById(fishList, cand.speciesId);
                     if (!fish) return null;
+                    const media = getFishMedia(fish);
                     const ev = cand.evidence;
                     return (
                       <li key={cand.speciesId}>
                         <button type="button" className="dx-fish-grid-btn" onClick={() => onOpenFish?.(fish.id)}>
-                          <span className="dx-fish-grid-emoji" aria-hidden="true">{fish.emoji}</span>
+                          <span className="dx-fish-grid-art">
+                            <img src={media.src} alt="" loading="lazy" decoding="async" />
+                          </span>
                           <span className="dx-fish-grid-main">
                             <strong>{fishName(fish, lang)}</strong>
                             <small>{ev?.adjusted ? c.observed.replace('{n}', String(ev.reports)) : c.modelled}</small>

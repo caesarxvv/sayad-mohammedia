@@ -7,6 +7,7 @@ import FishDataPage from './components/FishDataPage';
 import Timeline from './components/Timeline';
 import CopilotDrawer from './components/CopilotDrawer';
 import SettingsModal from './components/SettingsModal';
+import FishFilterBar from './components/FishFilterBar';
 import { MOHAMMEDIA_SPOTS } from './data/mohammediaSpots';
 import { FISH_SPECIES } from './data/fishSpecies';
 import { fetchMarineBundle, fetchSpotsForecast, fetchElevation, loadCache, saveCache } from './services/openMeteo';
@@ -63,6 +64,7 @@ export default function App() {
   const [pendingPin, setPendingPin] = useState(false);
   const [pinError, setPinError] = useState<string | null>(null);
   const [focusFishId, setFocusFishId] = useState<string | null>(null);
+  const [filterFishId, setFilterFishId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [aiPending, setAiPending] = useState(false);
   const [hudTop, setHudTop] = useState(76);
@@ -140,8 +142,18 @@ export default function App() {
   }, [bundle, extraTick]);
 
   const scored = useMemo(() => forecasts.map((f) => scoreForecast(f, offset)), [forecasts, offset]);
-  const ranked = useMemo(() => scored.filter((s) => !s.spot.custom).slice().sort((a, b) => b.score.overallScore - a.score.overallScore), [scored]);
-  const savedScored = useMemo(() => scored.filter((s) => s.spot.custom && savedPins.some((p) => p.id === s.spot.id)), [scored, savedPins]);
+  const filterFishObj = useMemo(() => (filterFishId ? FISH.find((f) => f.id === filterFishId) ?? null : null), [filterFishId]);
+  const displayScored = useMemo(() => {
+    if (!filterFishObj) return scored;
+    return scored.map((e) => {
+      const match = scoreSpeciesForSpot(e.spot, filterFishObj, e.conditions.marine, e.conditions.weather, e.conditions.tide) as any;
+      const hazard = e.score.safetyLevel === 'DANGEROUS';
+      const tier: 'green' | 'amber' | 'red' = hazard || match.score < 45 ? 'red' : match.score >= 75 ? 'green' : 'amber';
+      return { ...e, score: { ...e.score, overallScore: match.score, tier, activeSpecies: [match, ...e.score.activeSpecies.filter((x) => x.speciesId !== match.speciesId)].slice(0, 3) } };
+    });
+  }, [scored, filterFishObj]);
+  const ranked = useMemo(() => displayScored.filter((s) => !s.spot.custom).slice().sort((a, b) => b.score.overallScore - a.score.overallScore), [displayScored]);
+  const savedScored = useMemo(() => displayScored.filter((s) => s.spot.custom && savedPins.some((p) => p.id === s.spot.id)), [displayScored, savedPins]);
   const selectedEntry = scored.find((s) => s.spot.id === selectedId) ?? null;
   const selectedSpotObj = selectedEntry?.spot ?? allSpots.find((s) => s.id === selectedId) ?? scored.find((s) => s.spot.id === selectedId)?.spot ?? null;
   const times = bundle?.forecasts[0]?.weatherSeries.time ?? [];
@@ -281,8 +293,8 @@ export default function App() {
     } finally { setAiPending(false); }
   }, [aiPending, messages, hasKey, settings, aiContext, executeTool, times, t]);
 
-  const markers = useMemo(() => scored.map((e) => ({ id: e.spot.id, label: spotShort(e.spot, lang), lat: e.spot.lat, lon: e.spot.lon, score: e.score.overallScore, tier: e.score.tier, safetyLevel: e.score.safetyLevel, selected: e.spot.id === selectedId, custom: !!e.spot.custom, depthBand: e.spot.depthBand ?? 'unknown' })), [scored, lang, selectedId]);
-  const markersKey = useMemo(() => markers.map((m) => `${m.id}:${m.score}:${m.tier}:${m.selected ? 1 : 0}`).join('|') + `|${lang}`, [markers, lang]);
+  const markers = useMemo(() => displayScored.map((e) => ({ id: e.spot.id, label: spotShort(e.spot, lang), lat: e.spot.lat, lon: e.spot.lon, score: e.score.overallScore, tier: e.score.tier, safetyLevel: e.score.safetyLevel, selected: e.spot.id === selectedId, custom: !!e.spot.custom, depthBand: e.spot.depthBand ?? 'unknown' })), [displayScored, lang, selectedId]);
+  const markersKey = useMemo(() => markers.map((m) => `${m.id}:${m.score}:${m.tier}:${m.selected ? 1 : 0}`).join('|') + `|${lang}|${filterFishId || ''}`, [markers, lang, filterFishId]);
   const savedSel = savedPins.find((p) => p.id === selectedId);
   const isSavedPin = !!savedSel;
   const customDirty = !!selectedEntry?.spot.custom && (!savedSel || savedSel.name !== customName.trim() || (savedSel.notes ?? '') !== customNotes.trim());
@@ -291,6 +303,7 @@ export default function App() {
     <div className={`app ${aiOpen ? 'ai-open' : ''} ${spotsOpen ? 'spots-open' : ''}`}>
       <MapView ref={mapRef} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={(id) => { const s = scored.find((e) => e.spot.id === id)?.spot ?? allSpots.find((x) => x.id === id); if (s) selectSpot(s, false); else setSelectedId(id); }} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} layerMode={layerMode} hourOffset={offset} aiOpen={aiOpen} hudTop={hudTop} t={t} />
       <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onOpenSettings={() => setSettingsOpen(true)} onToggleAi={() => setAiOpen((v) => !v)} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => { setFocusFishId(null); setFishOpen(true); }} onRefresh={() => void load(true)} aiOpen={aiOpen} hasKey={hasKey} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} />
+      <FishFilterBar lang={lang} fishList={FISH} activeFishId={filterFishId} onSelectFish={setFilterFishId} />
       {spotsOpen && <aside className="spots-panel"><SpotList lang={lang} t={t} ranked={ranked} saved={savedScored} fishList={FISH} selectedId={selectedId} onSelect={(spot) => selectSpot(spot)} onClose={() => setSpotsOpen(false)} /></aside>}
       {selectedSpotObj && (
         <aside className="detail-panel">
@@ -301,7 +314,7 @@ export default function App() {
       <div className="timeline-wrap"><Timeline lang={lang} t={t} times={times} offset={offset} onChange={setOffset} layerMode={layerMode} /></div>
       <CopilotDrawer open={aiOpen} lang={lang} t={t} messages={messages} pending={aiPending} onClose={() => setAiOpen(false)} onSend={sendChat} onClear={() => setMessages([])} />
       <SettingsModal open={settingsOpen} lang={lang} t={t} settings={settings} onClose={() => setSettingsOpen(false)} onSave={setSettings} />
-      {fishOpen && <FishDataPage lang={lang} t={t} fishList={FISH} initialFishId={focusFishId} onClose={() => { setFishOpen(false); setFocusFishId(null); }} />}
+      {fishOpen && <FishDataPage lang={lang} t={t} fishList={FISH} initialFishId={focusFishId} onFilterOnMap={(id) => { setFilterFishId(id); setSpotsOpen(true); }} onClose={() => { setFishOpen(false); setFocusFishId(null); }} />}
     </div>
   );
 }

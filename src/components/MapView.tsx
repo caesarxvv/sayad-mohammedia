@@ -6,7 +6,7 @@ import { MOROCCO_MAP_BOUNDS, COAST_CITIES } from '../data/moroccoZones';
 import { DEPTH_SHALLOW_MAX, DEPTH_MEDIUM_MAX } from '../utils/depth';
 import { FlowParticleLayer } from '../particles/FlowParticleLayer';
 import type { FlowGrid, FlowLayerMode, MarkerDatum } from '../types';
-import { MinusIcon, PinIcon, PlusIcon, ResetIcon } from './Icons';
+import { LocateIcon, MinusIcon, PinIcon, PlusIcon, ResetIcon } from './Icons';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -34,12 +34,20 @@ type MarkerEntry = { marker: MlMarker; el: HTMLElement; label: HTMLElement; scor
 
 const ESRI_IMAGERY = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const ESRI_LABELS = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+const CARTO_VOYAGER = 'https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png';
 
 const CITY_ZOOM_THRESHOLD = 8;
 
 const MAP_STYLE: StyleSpecification = {
   version: 8,
   sources: {
+    cartoLight: {
+      type: 'raster',
+      tiles: [CARTO_VOYAGER],
+      tileSize: 256,
+      maxzoom: 19,
+      attribution: '© OpenStreetMap contributors · © CARTO',
+    },
     satellite: {
       type: 'raster',
       tiles: [ESRI_IMAGERY],
@@ -84,24 +92,32 @@ const MAP_STYLE: StyleSpecification = {
     },
   },
   layers: [
-    { id: 'ocean-bg', type: 'background', paint: { 'background-color': '#dfe5f0' } },
+    { id: 'ocean-bg', type: 'background', paint: { 'background-color': '#bfd9ea' } },
+    {
+      id: 'carto-light',
+      type: 'raster',
+      source: 'cartoLight',
+      paint: { 'raster-opacity': 1, 'raster-saturation': 0.08, 'raster-contrast': 0.04 },
+    },
     {
       id: 'satellite',
       type: 'raster',
       source: 'satellite',
-      paint: { 'raster-opacity': 1, 'raster-brightness-max': 0.9, 'raster-saturation': -0.08, 'raster-contrast': 0.06 },
+      layout: { visibility: 'none' },
+      paint: { 'raster-opacity': 1, 'raster-brightness-max': 0.94, 'raster-saturation': -0.04, 'raster-contrast': 0.05 },
     },
     {
       id: 'coastal-labels',
       type: 'raster',
       source: 'coastalLabels',
-      paint: { 'raster-opacity': 0.52, 'raster-brightness-max': 0.95 },
+      layout: { visibility: 'none' },
+      paint: { 'raster-opacity': 0.65, 'raster-brightness-max': 0.95 },
     },
     {
       id: 'seamark',
       type: 'raster',
       source: 'seamark',
-      paint: { 'raster-opacity': 0.85 },
+      paint: { 'raster-opacity': 0.72 },
     },
     {
       id: 'depth',
@@ -210,6 +226,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
   const [mapError, setMapError] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [citiesMode, setCitiesMode] = useState(true);
+  const [basemap, setBasemap] = useState<'map' | 'satellite'>('map');
 
   const selectRef = useRef(onSelect);
   const pickRef = useRef(onPickPoint);
@@ -576,8 +593,35 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     if (map.getZoom() < CITY_ZOOM_THRESHOLD) map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 0 });
   }, [hudTop, loaded]);
 
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const apply = () => {
+      const sat = basemap === 'satellite';
+      if (map.getLayer('carto-light')) map.setLayoutProperty('carto-light', 'visibility', sat ? 'none' : 'visible');
+      if (map.getLayer('satellite')) map.setLayoutProperty('satellite', 'visibility', sat ? 'visible' : 'none');
+      if (map.getLayer('coastal-labels')) map.setLayoutProperty('coastal-labels', 'visibility', sat ? 'visible' : 'none');
+    };
+    if (map.isStyleLoaded()) apply();
+    else map.on('load', apply);
+  }, [basemap]);
+
+  const locateMe = () => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (!navigator.geolocation) {
+      map.flyTo({ center: [MOHAMMEDIA_CENTER.lon, MOHAMMEDIA_CENTER.lat], zoom: 12.2, padding: cameraPadding(), duration: 800 });
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => map.flyTo({ center: [pos.coords.longitude, pos.coords.latitude], zoom: 12.5, padding: cameraPadding(), duration: 900 }),
+      () => map.flyTo({ center: [MOHAMMEDIA_CENTER.lon, MOHAMMEDIA_CENTER.lat], zoom: 12.2, padding: cameraPadding(), duration: 800 }),
+      { enableHighAccuracy: true, timeout: 6000 },
+    );
+  };
+
   return (
-    <div className={`map-root${layerMode === 'depth' ? ' depth-mode' : ''}`}>
+    <div className={`map-root${layerMode === 'depth' ? ' depth-mode' : ''}${basemap === 'satellite' ? ' is-sat' : ''}`}>
       <div ref={holder} className="map" />
 
       {mapError ? (
@@ -609,23 +653,43 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
               <div className="depth-legend-row depth-legend-hint">{t('depth.zoomHint')}</div>
             </div>
           )}
-          <div className="map-zoom glass" role="group" aria-label="Map controls">
-            <button type="button" onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t('map.zoomIn')} title={t('map.zoomIn')}>
-              <PlusIcon size={17} />
-            </button>
-            <button type="button" onClick={() => mapRef.current?.zoomOut({ duration: 300 })} aria-label={t('map.zoomOut')} title={t('map.zoomOut')}>
-              <MinusIcon size={17} />
-            </button>
+          <div className="map-right-controls">
             <button
               type="button"
-              onClick={() => {
-                const map = mapRef.current;
-                if (map) map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 900 });
-              }}
-              aria-label={t('map.reset')}
-              title={t('map.reset')}
+              className="basemap-toggle glass"
+              onClick={() => setBasemap((b) => (b === 'map' ? 'satellite' : 'map'))}
+              aria-label={basemap === 'map' ? 'Switch to satellite imagery' : 'Switch to light map'}
+              title={basemap === 'map' ? 'Satellite' : 'Map'}
             >
-              <ResetIcon size={16} />
+              {basemap === 'map' ? 'SAT' : 'MAP'}
+            </button>
+            <div className="map-zoom glass" role="group" aria-label="Map controls">
+              <button type="button" onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t('map.zoomIn')} title={t('map.zoomIn')}>
+                <PlusIcon size={17} />
+              </button>
+              <button type="button" onClick={() => mapRef.current?.zoomOut({ duration: 300 })} aria-label={t('map.zoomOut')} title={t('map.zoomOut')}>
+                <MinusIcon size={17} />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const map = mapRef.current;
+                  if (map) map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 900 });
+                }}
+                aria-label={t('map.reset')}
+                title={t('map.reset')}
+              >
+                <ResetIcon size={16} />
+              </button>
+            </div>
+            <button
+              type="button"
+              className="locate-fab"
+              onClick={locateMe}
+              aria-label="Center on my location"
+              title="Center on my location"
+            >
+              <LocateIcon size={18} />
             </button>
           </div>
           <div className="map-selected-pill glass" aria-live="polite">

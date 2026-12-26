@@ -10,6 +10,8 @@ import { supabase } from '../services/supabase';
 import { spotTotals, type CommunityMap } from '../services/community';
 import Sparkline from './Sparkline';
 import WhyScore from './WhyScore';
+import WeatherScene from './WeatherScene';
+import FishRankShowcase from './FishRankShowcase';
 import { CheckIcon, CloseIcon, PinIcon, TrashIcon } from './Icons';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
@@ -676,6 +678,14 @@ export default function SpotDetail({
 
       <div className="dx-body" ref={scrollRef}>
 
+      <WeatherScene
+        windSpeed={w.windSpeed}
+        waveHeight={m.waveHeight}
+        hazard={hazard}
+        iso={iso}
+        lang={lang}
+      />
+
       {/* Ocean hero: one look gives the verdict, the bite ring and the safety score. */}
       <div className={`dx-hero tier-${biteTier}${hazard ? ' hazard' : ''}`}>
         <div className="dx-hero-glow" aria-hidden="true" />
@@ -901,6 +911,15 @@ export default function SpotDetail({
               <p className="dx-empty">
                 {lang === 'ar' ? 'لا توجد أنواع مسجلة لهذا المكان بعد.' : lang === 'fr' ? 'Aucune espèce correspondante pour ce spot.' : 'No species match for this spot yet.'}
               </p>
+            )}
+
+            {fishRanked.length > 0 && (
+              <FishRankShowcase
+                candidates={fishRanked}
+                fishList={fishList}
+                lang={lang}
+                onOpenSpecies={onOpenSpecies}
+              />
             )}
 
             {fishTop.map((cand, i) => {

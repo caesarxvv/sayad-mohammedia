@@ -1,0 +1,938 @@
+[
+  {
+    "id": "CE-01",
+    "scientific": "Loligo vulgaris",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "CE-02",
+    "scientific": "Illex coindetii / Todarodes sagittatus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "CE-03",
+    "scientific": "Sepia officinalis",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "CE-04",
+    "scientific": "Octopus vulgaris",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "CR-01",
+    "scientific": "Carcinus maenas / Necora puber",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "CR-02",
+    "scientific": "Palinurus elephas",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "DR-01",
+    "scientific": "Umbrina cirrosa",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "DR-02",
+    "scientific": "Sciaena umbra",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "DR-03",
+    "scientific": "Umbrina canariensis",
+    "source": "wikipedia-alt",
+    "status": "ok",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Umbrina_canariensis.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": "FL-01",
+    "scientific": "Solea solea",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "FL-02",
+    "scientific": "Scophthalmus maximus / rhombus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "FL-03",
+    "scientific": "Platichthys flesus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "FL-04",
+    "scientific": "Solea senegalensis",
+    "source": "wikipedia-alt",
+    "status": "ok",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Solea_senegalensis.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": "FL-05",
+    "scientific": "Pegusa lascaris",
+    "source": "wikipedia-alt",
+    "status": "ok",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Pegusa_lascaris.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": "FL-06",
+    "scientific": "Dicologlossa cuneata",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Dicologlossa_cuneata.JPG/1280px-Dicologlossa_cuneata.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "id": "FL-07",
+    "scientific": "Bothus podas",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-01",
+    "scientific": "Thunnus thynnus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-02",
+    "scientific": "Xiphias gladius",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-03",
+    "scientific": "Merluccius merluccius",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Merluccius_merluccius.002_-_Aquarium_Finisterrae.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-04",
+    "scientific": "Aphanopus carbo",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Aphanopus_carbo1.jpg/1280px-Aphanopus_carbo1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-05",
+    "scientific": "Lophius piscatorius",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-06",
+    "scientific": "Engraulis encrasicolus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-07",
+    "scientific": "Scomber scombrus",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Scomber_scombrus_217326414.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-08",
+    "scientific": "Zeus faber",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-09",
+    "scientific": "Polyprion americanus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-10",
+    "scientific": "Prionace glauca",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-11",
+    "scientific": "Isurus oxyrinchus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-12",
+    "scientific": "Parapenaeus longirostris",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Crevette_rose_du_large_%28Parapenaeus_longirostris%29_%28Ifremer_00682-79444_-_32243%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-13",
+    "scientific": "Nephrops norvegicus",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Nephrops_norvegicus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-14",
+    "scientific": "Sardinella aurita",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Sardinella_aurita_New_Jersey.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-15",
+    "scientific": "Thunnus alalunga",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-16",
+    "scientific": "Thunnus obesus",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Thunnus_obesus_%28bigeye_tuna%29.jpg/1280px-Thunnus_obesus_%28bigeye_tuna%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-17",
+    "scientific": "Katsuwonus pelamis",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-18",
+    "scientific": "Thunnus albacares",
+    "source": "wikipedia-alt",
+    "status": "ok",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Thalb_u0.gif?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": "OFF-19",
+    "scientific": "Lepidopus caudatus",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Lepidopus_caudatus_-_Mercado_Municipal_Funchal_01.jpg/1280px-Lepidopus_caudatus_-_Mercado_Municipal_Funchal_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-20",
+    "scientific": "Helicolenus dactylopterus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "OFF-21",
+    "scientific": "Brama brama",
+    "source": "wikipedia-alt",
+    "status": "ok",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Brama_brama.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": "OFF-22",
+    "scientific": "Kajikia albida",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PL-01",
+    "scientific": "Mugil cephalus / Chelon ramada",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PL-02",
+    "scientific": "Trachurus trachurus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PL-03",
+    "scientific": "Scomber colias",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PL-04",
+    "scientific": "Belone belone",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PL-05",
+    "scientific": "Trachinotus ovatus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PL-06",
+    "scientific": "Sardina pilchardus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PL-07",
+    "scientific": "Atherina presbyter / boyeri",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PL-08",
+    "scientific": "Chelon auratus",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Muble_%28Chelon_labrosus%29%2C_isla_de_Mouro%2C_Santander%2C_Espa%C3%B1a%2C_2019-08-15%2C_DD_88.jpg/1280px-Muble_%28Chelon_labrosus%29%2C_isla_de_Mouro%2C_Santander%2C_Espa%C3%B1a%2C_2019-08-15%2C_DD_88.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "id": "PL-09",
+    "scientific": "Chelon labrosus",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Muble_%28Chelon_labrosus%29%2C_Catania%2C_Sicilia%2C_Italia%2C_2025-04-04%2C_DD_63.jpg/1280px-Muble_%28Chelon_labrosus%29%2C_Catania%2C_Sicilia%2C_Italia%2C_2025-04-04%2C_DD_63.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "id": "PL-10",
+    "scientific": "Chelon saliens",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Chelon_saliens_-_N121_w1150.jpg/1280px-Chelon_saliens_-_N121_w1150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "id": "PL-11",
+    "scientific": "Trachurus picturatus",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Trachurus_picturatus.jpg/1280px-Trachurus_picturatus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "id": "PL-12",
+    "scientific": "Sardinella maderensis",
+    "source": "wikipedia-alt",
+    "status": "ok",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Sardinella_maderensis.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": "PL-13",
+    "scientific": "Alosa fallax",
+    "source": "wikipedia-alt",
+    "status": "ok",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Alosa_fallax.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": "PL-14",
+    "scientific": "Alosa alosa",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Alosa_fallax.jpg/1280px-Alosa_fallax.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "id": "PL-15",
+    "scientific": "Dactylopterus volitans",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Flughahn.jpg/1280px-Flughahn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "id": "PR-01",
+    "scientific": "Dicentrarchus labrax",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PR-02",
+    "scientific": "Dicentrarchus punctatus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PR-03",
+    "scientific": "Argyrosomus regius",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PR-04",
+    "scientific": "Pomatomus saltatrix",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PR-05",
+    "scientific": "Lichia amia",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PR-06",
+    "scientific": "Seriola dumerili",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PR-07",
+    "scientific": "Sphyraena sphyraena",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PR-08",
+    "scientific": "Sarda sarda",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PR-09",
+    "scientific": "Euthynnus alletteratus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PR-10",
+    "scientific": "Pseudocaranx dentex",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PR-11",
+    "scientific": "Sphyraena viridensis",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PR-12",
+    "scientific": "Seriola rivoliana",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Almaco_jack.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "PR-13",
+    "scientific": "Caranx crysos",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PR-14",
+    "scientific": "Caranx rhonchus",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Caranx_rhonchus_223300719.jpg/1280px-Caranx_rhonchus_223300719.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "id": "PR-15",
+    "scientific": "Caranx hippos",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "PR-16",
+    "scientific": "Trachurus mediterraneus",
+    "source": "wikipedia-alt",
+    "status": "ok",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Jurel_blanco_o_mediterr%C3%A1neo_%28Trachurus_mediterraneus%29.jpeg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": "PR-17",
+    "scientific": "Pseudotolithus senegalensis",
+    "source": "wikipedia-alt",
+    "status": "ok",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/FMIB_45809_Pseudotolithus_macrognathus.jpeg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": "PR-18",
+    "scientific": "Selene dorsalis",
+    "source": "wikipedia-alt",
+    "status": "ok",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Seriola_quinqueradiata_%28200810%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": "RK-01",
+    "scientific": "Epinephelus marginatus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-02",
+    "scientific": "Serranus cabrilla / scriba",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-03",
+    "scientific": "Labrus bergylta / Coris julis",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-04",
+    "scientific": "Scorpaena porcus / scrofa",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-05",
+    "scientific": "Siganus rivulatus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-06",
+    "scientific": "Balistes capriscus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-07",
+    "scientific": "Conger conger",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-08",
+    "scientific": "Muraena helena",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-09",
+    "scientific": "Halobatrachus didactylus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-10",
+    "scientific": "Epinephelus aeneus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-11",
+    "scientific": "Epinephelus costae",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-12",
+    "scientific": "Mycteroperca rubra",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-13",
+    "scientific": "Serranus hepatus",
+    "source": "missing",
+    "status": "missing"
+  },
+  {
+    "id": "RK-14",
+    "scientific": "Scorpaena notata",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-15",
+    "scientific": "Gobius paganellus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-16",
+    "scientific": "Gobius cobitis",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-17",
+    "scientific": "Gobius niger",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-18",
+    "scientific": "Parablennius gattorugine",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-19",
+    "scientific": "Lipophrys pholis / Salaria pavo",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-20",
+    "scientific": "Thalassoma pavo",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-21",
+    "scientific": "Labrus mixtus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-22",
+    "scientific": "Sparisoma cretense",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-23",
+    "scientific": "Xyrichtys novacula",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Labridae_-_Xyrichtys_novacula.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "RK-24",
+    "scientific": "Chromis chromis",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Mediterranean_Damselfish%2C_Var%2C_Provence-Alpes-C%C3%B4te_d%27Azur%2C_FR_imported_from_iNaturalist_photo_140272057_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "RK-25",
+    "scientific": "Apogon imberbis",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Apogon_imberbis_side.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "RK-26",
+    "scientific": "Anguilla anguilla",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RK-27",
+    "scientific": "Gaidropsarus vulgaris",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Gaidropsarus_vulgaris_Gervais.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "RK-28",
+    "scientific": "Lepadogaster lepadogaster",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Lepadogaster_lepadogaster_2.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "RS-01",
+    "scientific": "Dasyatis pastinaca / Pteromylaeus bovinus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RS-02",
+    "scientific": "Mustelus mustelus / Scyliorhinus canicula",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RS-03",
+    "scientific": "Rhinobatos rhinobatos",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RS-04",
+    "scientific": "Raja clavata",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Raja_clavata_%28juv%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "RS-05",
+    "scientific": "Raja undulata",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Raya_mosaico_%28Raja_undulata%29%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2020-07-21%2C_DD_92-93_PAN.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "RS-06",
+    "scientific": "Torpedo marmorata",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Torpedo_marmorata2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "RS-07",
+    "scientific": "Myliobatis aquila",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RS-08",
+    "scientific": "Glaucostegus cemiculus",
+    "source": "wikipedia-alt",
+    "status": "ok",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Glaucostegus_typus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": "RS-09",
+    "scientific": "Galeorhinus galeus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "RS-10",
+    "scientific": "Scyliorhinus stellaris",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Katzenhai-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "RS-11",
+    "scientific": "Mustelus asterias",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SD-01",
+    "scientific": "Mullus surmuletus / barbatus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SD-02",
+    "scientific": "Trachinus draco / vipera",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SD-03",
+    "scientific": "Chelidonichthys lucerna",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Tub_gurnard.jpg/1280px-Tub_gurnard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "id": "SD-04",
+    "scientific": "Chelidonichthys lastoviza",
+    "source": "missing",
+    "status": "missing"
+  },
+  {
+    "id": "SD-05",
+    "scientific": "Uranoscopus scaber",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Uranoscopus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "SD-06",
+    "scientific": "Trachinus araneus / radiatus",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Trachinus_araneus_Sardegna2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "SD-07",
+    "scientific": "Plectorhinchus mediterraneus",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Plectorhinchus_mediterraneus_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "SD-08",
+    "scientific": "Pomadasys incisus",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Banco_de_roncadores_%28Pomadasys_incisus%29%2C_franja_marina_Teno-Rasca%2C_Tenerife%2C_Espa%C3%B1a%2C_2022-01-05%2C_DD_19.jpg/1280px-Banco_de_roncadores_%28Pomadasys_incisus%29%2C_franja_marina_Teno-Rasca%2C_Tenerife%2C_Espa%C3%B1a%2C_2022-01-05%2C_DD_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "id": "SD-09",
+    "scientific": "Trisopterus luscus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SD-10",
+    "scientific": "Callionymus lyra",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Callionymus_lyra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "SH-01",
+    "scientific": "Mytilus galloprovincialis / Perna perna",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SH-02",
+    "scientific": "Pollicipes pollicipes",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SH-03",
+    "scientific": "Solen marginatus / Ruditapes decussatus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-01",
+    "scientific": "Diplodus sargus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-02",
+    "scientific": "Sparus aurata",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-03",
+    "scientific": "Diplodus cervinus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-04",
+    "scientific": "Diplodus vulgaris",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-05",
+    "scientific": "Diplodus annularis",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-06",
+    "scientific": "Diplodus puntazzo",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-07",
+    "scientific": "Lithognathus mormyrus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-08",
+    "scientific": "Oblada melanura",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-09",
+    "scientific": "Sarpa salpa",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-10",
+    "scientific": "Spondyliosoma cantharus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-11",
+    "scientific": "Pagellus erythrinus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-12",
+    "scientific": "Pagellus acarne / bogaraveo",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-13",
+    "scientific": "Pagrus pagrus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-14",
+    "scientific": "Dentex dentex",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-15",
+    "scientific": "Dentex gibbosus",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-16",
+    "scientific": "Boops boops",
+    "source": "cached-webp",
+    "status": "ok"
+  },
+  {
+    "id": "SP-17",
+    "scientific": "Pagrus auriga",
+    "source": "missing",
+    "status": "missing"
+  },
+  {
+    "id": "SP-18",
+    "scientific": "Diplodus bellottii",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Diplodus_bellottii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "SP-19",
+    "scientific": "Pagrus caeruleostictus",
+    "source": "missing",
+    "status": "missing"
+  },
+  {
+    "id": "SP-20",
+    "scientific": "Pagellus bellottii",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Pagellus_bellottii_London_IMG_6875-S.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "SP-21",
+    "scientific": "Dentex canariensis",
+    "source": "missing",
+    "status": "missing"
+  },
+  {
+    "id": "SP-22",
+    "scientific": "Dentex maroccanus",
+    "source": "missing",
+    "status": "missing"
+  },
+  {
+    "id": "SP-23",
+    "scientific": "Dentex macrophthalmus",
+    "source": "wikimedia-commons",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Dentex_macrophthalmus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "SP-24",
+    "scientific": "Lithognathus aureti",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Anilocra_capensis_on_Lithognathus_aureti.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "id": "SP-25",
+    "scientific": "Spicara maena / Spicara smaris",
+    "source": "wikipedia",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Spicara_maena_male_spawning.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  }
+]

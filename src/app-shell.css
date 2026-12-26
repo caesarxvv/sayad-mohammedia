@@ -1,0 +1,266 @@
+/* App Shell rework: Native-feel Mobile bottom tab bar + draggable sheet; Desktop OS left rail & 3-pane workspace */
+/* Preserves light UI (#eef1f7), teal/mint palette, and zero Arabic letter-spacing */
+
+html,
+body,
+#root {
+  overscroll-behavior: none;
+}
+
+/* Mobile-first (< 768px): Bottom tab bar + floating grabber sheet */
+.sayad-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(15, 28, 46, 0.08);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -10px 28px -18px rgba(15, 28, 46, 0.25);
+}
+
+.sayad-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 46px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #607080;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+}
+
+.sayad-nav-item svg {
+  width: 21px;
+  height: 21px;
+}
+
+.sayad-nav-item.active {
+  color: #0b8778;
+  background: rgba(11, 135, 120, 0.1);
+}
+
+.sayad-nav-item:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 767px) {
+  .sayad-nav-admin {
+    display: none;
+  }
+
+  /* Lift map zoom/reset controls above the timeline card */
+  .app .map-controls,
+  .app .maplibregl-ctrl-bottom-left,
+  .app .maplibregl-ctrl-bottom-right {
+    bottom: calc(168px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Lift timeline above the mobile bottom tab bar */
+  .app .timeline-wrap {
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Mobile draggable bottom sheet enhancement for SpotDetail */
+  .app .detail-panel {
+    top: auto !important;
+    bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 22px 22px 0 0 !important;
+    transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    overscroll-behavior: contain;
+  }
+
+  .app .detail-panel[data-snap='peek'] {
+    max-height: 28dvh !important;
+  }
+
+  .app .detail-panel[data-snap='half'] {
+    max-height: 54dvh !important;
+  }
+
+  .app .detail-panel[data-snap='full'] {
+    max-height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .sheet-grab-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 0 6px;
+    cursor: grab;
+    touch-action: none;
+    background: transparent;
+    border: 0;
+  }
+
+  .sheet-grab-pill {
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(15, 28, 46, 0.22);
+  }
+}
+
+/* Desktop OS mode (>= 1024px): Left navigation rail + clean multi-pane workspace */
+@media (min-width: 1024px) {
+  .sayad-nav {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 72px;
+    grid-auto-flow: row;
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 8px;
+    padding: 18px 8px;
+    border-top: 0;
+    border-right: 1px solid rgba(15, 28, 46, 0.08);
+    box-shadow: 4px 0 24px -18px rgba(15, 28, 46, 0.16);
+  }
+
+  [dir='rtl'] .sayad-nav {
+    left: auto;
+    right: 0;
+    border-right: 0;
+    border-left: 1px solid rgba(15, 28, 46, 0.08);
+  }
+
+  .sayad-nav-item {
+    min-height: 54px;
+    font-size: 11px;
+  }
+
+  .app {
+    padding-inline-start: 72px;
+  }
+
+  .app .topbar {
+    inset-inline-start: 84px !important;
+  }
+
+  .app .spots-panel {
+    inset-inline-start: 84px !important;
+  }
+
+  .app .detail-panel {
+    inset-inline-start: auto !important;
+    inset-inline-end: 16px !important;
+    top: calc(var(--hud-top, 76px) + 12px) !important;
+    bottom: 106px !important;
+    max-height: none !important;
+    border-radius: 20px !important;
+  }
+
+  .app .timeline-wrap {
+    inset-inline-start: 72px !important;
+    inset-inline-end: 0 !important;
+    width: auto !important;
+  }
+
+  .spot-row-main,
+  .spot-row-sub {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sheet-grab-bar {
+    display: none;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sayad-nav-item,
+  .app .detail-panel {
+    transition: none !important;
+  }
+}
+
+/* Spot Popup / Inspector Menu (SpotDetail) UI upgrades */
+.app .detail-panel {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(15, 28, 46, 0.08);
+  box-shadow: 0 22px 48px -20px rgba(15, 28, 46, 0.28);
+}
+
+.app .dx-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.app .dx-head {
+  padding: 12px 18px 10px;
+  border-bottom: 1px solid rgba(15, 28, 46, 0.07);
+}
+
+.app .dx-head h2 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #162432;
+}
+
+[dir='rtl'] .app .dx-head h2 {
+  letter-spacing: 0 !important;
+}
+
+.app .dx-hero {
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: 0 14px 30px -18px rgba(11, 135, 120, 0.45);
+}
+
+.app .dx-hero-value strong,
+.app .dx-kpi-item strong,
+.app .dx-donut-text strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.app .dx-kpi {
+  background: #f6f8fa;
+  border: 1px solid rgba(15, 28, 46, 0.07);
+  border-radius: 14px;
+  padding: 8px 6px;
+}
+
+.app .dx-tabs {
+  background: #eef2f6;
+  padding: 4px;
+  border-radius: 14px;
+  gap: 4px;
+}
+
+.app .dx-tabs button {
+  min-height: 38px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.app .dx-tabs button.active {
+  background: #ffffff;
+  color: #0b8778;
+  box-shadow: 0 2px 8px -2px rgba(15, 28, 46, 0.14);
+}

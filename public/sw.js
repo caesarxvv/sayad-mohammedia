@@ -1,4 +1,4 @@
-const CACHE = 'sayad-mohammedia-v25';
+const CACHE = 'sayad-mohammedia-v26';
 const CORE = ['/', '/index.html', '/manifest.webmanifest', '/logo.png', '/icon.svg', '/icon-192.png', '/icon-512.png'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));

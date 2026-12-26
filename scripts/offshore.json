@@ -1,0 +1,511 @@
+[
+  {
+    "id": "OFF-01",
+    "availability": "offshore",
+    "reason": "Boat/Offshore",
+    "category": "Offshore Pelagic",
+    "nameEn": "Atlantic Bluefin Tuna",
+    "nameFr": "Thon rouge",
+    "nameDarija": "Tonno / Tona",
+    "nameAr": "التونة الحمراء الأطلسية",
+    "scientific": "Thunnus thynnus",
+    "depth": "0-500 m",
+    "method": "Trap (Madrague), Longline, Offshore Boat",
+    "zones": [
+      "Strait",
+      "Atlantic corridor"
+    ],
+    "legalNotes": "Quota-managed / ICCAT",
+    "wiki": "https://en.wikipedia.org/wiki/Atlantic_bluefin_tuna",
+    "description": {
+      "en": "Atlantic Bluefin Tuna (Thunnus thynnus) is an offshore/deep-water species inhabiting 0-500 m off the Moroccan coast (Strait, Atlantic corridor). Not accessible from shore; caught via trap (madrague), longline, offshore boat.",
+      "fr": "Thon rouge (Thunnus thynnus) est une espèce hauturière vivant entre 0-500 m au large du Maroc (Strait, Atlantic corridor). Non accessible du bord ; pêchée via trap (madrague), longline, offshore boat.",
+      "ar": "التونة الحمراء الأطلسية (Thunnus thynnus) نوع أعماق وبحار مفتوحة يعيش على عمق 0-500 m قبالة السواحل المغربية (Strait, Atlantic corridor) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-02",
+    "availability": "offshore",
+    "reason": "Boat/Offshore",
+    "category": "Offshore Pelagic",
+    "nameEn": "Swordfish",
+    "nameFr": "Espadon",
+    "nameDarija": "Espada",
+    "nameAr": "سمكة السيف / إسبادا",
+    "scientific": "Xiphias gladius",
+    "depth": "50-800 m",
+    "method": "Driftnet/Longline, Offshore Boat",
+    "zones": [
+      "Strait",
+      "Med",
+      "Atlantic"
+    ],
+    "legalNotes": "Regulated seasons & min size",
+    "wiki": "https://en.wikipedia.org/wiki/Swordfish",
+    "description": {
+      "en": "Swordfish (Xiphias gladius) is an offshore/deep-water species inhabiting 50-800 m off the Moroccan coast (Strait, Med, Atlantic). Not accessible from shore; caught via driftnet/longline, offshore boat.",
+      "fr": "Espadon (Xiphias gladius) est une espèce hauturière vivant entre 50-800 m au large du Maroc (Strait, Med, Atlantic). Non accessible du bord ; pêchée via driftnet/longline, offshore boat.",
+      "ar": "سمكة السيف / إسبادا (Xiphias gladius) نوع أعماق وبحار مفتوحة يعيش على عمق 50-800 m قبالة السواحل المغربية (Strait, Med, Atlantic) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-03",
+    "availability": "offshore",
+    "reason": "Industrial Trawl/Purse Seine",
+    "category": "Deep Shelf / Industrial",
+    "nameEn": "European Hake",
+    "nameFr": "Merlu",
+    "nameDarija": "Merlan / Kola",
+    "nameAr": "ميرلان أوروبي / كولا",
+    "scientific": "Merluccius merluccius",
+    "depth": "70-400 m",
+    "method": "Bottom Trawl, Longline",
+    "zones": [
+      "Atlantic & Med deep shelf"
+    ],
+    "legalNotes": "Commercial stock",
+    "wiki": "https://en.wikipedia.org/wiki/European_hake",
+    "description": {
+      "en": "European Hake (Merluccius merluccius) is an offshore/deep-water species inhabiting 70-400 m off the Moroccan coast (Atlantic & Med deep shelf). Not accessible from shore; caught via bottom trawl, longline.",
+      "fr": "Merlu (Merluccius merluccius) est une espèce hauturière vivant entre 70-400 m au large du Maroc (Atlantic & Med deep shelf). Non accessible du bord ; pêchée via bottom trawl, longline.",
+      "ar": "ميرلان أوروبي / كولا (Merluccius merluccius) نوع أعماق وبحار مفتوحة يعيش على عمق 70-400 m قبالة السواحل المغربية (Atlantic & Med deep shelf) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-04",
+    "availability": "offshore",
+    "reason": "Deep Sea",
+    "category": "Deep Sea",
+    "nameEn": "Black Scabbardfish",
+    "nameFr": "Sabre noir",
+    "nameDarija": "Sabre / Sif",
+    "nameAr": "سيف البحر الأسود",
+    "scientific": "Aphanopus carbo",
+    "depth": "200-1700 m",
+    "method": "Deep Longline",
+    "zones": [
+      "Deep Atlantic canyons"
+    ],
+    "legalNotes": "Not coastal",
+    "wiki": "https://en.wikipedia.org/wiki/Black_scabbardfish",
+    "description": {
+      "en": "Black Scabbardfish (Aphanopus carbo) is an offshore/deep-water species inhabiting 200-1700 m off the Moroccan coast (Deep Atlantic canyons). Not accessible from shore; caught via deep longline.",
+      "fr": "Sabre noir (Aphanopus carbo) est une espèce hauturière vivant entre 200-1700 m au large du Maroc (Deep Atlantic canyons). Non accessible du bord ; pêchée via deep longline.",
+      "ar": "سيف البحر الأسود (Aphanopus carbo) نوع أعماق وبحار مفتوحة يعيش على عمق 200-1700 m قبالة السواحل المغربية (Deep Atlantic canyons) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-05",
+    "availability": "offshore",
+    "reason": "Industrial Trawl/Purse Seine",
+    "category": "Deep Shelf / Industrial",
+    "nameEn": "Monkfish / Anglerfish",
+    "nameFr": "Baudroie",
+    "nameDarija": "Lottes",
+    "nameAr": "بودروا / سمكة الراهب",
+    "scientific": "Lophius piscatorius",
+    "depth": "50-1000 m",
+    "method": "Bottom Trawl",
+    "zones": [
+      "Atlantic shelf"
+    ],
+    "legalNotes": "Commercial trawl",
+    "wiki": "https://en.wikipedia.org/wiki/Lophius_piscatorius",
+    "description": {
+      "en": "Monkfish / Anglerfish (Lophius piscatorius) is an offshore/deep-water species inhabiting 50-1000 m off the Moroccan coast (Atlantic shelf). Not accessible from shore; caught via bottom trawl.",
+      "fr": "Baudroie (Lophius piscatorius) est une espèce hauturière vivant entre 50-1000 m au large du Maroc (Atlantic shelf). Non accessible du bord ; pêchée via bottom trawl.",
+      "ar": "بودروا / سمكة الراهب (Lophius piscatorius) نوع أعماق وبحار مفتوحة يعيش على عمق 50-1000 m قبالة السواحل المغربية (Atlantic shelf) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-06",
+    "availability": "offshore",
+    "reason": "Industrial Trawl/Purse Seine",
+    "category": "Industrial Pelagic",
+    "nameEn": "European Anchovy",
+    "nameFr": "Anchois",
+    "nameDarija": "Chtoun / Anchois",
+    "nameAr": "أشوبا / أنشوفة أوروبية",
+    "scientific": "Engraulis encrasicolus",
+    "depth": "10-150 m",
+    "method": "Purse Seine (Senneurs)",
+    "zones": [
+      "Atlantic & Med"
+    ],
+    "legalNotes": "Industrial fleet",
+    "wiki": "https://en.wikipedia.org/wiki/European_anchovy",
+    "description": {
+      "en": "European Anchovy (Engraulis encrasicolus) is an offshore/deep-water species inhabiting 10-150 m off the Moroccan coast (Atlantic & Med). Not accessible from shore; caught via purse seine (senneurs).",
+      "fr": "Anchois (Engraulis encrasicolus) est une espèce hauturière vivant entre 10-150 m au large du Maroc (Atlantic & Med). Non accessible du bord ; pêchée via purse seine (senneurs).",
+      "ar": "أشوبا / أنشوفة أوروبية (Engraulis encrasicolus) نوع أعماق وبحار مفتوحة يعيش على عمق 10-150 m قبالة السواحل المغربية (Atlantic & Med) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-07",
+    "availability": "offshore",
+    "reason": "Industrial Trawl/Purse Seine",
+    "category": "Offshore Pelagic",
+    "nameEn": "Atlantic Mackerel",
+    "nameFr": "Maquereau",
+    "nameDarija": "Makrou",
+    "nameAr": "ماكرو أطلسي / كابايلا",
+    "scientific": "Scomber scombrus",
+    "depth": "20-250 m",
+    "method": "Purse Seine, Offshore Trawl",
+    "zones": [
+      "Atlantic"
+    ],
+    "legalNotes": "Industrial pelagic",
+    "wiki": "https://en.wikipedia.org/wiki/Atlantic_mackerel",
+    "description": {
+      "en": "Atlantic Mackerel (Scomber scombrus) is an offshore/deep-water species inhabiting 20-250 m off the Moroccan coast (Atlantic). Not accessible from shore; caught via purse seine, offshore trawl.",
+      "fr": "Maquereau (Scomber scombrus) est une espèce hauturière vivant entre 20-250 m au large du Maroc (Atlantic). Non accessible du bord ; pêchée via purse seine, offshore trawl.",
+      "ar": "ماكرو أطلسي / كابايلا (Scomber scombrus) نوع أعماق وبحار مفتوحة يعيش على عمق 20-250 m قبالة السواحل المغربية (Atlantic) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-08",
+    "availability": "offshore",
+    "reason": "Boat/Offshore",
+    "category": "Deep Shelf / Boat",
+    "nameEn": "John Dory",
+    "nameFr": "Saint-Pierre",
+    "nameDarija": "Boukhokh / St-Pierre",
+    "nameAr": "بوخوخ / سان بيير",
+    "scientific": "Zeus faber",
+    "depth": "40-300 m",
+    "method": "Bottom Trawl, Boat Longline",
+    "zones": [
+      "Atlantic & Med"
+    ],
+    "legalNotes": "Commercial boat",
+    "wiki": "https://en.wikipedia.org/wiki/John_Dory",
+    "description": {
+      "en": "John Dory (Zeus faber) is an offshore/deep-water species inhabiting 40-300 m off the Moroccan coast (Atlantic & Med). Not accessible from shore; caught via bottom trawl, boat longline.",
+      "fr": "Saint-Pierre (Zeus faber) est une espèce hauturière vivant entre 40-300 m au large du Maroc (Atlantic & Med). Non accessible du bord ; pêchée via bottom trawl, boat longline.",
+      "ar": "بوخوخ / سان بيير (Zeus faber) نوع أعماق وبحار مفتوحة يعيش على عمق 40-300 m قبالة السواحل المغربية (Atlantic & Med) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-09",
+    "availability": "offshore",
+    "reason": "Deep Sea",
+    "category": "Deep Sea",
+    "nameEn": "Wreckfish",
+    "nameFr": "Cernier",
+    "nameDarija": "Mérou de fond",
+    "nameAr": "ميرو الأعماق",
+    "scientific": "Polyprion americanus",
+    "depth": "100-600 m",
+    "method": "Deep Boat Drop/Longline",
+    "zones": [
+      "Deep reefs/wrecks"
+    ],
+    "legalNotes": "Deep-sea only",
+    "wiki": "https://en.wikipedia.org/wiki/Atlantic_wreckfish",
+    "description": {
+      "en": "Wreckfish (Polyprion americanus) is an offshore/deep-water species inhabiting 100-600 m off the Moroccan coast (Deep reefs/wrecks). Not accessible from shore; caught via deep boat drop/longline.",
+      "fr": "Cernier (Polyprion americanus) est une espèce hauturière vivant entre 100-600 m au large du Maroc (Deep reefs/wrecks). Non accessible du bord ; pêchée via deep boat drop/longline.",
+      "ar": "ميرو الأعماق (Polyprion americanus) نوع أعماق وبحار مفتوحة يعيش على عمق 100-600 m قبالة السواحل المغربية (Deep reefs/wrecks) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-10",
+    "availability": "offshore",
+    "reason": "Boat/Offshore",
+    "category": "Offshore Pelagic",
+    "nameEn": "Blue Shark",
+    "nameFr": "Requin bleu",
+    "nameDarija": "Kaleb el bahr",
+    "nameAr": "القرش الأزرق",
+    "scientific": "Prionace glauca",
+    "depth": "0-350 m",
+    "method": "Offshore Longline / Big-Game Boat",
+    "zones": [
+      "Open Atlantic"
+    ],
+    "legalNotes": "Offshore only",
+    "wiki": "https://en.wikipedia.org/wiki/Blue_shark",
+    "description": {
+      "en": "Blue Shark (Prionace glauca) is an offshore/deep-water species inhabiting 0-350 m off the Moroccan coast (Open Atlantic). Not accessible from shore; caught via offshore longline / big-game boat.",
+      "fr": "Requin bleu (Prionace glauca) est une espèce hauturière vivant entre 0-350 m au large du Maroc (Open Atlantic). Non accessible du bord ; pêchée via offshore longline / big-game boat.",
+      "ar": "القرش الأزرق (Prionace glauca) نوع أعماق وبحار مفتوحة يعيش على عمق 0-350 m قبالة السواحل المغربية (Open Atlantic) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-11",
+    "availability": "offshore",
+    "reason": "Boat/Offshore",
+    "category": "Offshore Pelagic",
+    "nameEn": "Shortfin Mako",
+    "nameFr": "Requin mako",
+    "nameDarija": "Mako",
+    "nameAr": "قرش ماكو قصير الزعنفة",
+    "scientific": "Isurus oxyrinchus",
+    "depth": "0-500 m",
+    "method": "Offshore Longline",
+    "zones": [
+      "Open Atlantic"
+    ],
+    "legalNotes": "Protected/CITES",
+    "wiki": "https://en.wikipedia.org/wiki/Shortfin_mako_shark",
+    "description": {
+      "en": "Shortfin Mako (Isurus oxyrinchus) is an offshore/deep-water species inhabiting 0-500 m off the Moroccan coast (Open Atlantic). Not accessible from shore; caught via offshore longline.",
+      "fr": "Requin mako (Isurus oxyrinchus) est une espèce hauturière vivant entre 0-500 m au large du Maroc (Open Atlantic). Non accessible du bord ; pêchée via offshore longline.",
+      "ar": "قرش ماكو قصير الزعنفة (Isurus oxyrinchus) نوع أعماق وبحار مفتوحة يعيش على عمق 0-500 m قبالة السواحل المغربية (Open Atlantic) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-12",
+    "availability": "offshore",
+    "reason": "Industrial Trawl/Purse Seine",
+    "category": "Deep Industrial",
+    "nameEn": "Deep-water Rose Shrimp",
+    "nameFr": "Crevette rose",
+    "nameDarija": "Crevette / Gambas",
+    "nameAr": "قمرون وردي أعماق",
+    "scientific": "Parapenaeus longirostris",
+    "depth": "100-400 m",
+    "method": "Deep Bottom Trawl",
+    "zones": [
+      "Atlantic & Med"
+    ],
+    "legalNotes": "Industrial trawl",
+    "wiki": "https://en.wikipedia.org/wiki/Parapenaeus_longirostris",
+    "description": {
+      "en": "Deep-water Rose Shrimp (Parapenaeus longirostris) is an offshore/deep-water species inhabiting 100-400 m off the Moroccan coast (Atlantic & Med). Not accessible from shore; caught via deep bottom trawl.",
+      "fr": "Crevette rose (Parapenaeus longirostris) est une espèce hauturière vivant entre 100-400 m au large du Maroc (Atlantic & Med). Non accessible du bord ; pêchée via deep bottom trawl.",
+      "ar": "قمرون وردي أعماق (Parapenaeus longirostris) نوع أعماق وبحار مفتوحة يعيش على عمق 100-400 m قبالة السواحل المغربية (Atlantic & Med) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-13",
+    "availability": "offshore",
+    "reason": "Industrial Trawl/Purse Seine",
+    "category": "Deep Industrial",
+    "nameEn": "Norway Lobster",
+    "nameFr": "Langoustine",
+    "nameDarija": "Langoustine",
+    "nameAr": "لانغوستين / جراد البحر النرويجي",
+    "scientific": "Nephrops norvegicus",
+    "depth": "100-600 m",
+    "method": "Deep Bottom Trawl",
+    "zones": [
+      "Deep mud shelf"
+    ],
+    "legalNotes": "Industrial trawl",
+    "wiki": "https://en.wikipedia.org/wiki/Norway_lobster",
+    "description": {
+      "en": "Norway Lobster (Nephrops norvegicus) is an offshore/deep-water species inhabiting 100-600 m off the Moroccan coast (Deep mud shelf). Not accessible from shore; caught via deep bottom trawl.",
+      "fr": "Langoustine (Nephrops norvegicus) est une espèce hauturière vivant entre 100-600 m au large du Maroc (Deep mud shelf). Non accessible du bord ; pêchée via deep bottom trawl.",
+      "ar": "لانغوستين / جراد البحر النرويجي (Nephrops norvegicus) نوع أعماق وبحار مفتوحة يعيش على عمق 100-600 m قبالة السواحل المغربية (Deep mud shelf) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-14",
+    "availability": "offshore",
+    "reason": "Industrial Trawl/Purse Seine",
+    "category": "Industrial Pelagic",
+    "nameEn": "Round Sardinella",
+    "nameFr": "Allache",
+    "nameDarija": "Sarda / Latcha",
+    "nameAr": "سردينيلة مستديرة / لاتشا",
+    "scientific": "Sardinella aurita",
+    "depth": "10-150 m",
+    "method": "Purse Seine",
+    "zones": [
+      "S. Atlantic (Dakhla/Laâyoune)"
+    ],
+    "legalNotes": "Industrial fleet",
+    "wiki": "https://en.wikipedia.org/wiki/Round_sardinella",
+    "description": {
+      "en": "Round Sardinella (Sardinella aurita) is an offshore/deep-water species inhabiting 10-150 m off the Moroccan coast (S. Atlantic (Dakhla/Laâyoune)). Not accessible from shore; caught via purse seine.",
+      "fr": "Allache (Sardinella aurita) est une espèce hauturière vivant entre 10-150 m au large du Maroc (S. Atlantic (Dakhla/Laâyoune)). Non accessible du bord ; pêchée via purse seine.",
+      "ar": "سردينيلة مستديرة / لاتشا (Sardinella aurita) نوع أعماق وبحار مفتوحة يعيش على عمق 10-150 m قبالة السواحل المغربية (S. Atlantic (Dakhla/Laâyoune)) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-15",
+    "availability": "offshore",
+    "reason": "Boat/Offshore",
+    "category": "Offshore Pelagic",
+    "nameEn": "Albacore Tuna",
+    "nameFr": "Germon / Thon blanc",
+    "nameDarija": "Tonno byad",
+    "nameAr": "تونة بيضاء / ألباكور",
+    "scientific": "Thunnus alalunga",
+    "depth": "0-400 m",
+    "method": "Trolling, Longline, Offshore Boat",
+    "zones": [
+      "Atlantic & Med offshore"
+    ],
+    "legalNotes": "ICCAT quota-managed",
+    "wiki": "https://en.wikipedia.org/wiki/Albacore",
+    "description": {
+      "en": "Albacore Tuna (Thunnus alalunga) is an offshore/deep-water species inhabiting 0-400 m off the Moroccan coast (Atlantic & Med offshore). Not accessible from shore; caught via trolling, longline, offshore boat.",
+      "fr": "Germon / Thon blanc (Thunnus alalunga) est une espèce hauturière vivant entre 0-400 m au large du Maroc (Atlantic & Med offshore). Non accessible du bord ; pêchée via trolling, longline, offshore boat.",
+      "ar": "تونة بيضاء / ألباكور (Thunnus alalunga) نوع أعماق وبحار مفتوحة يعيش على عمق 0-400 m قبالة السواحل المغربية (Atlantic & Med offshore) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-16",
+    "availability": "offshore",
+    "reason": "Boat/Offshore",
+    "category": "Offshore Pelagic",
+    "nameEn": "Bigeye Tuna",
+    "nameFr": "Thon obèse",
+    "nameDarija": "Tonno",
+    "nameAr": "تونة كبيرة العين",
+    "scientific": "Thunnus obesus",
+    "depth": "0-500 m",
+    "method": "Longline, Offshore Boat",
+    "zones": [
+      "Atlantic offshore"
+    ],
+    "legalNotes": "ICCAT quota-managed",
+    "wiki": "https://en.wikipedia.org/wiki/Bigeye_tuna",
+    "description": {
+      "en": "Bigeye Tuna (Thunnus obesus) is an offshore/deep-water species inhabiting 0-500 m off the Moroccan coast (Atlantic offshore). Not accessible from shore; caught via longline, offshore boat.",
+      "fr": "Thon obèse (Thunnus obesus) est une espèce hauturière vivant entre 0-500 m au large du Maroc (Atlantic offshore). Non accessible du bord ; pêchée via longline, offshore boat.",
+      "ar": "تونة كبيرة العين (Thunnus obesus) نوع أعماق وبحار مفتوحة يعيش على عمق 0-500 m قبالة السواحل المغربية (Atlantic offshore) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-17",
+    "availability": "offshore",
+    "reason": "Boat/Offshore",
+    "category": "Offshore Pelagic",
+    "nameEn": "Skipjack Tuna",
+    "nameFr": "Listao",
+    "nameDarija": "Listao / Bonita",
+    "nameAr": "تونة ليستاو / بونيتا",
+    "scientific": "Katsuwonus pelamis",
+    "depth": "0-260 m",
+    "method": "Purse Seine, Trolling",
+    "zones": [
+      "S. Atlantic offshore"
+    ],
+    "legalNotes": "Commercial pelagic",
+    "wiki": "https://en.wikipedia.org/wiki/Skipjack_tuna",
+    "description": {
+      "en": "Skipjack Tuna (Katsuwonus pelamis) is an offshore/deep-water species inhabiting 0-260 m off the Moroccan coast (S. Atlantic offshore). Not accessible from shore; caught via purse seine, trolling.",
+      "fr": "Listao (Katsuwonus pelamis) est une espèce hauturière vivant entre 0-260 m au large du Maroc (S. Atlantic offshore). Non accessible du bord ; pêchée via purse seine, trolling.",
+      "ar": "تونة ليستاو / بونيتا (Katsuwonus pelamis) نوع أعماق وبحار مفتوحة يعيش على عمق 0-260 m قبالة السواحل المغربية (S. Atlantic offshore) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-18",
+    "availability": "offshore",
+    "reason": "Boat/Offshore",
+    "category": "Offshore Pelagic",
+    "nameEn": "Yellowfin Tuna",
+    "nameFr": "Thon albacore",
+    "nameDarija": "Tonno sfar",
+    "nameAr": "تونة صفراء الزعنفة",
+    "scientific": "Thunnus albacares",
+    "depth": "0-250 m",
+    "method": "Trolling, Longline, Purse Seine",
+    "zones": [
+      "S. Atlantic offshore"
+    ],
+    "legalNotes": "ICCAT managed",
+    "wiki": "https://en.wikipedia.org/wiki/Yellowfin_tuna",
+    "description": {
+      "en": "Yellowfin Tuna (Thunnus albacares) is an offshore/deep-water species inhabiting 0-250 m off the Moroccan coast (S. Atlantic offshore). Not accessible from shore; caught via trolling, longline, purse seine.",
+      "fr": "Thon albacore (Thunnus albacares) est une espèce hauturière vivant entre 0-250 m au large du Maroc (S. Atlantic offshore). Non accessible du bord ; pêchée via trolling, longline, purse seine.",
+      "ar": "تونة صفراء الزعنفة (Thunnus albacares) نوع أعماق وبحار مفتوحة يعيش على عمق 0-250 m قبالة السواحل المغربية (S. Atlantic offshore) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-19",
+    "availability": "offshore",
+    "reason": "Deep Sea",
+    "category": "Deep Sea",
+    "nameEn": "Silver Scabbardfish",
+    "nameFr": "Sabre argenté",
+    "nameDarija": "Sabre / Sif",
+    "nameAr": "سيف البحر الفضي",
+    "scientific": "Lepidopus caudatus",
+    "depth": "100-600 m",
+    "method": "Bottom Trawl, Deep Longline",
+    "zones": [
+      "Atlantic & Med slope"
+    ],
+    "legalNotes": "Not coastal",
+    "wiki": "https://en.wikipedia.org/wiki/Silver_scabbardfish",
+    "description": {
+      "en": "Silver Scabbardfish (Lepidopus caudatus) is an offshore/deep-water species inhabiting 100-600 m off the Moroccan coast (Atlantic & Med slope). Not accessible from shore; caught via bottom trawl, deep longline.",
+      "fr": "Sabre argenté (Lepidopus caudatus) est une espèce hauturière vivant entre 100-600 m au large du Maroc (Atlantic & Med slope). Non accessible du bord ; pêchée via bottom trawl, deep longline.",
+      "ar": "سيف البحر الفضي (Lepidopus caudatus) نوع أعماق وبحار مفتوحة يعيش على عمق 100-600 m قبالة السواحل المغربية (Atlantic & Med slope) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-20",
+    "availability": "offshore",
+    "reason": "Deep Sea",
+    "category": "Deep Sea",
+    "nameEn": "Blackbelly Rosefish",
+    "nameFr": "Sébaste chèvre",
+    "nameDarija": "Rascasse ghorqa",
+    "nameAr": "عقرب الأعماق",
+    "scientific": "Helicolenus dactylopterus",
+    "depth": "150-800 m",
+    "method": "Deep Bottom Trawl, Longline",
+    "zones": [
+      "Atlantic & Med slope"
+    ],
+    "legalNotes": "Commercial deep-shelf",
+    "wiki": "https://en.wikipedia.org/wiki/Blackbelly_rosefish",
+    "description": {
+      "en": "Blackbelly Rosefish (Helicolenus dactylopterus) is an offshore/deep-water species inhabiting 150-800 m off the Moroccan coast (Atlantic & Med slope). Not accessible from shore; caught via deep bottom trawl, longline.",
+      "fr": "Sébaste chèvre (Helicolenus dactylopterus) est une espèce hauturière vivant entre 150-800 m au large du Maroc (Atlantic & Med slope). Non accessible du bord ; pêchée via deep bottom trawl, longline.",
+      "ar": "عقرب الأعماق (Helicolenus dactylopterus) نوع أعماق وبحار مفتوحة يعيش على عمق 150-800 m قبالة السواحل المغربية (Atlantic & Med slope) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-21",
+    "availability": "offshore",
+    "reason": "Boat/Offshore",
+    "category": "Offshore Pelagic",
+    "nameEn": "Atlantic Pomfret",
+    "nameFr": "Grande castagnole",
+    "nameDarija": "Brama / Castagnole",
+    "nameAr": "براما / كستانيول كبيرة",
+    "scientific": "Brama brama",
+    "depth": "50-400 m",
+    "method": "Deep Longline, Trawl",
+    "zones": [
+      "Atlantic offshore"
+    ],
+    "legalNotes": "Commercial offshore",
+    "wiki": "https://en.wikipedia.org/wiki/Atlantic_pomfret",
+    "description": {
+      "en": "Atlantic Pomfret (Brama brama) is an offshore/deep-water species inhabiting 50-400 m off the Moroccan coast (Atlantic offshore). Not accessible from shore; caught via deep longline, trawl.",
+      "fr": "Grande castagnole (Brama brama) est une espèce hauturière vivant entre 50-400 m au large du Maroc (Atlantic offshore). Non accessible du bord ; pêchée via deep longline, trawl.",
+      "ar": "براما / كستانيول كبيرة (Brama brama) نوع أعماق وبحار مفتوحة يعيش على عمق 50-400 m قبالة السواحل المغربية (Atlantic offshore) ولا يُصاد من الشاطئ."
+    }
+  },
+  {
+    "id": "OFF-22",
+    "availability": "offshore",
+    "reason": "Boat/Offshore",
+    "category": "Offshore Pelagic",
+    "nameEn": "White Marlin",
+    "nameFr": "Makaire blanc",
+    "nameDarija": "Marlin",
+    "nameAr": "مارلين أبيض",
+    "scientific": "Kajikia albida",
+    "depth": "0-200 m",
+    "method": "Offshore Big Game / Longline",
+    "zones": [
+      "Strait & Atlantic corridor"
+    ],
+    "legalNotes": "ICCAT / C&R sport",
+    "wiki": "https://en.wikipedia.org/wiki/White_marlin",
+    "description": {
+      "en": "White Marlin (Kajikia albida) is an offshore/deep-water species inhabiting 0-200 m off the Moroccan coast (Strait & Atlantic corridor). Not accessible from shore; caught via offshore big game / longline.",
+      "fr": "Makaire blanc (Kajikia albida) est une espèce hauturière vivant entre 0-200 m au large du Maroc (Strait & Atlantic corridor). Non accessible du bord ; pêchée via offshore big game / longline.",
+      "ar": "مارلين أبيض (Kajikia albida) نوع أعماق وبحار مفتوحة يعيش على عمق 0-200 m قبالة السواحل المغربية (Strait & Atlantic corridor) ولا يُصاد من الشاطئ."
+    }
+  }
+]

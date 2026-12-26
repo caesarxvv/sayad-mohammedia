@@ -7,11 +7,14 @@ import Timeline from './components/Timeline';
 import AuthModal from './components/AuthModal';
 import InstallWidget from './components/InstallWidget';
 import LegalPage, { legalPageFromPath } from './components/LegalPage';
+import AppNav, { type NavTab } from './components/AppNav';
+import { checkIsAdmin } from './services/auth';
 import type { User } from '@supabase/supabase-js';
 
 const MapView = lazy(() => import('./components/MapView'));
 const SpotDetail = lazy(() => import('./components/SpotDetail'));
 const DebugPanel = lazy(() => import('./components/DebugPanel'));
+const Encyclopedia = lazy(() => import('./components/encyclopedia/Encyclopedia'));
 import { debugLog, isDebugMode } from './utils/debug';
 import { MOHAMMEDIA_SPOTS } from './data/mohammediaSpots';
 import { FISH_SPECIES } from './data/fishSpecies';
@@ -46,8 +49,14 @@ export default function App() {
   const [layerMode, setLayerMode] = useState<FlowLayerMode>('wind');
   const [loading, setLoading] = useState(true);
   const [errorText, setErrorText] = useState('');
-  const pathname = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
-  const isAdminRoute = pathname === '/admin' || (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('admin'));
+  const [routePath, setRoutePath] = useState<string>(() => (typeof window !== 'undefined' ? window.location.pathname : '/'));
+  const [routeSearch, setRouteSearch] = useState<string>(() => (typeof window !== 'undefined' ? window.location.search : ''));
+  const [sheetSnap, setSheetSnap] = useState<'peek' | 'half' | 'full'>('half');
+  const [isAdmin, setIsAdmin] = useState(false);
+  const pathname = routePath.replace(/\/+$/, '');
+  const isAdminRoute = pathname === '/admin' || new URLSearchParams(routeSearch).has('admin');
+  const isFishRoute = pathname === '/fish' || pathname.startsWith('/fish/');
+  const fishSpeciesId = pathname.startsWith('/fish/') ? decodeURIComponent(pathname.slice('/fish/'.length)) : null;
   const pathSpotId = pathname.startsWith('/spot/') ? decodeURIComponent(pathname.slice('/spot/'.length)) : null;
   const [spotsOpen, setSpotsOpen] = useState(() => pathname === '/spots' || typeof window === 'undefined' || window.innerWidth > 900);
   const [savedPins, setSavedPins] = useState<SavedPin[]>(() => loadJSON('sayad.pins.v1', []));
@@ -71,9 +80,38 @@ export default function App() {
     typeof window !== 'undefined' &&
     (window.matchMedia('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone === true),
   );
-  const initialSpotRef = useRef<string | null>(pathSpotId || (typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('spot') : null));
+  const initialSpotRef = useRef<string | null>(pathSpotId || new URLSearchParams(routeSearch).get('spot'));
   const prevUserRef = useRef<string | null>(null);
   const legalPage = legalPageFromPath();
+
+  const navigate = useCallback((to: string) => {
+    const url = new URL(to, window.location.origin);
+    const apply = () => {
+      window.history.pushState(null, '', url.pathname + url.search + url.hash);
+      setRoutePath(url.pathname);
+      setRouteSearch(url.search);
+      if (url.pathname === '/spots') setSpotsOpen(true);
+    };
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
+    if (doc.startViewTransition) doc.startViewTransition(apply);
+    else apply();
+  }, []);
+
+  useEffect(() => {
+    const onPop = () => {
+      setRoutePath(window.location.pathname);
+      setRouteSearch(window.location.search);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  useEffect(() => {
+    if (!user) { setIsAdmin(false); return; }
+    let active = true;
+    void checkIsAdmin().then((ok) => { if (active) setIsAdmin(ok); });
+    return () => { active = false; };
+  }, [user]);
   const mapRef = useRef<MapHandle>(null);
   const topRef = useRef<HTMLElement>(null);
   const extraForecasts = useRef(new Map<string, SpotForecast>());
@@ -461,12 +499,63 @@ export default function App() {
     setSelectedId(id);
   }, [scored, allSpots]);
 
+  // Highlight a spot where ?species=<id> bites when returning from the encyclopedia.
   useEffect(() => {
-    if (legalPage || isAdminRoute) return;
+    const spId = new URLSearchParams(routeSearch).get('species');
+    if (!spId || scored.length === 0) return;
+    const match = ranked.find((r) =>
+      Array.isArray(r.score?.activeSpecies) &&
+      r.score.activeSpecies.some((a: any) => a?.fish?.id === spId || a?.id === spId),
+    ) || ranked[0];
+    if (match) setSelectedId(match.spot.id);
+  }, [routeSearch, scored.length, ranked]);
+
+  // Desktop OS keyboard shortcuts: Esc closes inspector, ArrowUp/ArrowDown cycles spots.
+  useEffect(() => {
+    if (legalPage || isAdminRoute || isFishRoute) return;
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'Escape') {
+        if (authOpen) setAuthOpen(false);
+        else if (selectedId) setSelectedId('');
+      } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && ranked.length > 0) {
+        e.preventDefault();
+        const curIdx = ranked.findIndex((r) => r.spot.id === selectedId);
+        const nextIdx = e.key === 'ArrowDown'
+          ? (curIdx < 0 ? 0 : (curIdx + 1) % ranked.length)
+          : (curIdx <= 0 ? ranked.length - 1 : curIdx - 1);
+        selectSpot(ranked[nextIdx].spot);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [legalPage, isAdminRoute, isFishRoute, authOpen, selectedId, ranked, selectSpot]);
+
+  useEffect(() => {
+    if (legalPage || isAdminRoute || isFishRoute) return;
     const url = new URL(window.location.href);
     if (selectedId) url.searchParams.set('spot', selectedId); else url.searchParams.delete('spot');
     window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-  }, [selectedId, legalPage, isAdminRoute]);
+  }, [selectedId, legalPage, isAdminRoute, isFishRoute]);
+
+  const activeNavTab: NavTab = isFishRoute ? 'fish' : authOpen ? 'account' : spotsOpen ? 'spots' : 'map';
+  const handleNavTab = useCallback((tab: NavTab) => {
+    if (tab === 'fish') {
+      navigate('/fish');
+      return;
+    }
+    if (tab === 'account') {
+      setAuthOpen(true);
+      return;
+    }
+    if (isFishRoute) navigate('/');
+    if (tab === 'spots') {
+      setSpotsOpen(true);
+    } else {
+      setSpotsOpen(false);
+    }
+  }, [isFishRoute, navigate]);
 
   if (legalPage) {
     return <LegalPage page={legalPage} lang={lang} onLang={setLang} />;
@@ -474,18 +563,44 @@ export default function App() {
   if (isAdminRoute) {
     return <AdminPanel />;
   }
+  if (isFishRoute) {
+    return (
+      <div className="app-shell-enc" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        <Suspense fallback={<div className="map-loading glass" role="status">{t('status.loading')}</div>}>
+          <Encyclopedia
+            lang={lang}
+            t={t}
+            onLang={setLang}
+            speciesId={fishSpeciesId}
+            onNavigate={navigate}
+            onBack={() => navigate('/')}
+          />
+        </Suspense>
+        <AppNav lang={lang} activeTab="fish" isAdmin={isAdmin} onSelectTab={handleNavTab} onNavigate={navigate} />
+        <AuthModal open={authOpen} lang={lang} t={t} email={user?.email ?? null} onClose={() => setAuthOpen(false)} />
+      </div>
+    );
+  }
 
   return (
     <div className={`app ${spotsOpen ? 'spots-open' : ''}`} style={{ ['--hud-top' as any]: `${hudTop}px` }}>
       <Suspense fallback={<div className="map-loading glass" role="status">{t('status.loading')}</div>}>
         <MapView ref={mapRef} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={(id) => { const s = scored.find((e) => e.spot.id === id)?.spot ?? allSpots.find((x) => x.id === id); if (s) selectSpot(s, false); else setSelectedId(id); }} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} layerMode={layerMode} hourOffset={offset} hudTop={hudTop} t={t} />
       </Suspense>
-      <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => { window.location.href = '/tide-tackle'; }} onRefresh={() => void load(true)} onImportTide={handleImportTide} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} userEmail={user?.email ?? null} onAccount={() => setAuthOpen(true)} />
+      <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onToggleSpots={() => setSpotsOpen((v) => !v)} onOpenFish={() => navigate('/fish')} onRefresh={() => void load(true)} onImportTide={handleImportTide} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} userEmail={user?.email ?? null} onAccount={() => setAuthOpen(true)} />
       {!online && <div className="offline-banner glass" role="status">{t('status.offlineBanner')}</div>}
       {spotsOpen && <aside className="spots-panel"><SpotList lang={lang} t={t} ranked={ranked} saved={savedScored} fishList={fishList} selectedId={selectedId} onSelect={(spot) => selectSpot(spot)} onClose={() => setSpotsOpen(false)} depthBySpot={depthBySpot} depthFilter={depthFilter} onDepthFilter={setDepthFilter} onInstall={standalone ? undefined : handleInstall} /></aside>}
       {selectedSpotObj && (
         <Suspense fallback={<aside className="detail-panel"><div className="card detail-card"><span className="spinner" aria-hidden="true" /></div></aside>}>
-          <aside className="detail-panel">
+          <aside className="detail-panel" data-snap={sheetSnap}>
+            <button
+              type="button"
+              className="sheet-grab-bar"
+              aria-label="Resize spot details"
+              onClick={() => setSheetSnap((s) => (s === 'peek' ? 'half' : s === 'half' ? 'full' : 'peek'))}
+            >
+              <span className="sheet-grab-pill" />
+            </button>
             <SpotDetail lang={lang} t={t} fishList={fishList} community={community} spot={selectedSpotObj} forecast={forecasts.find((f) => f.spot.id === selectedSpotObj.id) ?? null} entry={selectedEntry} offset={offset} pendingPin={pendingPin} pinError={pinError} onRetryPin={() => { if (selectedEntry?.spot.custom) void ensureCustomForecast(selectedEntry.spot).catch(() => setPinError('load')); }} onClose={() => setSelectedId('')} onOffset={setOffset} customName={customName} onCustomName={setCustomName} customNotes={customNotes} onCustomNotes={setCustomNotes} onSavePin={savePin} onDeletePin={deletePin} isSavedPin={isSavedPin} customDirty={customDirty} />
           </aside>
         </Suspense>
@@ -498,6 +613,7 @@ export default function App() {
         </div>
       )}
       <div className="timeline-wrap"><Timeline lang={lang} t={t} times={times} offset={offset} onChange={setOffset} layerMode={layerMode} /></div>
+      <AppNav lang={lang} activeTab={activeNavTab} isAdmin={isAdmin} onSelectTab={handleNavTab} onNavigate={navigate} />
       <AuthModal open={authOpen} lang={lang} t={t} email={user?.email ?? null} onClose={() => setAuthOpen(false)} />
       <InstallWidget
         t={t}

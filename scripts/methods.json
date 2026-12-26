@@ -1,0 +1,130 @@
+[
+  {
+    "method": "La Pelote",
+    "targetSpecies": "White & Zebra Seabream, Mullet, Seabass",
+    "gearRig": "6-8m telescopic/bolognese rod, 0.28-0.35mm line, #6-#10 treble or single hook, sliding float",
+    "environments": "Rocky reefs, foamy platins, surf zones",
+    "idealConditions": "Rising tide, 1.2-2.2m swell, lightly turbid/foamy water",
+    "tips": "Knead fresh sardine flesh with flour/sand; chum sparingly to hold fish in foam."
+  },
+  {
+    "method": "Surfcasting",
+    "targetSpecies": "Gilthead Seabream, Meagre, Sand Steenbras, Shi Drum, Sole, Rays",
+    "gearRig": "4.20-4.50m (100-250g) surf rod, 0.18-0.45mm main + shock leader, #4-#6/0 hooks, pyramid/bomb sinker",
+    "environments": "Sandy beaches, baïnes, estuaries, mixed sand-rock",
+    "idealConditions": "Rising tide, night or dawn/dusk, moderate swell",
+    "tips": "Cast into troughs/baïnes; use whole crab or razor clam for big gilthead, cuttlefish for meagre."
+  },
+  {
+    "method": "Spinning",
+    "targetSpecies": "European & Spotted Seabass, Bluefish, Leerfish, Barracuda, Bonito",
+    "gearRig": "2.40-3.00m (15-60g) rod, PE 1.0-2.0 braid, 0.25-0.50mm fluoro leader, minnows, poppers, soft shads",
+    "environments": "Estuaries, rocky points, harbor mouths, foamy beaches",
+    "idealConditions": "Dawn, dusk, overcast, last 2h of rising tide",
+    "tips": "Match lure size to baitfish; use wire or 0.60mm fluoro for bluefish; slow twitch for barracuda."
+  },
+  {
+    "method": "Shore Jigging",
+    "targetSpecies": "Common Dentex, Pink Dentex, Greater Amberjack, Red Porgy, Little Tunny, Bonito",
+    "gearRig": "2.70-3.00m (40-120g) rod, PE 1.5-3.0 braid, 0.35-0.60mm fluoro, 20-100g metal/slow jigs",
+    "environments": "Deep cliffs, steep rocky points, long breakwaters",
+    "idealConditions": "Dawn/dusk, strong current, clear water",
+    "tips": "Work jigs near bottom for dentex/porgy, fast midwater jerks for bonito/tunny/amberjack."
+  },
+  {
+    "method": "Eging",
+    "targetSpecies": "European Squid, Shortfin Squid, Common Cuttlefish",
+    "gearRig": "2.40-2.70m egi rod, PE 0.6-1.2 braid, 0.22-0.30mm fluoro, #2.5-#4.0 egi lures",
+    "environments": "Breakwaters, lighted harbor basins, sandy bays, seagrass",
+    "idealConditions": "Dusk, night under port lights, calm & clear water",
+    "tips": "Use crisp double-jerks + 5s sink pause for squid; slow bottom-drag for cuttlefish."
+  },
+  {
+    "method": "Bolognese / Float",
+    "targetSpecies": "Two-banded & Sharp-snout Seabream, Saddled Seabream, Salema, Bogue, Wrasse",
+    "gearRig": "5-7m bolognese rod, 0.14-0.22mm fluoro leader, #6-#14 hooks, sensitive waggler/stick float",
+    "environments": "Harbors, coves, rocky ledges, algae platins",
+    "idealConditions": "Calm to moderate swell, active current, morning/dusk",
+    "tips": "Downsize leader in clear Mediterranean water; wrap sea lettuce (Ulva) for salema."
+  },
+  {
+    "method": "Live Bait / Pêche au Vif",
+    "targetSpecies": "Meagre, Common Dentex, Greater Amberjack, Leerfish, Dusky Grouper",
+    "gearRig": "Heavy surf/cliff rod, PE 2.5-3.0+ or 0.50-0.80mm line, 2/0-6/0 circle/live-bait hooks",
+    "environments": "Deep cliffs, estuaries, harbor mouths, channels",
+    "idealConditions": "Dawn, dusk, or spring rising tide (meagre at night)",
+    "tips": "Keep live mullet or bogue oxygenated; bridle-rig through upper lip or dorsal for natural swim."
+  },
+  {
+    "method": "LRF (Light Rock Fishing)",
+    "targetSpecies": "Horse Mackerel, Comber, Scorpionfish, Red Mullet, Wrasse",
+    "gearRig": "1.80-2.20m (1-10g) ultralight rod, PE 0.3-0.6, 0.14-0.20mm fluoro, 1-7g jigheads & micro plastics",
+    "environments": "Harbor walls, shallow reefs, rock pools, lighted quays",
+    "idealConditions": "Calm evenings, night under harbor lights, daytime for comber",
+    "tips": "Bounce micro worms/shrimp slowly on bottom; use fish gripper for venomous scorpionfish."
+  },
+  {
+    "method": "Bait Name",
+    "targetSpecies": "Darija / Local Name",
+    "gearRig": "Gathering / Sourcing",
+    "environments": "Rigging Method",
+    "idealConditions": "Top Target Species",
+    "tips": ""
+  },
+  {
+    "method": "Pelote paste",
+    "targetSpecies": "Pelote / Sardine paste",
+    "gearRig": "Fresh sardines filleted and kneaded with flour, semolina, or fine sand",
+    "environments": "Molded firmly around a #6-#10 treble or single hook under a float",
+    "idealConditions": "White Seabream, Zebra Seabream, Mullet, Seabass",
+    "tips": ""
+  },
+  {
+    "method": "Marine worms (Nereid / Lugworm / Bibi)",
+    "targetSpecies": "Doud",
+    "gearRig": "Dug at low tide in estuary mudflats/sand or purchased from local tackle shops",
+    "environments": "Threaded whole onto long-shank #4-#6 hook with a baiting needle",
+    "idealConditions": "Sand Steenbras, Sole, Gilthead Seabream, Shi Drum, Two-banded Seabream",
+    "tips": ""
+  },
+  {
+    "method": "Hard crab (Akrich)",
+    "targetSpecies": "Akrich",
+    "gearRig": "Caught at night/rising tide on rocky shores & port walls using a drop-net or hand",
+    "environments": "Hooked through rear leg socket (#1-#2/0) leaving point exposed; remove claws if needed",
+    "idealConditions": "Gilthead Seabream, Zebra Seabream, Triggerfish, Smooth-hound",
+    "tips": ""
+  },
+  {
+    "method": "Razor clam (Couteau)",
+    "targetSpecies": "Couteau",
+    "gearRig": "Extracted at low tide in Oualidia/Dakhla/Nador sandflats using salt in keyhole vents",
+    "environments": "Bound to #1-#4 hook with elastic bait thread (flesh or whole shell-off)",
+    "idealConditions": "Gilthead Seabream, Sand Steenbras, Shi Drum",
+    "tips": ""
+  },
+  {
+    "method": "Fresh cuttlefish",
+    "targetSpecies": "Seiche",
+    "gearRig": "Caught by eging in harbors/bays or bought fresh from local morning fish markets",
+    "environments": "Whole head/mantle on 4/0-6/0 pennel rig for meagre, or strips on #2-#4",
+    "idealConditions": "Meagre, Dentex, Red Porgy, Conger, Smooth-hound",
+    "tips": ""
+  },
+  {
+    "method": "Mussels (Bouzroug)",
+    "targetSpecies": "Bouzroug",
+    "gearRig": "Scraped from wave-exposed intertidal rocks at spring low tide (check ONSSA)",
+    "environments": "Cluster of shelled meats bound with elastic thread onto #4-#6 hook",
+    "idealConditions": "White Seabream, Gilthead Seabream, Zebra Seabream, Wrasse",
+    "tips": ""
+  },
+  {
+    "method": "Live mullet",
+    "targetSpecies": "Bouri",
+    "gearRig": "Caught in harbors/estuaries using fine bread-paste float rig or licensed cast net",
+    "environments": "Lip-hooked or dorsal-bridled on 2/0-5/0 hook (free-lined or sliding sinker)",
+    "idealConditions": "Meagre, Leerfish, Greater Amberjack, Common Dentex, Seabass",
+    "tips": ""
+  }
+]

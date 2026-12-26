@@ -385,3 +385,51 @@ export function getUvLevel(uv: number): 'low' | 'moderate' | 'high' | 'very_high
   if (uv >= 3) return 'moderate';
   return 'low';
 }
+
+export interface UpcomingMoonPhase {
+  kind: 'new' | 'first_quarter' | 'full' | 'last_quarter';
+  dateStr: string;
+}
+
+/** Find the next 4 principal lunar phases starting from `dateStr`. */
+export function getUpcomingMoonPhases(dateStr: string): UpcomingMoonPhase[] {
+  const synodic = 29.53058867;
+  const targets: { kind: UpcomingMoonPhase['kind']; targetAge: number }[] = [
+    { kind: 'new', targetAge: 0 },
+    { kind: 'first_quarter', targetAge: synodic * 0.25 },
+    { kind: 'full', targetAge: synodic * 0.5 },
+    { kind: 'last_quarter', targetAge: synodic * 0.75 },
+  ];
+  const baseMs = Date.UTC(
+    Number(dateStr.slice(0, 4)),
+    Number(dateStr.slice(5, 7)) - 1,
+    Number(dateStr.slice(8, 10)),
+    12,
+    0,
+    0,
+  );
+  const curAge = moonPhase(`${dateStr}T12:00:00Z`).phase;
+  return targets
+    .map(({ kind, targetAge }) => {
+      let delta = targetAge - curAge;
+      if (delta <= 0.5) delta += synodic;
+      const dt = new Date(baseMs + delta * 86400000);
+      return { kind, dateStr: dt.toISOString().slice(0, 10), delta };
+    })
+    .sort((a, b) => a.delta - b.delta)
+    .map(({ kind, dateStr: ds }) => ({ kind, dateStr: ds }));
+}
+
+/** Compute Earth-Moon and Earth-Sun distances in km for `dateStr`. */
+export function getAstroDistances(dateStr: string): { moonKm: number; sunKm: number } {
+  const d = julianDays2000(dateStr, 12);
+  const { distKm } = moonCoords(d);
+  const g = (357.529 + 0.98560028 * d) * DEG;
+  const auKm = 149597870.7;
+  const sunAu = 1.00014 - 0.01671 * Math.cos(g) - 0.00014 * Math.cos(2 * g);
+  return {
+    moonKm: Math.round(distKm),
+    sunKm: Math.round(sunAu * auKm),
+  };
+}
+

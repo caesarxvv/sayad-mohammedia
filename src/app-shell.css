@@ -1480,10 +1480,619 @@
 }
 
 .mp-table td.tide-high b {
-  color: #0b8778;
+  color: #0284c7;
 }
 
 .mp-table td.tide-low b {
-  color: #0284c7;
+  color: #dc2626;
 }
+
+/* MareesPeche Visual Widgets */
+.mp-cyan-bar {
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 58%, #0b8778 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 15px 16px;
+  box-shadow: 0 14px 30px -18px rgba(2, 132, 199, 0.55);
+}
+
+.mp-cyan-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.mp-back-btn-light {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mp-cyan-bar .mp-title-block h1 {
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.mp-cyan-bar .mp-title-block p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.mp-clock-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.mp-clock-box strong {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.mp-clock-box small {
+  font-size: 10.5px;
+  opacity: 0.88;
+}
+
+.mp-cyan-bar .mp-spot-select {
+  color: #ffffff;
+}
+
+.mp-date-pill.active {
+  background: #facc15;
+  border-color: #eab308;
+  color: #142230;
+}
+
+.mp-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 680px) {
+  .mp-full .mp-quick-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.mp-qtile {
+  border: 0;
+  border-radius: 16px;
+  padding: 11px 13px;
+  text-align: start;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 8px 18px -12px rgba(15, 28, 46, 0.35);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.mp-qtile strong { font-size: 14px; font-weight: 800; }
+.mp-qtile span { font-size: 11px; opacity: 0.9; }
+.mp-qtile:active { transform: scale(0.97); }
+.mp-qtile.active { outline: 2.5px solid #142230; outline-offset: 2px; }
+.mp-qtile.tides { background: linear-gradient(135deg, #0284c7, #0ea5e9); }
+.mp-qtile.solunar { background: linear-gradient(135deg, #d97706, #f59e0b); }
+.mp-qtile.weather { background: linear-gradient(135deg, #475569, #64748b); }
+.mp-qtile.swell { background: linear-gradient(135deg, #0b8778, #14b8a6); }
+
+.mp-sec-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.mp-sec-banner.blue { background: #0284c7; }
+.mp-sec-banner.gold { background: #d97706; }
+.mp-sec-banner.slate { background: #475569; }
+.mp-sec-banner.teal { background: #0b8778; }
+.mp-sec-banner.cyan { background: #0891b2; }
+
+.mp-sec-banner .mp-tide-state-pill,
+.mp-sec-banner .mp-water-pill {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Radial Tide-State Disc */
+.mp-tide-hero-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+  .mp-full .mp-tide-hero-row {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+.mp-tide-disc-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #f8fbfc;
+  border: 1px solid rgba(15, 28, 46, 0.06);
+}
+
+.mp-disc-top,
+.mp-disc-bottom {
+  text-align: center;
+  line-height: 1.15;
+}
+
+.mp-disc-top small { display: block; font-size: 10.5px; font-weight: 700; color: #0284c7; }
+.mp-disc-top strong { font-size: 14px; font-weight: 800; color: #0284c7; }
+.mp-disc-bottom small { display: block; font-size: 10.5px; font-weight: 700; color: #dc2626; }
+.mp-disc-bottom strong { font-size: 14px; font-weight: 800; color: #dc2626; }
+
+.mp-disc-middle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mp-disc-side {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.mp-disc-side.active {
+  color: #142230;
+  font-weight: 800;
+}
+
+.mp-tide-disc {
+  width: 78px;
+  height: 78px;
+}
+
+.mp-sun-compact {
+  margin-bottom: 0;
+}
+
+.mp-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 8px;
+  font-size: 11px;
+  color: #4b5c6e;
+}
+
+.mp-legend-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mp-legend-row .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.mp-legend-row .dot.high { background: #0284c7; }
+.mp-legend-row .dot.low { background: #dc2626; }
+.mp-legend-row .dot.sun { background: #f59e0b; }
+
+/* Coefficient Triangle + Pins */
+.mp-coeff-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 680px) {
+  .mp-full .mp-coeff-hero {
+    grid-template-columns: 200px 1fr;
+  }
+}
+
+.mp-tri-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #f8fbfc;
+  border: 1px solid rgba(15, 28, 46, 0.06);
+}
+
+.mp-tri-svg {
+  width: 76px;
+  height: 64px;
+}
+
+.mp-tri-nums {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.mp-tri-nums strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  color: #dc2626;
+}
+
+.mp-tri-nums small {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #607080;
+}
+
+.mp-tri-sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(15, 28, 46, 0.14);
+}
+
+.mp-pins-box {
+  margin-bottom: 0;
+}
+
+/* 3-Fish Activity Icons */
+.mp-fish-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.mp-fish-ico {
+  width: 16px;
+  height: 10px;
+  fill: rgba(100, 116, 139, 0.28);
+}
+
+.mp-fish-ico.on {
+  fill: #334155;
+}
+
+.mp-sec-banner .mp-fish-ico {
+  fill: rgba(255, 255, 255, 0.3);
+}
+
+.mp-sec-banner .mp-fish-ico.on {
+  fill: #ffffff;
+}
+
+.mp-fish-rating.gold .mp-fish-ico {
+  fill: rgba(255, 255, 255, 0.2);
+}
+
+.mp-fish-rating.gold .mp-fish-ico.on {
+  fill: #facc15;
+}
+
+/* Dark Solunar Panel (matching screenshot 11) */
+.mp-solunar-dark {
+  background: #1b242c;
+  color: #f8fafc;
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.mp-solunar-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.mp-solunar-cols h4 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.mp-solunar-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.mp-sol-ring {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex: none;
+  margin-top: 2px;
+}
+
+.mp-sol-ring.major {
+  background: #f59e0b;
+  border: 3px solid #fef08a;
+}
+
+.mp-sol-ring.minor {
+  background: #fbbf24;
+  border: 3px solid #e2e8f0;
+}
+
+.mp-sol-act {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #facc15;
+}
+
+.mp-solunar-row strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.mp-solunar-row small {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.mp-sol-timeline {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 2px;
+  height: 52px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mp-sol-bar-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+}
+
+.mp-sol-bar-col i {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.mp-sol-bar-col i.major { background: #facc15; }
+.mp-sol-bar-col i.minor { background: #fb923c; }
+
+.mp-sol-bar-col span {
+  font-size: 8.5px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* Dark Moon Phase Card (matching screenshot 13) */
+.mp-moon-dark {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.mp-moon-dark-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.mp-moon-dark-top small {
+  display: block;
+  font-size: 10.5px;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.mp-moon-dark-top strong {
+  font-size: 18px;
+  font-weight: 800;
+  color: #facc15;
+}
+
+.mp-moon-gauges {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.mp-moon-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mp-moon-gauge small {
+  font-size: 11px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.mp-age-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 5px solid #f59e0b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.mp-age-ring strong { font-size: 17px; font-weight: 800; line-height: 1; }
+.mp-age-ring span { font-size: 9px; color: #94a3b8; }
+
+.mp-illum-pie {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mp-illum-pie span {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+}
+
+.mp-upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 640px) {
+  .mp-full .mp-upcoming-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.mp-upcoming-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4f9fa;
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.mp-upcoming-item strong { display: block; font-size: 12px; color: #142230; }
+.mp-upcoming-item small { font-size: 11px; color: #607080; }
+
+.mp-phase-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex: none;
+  border: 1.5px solid #1e293b;
+}
+
+.mp-phase-dot.new { background: #1e293b; }
+.mp-phase-dot.full { background: #fef08a; }
+.mp-phase-dot.first_quarter { background: linear-gradient(90deg, #1e293b 50%, #fef08a 50%); }
+.mp-phase-dot.last_quarter { background: linear-gradient(90deg, #fef08a 50%, #1e293b 50%); }
+
+.mp-astro-dist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.mp-dist-col {
+  background: #f4f9fa;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.mp-dist-col small { display: block; font-size: 10.5px; font-weight: 700; color: #607080; }
+.mp-dist-col strong { font-size: 16px; font-weight: 800; color: #334155; }
+.mp-dist-col.sun strong { color: #d97706; }
+
+/* Color-Coded UV Steps */
+.mp-uv-step.uv-g.on { background: #84cc16; color: #fff; }
+.mp-uv-step.uv-y.on { background: #facc15; color: #422006; }
+.mp-uv-step.uv-o.on { background: #f97316; color: #fff; }
+.mp-uv-step.uv-r.on { background: #ef4444; color: #fff; }
+.mp-uv-step.uv-p.on { background: #9333ea; color: #fff; }
+
+/* MareesPeche Striped Table + Today Lime Highlight */
+.mp-table th {
+  background: #0891b2;
+  color: #ffffff;
+}
+
+.mp-table tbody tr:nth-child(even) {
+  background: #f0f9ff;
+}
+
+.mp-table tbody tr.today {
+  background: #dcfce7;
+}
+
+.mp-table tbody tr.selected {
+  background: #bae6fd;
+}
+
+.mp-sun-tri { font-size: 9px; margin-inline-end: 2px; }
+.mp-sun-tri.up { color: #f59e0b; }
+.mp-sun-tri.down { color: #ea580c; }
+
+.mp-td-tide {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.mp-td-tide span { font-size: 10.5px; color: #475569; }
+.mp-table td.tide-high span { color: #0284c7; }
+.mp-table td.tide-low span { color: #dc2626; }
+
+.mp-td-coeff {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mp-coeff-bar {
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.mp-coeff-bar i {
+  display: block;
+  height: 100%;
+}
+
+.mp-coeff-bar i.tier-very_high { background: #dc2626; }
+.mp-coeff-bar i.tier-high { background: #0b8778; }
+.mp-coeff-bar i.tier-medium { background: #d97706; }
+.mp-coeff-bar i.tier-low { background: #64748b; }
+
 

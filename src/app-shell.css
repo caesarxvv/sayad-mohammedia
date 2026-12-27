@@ -2966,3 +2966,39 @@
   line-height: 1.55;
   color: #334155;
 }
+
+/* ==========================================================================
+   Desktop Narrower Timer Bar & Full-Page Expandable Spot Popup
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .app .timeline-wrap {
+    inset-inline-start: 72px !important;
+    inset-inline-end: 0 !important;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .app .timeline-wrap .timeline {
+    width: min(680px, calc(100vw - 120px));
+    padding: 8px 14px;
+    border-radius: 16px;
+    pointer-events: auto;
+  }
+
+  .app .detail-panel {
+    bottom: 128px !important;
+    max-height: calc(100dvh - var(--hud-top, 92px) - 140px) !important;
+  }
+
+  /* Full-page / Wide Command View when expanded (⤢) */
+  .app .detail-panel[data-expanded='true'] {
+    width: calc(100vw - 108px) !important;
+    inset-inline-start: 90px !important;
+    inset-inline-end: 18px !important;
+    top: calc(var(--hud-top, 92px) + 10px) !important;
+    bottom: 112px !important;
+    max-height: calc(100dvh - var(--hud-top, 92px) - 122px) !important;
+    z-index: 35 !important;
+  }
+}

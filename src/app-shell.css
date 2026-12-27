@@ -3214,4 +3214,32 @@
   .app .detail-panel .dx-fish-grid {
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   }
+
+  .app .detail-panel .rank-fish-showcase {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .app .detail-panel .rank-fish-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .app .detail-panel .rank-fish-card {
+    flex: 0 0 100%;
+    min-width: 100%;
+    box-sizing: border-box;
+    scroll-snap-align: start;
+  }
+
+  .app .detail-panel .rank-fish-stage {
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+  }
 }

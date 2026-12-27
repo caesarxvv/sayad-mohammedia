@@ -141,6 +141,14 @@ const MAP_STYLE: StyleSpecification = {
       type: 'vector',
       url: SEASCAPE_VECTOR_JSON,
     },
+    emodnetCoastal: {
+      type: 'raster',
+      tiles: [
+        'https://ows.emodnet-bathymetry.eu/wms?service=WMS&request=GetMap&version=1.3.0&layers=emodnet:mean_multicolour&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/png&transparent=true',
+      ],
+      tileSize: 256,
+      maxzoom: 16,
+    },
   },
   layers: [
     { id: 'ocean-bg', type: 'background', paint: { 'background-color': '#dfe5f0' } },
@@ -153,6 +161,50 @@ const MAP_STYLE: StyleSpecification = {
         'raster-brightness-max': 0.92,
         'raster-saturation': -0.06,
         'raster-contrast': 0.06,
+      },
+    },
+    {
+      id: 'emodnet-coastal',
+      type: 'raster',
+      source: 'emodnetCoastal',
+      minzoom: 8,
+      layout: { visibility: 'none' },
+      paint: {
+        'raster-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.25, 11, 0.52, 15, 0.42],
+      },
+    },
+    {
+      id: 'seascape-depare',
+      type: 'fill',
+      source: 'seascapeVector',
+      'source-layer': 'depare',
+      filter: ['!', ['has', 'sys']],
+      minzoom: 4,
+      layout: { visibility: 'none', 'fill-sort-key': ['get', 'rank'] },
+      paint: {
+        'fill-color': [
+          'case',
+          ['!', ['has', 'drval1']],
+          '#1482d4',
+          ['<', ['get', 'drval1'], 0],
+          '#f09d5e',
+          [
+            'step',
+            ['get', 'drval1'],
+            '#f5c76e',
+            1.99,
+            '#5de5cc',
+            4.99,
+            '#1ad1de',
+            9.99,
+            '#0ca9d9',
+            19.99,
+            '#1482d4',
+            49.99,
+            '#1b419e',
+          ],
+        ],
+        'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.45, 11, 0.55, 15, 0.4],
       },
     },
     {
@@ -702,6 +754,12 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       const showShading = isDepth && depthStyle !== 'contours';
       const showHillshade = isDepth && depthStyle !== 'contours';
 
+      if (map.getLayer('emodnet-coastal')) {
+        map.setLayoutProperty('emodnet-coastal', 'visibility', showShading ? 'visible' : 'none');
+      }
+      if (map.getLayer('seascape-depare')) {
+        map.setLayoutProperty('seascape-depare', 'visibility', showShading ? 'visible' : 'none');
+      }
       if (map.getLayer('seascape-shading')) {
         map.setLayoutProperty('seascape-shading', 'visibility', showShading ? 'visible' : 'none');
         if (showShading) {

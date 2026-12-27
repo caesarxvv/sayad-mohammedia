@@ -3130,3 +3130,88 @@
   line-height: 1.45;
   color: #1e293b;
 }
+
+/* ==========================================================================
+   Full-Screen Horizontal PC Spot Popup & Centered Mobile Fish Stage
+   ========================================================================== */
+.app .rank-fish-stage {
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .app .detail-panel {
+    inset-inline-start: 72px !important;
+    inset-inline-end: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: auto !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    z-index: 42 !important;
+  }
+
+  .app .detail-panel .dx-body {
+    display: grid;
+    grid-template-columns: 390px minmax(0, 1fr);
+    overflow: hidden;
+    gap: 0;
+    background: linear-gradient(180deg, #eaf5f7 0%, #f5f9fb 100%);
+  }
+
+  .app .detail-panel .dx-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    border-inline-end: 1px solid rgba(15, 28, 46, 0.08);
+    background: linear-gradient(180deg, #e5f3f6 0%, #f1f8fa 100%);
+  }
+
+  .app .detail-panel .dx-overview .dx-hero,
+  .app .detail-panel .dx-overview .dx-kpi,
+  .app .detail-panel .dx-overview .dx-strip,
+  .app .detail-panel .dx-overview .dx-pin-editor {
+    margin: 0;
+  }
+
+  .app .detail-panel .dx-workspace {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #f8fbfd;
+  }
+
+  .app .detail-panel .dx-workspace .dx-dock {
+    position: static;
+    flex: none;
+    padding: 12px 18px 10px;
+    background: rgba(255, 255, 255, 0.9);
+    border-bottom: 1px solid rgba(15, 28, 46, 0.07);
+  }
+
+  .app .detail-panel .dx-workspace .dx-seg {
+    margin: 0;
+    max-width: 680px;
+  }
+
+  .app .detail-panel .dx-workspace .dx-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    padding: 16px 22px 28px;
+  }
+
+  .app .detail-panel .dx-fish-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}

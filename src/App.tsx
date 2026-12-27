@@ -15,6 +15,7 @@ const Encyclopedia = lazy(() => import('./components/encyclopedia/Encyclopedia')
 const MareesPecheView = lazy(() => import('./components/MareesPecheView'));
 const AdminPanel = lazy(() => import('./components/AdminPanel'));
 const AuthModal = lazy(() => import('./components/AuthModal'));
+const CommunityView = lazy(() => import('./components/CommunityView'));
 import { debugLog, isDebugMode } from './utils/debug';
 import { MOHAMMEDIA_SPOTS } from './data/mohammediaSpots';
 import { FISH_SPECIES } from './data/fishSpecies';
@@ -59,6 +60,7 @@ export default function App() {
   const isFishRoute = pathname === '/fish' || pathname.startsWith('/fish/');
   const isTidesRoute = pathname === '/tides';
   const isSpotsRoute = pathname === '/spots';
+  const isCommunityRoute = pathname === '/community';
   const fishSpeciesId = pathname.startsWith('/fish/') ? decodeURIComponent(pathname.slice('/fish/'.length)) : null;
   const pathSpotId = pathname.startsWith('/spot/') ? decodeURIComponent(pathname.slice('/spot/'.length)) : null;
   const [savedPins, setSavedPins] = useState<SavedPin[]>(() => loadJSON('sayad.pins.v1', []));
@@ -613,6 +615,26 @@ export default function App() {
           )}
         </Suspense>
         <AppNav lang={lang} activeTab="tides" isAdmin={isAdmin} onSelectTab={handleNavTab} onNavigate={navigate} />
+        {authOpen && (
+          <Suspense fallback={null}>
+            <AuthModal open={authOpen} lang={lang} t={t} email={user?.email ?? null} onClose={() => setAuthOpen(false)} />
+          </Suspense>
+        )}
+      </div>
+    );
+  }
+  if (isCommunityRoute) {
+    return (
+      <div className="app-shell-tides" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        <Suspense fallback={<div className="map-loading glass" role="status">{t('status.loading')}</div>}>
+          <CommunityView
+            spots={allSpots}
+            lang={lang}
+            userId={user?.id ?? null}
+            userName={user?.email?.split('@')[0] ?? null}
+          />
+        </Suspense>
+        <AppNav lang={lang} activeTab="community" isAdmin={isAdmin} onSelectTab={handleNavTab} onNavigate={navigate} />
         {authOpen && (
           <Suspense fallback={null}>
             <AuthModal open={authOpen} lang={lang} t={t} email={user?.email ?? null} onClose={() => setAuthOpen(false)} />

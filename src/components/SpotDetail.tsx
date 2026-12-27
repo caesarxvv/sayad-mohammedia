@@ -13,6 +13,7 @@ import WhyScore from './WhyScore';
 import WeatherScene from './WeatherScene';
 import FishRankShowcase from './FishRankShowcase';
 import { CheckIcon, CloseIcon, PinIcon, TrashIcon } from './Icons';
+import { getLocalSpotRatingStats, saveLocalSpotRating } from './CommunityView';
 
 const MareesPecheView = lazy(() => import('./MareesPecheView'));
 
@@ -620,6 +621,47 @@ export default function SpotDetail({
         </span>
         <span>{coordText(displaySpot.lat, displaySpot.lon)}</span>
         <span>{c.updated.replace('{when}', fmtTime(entry?.forecast?.weatherSeries.time[entry.offset] ?? entry?.conditions?.iso ?? '', lang))}</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }} title={lang === 'ar' ? 'تقييم الموقع' : lang === 'fr' ? 'Noter ce spot' : 'Rate this spot'}>
+          {[1, 2, 3, 4, 5].map((star) => {
+            const stats = getLocalSpotRatingStats(displaySpot.id);
+            const active = star <= Math.round(stats.avg);
+            return (
+              <button
+                key={star}
+                type="button"
+                onClick={async () => {
+                  saveLocalSpotRating(displaySpot.id, star);
+                  if (supabase) {
+                    const { data: u } = await supabase.auth.getUser();
+                    if (u?.user?.id) {
+                      await supabase.from('spot_ratings').upsert(
+                        { spot_id: displaySpot.id, user_id: u.user.id, rating: star },
+                        { onConflict: 'spot_id,user_id' }
+                      );
+                    }
+                  }
+                  setTab((prev) => prev);
+                }}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  padding: 0,
+                  cursor: 'pointer',
+                  fontSize: '0.95rem',
+                  color: active ? '#f59e0b' : '#cbd5e1',
+                  lineHeight: 1,
+                }}
+                aria-label={`Rate ${star} stars`}
+              >
+                ★
+              </button>
+            );
+          })}
+          {(() => {
+            const stats = getLocalSpotRatingStats(displaySpot.id);
+            return stats.count > 0 ? <small style={{ marginInlineStart: 4, opacity: 0.75 }}>{stats.avg.toFixed(1)} ({stats.count})</small> : null;
+          })()}
+        </span>
       </div>
     </div>
   );

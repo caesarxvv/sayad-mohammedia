@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '../types';
 
-export type NavTab = 'map' | 'spots' | 'tides' | 'fish' | 'account';
+export type NavTab = 'map' | 'spots' | 'tides' | 'fish' | 'community' | 'account';
 
 const LABELS: Record<
   Lang,
@@ -10,6 +10,7 @@ const LABELS: Record<
     spots: string;
     tides: string;
     fish: string;
+    community: string;
     account: string;
     more: string;
     admin: string;
@@ -27,6 +28,7 @@ const LABELS: Record<
     spots: 'Spots',
     tides: 'Tides',
     fish: 'Fish',
+    community: 'Community',
     account: 'Account',
     more: 'More',
     admin: 'Admin Panel',
@@ -43,6 +45,7 @@ const LABELS: Record<
     spots: 'Spots',
     tides: 'Marées',
     fish: 'Poissons',
+    community: 'Communauté',
     account: 'Compte',
     more: 'Plus',
     admin: 'Panneau Admin',
@@ -59,6 +62,7 @@ const LABELS: Record<
     spots: 'المصايد',
     tides: 'المد',
     fish: 'الأسماك',
+    community: 'المجتمع',
     account: 'الحساب',
     more: 'المزيد',
     admin: 'لوحة الإدارة',
@@ -163,6 +167,21 @@ export default function AppNav({
             <circle cx="8.5" cy="11" r="0.8" fill="currentColor" />
           </svg>
           <span>{l.fish}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`sayad-nav-item${activeTab === 'community' ? ' active' : ''}`}
+          aria-current={activeTab === 'community' ? 'page' : undefined}
+          onClick={() => { setMoreOpen(false); onSelectTab('community'); }}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>{l.community}</span>
         </button>
 
         <button

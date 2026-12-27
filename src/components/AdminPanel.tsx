@@ -7,6 +7,7 @@ import { FISH_SPECIES } from '../data/fishSpecies';
 import { fishToRow } from '../utils/fishOverrides';
 import { clearDebug, debugLog, getDebugEntries, subscribeDebug, type DebugLevel } from '../utils/debug';
 import { CloseIcon, RefreshIcon } from './Icons';
+import AdminSpotMap from './AdminSpotMap';
 
 type View = 'overview' | 'spots' | 'fish' | 'catches' | 'pins' | 'content' | 'admins' | 'terminal';
 type Toast = { text: string; kind: 'ok' | 'err' } | null;
@@ -998,7 +999,21 @@ on conflict (user_id) do nothing;`}
         )}
 
         {view === 'spots' && (
-          <section className="adm-card flush">
+          <>
+            <AdminSpotMap
+              lat={33.7}
+              lon={-7.38}
+              onPick={(la, lo) => {
+                openSpot({
+                  ...emptySpot,
+                  id: `spot-${Math.round(la * 1000)}-${Math.round(Math.abs(lo) * 1000)}`,
+                  lat: la,
+                  lon: lo,
+                  ord: spots.length + 1,
+                });
+              }}
+            />
+            <section className="adm-card flush">
             <div className="adm-table-wrap">
               <table className="adm-table">
                 <thead>
@@ -1021,6 +1036,7 @@ on conflict (user_id) do nothing;`}
               </table>
             </div>
           </section>
+          </>
         )}
 
         {view === 'fish' && (

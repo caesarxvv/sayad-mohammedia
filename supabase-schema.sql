@@ -343,3 +343,61 @@ on conflict (key) do nothing;
 --   on conflict (user_id) do nothing;
 -- Option B: list users and copy the id:
 --   select id, email from auth.users order by created_at;
+
+-- ------------------------------------------------------------
+-- 6. Community: Spot Ratings & Catch Posts
+-- ------------------------------------------------------------
+
+create table if not exists public.spot_ratings (
+  id uuid primary key default gen_random_uuid(),
+  spot_id text not null,
+  user_id uuid references auth.users(id) on delete cascade,
+  rating int not null check (rating between 1 and 5),
+  created_at timestamptz not null default now(),
+  unique (spot_id, user_id)
+);
+
+alter table public.spot_ratings enable row level security;
+
+drop policy if exists "spot_ratings_select" on public.spot_ratings;
+create policy "spot_ratings_select" on public.spot_ratings
+  for select to anon, authenticated using (true);
+
+drop policy if exists "spot_ratings_insert" on public.spot_ratings;
+create policy "spot_ratings_insert" on public.spot_ratings
+  for insert to authenticated with check (user_id = auth.uid());
+
+drop policy if exists "spot_ratings_update" on public.spot_ratings;
+create policy "spot_ratings_update" on public.spot_ratings
+  for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+create table if not exists public.catch_posts (
+  id uuid primary key default gen_random_uuid(),
+  spot_id text not null,
+  spot_name text not null,
+  species_id text not null,
+  image_data text,
+  notes text,
+  rating int check (rating between 1 and 5),
+  user_id uuid references auth.users(id) on delete cascade,
+  author_name text,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists catch_posts_created_at_idx on public.catch_posts (created_at desc);
+create index if not exists catch_posts_spot_id_idx on public.catch_posts (spot_id);
+
+alter table public.catch_posts enable row level security;
+
+drop policy if exists "catch_posts_select" on public.catch_posts;
+create policy "catch_posts_select" on public.catch_posts
+  for select to anon, authenticated using (true);
+
+drop policy if exists "catch_posts_insert" on public.catch_posts;
+create policy "catch_posts_insert" on public.catch_posts
+  for insert to authenticated with check (user_id = auth.uid());
+
+drop policy if exists "catch_posts_delete" on public.catch_posts;
+create policy "catch_posts_delete" on public.catch_posts
+  for delete to authenticated using (user_id = auth.uid() or public.is_admin());
+

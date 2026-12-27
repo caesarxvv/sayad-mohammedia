@@ -148,6 +148,34 @@ export default function FishRankShowcase({
                   <span className="rank-badge">
                     {c.rank} #{idx + 1} · {idx + 1}/{top6.length}
                   </span>
+                  {(((fish as any).iucnCode === 'CR' || (fish as any).iucnCode === 'EN')) && (
+                    <span
+                      style={{
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                        padding: '2px 7px',
+                        borderRadius: 999,
+                        background: '#fee2e2',
+                        color: '#b91c1c',
+                      }}
+                    >
+                      🛡 {lang === 'ar' ? 'نوع محمي' : lang === 'fr' ? 'Protégé' : 'Protected'} ({(fish as any).iucnCode})
+                    </span>
+                  )}
+                  {(fish as any).hasHazardNote && (
+                    <span
+                      style={{
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                        padding: '2px 7px',
+                        borderRadius: 999,
+                        background: '#ffedd5',
+                        color: '#c2410c',
+                      }}
+                    >
+                      ⚠ {lang === 'ar' ? 'حذر' : lang === 'fr' ? 'Prudence' : 'Hazard'}
+                    </span>
+                  )}
                 </div>
               </div>
 

@@ -130,7 +130,7 @@ export default function AppNav({
 
         <button
           type="button"
-          className={`sayad-nav-item${activeTab === 'spots' ? ' active' : ''}`}
+          className={`sayad-nav-item sayad-nav-desktop-only${activeTab === 'spots' ? ' active' : ''}`}
           aria-current={activeTab === 'spots' ? 'page' : undefined}
           onClick={() => { setMoreOpen(false); onSelectTab('spots'); }}
         >
@@ -186,7 +186,7 @@ export default function AppNav({
 
         <button
           type="button"
-          className={`sayad-nav-item${activeTab === 'account' ? ' active' : ''}`}
+          className={`sayad-nav-item sayad-nav-desktop-only${activeTab === 'account' ? ' active' : ''}`}
           aria-current={activeTab === 'account' ? 'page' : undefined}
           onClick={() => { setMoreOpen(false); onSelectTab('account'); }}
         >
@@ -215,6 +215,15 @@ export default function AppNav({
 
           {moreOpen && (
             <div className="sayad-more-menu" role="menu" aria-label={l.more}>
+              <button
+                type="button"
+                role="menuitem"
+                className="sayad-more-item"
+                onClick={() => { setMoreOpen(false); onSelectTab('account'); }}
+              >
+                <span>👤</span>
+                <span>{l.account}</span>
+              </button>
               {isAdmin && (
                 <button
                   type="button"

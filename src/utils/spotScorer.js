@@ -6,6 +6,8 @@ import { classifyTimeOfDay, timeScore, moonPhase } from "./astro.js";
 import { FISH_SPECIES } from "../data/fishSpecies.js";
 import { classifyZone } from "../data/moroccoZones.js";
 import { ruleForScientific, tideStateFromRule, lightToTime } from "../data/speciesRules.js";
+import { computeOceanState } from "../engine/oceanState.js";
+import { computeForageIndices, speciesForageScore } from "../engine/trophic.js";
 
 const FISH_INDEX = new Map(FISH_SPECIES.map((fish) => [fish.id, fish]));
 
@@ -203,20 +205,55 @@ export function scoreSpeciesForSpot(spot, fish, marine, weather, tideState) {
   let weatherBonus = 0;
   if (isPredator && (pTrend <= -0.8 || rain3h >= 0.4)) weatherBonus += 5;
 
-  // Weights follow the evidence review: light (diel) and water temperature are the
-  // strongest signals, season is strong, swell fits the species' usable window,
-  // moon phase and pressure are small adjustments (pressure <= 4%, moon <= 3%).
-  const raw = affinity * (
-    swellFit * 0.24 +
-    timeFit * 0.20 +
-    tideFit * 0.15 +
-    waterFit * 0.14 +
-    wf * 0.06 +
-    monthFit * 0.10 +
-    windSpeciesFit * 0.04 +
+  // Enriched water zone & activity cycle alignment (uses all 148 enriched species)
+  const zones = Array.isArray(fish.waterZones) ? fish.waterZones : [];
+  if (zones.length > 0) {
+    if ((d.bottom === "FLAT_ROCK" || d.bottom === "REEF" || d.bottom === "BREAKWATER") && zones.includes("Reef / Rocky")) {
+      substrateBonus += 3;
+    } else if (d.bottom === "SAND" && (zones.includes("Sandy / Soft") || zones.includes("Surf Zone"))) {
+      substrateBonus += 3;
+    } else if (d.bottom === "ESTUARY_MOUTH" && zones.includes("Estuary / Lagoon")) {
+      substrateBonus += 4;
+    }
+  }
+  if (fish.activityCycle === "Nocturnal" && tod === "night") weatherBonus += 4;
+  if (fish.activityCycle === "Crepuscular" && (tod === "dawn" || tod === "dusk")) weatherBonus += 4;
+  if (fish.activityCycle === "Diurnal" && tod === "day") weatherBonus += 3;
+
+  // Living Ecosystem: 72h ocean state & trophic prey activation
+  const oceanState = computeOceanState(marine, weather, spot);
+  const forage = computeForageIndices(spot, oceanState, tideState, tod);
+  const forageScore = speciesForageScore(fish, forage);
+
+  // Depth envelope gate (penalize deep-only species at shallow shore spots)
+  const spotDepth = typeof spot.depthM === "number" ? spot.depthM : null;
+  let depthPenalty = 0;
+  if (spotDepth != null && typeof fish.depthMinM === "number" && fish.depthMinM > spotDepth + 20) {
+    depthPenalty = -18;
+  }
+
+  // Post-storm & upwelling living bonuses
+  if (oceanState.postStormPulse && /sargus|aurata|labrax|regius|cervinus/i.test(String(fish.scientific || ""))) {
+    weatherBonus += 5;
+  }
+  if (oceanState.upwellingActive && String(fish.dietType || "").toLowerCase().includes("pisciv")) {
+    weatherBonus += 5;
+  }
+
+  // Weights blend evidence-based physics with live trophic food availability
+  const baseRaw = affinity * (
+    swellFit * 0.22 +
+    timeFit * 0.18 +
+    tideFit * 0.14 +
+    waterFit * 0.13 +
+    forageScore * 0.10 +
+    wf * 0.05 +
+    monthFit * 0.09 +
+    windSpeciesFit * 0.03 +
     moonFit * 0.03 +
-    pressureFit * 0.04
-  ) + substrateBonus + weatherBonus;
+    pressureFit * 0.03
+  ) + substrateBonus + weatherBonus + depthPenalty;
+  const raw = baseRaw;
 
   // harsh: if several core factors fail, penalise further
   let score = raw;
@@ -230,6 +267,10 @@ export function scoreSpeciesForSpot(spot, fish, marine, weather, tideState) {
     swellValue: Number(wave.toFixed(2)),
     swellMin: min,
     swellMax: max,
+    swellEnergy: oceanState.swellEnergy,
+    forageScore,
+    clarity: oceanState.clarity,
+    foamZone: oceanState.foamZone,
     timeFit: timeFit >= 90,
     tod,
     tideFit: tideFit >= 90,
@@ -260,6 +301,9 @@ export function scoreSpeciesForSpot(spot, fish, marine, weather, tideState) {
     factors,
     baitTags,
     rigTags: rigTag ? [rigTag] : [],
+    iucnCode: fish.iucnCode || null,
+    hasHazardNote: Boolean(fish.hasHazardNote),
+    forageScore,
   };
   candidate.reason = formatSpeciesReason(candidate, "en");
   return candidate;

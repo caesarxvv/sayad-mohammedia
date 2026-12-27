@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Lang } from '../../types';
-import { ENC_I18N, MONTHS_SHORT, trBait, trCategory, trTech, trTides, trTimes } from './i18n';
+import { ENC_I18N, MONTHS_SHORT, trBait, trBioTag, trCategory, trTech, trTides, trTimes } from './i18n';
 import MoroccoMap from './MoroccoMap';
 
 type SpeciesLike = Record<string, any>;
@@ -251,7 +251,7 @@ export default function SpeciesPage({
                     color: species.iucnCode === 'CR' || species.iucnCode === 'EN' ? '#b91c1c' : species.iucnCode === 'VU' || species.iucnCode === 'NT' ? '#92400e' : '#166534',
                   }}
                 >
-                  IUCN: {species.iucnLabel || species.iucnCode}
+                  IUCN: {trBioTag(species.iucnLabel || species.iucnCode, lang)}
                 </span>
               )}
               {species.hasHazardNote && (
@@ -272,9 +272,9 @@ export default function SpeciesPage({
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-            {species.dietType && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🍽 {species.dietType}</span>}
-            {species.activityCycle && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🕒 {species.activityCycle}</span>}
-            {species.socialBehavior && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🐟 {species.socialBehavior}</span>}
+            {species.dietType && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🍽 {trBioTag(species.dietType, lang)}</span>}
+            {species.activityCycle && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🕒 {trBioTag(species.activityCycle, lang)}</span>}
+            {species.socialBehavior && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🐟 {trBioTag(species.socialBehavior, lang)}</span>}
             {species.maxLengthCm != null && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>📏 {species.maxLengthCm} cm max</span>}
             {species.maxWeightKg != null && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>⚖ {species.maxWeightKg} kg max</span>}
             {species.depthMinM != null && species.depthMaxM != null && (

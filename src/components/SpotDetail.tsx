@@ -396,6 +396,10 @@ export default function SpotDetail({
 }: Props) {
   const c = D[lang] ?? D.en;
   const [tab, setTab] = useState<TabId>('fish');
+  const [ratingStats, setRatingStats] = useState(() => getLocalSpotRatingStats(spot.id));
+  useEffect(() => {
+    setRatingStats(getLocalSpotRatingStats(spot.id));
+  }, [spot.id]);
   const [openFish, setOpenFish] = useState<string | null>(null);
   const [heroWhy, setHeroWhy] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
@@ -624,14 +628,14 @@ export default function SpotDetail({
         <span>{c.updated.replace('{when}', fmtTime(entry?.forecast?.weatherSeries.time[entry.offset] ?? entry?.conditions?.iso ?? '', lang))}</span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }} title={lang === 'ar' ? 'تقييم الموقع' : lang === 'fr' ? 'Noter ce spot' : 'Rate this spot'}>
           {[1, 2, 3, 4, 5].map((star) => {
-            const stats = getLocalSpotRatingStats(displaySpot.id);
-            const active = star <= Math.round(stats.avg);
+            const active = star <= Math.round(ratingStats.avg);
             return (
               <button
                 key={star}
                 type="button"
                 onClick={async () => {
                   saveLocalSpotRating(displaySpot.id, star);
+                  setRatingStats(getLocalSpotRatingStats(displaySpot.id));
                   if (supabase) {
                     const { data: u } = await supabase.auth.getUser();
                     if (u?.user?.id) {
@@ -641,7 +645,6 @@ export default function SpotDetail({
                       );
                     }
                   }
-                  setTab((prev) => prev);
                 }}
                 style={{
                   background: 'transparent',
@@ -658,10 +661,11 @@ export default function SpotDetail({
               </button>
             );
           })}
-          {(() => {
-            const stats = getLocalSpotRatingStats(displaySpot.id);
-            return stats.count > 0 ? <small style={{ marginInlineStart: 4, opacity: 0.75 }}>{stats.avg.toFixed(1)} ({stats.count})</small> : null;
-          })()}
+          {ratingStats.count > 0 && (
+            <small style={{ marginInlineStart: 4, opacity: 0.75 }}>
+              {ratingStats.avg.toFixed(1)} ({ratingStats.count})
+            </small>
+          )}
         </span>
       </div>
     </div>
@@ -718,7 +722,7 @@ export default function SpotDetail({
     bottom: String(score.inputs?.bottom_type ?? displaySpot.bottom_type ?? 'SAND'),
   };
   const fishRanked = (score.species_match?.length ? score.species_match : score.activeSpecies) as any[];
-  const fishTop = fishRanked.slice(0, 2);
+  const fishTop = fishRanked.slice(6, 10);
   const fishRest = fishRanked.slice(2, 6);
   const topFish = fishRanked[0] ? fishById(fishList, fishRanked[0].speciesId) : null;
   const gearDone = GEAR.filter((g) => gear[g.id]).length;

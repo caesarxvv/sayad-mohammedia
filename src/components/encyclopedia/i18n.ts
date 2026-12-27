@@ -335,3 +335,37 @@ export function trCoast(coast: string, lang: Lang): string {
   if (low.includes('mediterranean')) return lang === 'fr' ? 'Méditerranée' : 'البحر الأبيض المتوسط';
   return coast;
 }
+
+const BIO_TAGS: Record<string, { fr: string; ar: string }> = {
+  // Diet
+  carnivore: { fr: 'Carnivore', ar: 'لاحم' },
+  'piscivore / predator': { fr: 'Piscivore / Prédateur', ar: 'مفترس يتغذى على الأسماك' },
+  omnivore: { fr: 'Omnivore', ar: 'متنوع الغذاء' },
+  herbivore: { fr: 'Herbivore', ar: 'عاشب' },
+  planktivore: { fr: 'Planctophage', ar: 'يتغذى على العوالق' },
+  // Activity cycle
+  diurnal: { fr: 'Diurne', ar: 'نهاري' },
+  nocturnal: { fr: 'Nocturne', ar: 'ليلي' },
+  crepuscular: { fr: 'Crépusculaire', ar: 'نشط عند الفجر والغروب' },
+  // Social behavior
+  schooling: { fr: 'Grégaire (bancs)', ar: 'يعيش في أسراب' },
+  solitary: { fr: 'Solitaire', ar: 'منعزل' },
+  territorial: { fr: 'Territorial', ar: 'إقليمي' },
+  // IUCN status
+  'least concern': { fr: 'Préoccupation mineure', ar: 'غير مهدد' },
+  'near threatened': { fr: 'Quasi menacé', ar: 'قريب من التهديد' },
+  vulnerable: { fr: 'Vulnérable', ar: 'معرض للخطر' },
+  endangered: { fr: 'En danger', ar: 'مهدد بالانقراض' },
+  'critically endangered': { fr: 'En danger critique', ar: 'مهدد بشكل حرج' },
+  'data deficient': { fr: 'Données insuffisantes', ar: 'بيانات غير كافية' },
+  'not listed': { fr: 'Non classé', ar: 'غير مصنف' },
+};
+
+export function trBioTag(label: string | null | undefined, lang: Lang): string {
+  if (!label) return '';
+  if (lang === 'en') return label;
+  const hit = BIO_TAGS[label.trim().toLowerCase()];
+  if (!hit) return label;
+  return lang === 'fr' ? hit.fr : hit.ar;
+}
+

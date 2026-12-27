@@ -3243,3 +3243,10 @@
     min-height: 150px;
   }
 }
+
+/* Keep mobile bottom bar clean with 5 spacious tabs */
+@media (max-width: 1023px) {
+  .sayad-nav-desktop-only {
+    display: none !important;
+  }
+}

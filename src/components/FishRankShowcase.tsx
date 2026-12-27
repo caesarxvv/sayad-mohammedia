@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FishSpecies, Lang } from '../types';
 import { fishById, fishName, loc, locList } from '../i18n.js';
 import { formatSpeciesReason } from '../utils/spotScorer.js';
@@ -60,6 +60,12 @@ export default function FishRankShowcase({
   const top6 = candidates.slice(0, 6);
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [whyOpen, setWhyOpen] = useState(false);
+
+  const leadKey = top6.map((c) => c.speciesId).join('|');
+  useEffect(() => {
+    setSelectedIdx(0);
+    setWhyOpen(false);
+  }, [leadKey]);
 
   if (top6.length === 0) return null;
   const safeIdx = selectedIdx < top6.length ? selectedIdx : 0;

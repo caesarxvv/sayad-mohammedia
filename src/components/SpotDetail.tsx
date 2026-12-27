@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { FishSpecies, Lang, ScoredSpot, Spot, SpotForecast } from '../types';
 import { saveCatch, deleteCatch, loadCatches } from '../utils/catchLog';
 import type { CatchEntry } from '../utils/catchLog';
-import { fishAlt, fishById, fishName, fmtDateTime, fmtTime, loc, locList, localeOf } from '../i18n.js';
+import { fishAlt, fishById, fishName, fmtDateTime, fmtTime, loc, locList, localeOf, spotShort } from '../i18n.js';
 import { compass, calculateSpotScore, formatSpeciesReason } from '../utils/spotScorer.js';
 import { getConditionsAt, applyImportedTide } from '../utils/conditions';
 import { moonPhase } from '../utils/astro.js';
@@ -12,8 +12,9 @@ import Sparkline from './Sparkline';
 import WhyScore from './WhyScore';
 import WeatherScene from './WeatherScene';
 import FishRankShowcase from './FishRankShowcase';
-import MareesPecheView from './MareesPecheView';
 import { CheckIcon, CloseIcon, PinIcon, TrashIcon } from './Icons';
+
+const MareesPecheView = lazy(() => import('./MareesPecheView'));
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -23,6 +24,10 @@ type Props = {
   fishList: FishSpecies[];
   community?: CommunityMap | null;
   spot: Spot;
+  rankedSpots?: ScoredSpot[];
+  onSelectSpot?: (spot: Spot) => void;
+  expanded?: boolean;
+  onToggleExpand?: () => void;
   forecast: SpotForecast | null;
   entry: ScoredSpot | null;
   offset: number;
@@ -365,6 +370,10 @@ export default function SpotDetail({
   fishList,
   community,
   spot,
+  rankedSpots,
+  onSelectSpot,
+  expanded = false,
+  onToggleExpand,
   forecast,
   entry,
   pendingPin,
@@ -403,6 +412,7 @@ export default function SpotDetail({
     ar: 'تحقق من حدود الحجم والمواسم والأنواع المحمية قبل الاحتفاظ بالسمك.',
   });
   const scrollRef = useRef<HTMLDivElement>(null);
+  const workspaceScrollRef = useRef<HTMLDivElement>(null);
   const dockRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -447,6 +457,7 @@ export default function SpotDetail({
   // A new language restarts the sheet at the hero.
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
+    if (workspaceScrollRef.current) workspaceScrollRef.current.scrollTop = 0;
   }, [lang]);
 
   // Reset the open fish and scroll when the selected spot changes.
@@ -456,14 +467,8 @@ export default function SpotDetail({
     setShowCatchForm(false);
     setLogOpen(false);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
+    if (workspaceScrollRef.current) workspaceScrollRef.current.scrollTop = 0;
   }, [spot.id]);
-
-  // Escape closes the popup.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
 
   const displaySpot = entry?.spot ?? spot;
   const title = lang === 'ar' ? displaySpot.nameAr : lang === 'fr' ? displaySpot.nameFr : displaySpot.name;
@@ -494,7 +499,10 @@ export default function SpotDetail({
 
   const switchTab = (id: TabId) => {
     setTab(id);
-    // Park the page just under the docked scrubber and tabs.
+    if (expanded && workspaceScrollRef.current) {
+      workspaceScrollRef.current.scrollTop = 0;
+      return;
+    }
     const body = scrollRef.current;
     const dock = dockRef.current;
     if (body && dock) {
@@ -510,11 +518,81 @@ export default function SpotDetail({
     });
   };
 
+  const rankedList = rankedSpots ?? [];
+  const curRankIdx = rankedList.findIndex((r) => r.spot.id === displaySpot.id);
+  const stepSpot = (delta: number) => {
+    if (!onSelectSpot || rankedList.length === 0) return;
+    const nextIdx = curRankIdx < 0
+      ? 0
+      : (curRankIdx + delta + rankedList.length) % rankedList.length;
+    onSelectSpot(rankedList[nextIdx].spot);
+  };
+
+  const expandLabel = expanded
+    ? (lang === 'ar' ? 'تصغير النافذة' : lang === 'fr' ? 'Réduire le panneau' : 'Compact view')
+    : (lang === 'ar' ? 'توسيع النافذة (عمودان)' : lang === 'fr' ? 'Vue large (2 colonnes)' : 'Expand 2-column view');
+
   const head = (
     <div className="dx-head">
+      {rankedList.length > 1 && onSelectSpot && (
+        <div className="dx-spot-switcher" aria-label={lang === 'ar' ? 'تبديل المصيد' : lang === 'fr' ? 'Changer de spot' : 'Switch spot'}>
+          <button
+            type="button"
+            className="dx-sw-btn"
+            onClick={() => stepSpot(-1)}
+            aria-label={lang === 'ar' ? 'المصيد السابق' : lang === 'fr' ? 'Spot précédent' : 'Previous spot'}
+            title="↑"
+          >
+            ‹
+          </button>
+          <select
+            className="dx-sw-select"
+            value={curRankIdx >= 0 ? displaySpot.id : ''}
+            onChange={(e) => {
+              const found = rankedList.find((r) => r.spot.id === e.target.value);
+              if (found) onSelectSpot(found.spot);
+            }}
+            aria-label={lang === 'ar' ? 'اختر مصيداً' : lang === 'fr' ? 'Choisir un spot' : 'Choose fishing spot'}
+          >
+            {curRankIdx < 0 && <option value="">{title}</option>}
+            {rankedList.map((r, idx) => {
+              const sc = r.score.bite_score ?? r.score.overallScore;
+              const isHaz = (r.score.fishability_status ?? r.score.safetyLevel) === 'HAZARDOUS' || r.score.safetyLevel === 'DANGEROUS';
+              const dot = isHaz ? '🔴' : sc >= 75 ? '🟢' : sc >= 45 ? '🟡' : '🔴';
+              return (
+                <option key={r.spot.id} value={r.spot.id}>
+                  #{idx + 1} · {dot} {sc}/100 — {spotShort(r.spot, lang)}
+                </option>
+              );
+            })}
+          </select>
+          <button
+            type="button"
+            className="dx-sw-btn"
+            onClick={() => stepSpot(1)}
+            aria-label={lang === 'ar' ? 'المصيد التالي' : lang === 'fr' ? 'Spot suivant' : 'Next spot'}
+            title="↓"
+          >
+            ›
+          </button>
+          <span className="dx-sw-kbd" aria-hidden="true">↑↓</span>
+        </div>
+      )}
       <div className="dx-head-title">
         <h2>{title}</h2>
         <div className="dx-head-actions">
+          {onToggleExpand && (
+            <button
+              type="button"
+              className={`icon-btn small dx-expand-btn${expanded ? ' active' : ''}`}
+              title={expandLabel}
+              aria-label={expandLabel}
+              aria-pressed={expanded}
+              onClick={onToggleExpand}
+            >
+              {expanded ? '⤡' : '⤢'}
+            </button>
+          )}
           <button
             type="button"
             className="icon-btn small"
@@ -529,7 +607,7 @@ export default function SpotDetail({
           >
             ↗
           </button>
-          <button type="button" className="icon-btn small" onClick={onClose} aria-label={t('btn.close')}>
+          <button type="button" className="icon-btn small" onClick={onClose} aria-label={t('btn.close')} title="Esc">
             <CloseIcon size={16} />
           </button>
         </div>
@@ -681,7 +759,7 @@ export default function SpotDetail({
       {head}
 
       <div className="dx-body" ref={scrollRef}>
-
+      <div className="dx-overview">
       {/* Ocean hero: coastal photo + animated weather backdrop, verdict, interactive safety ring & top pick. */}
       <div className={`dx-hero tier-${biteTier}${hazard ? ' hazard' : ''}`}>
         <WeatherScene
@@ -828,8 +906,7 @@ export default function SpotDetail({
         </div>
       )}
 
-      <div className="dx-dock" ref={dockRef}>
-      {/* Live hour scrubber: stays on screen on both pages and moves the whole popup. */}
+      {/* Live 24h hour scrubber */}
       {dayPlan && dayPlan.hours.length > 0 && (
         <section className="dx-strip" aria-label={c.live}>
           <div className="dx-strip-head">
@@ -876,8 +953,10 @@ export default function SpotDetail({
           </div>
         </section>
       )}
+      </div>
 
-      {/* Only two pages: Fish and Sea & sky. */}
+      <div className="dx-workspace">
+      <div className="dx-dock" ref={dockRef}>
       <nav className="dx-seg" role="tablist" aria-label={title}>
         <button
           type="button"
@@ -928,16 +1007,18 @@ export default function SpotDetail({
       </nav>
       </div>
 
-      <div className="dx-scroll" role="tabpanel" id={`dx-panel-${tab}`} aria-labelledby={`dx-tab-${tab}`}>
+      <div className="dx-scroll" ref={workspaceScrollRef} role="tabpanel" id={`dx-panel-${tab}`} aria-labelledby={`dx-tab-${tab}`}>
         {tab === 'tides' && (
-          <MareesPecheView
-            lang={lang}
-            spot={displaySpot}
-            forecast={forecast}
-            conditions={conditions}
-            compact
-            onOpenFullPage={onOpenTides}
-          />
+          <Suspense fallback={<div className="detail-state"><span className="spinner" aria-hidden="true" /></div>}>
+            <MareesPecheView
+              lang={lang}
+              spot={displaySpot}
+              forecast={forecast}
+              conditions={conditions}
+              compact
+              onOpenFullPage={onOpenTides}
+            />
+          </Suspense>
         )}
         {tab === 'fish' && (
           <>
@@ -1405,6 +1486,7 @@ export default function SpotDetail({
             <p className="dx-note">{c.evidenceNote}</p>
           </>
         )}
+      </div>
       </div>
       </div>
     </section>

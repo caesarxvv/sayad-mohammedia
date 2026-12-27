@@ -14,6 +14,7 @@ export default defineConfig({
           if (id.includes('node_modules/maplibre-gl')) return 'maplibre';
           if (id.includes('node_modules/@supabase')) return 'supabase';
           if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) return 'react-vendor';
+          if (id.includes('/src/data/fishDatabase')) return 'fish-data';
           return undefined;
         },
       },

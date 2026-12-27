@@ -1,11 +1,23 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Map as MlMap, Marker as MlMarker, StyleSpecification } from 'maplibre-gl';
 import { MOHAMMEDIA_CENTER } from '../data/mohammediaSpots';
 import { MOROCCO_MAP_BOUNDS, COAST_CITIES } from '../data/moroccoZones';
-import { DEPTH_SHALLOW_MAX, DEPTH_MEDIUM_MAX } from '../utils/depth';
+import {
+  SEASCAPE_GLYPHS_URL,
+  SEASCAPE_RASTER_JSON,
+  SEASCAPE_VECTOR_JSON,
+  RELIEF_COLOR_EXPRESSION,
+  DEPTH_LEGEND_GRADIENT,
+  DEPTH_LEGEND_TICKS,
+  colorExpressionForStyle,
+  probeBathymetry,
+  classifySeabedZone,
+  type BathymetryProbe,
+} from '../utils/bathymetry';
 import { FlowParticleLayer } from '../particles/FlowParticleLayer';
-import type { FlowGrid, FlowLayerMode, MarkerDatum } from '../types';
+import type { DepthStyleMode, FlowGrid, FlowLayerMode, Lang, MarkerDatum } from '../types';
 import { MinusIcon, PinIcon, PlusIcon, ResetIcon } from './Icons';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
@@ -16,6 +28,7 @@ export type MapHandle = {
 };
 
 type Props = {
+  lang: Lang;
   markers: MarkerDatum[];
   markersKey: string;
   selectedId: string | null;
@@ -45,9 +58,58 @@ const LABEL_TILES = [
 ];
 
 const CITY_ZOOM_THRESHOLD = 8;
+const LABELS_ZOOM_THRESHOLD = 13.2;
+
+const MAJOR_DEPTHS = [2, 5, 10, 20, 50, 100, 200, 500, 1000];
+
+const DEPTH_COPY: Record<
+  Lang,
+  {
+    title: string;
+    relief: string;
+    sonar: string;
+    contours: string;
+    mode3d: string;
+    hoverHint: string;
+    land: string;
+    slope: string;
+  }
+> = {
+  en: {
+    title: 'HD Seabed Relief',
+    relief: 'Relief',
+    sonar: 'Sonar',
+    contours: 'Contours',
+    mode3d: '3D',
+    hoverHint: 'Move over water for exact depth',
+    land: 'Shore / Land',
+    slope: 'drop-off',
+  },
+  fr: {
+    title: 'Relief Sous-Marin HD',
+    relief: 'Relief',
+    sonar: 'Sonar',
+    contours: 'Courbes',
+    mode3d: '3D',
+    hoverHint: 'Survolez la mer pour la profondeur exacte',
+    land: 'Côte / Terre',
+    slope: 'pente',
+  },
+  ar: {
+    title: 'خريطة أعماق القاع HD',
+    relief: 'تضاريس',
+    sonar: 'سونار',
+    contours: 'خطوط',
+    mode3d: '3D',
+    hoverHint: 'مرّر فوق البحر لمعرفة العمق الدقيق',
+    land: 'الشاطئ / اليابسة',
+    slope: 'انحدار',
+  },
+};
 
 const MAP_STYLE: StyleSpecification = {
   version: 8,
+  glyphs: SEASCAPE_GLYPHS_URL,
   sources: {
     satellite: {
       type: 'raster',
@@ -68,28 +130,16 @@ const MAP_STYLE: StyleSpecification = {
       tileSize: 256,
       maxzoom: 18,
     },
-    depth: {
-      type: 'raster',
-      tiles: ['https://wms.gebco.net/mapserv?request=GetMap&service=WMS&version=1.3.0&layers=GEBCO_LATEST_2&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/png&transparent=true'],
-      tileSize: 256,
-      maxzoom: 14,
-    },
-    emodnet: {
-      type: 'raster',
-      tiles: ['https://ows.emodnet-bathymetry.eu/wms?service=WMS&request=GetMap&version=1.3.0&layers=emodnet:mean&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/png&transparent=true'],
-      tileSize: 256,
-      maxzoom: 16,
-    },
     seascapeDem: {
       type: 'raster-dem',
-      url: 'https://tiles.openwaters.io/seascape/raster.json',
-      tileSize: 256,
+      url: SEASCAPE_RASTER_JSON,
+      tileSize: 512,
       encoding: 'terrarium',
       maxzoom: 18,
     },
     seascapeVector: {
       type: 'vector',
-      url: 'https://tiles.openwaters.io/seascape/vector.json',
+      url: SEASCAPE_VECTOR_JSON,
     },
   },
   layers: [
@@ -98,7 +148,130 @@ const MAP_STYLE: StyleSpecification = {
       id: 'satellite',
       type: 'raster',
       source: 'satellite',
-      paint: { 'raster-opacity': 1, 'raster-brightness-max': 0.9, 'raster-saturation': -0.08, 'raster-contrast': 0.06 },
+      paint: {
+        'raster-opacity': 1,
+        'raster-brightness-max': 0.92,
+        'raster-saturation': -0.06,
+        'raster-contrast': 0.06,
+      },
+    },
+    {
+      id: 'seascape-shading',
+      type: 'color-relief',
+      source: 'seascapeDem',
+      layout: { visibility: 'none' },
+      paint: {
+        'color-relief-color': RELIEF_COLOR_EXPRESSION,
+        'color-relief-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.86, 12, 0.82, 16, 0.68],
+      },
+    },
+    {
+      id: 'seascape-hillshade',
+      type: 'hillshade',
+      source: 'seascapeDem',
+      layout: { visibility: 'none' },
+      paint: {
+        'hillshade-method': 'multidirectional',
+        'hillshade-exaggeration': 0.72,
+        'hillshade-shadow-color': '#061a33',
+        'hillshade-highlight-color': '#e6fbff',
+        'hillshade-accent-color': '#0b3a53',
+      },
+    },
+    {
+      id: 'seascape-contours-minor',
+      type: 'line',
+      source: 'seascapeVector',
+      'source-layer': 'contours',
+      filter: ['all', ['!=', ['get', 'sys'], 'ft'], ['!', ['in', ['get', 'depth_abs_m'], ['literal', MAJOR_DEPTHS]]]],
+      minzoom: 6,
+      layout: { visibility: 'none', 'line-join': 'round', 'line-cap': 'round' },
+      paint: {
+        'line-color': 'rgba(7, 38, 54, 0.62)',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.45, 10, 0.85, 14, 1.3],
+        'line-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0.45, 10, 0.78, 13, 0.92],
+      },
+    },
+    {
+      id: 'seascape-contours-major',
+      type: 'line',
+      source: 'seascapeVector',
+      'source-layer': 'contours',
+      filter: ['all', ['!=', ['get', 'sys'], 'ft'], ['in', ['get', 'depth_abs_m'], ['literal', MAJOR_DEPTHS]]],
+      minzoom: 4,
+      layout: { visibility: 'none', 'line-join': 'round', 'line-cap': 'round' },
+      paint: {
+        'line-color': [
+          'case',
+          ['<=', ['get', 'depth_abs_m'], 5],
+          '#7c2d12',
+          ['<=', ['get', 'depth_abs_m'], 20],
+          '#083344',
+          '#051c2c',
+        ],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.65, 9, 1.25, 13, 1.95],
+        'line-opacity': 0.92,
+      },
+    },
+    {
+      id: 'seascape-contour-labels',
+      type: 'symbol',
+      source: 'seascapeVector',
+      'source-layer': 'contours',
+      filter: ['!=', ['get', 'sys'], 'ft'],
+      minzoom: 8,
+      layout: {
+        visibility: 'none',
+        'symbol-placement': 'line',
+        'text-field': ['concat', ['to-string', ['get', 'depth_abs_m']], 'm'],
+        'text-font': ['Noto Sans Medium'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 8, 10, 11, 11.5, 14, 13],
+        'text-max-angle': 28,
+        'text-padding': 42,
+      },
+      paint: {
+        'text-color': '#062030',
+        'text-halo-color': 'rgba(244, 252, 255, 0.92)',
+        'text-halo-width': 1.6,
+        'text-halo-blur': 0.4,
+      },
+    },
+    {
+      id: 'seascape-soundings',
+      type: 'symbol',
+      source: 'seascapeVector',
+      'source-layer': 'soundings',
+      minzoom: 8,
+      layout: {
+        visibility: 'none',
+        'text-field': [
+          'concat',
+          ['to-string', ['floor', ['get', 'depth_m']]],
+          [
+            'match',
+            ['round', ['*', 10, ['%', ['get', 'depth_m'], 1]]],
+            1, '₁',
+            2, '₂',
+            3, '₃',
+            4, '₄',
+            5, '₅',
+            6, '₆',
+            7, '₇',
+            8, '₈',
+            9, '₉',
+            '',
+          ],
+        ],
+        'text-font': ['Noto Sans Medium Italic'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 8, 10, 12, 12.5, 15, 14],
+        'text-padding': 10,
+        'symbol-sort-key': ['case', ['==', ['get', 'prime'], 1], -1000000, ['get', 'depth_m']],
+      },
+      paint: {
+        'text-color': '#041b29',
+        'text-halo-color': 'rgba(255, 255, 255, 0.9)',
+        'text-halo-width': 1.5,
+      },
     },
     {
       id: 'coastal-labels',
@@ -110,80 +283,15 @@ const MAP_STYLE: StyleSpecification = {
       id: 'seamark',
       type: 'raster',
       source: 'seamark',
-      paint: { 'raster-opacity': 0.85 },
-    },
-    {
-      id: 'depth',
-      type: 'raster',
-      source: 'depth',
-      paint: { 'raster-opacity': 0 },
-    },
-    {
-      id: 'emodnet-depth',
-      type: 'raster',
-      source: 'emodnet',
-      layout: { visibility: 'none' },
-      paint: { 'raster-opacity': 0 },
-    },
-    {
-      id: 'seascape-shading',
-      type: 'color-relief',
-      source: 'seascapeDem',
       paint: {
-        'color-relief-color': [
-          'interpolate', ['linear'], ['elevation'],
-          -10000, '#e9f7ff', -50, '#e9f7ff', -49.9, '#c9e9fd', -20, '#c9e9fd',
-          -19.9, '#a5d9fb', -10, '#a5d9fb', -9.9, '#7fc7f8', -5, '#7fc7f8',
-          -4.9, '#5db5f0', -2, 'rgb(93,181,240)', -1.99, '#1f86cb',
-          -0.00390625, '#1f86cb', 0, '#1f86cb', 0.00390625, '#58af9c', 1, '#58af9c',
-          1.99609375, '#58af9c', 2, 'rgba(247,240,221,0.66)',
-        ],
-        'color-relief-opacity': 0,
-      },
-      layout: { visibility: 'none' },
-    },
-    {
-      id: 'seascape-contours',
-      type: 'line',
-      source: 'seascapeVector',
-      'source-layer': 'contours',
-      filter: ['!=', ['get', 'sys'], 'ft'],
-      minzoom: 4,
-      paint: {
-        'line-color': [
-          'case', ['==', ['get', 'depth_abs_m'], 10], '#4C5B63', '#768c97',
-        ],
-        'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.5, 11, 1.2],
-        'line-opacity': 0,
-      },
-      layout: { visibility: 'none' },
-    },
-    {
-      id: 'seascape-contour-labels',
-      type: 'symbol',
-      source: 'seascapeVector',
-      'source-layer': 'contours',
-      filter: ['!=', ['get', 'sys'], 'ft'],
-      minzoom: 8,
-      layout: {
-        visibility: 'none',
-        'text-field': ['concat', ['to-string', ['round', ['get', 'depth_m']]], ' m'],
-        'text-size': ['interpolate', ['linear'], ['zoom'], 8, 9, 11, 10.5, 14, 13],
-        'symbol-placement': 'line',
-        'text-rotation-alignment': 'map',
-      },
-      paint: {
-        'text-color': '#2c3e50',
-        'text-halo-color': '#ffffff',
-        'text-halo-width': 1.2,
-        'text-opacity': 0,
+        'raster-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0.45, 11, 0.85, 14, 0.95],
       },
     },
   ],
 };
 
 function isMobileView(): boolean {
-  return typeof window !== 'undefined' && window.innerWidth <= 900;
+  return typeof window !== 'undefined' && window.innerWidth < 1024;
 }
 
 function coastBounds(): [[number, number], [number, number]] {
@@ -211,9 +319,9 @@ function isDanger(level: string | undefined): boolean {
   return level === 'DANGEROUS' || level === 'HAZARDOUS';
 }
 
-/** MapLibre satellite map with animated wind/swell particles, score pins and click-to-drop custom pins. */
+/** MapLibre HD satellite + precision bathymetry relief map with 60fps wind/swell particles and score pins. */
 const MapView = forwardRef<MapHandle, Props>(function MapView(
-  { markers, markersKey, selectedId, onSelect, onPickPoint, windGrid, swellGrid, layerMode, hourOffset, hudTop, t },
+  { lang, markers, markersKey, selectedId, onSelect, onPickPoint, windGrid, swellGrid, layerMode, hourOffset, hudTop, t },
   ref,
 ) {
   const holder = useRef<HTMLDivElement>(null);
@@ -221,6 +329,9 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
   const [mapError, setMapError] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [citiesMode, setCitiesMode] = useState(true);
+  const [depthStyle, setDepthStyle] = useState<DepthStyleMode>('relief');
+  const [tilt3D, setTilt3D] = useState(false);
+  const [probe, setProbe] = useState<BathymetryProbe | null>(null);
 
   const selectRef = useRef(onSelect);
   const pickRef = useRef(onPickPoint);
@@ -228,33 +339,45 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
   const layerRef = useRef<FlowLayerMode>(layerMode);
   const hourRef = useRef(hourOffset);
   const hudTopRef = useRef(hudTop);
+  const selectedIdRef = useRef(selectedId);
   const markersRef = useRef(markers);
   const particlesRef = useRef<FlowParticleLayer | null>(null);
   const cityMarkersRef = useRef<Map<string, MarkerEntry>>(new Map());
   const spotMarkersRef = useRef<Map<string, MarkerEntry>>(new Map());
   const zoomToCityRef = useRef<(name: string) => void>(() => {});
-  const applyZoomVisibilityRef = useRef<(zoom: number) => void>(() => {});
+  const applyZoomVisibilityRef = useRef<(zoom: number, force?: boolean) => void>(() => {});
+  const lastShowCitiesRef = useRef<boolean | null>(null);
+  const lastLabelsOffRef = useRef<boolean | null>(null);
+  const probeTimerRef = useRef<number | null>(null);
+  const probeSeqRef = useRef(0);
 
   selectRef.current = onSelect;
   pickRef.current = onPickPoint;
   hudTopRef.current = hudTop;
+  selectedIdRef.current = selectedId;
   markersRef.current = markers;
   layerRef.current = layerMode;
   hourRef.current = hourOffset;
   gridRef.current = layerMode === 'swell' ? swellGrid : layerMode === 'wind' ? windGrid : null;
 
-  const cameraPadding = () => {
+  const cameraPadding = useCallback(() => {
     const w = window.innerWidth;
     const h = window.innerHeight;
     if (isMobileView()) {
-      // Leave the real top bar (plus the pin label height) and timeline space so all of Morocco fits.
       const bottom = Math.min(190, Math.max(140, Math.round(h * 0.24)));
-      return { top: Math.min(Math.round(h * 0.45), Math.max(92, hudTopRef.current + 38)), bottom, left: 14, right: 16 };
+      return { top: Math.min(Math.round(h * 0.45), Math.max(92, hudTopRef.current + 32)), bottom, left: 14, right: 16 };
     }
-    const left = w <= 1180 ? 372 : 418;
-    const right = 28;
-    return { top: Math.max(96, hudTopRef.current + 38), bottom: 150, left, right };
-  };
+    const isRtl = document.documentElement.dir === 'rtl';
+    const hasDetail = !!selectedIdRef.current;
+    const navRail = 88;
+    const panelReserve = hasDetail ? Math.min(540, Math.round(w * 0.38)) : 28;
+    return {
+      top: Math.max(92, hudTopRef.current + 30),
+      bottom: 138,
+      left: isRtl ? panelReserve : navRail,
+      right: isRtl ? navRail : panelReserve,
+    };
+  }, []);
 
   const zoomToCity = (cityName: string) => {
     const map = mapRef.current;
@@ -268,7 +391,6 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     const all = markersRef.current;
     let spots = all.filter((m) => nearestCityName(m.lat, m.lon) === cityName);
     if (spots.length === 0) {
-      // Fallback for custom data: use spots near the city center.
       spots = all.filter((m) => Math.abs(m.lat - city.lat) < 0.9 && Math.abs(m.lon - city.lon) < 0.9);
     }
     if (spots.length === 0) {
@@ -287,13 +409,20 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
   };
   zoomToCityRef.current = zoomToCity;
 
-  const applyZoomVisibility = (zoom: number) => {
+  // Threshold-gated visibility updater: 0 DOM mutations per zoom frame unless a threshold is actually crossed.
+  const applyZoomVisibility = (zoom: number, force = false) => {
     const showCities = zoom < CITY_ZOOM_THRESHOLD;
-    for (const { el } of cityMarkersRef.current.values()) el.style.display = showCities ? '' : 'none';
-    for (const { el } of spotMarkersRef.current.values()) el.style.display = showCities ? 'none' : '';
-    // Near the coast the pins are close together: keep labels for the selected pin only until zoomed in.
-    holder.current?.parentElement?.classList.toggle('spot-labels-off', zoom < 13.2);
-    setCitiesMode((prev) => (prev === showCities ? prev : showCities));
+    const labelsOff = zoom < LABELS_ZOOM_THRESHOLD;
+    if (force || lastShowCitiesRef.current !== showCities) {
+      lastShowCitiesRef.current = showCities;
+      for (const { el } of cityMarkersRef.current.values()) el.style.display = showCities ? '' : 'none';
+      for (const { el } of spotMarkersRef.current.values()) el.style.display = showCities ? 'none' : '';
+      setCitiesMode((prev) => (prev === showCities ? prev : showCities));
+    }
+    if (force || lastLabelsOffRef.current !== labelsOff) {
+      lastLabelsOffRef.current = labelsOff;
+      holder.current?.parentElement?.classList.toggle('spot-labels-off', labelsOff);
+    }
   };
   applyZoomVisibilityRef.current = applyZoomVisibility;
 
@@ -306,17 +435,17 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
         center: [lon, lat],
         zoom: Math.max(10.8, Math.min(19.5, targetZoom)),
         padding: cameraPadding(),
-        duration: 1250,
+        duration: 1100,
       });
     },
     resetView() {
       const map = mapRef.current;
       if (!map) return;
-      map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 900 });
+      map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 850 });
     },
   }));
 
-  // Create the map and the particle layer once.
+  // Create the map and particle layer once.
   useEffect(() => {
     if (!holder.current) return;
     let map: MlMap;
@@ -328,6 +457,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
         zoom: 10.8,
         minZoom: 3.0,
         maxZoom: 20.5,
+        maxPitch: 60,
         keyboard: true,
         attributionControl: false,
         dragRotate: false,
@@ -341,7 +471,6 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     }
     mapRef.current = map;
 
-    // City pins show when zoomed out; spot pins show when zoomed in.
     map.on('zoom', () => applyZoomVisibilityRef.current(map.getZoom()));
 
     const canvas = document.createElement('canvas');
@@ -394,17 +523,44 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       }
       setLoaded(true);
     });
+
     map.on('error', (ev) => {
-      // Tile or style errors are non-fatal: keep the base map and the HUD alive.
       if (import.meta.env.DEV && ev?.error) console.warn('MapLibre:', ev.error.message || ev.error);
     });
+
     map.on('click', (ev) => {
+      if (layerRef.current === 'depth') {
+        const seq = ++probeSeqRef.current;
+        void probeBathymetry(ev.lngLat.lat, ev.lngLat.lng, map.getZoom()).then((res) => {
+          if (seq === probeSeqRef.current) setProbe(res);
+        });
+      }
       pickRef.current(ev.lngLat.lat, ev.lngLat.lng);
+    });
+
+    // Live desktop depth meter on hover when Depth mode is active (throttled ~75ms, decoded locally from cached DEM tiles).
+    map.on('mousemove', (ev) => {
+      if (layerRef.current !== 'depth') return;
+      if (probeTimerRef.current !== null) return;
+      const lat = ev.lngLat.lat;
+      const lon = ev.lngLat.lng;
+      const z = map.getZoom();
+      probeTimerRef.current = window.setTimeout(() => {
+        probeTimerRef.current = null;
+        const seq = ++probeSeqRef.current;
+        void probeBathymetry(lat, lon, z).then((res) => {
+          if (seq === probeSeqRef.current && layerRef.current === 'depth') setProbe(res);
+        });
+      }, 75);
     });
 
     map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 0 });
 
     return () => {
+      if (probeTimerRef.current !== null) {
+        window.clearTimeout(probeTimerRef.current);
+        probeTimerRef.current = null;
+      }
       particles.destroy();
       particlesRef.current = null;
       for (const { marker } of cityMarkersRef.current.values()) marker.remove();
@@ -418,12 +574,12 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The particle loop sleeps when idle; wake it when the layer or its data changes.
+  // Wake particle loop when layer, data, or forecast hour changes.
   useEffect(() => {
     particlesRef.current?.kick();
-  }, [layerMode, windGrid, swellGrid, loaded]);
+  }, [layerMode, windGrid, swellGrid, hourOffset, loaded]);
 
-  // City pins: created once, then their rank and color are updated in place.
+  // City pins: created once, then updated in place.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !loaded || cityMarkersRef.current.size) return;
@@ -451,10 +607,10 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       created.set(city.name, { marker, el, label, score });
     }
     cityMarkersRef.current = created;
-    applyZoomVisibilityRef.current(map.getZoom());
+    applyZoomVisibilityRef.current(map.getZoom(), true);
   }, [loaded]);
 
-  // Update city pins: each city uses only its nearest spot, and the same spot set opens on click.
+  // Update city pins when spot scores update.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !loaded) return;
@@ -476,16 +632,15 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       if (!entry) continue;
       const rank = rankOf.get(city.name) || 0;
       const tier = danger || avg === 0 || avg < 45 ? 'red' : avg >= 75 ? 'green' : 'amber';
-      // Keep the MapLibre marker classes: they hold the absolute positioning.
       entry.el.className = `maplibregl-marker maplibregl-marker-anchor-bottom spot-marker city-spot tier-${tier}${danger ? ' danger' : ''}`;
       entry.el.title = `${city.name} · ${avg}/100 (rank ${rank})`;
       entry.el.setAttribute('aria-label', `${city.name}: rank ${rank}, ${avg} out of 100`);
       entry.score.textContent = String(rank);
     }
-    applyZoomVisibilityRef.current(map.getZoom());
+    applyZoomVisibilityRef.current(map.getZoom(), true);
   }, [loaded, markersKey, markers]);
 
-  // Spot score pins: reuse the same DOM nodes and update them in place on each forecast hour.
+  // Spot score pins: reuse DOM nodes and update in place.
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -525,61 +680,106 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
         entry = { marker, el, label, score };
         pool.set(m.id, entry);
       }
-      // Keep the MapLibre marker classes: they hold the absolute positioning.
       entry.el.className = `maplibregl-marker maplibregl-marker-anchor-bottom spot-marker tier-${m.tier}${m.selected ? ' selected' : ''}${m.custom ? ' custom' : ''}${isDanger(m.safetyLevel) ? ' danger' : ''} depth-${m.depthBand ?? 'unknown'}`;
       entry.el.title = `${m.label} · ${m.score}/100 · ${m.safetyLevel}`;
       entry.el.setAttribute('aria-label', `${m.label}: ${m.score} out of 100, ${m.safetyLevel}`);
-      switch (entry.label.textContent) {
-        case m.label:
-          break;
-        default:
-          entry.label.textContent = m.label;
-      }
+      if (entry.label.textContent !== m.label) entry.label.textContent = m.label;
       entry.score.textContent = String(m.score);
       const pos = entry.marker.getLngLat();
       if (Math.abs(pos.lng - m.lon) > 1e-6 || Math.abs(pos.lat - m.lat) > 1e-6) {
         entry.marker.setLngLat([m.lon, m.lat]);
       }
     }
-    applyZoomVisibility(map.getZoom());
+    applyZoomVisibilityRef.current(map.getZoom(), true);
   }, [markersKey]);
 
-  // Toggle the depth layer on top of the satellite base. Zoom-aware: the closer the
-  // camera gets, the more the high-res bathymetry, seamark and contours show so
-  // small shore details (reefs, shoals, breakwaters) become readable.
+  // Apply Precision HD Bathymetry layer visibility & preset (ZERO per-zoom JS callbacks — GPU zoom expressions do all scaling!).
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
+    const isDepth = layerMode === 'depth';
     const apply = () => {
-      const isDepth = layerMode === 'depth';
-      const z = map.getZoom();
-      if (map.getLayer('depth')) map.setPaintProperty('depth', 'raster-opacity', isDepth ? 0.55 : 0);
-      if (map.getLayer('emodnet-depth')) {
-        // Hidden means MapLibre does not download the bathymetry tiles at all.
-        map.setLayoutProperty('emodnet-depth', 'visibility', isDepth ? 'visible' : 'none');
-        map.setPaintProperty('emodnet-depth', 'raster-opacity', isDepth ? (z >= 11 ? 0.62 : 0.3) : 0);
-      }
-      if (map.getLayer('seamark')) map.setPaintProperty('seamark', 'raster-opacity', isDepth ? (z >= 11 ? 0.95 : 0.55) : 0.85);
+      const showShading = isDepth && depthStyle !== 'contours';
+      const showHillshade = isDepth && depthStyle !== 'contours';
+
       if (map.getLayer('seascape-shading')) {
-        map.setLayoutProperty('seascape-shading', 'visibility', isDepth ? 'visible' : 'none');
-        map.setPaintProperty('seascape-shading', 'color-relief-opacity', isDepth ? (z >= 12 ? 0.45 : 0.62) : 0);
+        map.setLayoutProperty('seascape-shading', 'visibility', showShading ? 'visible' : 'none');
+        if (showShading) {
+          map.setPaintProperty('seascape-shading', 'color-relief-color', colorExpressionForStyle(depthStyle));
+        }
       }
-      if (map.getLayer('seascape-contours')) {
-        map.setLayoutProperty('seascape-contours', 'visibility', isDepth ? 'visible' : 'none');
-        map.setPaintProperty('seascape-contours', 'line-opacity', isDepth ? (z >= 11 ? 0.95 : 0.75) : 0);
-        map.setPaintProperty('seascape-contours', 'line-width', ['interpolate', ['linear'], ['zoom'], 8, 0.6, 11, 1.2, 14, 2.2]);
+      if (map.getLayer('seascape-hillshade')) {
+        map.setLayoutProperty('seascape-hillshade', 'visibility', showHillshade ? 'visible' : 'none');
+        if (showHillshade) {
+          map.setPaintProperty('seascape-hillshade', 'hillshade-exaggeration', depthStyle === 'sonar' ? 0.86 : 0.72);
+          map.setPaintProperty(
+            'seascape-hillshade',
+            'hillshade-shadow-color',
+            depthStyle === 'sonar' ? '#04221d' : '#061a33',
+          );
+          map.setPaintProperty(
+            'seascape-hillshade',
+            'hillshade-highlight-color',
+            depthStyle === 'sonar' ? '#f7fee7' : '#e6fbff',
+          );
+        }
+      }
+      if (map.getLayer('seascape-contours-minor')) {
+        map.setLayoutProperty('seascape-contours-minor', 'visibility', isDepth ? 'visible' : 'none');
+        map.setPaintProperty(
+          'seascape-contours-minor',
+          'line-color',
+          depthStyle === 'contours' ? 'rgba(224, 247, 255, 0.72)' : 'rgba(7, 38, 54, 0.62)',
+        );
+      }
+      if (map.getLayer('seascape-contours-major')) {
+        map.setLayoutProperty('seascape-contours-major', 'visibility', isDepth ? 'visible' : 'none');
+        map.setPaintProperty(
+          'seascape-contours-major',
+          'line-color',
+          depthStyle === 'contours'
+            ? ['case', ['<=', ['get', 'depth_abs_m'], 5], '#fbbf24', ['<=', ['get', 'depth_abs_m'], 20], '#38bdf8', '#93c5fd']
+            : ['case', ['<=', ['get', 'depth_abs_m'], 5], '#7c2d12', ['<=', ['get', 'depth_abs_m'], 20], '#083344', '#051c2c'],
+        );
       }
       if (map.getLayer('seascape-contour-labels')) {
         map.setLayoutProperty('seascape-contour-labels', 'visibility', isDepth ? 'visible' : 'none');
-        map.setPaintProperty('seascape-contour-labels', 'text-opacity', isDepth ? 1 : 0);
+      }
+      if (map.getLayer('seascape-soundings')) {
+        map.setLayoutProperty('seascape-soundings', 'visibility', isDepth ? 'visible' : 'none');
+      }
+      if (map.getLayer('fishing-heat')) {
+        map.setLayoutProperty('fishing-heat', 'visibility', isDepth ? 'none' : 'visible');
+      }
+      if (map.getLayer('coastal-labels')) {
+        map.setPaintProperty('coastal-labels', 'raster-opacity', isDepth ? 0.34 : 0.52);
       }
     };
-    const onZoom = () => { if (map.isStyleLoaded()) apply(); };
+
     if (map.isStyleLoaded()) apply();
-    else map.on('load', apply);
-    map.on('zoom', onZoom);
-    return () => { map.off('zoom', onZoom); };
-  }, [layerMode]);
+    else map.once('load', apply);
+
+    if (!isDepth) {
+      setProbe(null);
+      if (tilt3D) setTilt3D(false);
+    }
+  }, [layerMode, depthStyle, loaded, tilt3D]);
+
+  // 3D perspective relief toggle (OnX Fish style) when in Depth mode.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !loaded) return;
+    if (tilt3D && layerMode === 'depth') {
+      map.dragRotate.enable();
+      map.touchZoomRotate.enableRotation();
+      map.easeTo({ pitch: 48, bearing: -14, duration: 650 });
+    } else {
+      map.dragRotate.disable();
+      if (map.getPitch() > 0 || map.getBearing() !== 0) {
+        map.easeTo({ pitch: 0, bearing: 0, duration: 500 });
+      }
+    }
+  }, [tilt3D, layerMode, loaded]);
 
   // Update the fishing-likelihood heatmap from current spot scores.
   useEffect(() => {
@@ -596,16 +796,19 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       src.setData({ type: 'FeatureCollection', features });
     };
     if (map.isStyleLoaded()) update();
-    else map.on('load', update);
+    else map.once('load', update);
   }, [markersKey]);
 
-  // Re-fit Morocco once the top bar height is measured, and when it changes (resize, rotation, language).
+  // Re-fit Morocco once the top bar height is measured.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !loaded) return;
     if (map.getZoom() < CITY_ZOOM_THRESHOLD) map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 0 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hudTop, loaded]);
+
+  const dc = DEPTH_COPY[lang] ?? DEPTH_COPY.en;
+  const selectedLabel = markers.find((m) => m.id === selectedId)?.label ?? '';
 
   return (
     <div className={`map-root${layerMode === 'depth' ? ' depth-mode' : ''}`}>
@@ -633,30 +836,84 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
             <PinIcon size={13} />
             <span>{citiesMode ? t('map.hintCities') : t('map.hint')}</span>
           </div>
+
           {layerMode === 'depth' && (
-            <div className="depth-legend glass" aria-label={t('depth.filter')}>
-              <span className="depth-legend-title">{t('depth.filter')}</span>
-              <div className="depth-legend-row"><span className="depth-swatch shallow" /> {t('depth.shallow')} &lt;{DEPTH_SHALLOW_MAX}m</div>
-              <div className="depth-legend-row"><span className="depth-swatch medium" /> {t('depth.medium')} {DEPTH_SHALLOW_MAX}–{DEPTH_MEDIUM_MAX}m</div>
-              <div className="depth-legend-row"><span className="depth-swatch deep" /> {t('depth.deep')} &gt;{DEPTH_MEDIUM_MAX}m</div>
-              {markers.some((m) => (m.depthBand ?? 'unknown') === 'unknown') && (
-                <div className="depth-legend-row"><span className="depth-swatch unknown" /> {t('depth.unknown')}</div>
-              )}
-              <div className="depth-legend-row depth-legend-hint">{t('depth.zoomHint')}</div>
+            <div className="depth-hud glass" role="region" aria-label={dc.title}>
+              <div className="depth-hud-top">
+                <span className="depth-hud-title">{dc.title}</span>
+                <button
+                  type="button"
+                  className={`depth-3d-btn${tilt3D ? ' active' : ''}`}
+                  aria-pressed={tilt3D}
+                  onClick={() => setTilt3D((v) => !v)}
+                  title="3D Relief Perspective"
+                >
+                  {dc.mode3d}
+                </button>
+              </div>
+
+              <div className="depth-style-seg" role="group" aria-label={dc.title}>
+                {(['relief', 'sonar', 'contours'] as DepthStyleMode[]).map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    className={depthStyle === s ? 'active' : ''}
+                    aria-pressed={depthStyle === s}
+                    onClick={() => setDepthStyle(s)}
+                  >
+                    {dc[s]}
+                  </button>
+                ))}
+              </div>
+
+              <div className="depth-ramp-wrap">
+                <div className="depth-ramp-bar" style={{ background: DEPTH_LEGEND_GRADIENT[depthStyle] }} />
+                <div className="depth-ramp-ticks" dir="ltr">
+                  {DEPTH_LEGEND_TICKS.map((tk) => (
+                    <span key={tk}>{tk}</span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="depth-probe" aria-live="polite">
+                {probe ? (
+                  probe.isLand ? (
+                    <span className="depth-probe-muted">{dc.land}</span>
+                  ) : (
+                    <>
+                      <strong dir="ltr">
+                        {probe.drying ? '0.0 m' : `${probe.depthM < 10 ? probe.depthM.toFixed(1) : Math.round(probe.depthM)} m`}
+                      </strong>
+                      <span className="depth-probe-zone">{classifySeabedZone(probe, lang)}</span>
+                      {probe.slopePct >= 4.5 && !probe.drying && (
+                        <span className="depth-probe-slope" dir="ltr">
+                          ↗ {Math.round(probe.slopePct)}% {dc.slope}
+                        </span>
+                      )}
+                    </>
+                  )
+                ) : (
+                  <span className="depth-probe-muted">{dc.hoverHint}</span>
+                )}
+              </div>
             </div>
           )}
+
           <div className="map-zoom glass" role="group" aria-label="Map controls">
-            <button type="button" onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t('map.zoomIn')} title={t('map.zoomIn')}>
+            <button type="button" onClick={() => mapRef.current?.zoomIn({ duration: 280 })} aria-label={t('map.zoomIn')} title={t('map.zoomIn')}>
               <PlusIcon size={17} />
             </button>
-            <button type="button" onClick={() => mapRef.current?.zoomOut({ duration: 300 })} aria-label={t('map.zoomOut')} title={t('map.zoomOut')}>
+            <button type="button" onClick={() => mapRef.current?.zoomOut({ duration: 280 })} aria-label={t('map.zoomOut')} title={t('map.zoomOut')}>
               <MinusIcon size={17} />
             </button>
             <button
               type="button"
               onClick={() => {
                 const map = mapRef.current;
-                if (map) map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 900 });
+                if (map) {
+                  if (tilt3D) setTilt3D(false);
+                  map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 850 });
+                }
               }}
               aria-label={t('map.reset')}
               title={t('map.reset')}
@@ -664,9 +921,11 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
               <ResetIcon size={16} />
             </button>
           </div>
-          <div className="map-selected-pill glass" aria-live="polite">
-            {markers.find((m) => m.id === selectedId)?.label ?? ''}
-          </div>
+          {selectedLabel && (
+            <div className="map-selected-pill glass" aria-live="polite">
+              {selectedLabel}
+            </div>
+          )}
         </>
       )}
     </div>

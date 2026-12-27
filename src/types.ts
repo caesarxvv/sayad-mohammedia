@@ -3,6 +3,7 @@ export type Tier = 'green' | 'amber' | 'red';
 export type SafetyLevel = 'SAFE' | 'CAUTION' | 'DANGEROUS';
 export type TimeOfDay = 'dawn' | 'day' | 'dusk' | 'night';
 export type FlowLayerMode = 'wind' | 'swell' | 'depth' | 'off';
+export type DepthStyleMode = 'relief' | 'sonar' | 'contours';
 export type DepthBand = 'shallow' | 'medium' | 'deep' | 'unknown';
 export type FlowMode = 'wind' | 'swell';
 export type SafetyBand = 'SAFE' | 'CAUTION' | 'HAZARDOUS';
@@ -145,6 +146,8 @@ export interface FlowGrid {
   lons: number[];
   times: string[];
   cells: FlowCell[];
+  /** Per-cell water weight (1 = true ocean cell, 0.5-0.8 = coastal buffer, 0 = deep inland). */
+  seaMask?: number[];
 }
 
 export interface MarineBundle {

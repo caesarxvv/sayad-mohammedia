@@ -1,4 +1,4 @@
-const CACHE = 'sayad-mohammedia-v26';
+const CACHE = 'sayad-mohammedia-v27';
 const CORE = ['/', '/index.html', '/manifest.webmanifest', '/logo.png', '/icon.svg', '/icon-192.png', '/icon-512.png'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));
@@ -17,8 +17,17 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   // Pre-baked 10 km seabed cells are cached in IndexedDB by the app, not in the service worker.
   if (url.pathname.startsWith('/cells/')) return;
-  // Live weather and map tiles always go to the network.
-  if (url.hostname.includes('open-meteo.com') || url.hostname.includes('arcgisonline.com') || url.hostname.includes('openseamap.org') || url.hostname.includes('gebco.net') || url.hostname.includes('wms.gebco.net') || url.hostname.includes('emodnet-bathymetry.eu') || url.hostname.includes('supabase.co') || url.hostname.includes('wikipedia.org')) return;
+  // Live weather, map tiles, and third-party APIs bypass SW cache to avoid opaque storage quota bloat.
+  if (
+    url.origin !== self.location.origin ||
+    url.hostname.includes('open-meteo.com') ||
+    url.hostname.includes('google.com') ||
+    url.hostname.includes('openwaters.io') ||
+    url.hostname.includes('openseamap.org') ||
+    url.hostname.includes('gebco.net') ||
+    url.hostname.includes('emodnet-bathymetry.eu') ||
+    url.hostname.includes('supabase.co')
+  ) return;
   event.respondWith(
     fetch(event.request).then((res) => {
       if (res.ok) {

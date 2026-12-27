@@ -1,6 +1,7 @@
 import type { FlowLayerMode, Lang } from '../types';
 import { fmtDateTime, fmtTime } from '../i18n.js';
 import { SWELL_COLORS, WIND_COLORS } from '../particles/FlowParticleLayer';
+import { DEPTH_LEGEND_GRADIENT, DEPTH_LEGEND_TICKS } from '../utils/bathymetry';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -19,7 +20,7 @@ function dayDiff(iso: string, baseDate: string): number {
   return Math.round((b - a) / 86400000);
 }
 
-/** Bottom timeline: Now → +72 h scrubber with a gradient legend for the active flow layer. */
+/** Bottom timeline: Now → +72 h scrubber with a gradient legend for the active map layer. */
 export default function Timeline({ lang, t, times, offset, onChange, layerMode }: Props) {
   const max = Math.max(1, Math.min(72, times.length - 1));
   const safeOffset = Math.max(0, Math.min(max, offset));
@@ -30,15 +31,24 @@ export default function Timeline({ lang, t, times, offset, onChange, layerMode }
   const pct = (safeOffset / max) * 100;
 
   const isWind = layerMode === 'wind';
+  const isDepth = layerMode === 'depth';
   const colors = isWind ? WIND_COLORS : SWELL_COLORS;
-  const legendTitle = isWind ? t('legend.wind') : t('legend.swell');
-  const ticks = isWind ? [0, 10, 20, 30, 50, 70] : [0, 0.5, 1, 1.5, 2, 3, 4];
+  const legendTitle = isDepth
+    ? (lang === 'ar' ? 'عمق القاع (م)' : lang === 'fr' ? 'Profondeur du fond (m)' : 'Seabed depth (m)')
+    : isWind
+      ? t('legend.wind')
+      : t('legend.swell');
+  const ticks: Array<string | number> = isDepth
+    ? DEPTH_LEGEND_TICKS
+    : isWind
+      ? [0, 10, 20, 30, 50, 70]
+      : [0, 0.5, 1, 1.5, 2, 3, 4];
 
-  const stops = colors.map((c, i) => {
-    const start = (i / colors.length) * 100;
-    const end = ((i + 1) / colors.length) * 100;
-    return `${c} ${start}% ${end}%`;
-  });
+  const barBg = isDepth
+    ? DEPTH_LEGEND_GRADIENT.relief
+    : `linear-gradient(90deg, ${colors
+        .map((c, i) => `${c} ${(i / colors.length) * 100}% ${((i + 1) / colors.length) * 100}%`)
+        .join(', ')})`;
 
   const marks = [
     { at: 0, label: t('timeline.now') },
@@ -62,10 +72,10 @@ export default function Timeline({ lang, t, times, offset, onChange, layerMode }
         {layerMode !== 'off' ? (
           <div className="flow-legend" aria-label={legendTitle}>
             <span className="flow-legend-title">{legendTitle}</span>
-            <div className="flow-bar" style={{ background: `linear-gradient(90deg, ${stops.join(', ')})` }} />
-            <div className="flow-ticks">
+            <div className="flow-bar" style={{ background: barBg }} />
+            <div className="flow-ticks" dir="ltr">
               {ticks.map((v) => (
-                <span key={v}>{v}</span>
+                <span key={String(v)}>{v}</span>
               ))}
             </div>
           </div>
@@ -104,7 +114,7 @@ export default function Timeline({ lang, t, times, offset, onChange, layerMode }
 
       <div className="timeline-foot">
         <span className="timeline-now-time">{fmtTime(iso, lang)} · {iso.slice(0, 10)}</span>
-        <span className="timeline-attrib">Satellite © Esri World Imagery · Forecast © Open-Meteo</span>
+        <span className="timeline-attrib">Imagery © Google · Bathymetry © Open Waters · Forecast © Open-Meteo</span>
       </div>
     </section>
   );

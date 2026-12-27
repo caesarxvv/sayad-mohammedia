@@ -2318,6 +2318,425 @@
   transform: scale(0.94);
 }
 
+/* ==========================================================================
+   Precision HD Bathymetry Relief HUD (OnX Fish / Salt Strong inspired)
+   ========================================================================== */
+.app .depth-hud {
+  position: absolute;
+  inset-inline-start: 16px;
+  bottom: 146px;
+  z-index: 8;
+  width: min(268px, calc(100vw - 84px));
+  padding: 10px 12px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 28, 46, 0.1);
+  box-shadow: 0 14px 32px -16px rgba(15, 28, 46, 0.34);
+  contain: layout style;
+}
 
+@media (min-width: 1024px) {
+  .app .depth-hud {
+    inset-inline-start: 88px;
+    bottom: 132px;
+    width: 282px;
+  }
+}
 
+@media (max-width: 767px) {
+  .app .depth-hud {
+    bottom: calc(176px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 10px;
+    gap: 6px;
+  }
+}
 
+.depth-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.depth-hud-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0f2537;
+}
+
+.depth-3d-btn {
+  min-width: 38px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 135, 120, 0.28);
+  background: rgba(11, 135, 120, 0.08);
+  color: #0b8778;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.depth-3d-btn:hover {
+  background: rgba(11, 135, 120, 0.16);
+}
+
+.depth-3d-btn.active {
+  background: #0b8778;
+  border-color: #0b8778;
+  color: #ffffff;
+  box-shadow: 0 4px 12px -4px rgba(11, 135, 120, 0.55);
+}
+
+.depth-style-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #eaf0f4;
+}
+
+.depth-style-seg button {
+  min-height: 28px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.depth-style-seg button.active {
+  background: #ffffff;
+  color: #0b8778;
+  box-shadow: 0 2px 6px -2px rgba(15, 28, 46, 0.22);
+}
+
+.depth-ramp-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.depth-ramp-bar {
+  height: 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 28, 46, 0.12);
+}
+
+.depth-ramp-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+
+.depth-probe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: #f1f7fa;
+  border: 1px solid rgba(2, 132, 199, 0.14);
+  font-size: 11.5px;
+  color: #0f2537;
+  min-height: 30px;
+}
+
+.depth-probe strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0284c7;
+  font-variant-numeric: tabular-nums;
+}
+
+.depth-probe-zone {
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.depth-probe-slope {
+  margin-inline-start: auto;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.depth-probe-muted {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Desktop Spot Popup Menu Redesign (>= 1024px)
+   Compact single-column (500px) + Expandable 2-Column Command View (880px)
+   ========================================================================== */
+.dx-overview,
+.dx-workspace {
+  display: contents;
+}
+
+.dx-spot-switcher {
+  display: none;
+}
+
+.dx-expand-btn {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .app .detail-panel {
+    width: min(504px, calc(100vw - 116px)) !important;
+    top: calc(var(--hud-top, 76px) + 14px) !important;
+    bottom: 122px !important;
+    inset-inline-end: 18px !important;
+    border-radius: 22px !important;
+    border: 1px solid rgba(15, 28, 46, 0.1) !important;
+    box-shadow: 0 26px 56px -18px rgba(15, 28, 46, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.65) inset !important;
+    transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+    contain: layout style;
+  }
+
+  .app .detail-panel[data-expanded='true'] {
+    width: min(896px, calc(100vw - 112px)) !important;
+  }
+
+  .dx-expand-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .dx-expand-btn.active {
+    background: rgba(11, 135, 120, 0.14);
+    color: #0b8778;
+    border-color: rgba(11, 135, 120, 0.32);
+  }
+
+  /* Integrated Desktop Spot Switcher */
+  .dx-spot-switcher {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding: 4px;
+    border-radius: 12px;
+    background: #eef4f7;
+    border: 1px solid rgba(15, 28, 46, 0.07);
+  }
+
+  .dx-sw-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid rgba(15, 28, 46, 0.08);
+    background: #ffffff;
+    color: #162432;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: none;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .dx-sw-btn:hover {
+    background: #0b8778;
+    border-color: #0b8778;
+    color: #ffffff;
+  }
+
+  .dx-sw-select {
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #142230;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dx-sw-select:focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 1px;
+  }
+
+  .dx-sw-kbd {
+    flex: none;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(15, 28, 46, 0.07);
+    color: #607080;
+    font-size: 10.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .app .dx-head {
+    padding: 12px 18px 11px;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid rgba(15, 28, 46, 0.08);
+  }
+
+  .app .dx-head h2 {
+    font-size: 19px;
+  }
+
+  .app .dx-body {
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(15, 28, 46, 0.2) transparent;
+  }
+
+  .app .dx-body::-webkit-scrollbar,
+  .app .dx-overview::-webkit-scrollbar,
+  .app .dx-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .app .dx-body::-webkit-scrollbar-thumb,
+  .app .dx-overview::-webkit-scrollbar-thumb,
+  .app .dx-scroll::-webkit-scrollbar-thumb {
+    background: rgba(15, 28, 46, 0.18);
+    border-radius: 999px;
+  }
+
+  .app .dx-seg {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 10px 14px 4px;
+    padding: 4px;
+  }
+
+  .app .dx-seg button {
+    font-size: 12.5px;
+    padding: 7px 6px;
+    min-height: 36px;
+  }
+
+  /* Refined Desktop FishRankShowcase proportions */
+  .app .rank-fish-stage {
+    min-height: 112px;
+    justify-content: center;
+  }
+
+  .app .rank-fish-img {
+    max-height: 118px;
+  }
+}
+
+/* Wide 2-Column Desktop Command View when expanded */
+@media (min-width: 1140px) {
+  .app .detail-panel[data-expanded='true'] .dx-body {
+    display: grid;
+    grid-template-columns: 348px minmax(0, 1fr);
+    overflow: hidden;
+    gap: 0;
+    background: linear-gradient(180deg, #eaf5f7 0%, #f5f9fb 100%);
+  }
+
+  .app .detail-panel[data-expanded='true'] .dx-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    border-inline-end: 1px solid rgba(15, 28, 46, 0.08);
+    background: linear-gradient(180deg, #e5f3f6 0%, #f1f8fa 100%);
+  }
+
+  .app .detail-panel[data-expanded='true'] .dx-overview .dx-hero,
+  .app .detail-panel[data-expanded='true'] .dx-overview .dx-kpi,
+  .app .detail-panel[data-expanded='true'] .dx-overview .dx-strip,
+  .app .detail-panel[data-expanded='true'] .dx-overview .dx-pin-editor {
+    margin: 0;
+  }
+
+  .app .detail-panel[data-expanded='true'] .dx-workspace {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #f8fbfd;
+  }
+
+  .app .detail-panel[data-expanded='true'] .dx-workspace .dx-dock {
+    position: static;
+    flex: none;
+    padding: 10px 14px 8px;
+    background: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid rgba(15, 28, 46, 0.07);
+  }
+
+  .app .detail-panel[data-expanded='true'] .dx-workspace .dx-seg {
+    margin: 0;
+  }
+
+  .app .detail-panel[data-expanded='true'] .dx-workspace .dx-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    padding: 14px 16px 24px;
+  }
+
+  .app .detail-panel[data-expanded='true'] .dx-fish-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app .detail-panel[data-expanded='true'] .dx-overview .dx-strip-head {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+
+  .app .detail-panel[data-expanded='true'] .dx-overview .dx-strip-best {
+    font-size: 11px;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Place Install app pill on the left edge so it never overlaps the right-side Spot Popup Menu */
+  .app .install-widget {
+    inset-inline-start: 88px !important;
+    inset-inline-end: auto !important;
+    top: calc(var(--hud-top, 92px) + 12px) !important;
+  }
+}

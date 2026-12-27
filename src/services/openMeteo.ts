@@ -296,7 +296,77 @@ export async function fetchSpotsForecast(spots: Spot[], startIso?: string): Prom
   return { forecasts: ok.flatMap((r) => r.value.forecasts), startIso: ok[0].value.startIso };
 }
 
-/** Fetch a vector grid across the Moroccan coast for wind or swell, aligned to the same 73-hour window. */
+/** Check if an hourly series has any finite numeric value at index idx. */
+function rawNumAt(hourly: RawHourly | undefined, key: string, index: number): number | null {
+  const arr = hourly?.[key] as NumArray | undefined;
+  const v = arr?.[index];
+  return typeof v === 'number' && Number.isFinite(v) ? v : null;
+}
+
+/**
+ * Diffuse ocean swell/current vectors into adjacent land cells so bilinear interpolation
+ * along the Moroccan coastline, Strait of Gibraltar, and bays never collapses to zero.
+ * Returns a smooth per-cell seaMask (1 = ocean, 0.55 = 1-step coastal margin, 0 = deep inland).
+ */
+function diffuseCoastalMarineGrid(
+  cells: FlowCell[],
+  oceanFlags: Uint8Array,
+  rows: number,
+  cols: number,
+  count: number,
+): number[] {
+  const known = new Uint8Array(oceanFlags);
+  const seaMask = new Array<number>(rows * cols).fill(0);
+  for (let i = 0; i < known.length; i++) {
+    if (known[i]) seaMask[i] = 1;
+  }
+
+  // 4 passes cover the entire coastal shelf & bays cleanly without runtime cost.
+  for (let pass = 0; pass < 4; pass++) {
+    const nextKnown = new Uint8Array(known);
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const idx = r * cols + c;
+        if (known[idx]) continue;
+        const neighbors: number[] = [];
+        for (let dr = -1; dr <= 1; dr++) {
+          for (let dc = -1; dc <= 1; dc++) {
+            if (dr === 0 && dc === 0) continue;
+            const nr = r + dr;
+            const nc = c + dc;
+            if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) continue;
+            const nIdx = nr * cols + nc;
+            if (known[nIdx]) neighbors.push(nIdx);
+          }
+        }
+        if (!neighbors.length) continue;
+        const cell = cells[idx];
+        const inv = 1 / neighbors.length;
+        for (let k = 0; k < count; k++) {
+          let su = 0;
+          let sv = 0;
+          let sm = 0;
+          for (let j = 0; j < neighbors.length; j++) {
+            const nc = cells[neighbors[j]];
+            su += nc.u[k];
+            sv += nc.v[k];
+            sm += nc.mag[k];
+          }
+          cell.u[k] = su * inv;
+          cell.v[k] = sv * inv;
+          cell.mag[k] = sm * inv;
+        }
+        nextKnown[idx] = 1;
+        // Pass 0 is directly adjacent to ocean (harbors, straits, coastline) — keep it active for particles.
+        if (pass === 0) seaMask[idx] = 0.55;
+      }
+    }
+    known.set(nextKnown);
+  }
+  return seaMask;
+}
+
+/** Fetch a vector grid across the Moroccan coast for wind or swell/tide currents, aligned to the same 73-hour window. */
 export async function fetchFlowGrid(mode: FlowMode, startIso?: string): Promise<FlowGrid> {
   const lats: number[] = [];
   const lons: number[] = [];
@@ -317,7 +387,8 @@ export async function fetchFlowGrid(mode: FlowMode, startIso?: string): Promise<
       ? `${FORECAST_URL}?${query({ ...base, hourly: 'wind_speed_10m,wind_direction_10m', wind_speed_unit: 'kmh' })}`
       : `${MARINE_URL}?${query({
           ...base,
-          hourly: 'swell_wave_height,swell_wave_direction,swell_wave_period,wave_height,wave_direction,wave_period',
+          hourly:
+            'swell_wave_height,swell_wave_direction,wave_height,wave_direction,ocean_current_velocity,ocean_current_direction',
         })}`;
 
   const raw = await getJson<RawLocation | RawLocation[]>(url);
@@ -329,45 +400,84 @@ export async function fetchFlowGrid(mode: FlowMode, startIso?: string): Promise<
   const count = Math.max(1, Math.min(WINDOW_HOURS, times.length - start));
   const windowTimes = times.slice(start, start + count);
 
-  const cells: FlowCell[] = list.map((loc) => {
+  const expectedCells = FLOW_GRID_LATS.length * FLOW_GRID_LONS.length;
+  const oceanFlags = new Uint8Array(list.length);
+
+  const cells: FlowCell[] = list.map((loc, cellIdx) => {
     const h = loc.hourly;
-    const u: number[] = [];
-    const v: number[] = [];
-    const mag: number[] = [];
+    const u: number[] = new Array(count);
+    const v: number[] = new Array(count);
+    const mag: number[] = new Array(count);
+    let hasMarine = mode === 'wind';
+
     for (let k = 0; k < count; k++) {
       const idx = start + k;
-      let strength: number;
-      let fromDir: number;
       if (mode === 'wind') {
-        strength = numAt(h, 'wind_speed_10m', idx, 0);
-        fromDir = numAt(h, 'wind_direction_10m', idx, 0);
+        const strength = numAt(h, 'wind_speed_10m', idx, 0);
+        const fromDir = numAt(h, 'wind_direction_10m', idx, 0);
+        // Meteorological direction is where the flow comes FROM. Particles move towards fromDir + 180.
+        const toRad = ((fromDir + 180) * Math.PI) / 180;
+        u[k] = strength * Math.sin(toRad);
+        v[k] = strength * Math.cos(toRad);
+        mag[k] = strength;
       } else {
-        strength = numAt(h, 'swell_wave_height', idx, numAt(h, 'wave_height', idx, 0));
-        fromDir = numAt(h, 'swell_wave_direction', idx, numAt(h, 'wave_direction', idx, 0));
+        const swH = rawNumAt(h, 'swell_wave_height', idx);
+        const wvH = rawNumAt(h, 'wave_height', idx);
+        const curV = rawNumAt(h, 'ocean_current_velocity', idx);
+        const curD = rawNumAt(h, 'ocean_current_direction', idx);
+        if (swH !== null || wvH !== null || curV !== null) hasMarine = true;
+
+        const swellMag = swH ?? wvH ?? 0;
+        const fromDir = rawNumAt(h, 'swell_wave_direction', idx) ?? rawNumAt(h, 'wave_direction', idx) ?? 0;
+        const toRad = ((fromDir + 180) * Math.PI) / 180;
+        let vx = swellMag * Math.sin(toRad);
+        let vy = swellMag * Math.cos(toRad);
+
+        // Blend ocean/tidal current momentum (ocean_current_direction is direction flowing TO).
+        // Especially enriches sheltered Strait of Gibraltar, Mediterranean, and lagoon waters.
+        if (curV !== null && curD !== null && curV > 0) {
+          const curRad = (curD * Math.PI) / 180;
+          const curWeight = swellMag < 0.35 ? 0.45 : 0.16;
+          vx += curV * curWeight * Math.sin(curRad);
+          vy += curV * curWeight * Math.cos(curRad);
+        }
+
+        u[k] = vx;
+        v[k] = vy;
+        mag[k] = Math.max(swellMag, Math.hypot(vx, vy));
       }
-      // Meteorological direction is where the flow comes FROM. Particles move towards fromDir + 180.
-      const toRad = ((fromDir + 180) * Math.PI) / 180;
-      u.push(strength * Math.sin(toRad));
-      v.push(strength * Math.cos(toRad));
-      mag.push(strength);
     }
+    if (hasMarine) oceanFlags[cellIdx] = 1;
     return { u, v, mag };
   });
 
-  const expectedCells = FLOW_GRID_LATS.length * FLOW_GRID_LONS.length;
   if (cells.length !== expectedCells) throw new Error('Open-Meteo returned an incomplete flow grid.');
-  return { mode, lats: [...FLOW_GRID_LATS], lons: [...FLOW_GRID_LONS], times: windowTimes, cells };
+
+  const seaMask =
+    mode === 'swell'
+      ? diffuseCoastalMarineGrid(cells, oceanFlags, FLOW_GRID_LATS.length, FLOW_GRID_LONS.length, count)
+      : undefined;
+
+  return { mode, lats: [...FLOW_GRID_LATS], lons: [...FLOW_GRID_LONS], times: windowTimes, cells, seaMask };
 }
 
-/** One call for everything the map needs: all spots and the wind grid. The swell grid is fetched only when the swell layer is used. */
+/** One call for everything the map needs: all spots and the wind grid in parallel (no waterfall). */
 export async function fetchMarineBundle(spots: Spot[], startIso?: string, opts?: { swell?: boolean }): Promise<MarineBundle> {
-  debugLog('open-meteo', `Fetching ${spots.length} spots`, startIso ? `start ${startIso}` : 'start now');
-  const { forecasts, startIso: start } = await fetchSpotsForecast(spots, startIso);
+  const targetStart = startIso || moroccoNowKey();
+  debugLog('open-meteo', `Fetching ${spots.length} spots + flow grid in parallel`, `start ${targetStart}`);
   const wantSwell = opts?.swell === true;
-  const [wind, swell] = await Promise.allSettled([
-    fetchFlowGrid('wind', start),
-    wantSwell ? fetchFlowGrid('swell', start) : Promise.resolve(null),
+
+  const [spotsRes, wind, swell] = await Promise.allSettled([
+    fetchSpotsForecast(spots, startIso),
+    fetchFlowGrid('wind', targetStart),
+    wantSwell ? fetchFlowGrid('swell', targetStart) : Promise.resolve(null),
   ]);
+
+  if (spotsRes.status === 'rejected') {
+    throw spotsRes.reason instanceof Error ? spotsRes.reason : new Error(String(spotsRes.reason));
+  }
+  const { forecasts, startIso: start } = spotsRes.value;
+
   if (wind.status === 'rejected') debugLog('open-meteo', 'Wind flow grid unavailable — map particles will skip wind.', wind.reason instanceof Error ? wind.reason.message : String(wind.reason), 'warn');
   if (swell.status === 'rejected') debugLog('open-meteo', 'Swell flow grid unavailable — map particles will skip swell.', swell.reason instanceof Error ? swell.reason.message : String(swell.reason), 'warn');
   debugLog('open-meteo', `Bundle ready: ${forecasts.length} spots`, {

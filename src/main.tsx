@@ -1,7 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { inject } from '@vercel/analytics'
-import 'maplibre-gl/dist/maplibre-gl.css'
 import './fonts.css'
 import './styles.css'
 import './redesign.css'

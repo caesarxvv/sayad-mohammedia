@@ -33,9 +33,9 @@ type RawLocation = {
   daily?: { time?: string[]; sunrise?: string[]; sunset?: string[] };
 };
 
-/** Spatial grid covering the whole Moroccan coast for the particle flow layer. */
-export const FLOW_GRID_LATS = [21, 23, 25, 27, 29, 31, 33, 35];
-export const FLOW_GRID_LONS = [-17, -15, -13, -11, -9, -7, -5, -3, -1];
+/** Spatial grid covering all of Morocco: Atlantic (Lagouira/Dakhla to Tangier), Strait of Gibraltar, and Mediterranean (Saidia). */
+export const FLOW_GRID_LATS = [20.5, 22.5, 24.5, 26.5, 28.5, 30.5, 32.5, 34.5, 36.5];
+export const FLOW_GRID_LONS = [-18, -16, -14, -12, -10, -8, -6, -4, -2, -1];
 
 function query(params: Record<string, string | number>): string {
   return Object.entries(params)

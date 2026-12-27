@@ -4,7 +4,6 @@ import { fmtTime, translate } from '../i18n.js';
 import {
   ArrowDownIcon,
   ArrowUpIcon,
-  MenuIcon,
   RefreshIcon,
   WindIcon,
   WaveIcon,
@@ -19,20 +18,20 @@ type Props = {
   layerMode: FlowLayerMode;
   onLayerMode: (mode: FlowLayerMode) => void;
   onLang: (lang: Lang) => void;
-  onToggleSpots: () => void;
-  onOpenFish: () => void;
   onRefresh: () => void;
-  onImportTide?: () => void;
   loading: boolean;
   hasData: boolean;
   isStale: boolean;
   lastUpdatedIso: string | null;
   errorText: string;
-  userEmail: string | null;
-  onAccount: () => void;
+  onToggleSpots?: () => void;
+  onOpenFish?: () => void;
+  onImportTide?: () => void;
+  userEmail?: string | null;
+  onAccount?: () => void;
 };
 
-/** Top HUD: brand, live marine ticker and layer/language/settings/copilot controls. */
+/** Top HUD: brand, live marine ticker, layer/language toggles and live refresh pill. */
 const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
   {
     lang,
@@ -41,17 +40,12 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
     layerMode,
     onLayerMode,
     onLang,
-    onToggleSpots,
-    onOpenFish,
     onRefresh,
-    onImportTide,
     loading,
     hasData,
     isStale,
     lastUpdatedIso,
     errorText,
-    userEmail,
-    onAccount,
   },
   ref,
 ) {
@@ -186,40 +180,18 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
             ))}
           </div>
 
-          <button type="button" className="icon-btn spots-btn" onClick={onToggleSpots} aria-label={t('btn.spots')} title={t('btn.spots')}>
-            <MenuIcon size={18} />
-            <span>{t('btn.spots')}</span>
+          <button
+            type="button"
+            className={`status-pill topbar-live-pill ${statusClass}`}
+            onClick={onRefresh}
+            title={errorText || t('status.refresh')}
+            aria-label={`${statusText}. ${t('status.refresh')}`}
+          >
+            <span className="status-dot" aria-hidden="true" />
+            <span className="status-text">{statusText}</span>
+            <RefreshIcon size={13} className={loading ? 'spin' : ''} />
           </button>
-
-          <button type="button" className="icon-btn fish-btn" onClick={onOpenFish} aria-label={t('btn.fish')} title={t('btn.fish')}>
-            <span aria-hidden="true">🐟</span>
-            <span>{t('btn.fish')}</span>
-          </button>
-
         </div>
-      </div>
-
-      <div className="topbar-foot">
-        <button
-          type="button"
-          className={`status-pill ${statusClass}`}
-          onClick={onRefresh}
-          title={errorText || t('status.refresh')}
-          aria-label={`${statusText}. ${t('status.refresh')}`}
-        >
-          <span className="status-dot" aria-hidden="true" />
-          <span className="status-text">{statusText}</span>
-          <RefreshIcon size={13} className={loading ? 'spin' : ''} />
-        </button>
-        {onImportTide ? (
-          <button type="button" className="status-pill tide-import-btn" onClick={onImportTide} title={t('btn.tide')}>
-            {t('btn.tide')}
-          </button>
-        ) : null}
-        <button type="button" className="status-pill account-pill" onClick={onAccount} title={t('auth.title')} aria-label={t('auth.title')}>
-          <span aria-hidden="true">👤</span>
-          <span className="status-text">{userEmail ? userEmail.split('@')[0] : t('auth.signIn')}</span>
-        </button>
       </div>
     </header>
   );

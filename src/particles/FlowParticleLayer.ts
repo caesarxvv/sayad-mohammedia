@@ -21,7 +21,7 @@ function clamp(n: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, n));
 }
 
-/** Bilinear sample of the 4 x 4 flow grid. u = east component, v = north component, mag = speed or height. */
+/** Bilinear + temporal interpolation of the Morocco flow grid. u = east, v = north, mag = speed or height. */
 function sampleFlow(grid: FlowGrid, lat: number, lon: number, hour: number) {
   const { lats, lons, cells } = grid;
   const rows = lats.length;
@@ -36,14 +36,18 @@ function sampleFlow(grid: FlowGrid, lat: number, lon: number, hour: number) {
   const fc = clamp((lon - lons[c]) / (lons[c1] - lons[c] || 1), 0, 1);
   const n = cells[0]?.u.length ?? 0;
   if (n === 0) return { u: 0, v: 0, mag: 0 };
-  const h = clamp(Math.round(hour), 0, n - 1);
-  const cell = (rr: number, cc: number) => cells[rr * cols + cc];
-  const a = cell(r, c);
-  const b = cell(r, c1);
-  const d = cell(r1, c);
-  const e = cell(r1, c1);
-  const mix = (key: 'u' | 'v' | 'mag') =>
+  const hClamped = clamp(hour, 0, n - 1);
+  const h0 = Math.floor(hClamped);
+  const h1 = Math.min(n - 1, h0 + 1);
+  const fh = hClamped - h0;
+  const a = cells[r * cols + c];
+  const b = cells[r * cols + c1];
+  const d = cells[r1 * cols + c];
+  const e = cells[r1 * cols + c1];
+  const mixAt = (key: 'u' | 'v' | 'mag', h: number) =>
     (a[key][h] * (1 - fc) + b[key][h] * fc) * (1 - fr) + (d[key][h] * (1 - fc) + e[key][h] * fc) * fr;
+  const mix = (key: 'u' | 'v' | 'mag') =>
+    fh === 0 ? mixAt(key, h0) : mixAt(key, h0) * (1 - fh) + mixAt(key, h1) * fh;
   return { u: mix('u'), v: mix('v'), mag: mix('mag') };
 }
 
@@ -55,8 +59,7 @@ function colorIndex(mag: number, thresholds: number[]): number {
 
 /**
  * Animated wind / swell streamlines drawn on a canvas inside MapLibre's canvas container.
- * Particles live in lon/lat and are projected every frame, so they stay locked to the coast
- * while panning and zooming. The canvas sits above the map tiles and below the spot markers.
+ * Uses fast affine projection per frame for silky 60fps across all of Morocco (Dakhla to Tangier & Saidia).
  */
 export class FlowParticleLayer {
   private ctx: CanvasRenderingContext2D | null;
@@ -71,6 +74,7 @@ export class FlowParticleLayer {
   private mode: FlowLayerMode = 'off';
   private active = false;
   private getters: Getters;
+  private reducedMotion = false;
 
   constructor(
     private map: MapLibreMap,
@@ -79,6 +83,7 @@ export class FlowParticleLayer {
   ) {
     this.getters = getters;
     this.ctx = canvas.getContext('2d');
+    this.reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.resize();
     if (typeof ResizeObserver !== 'undefined') {
       this.observer = new ResizeObserver(() => this.resize());
@@ -131,8 +136,8 @@ export class FlowParticleLayer {
   private spawn(p: Particle, west: number, east: number, south: number, north: number): void {
     p.lon = west + Math.random() * (east - west);
     p.lat = south + Math.random() * (north - south);
-    p.age = Math.random() * 0.6;
-    p.life = 2.2 + Math.random() * 2.6;
+    p.age = Math.random() * 0.5;
+    p.life = 2.4 + Math.random() * 2.8;
   }
 
   private frame = (now: number): void => {
@@ -161,7 +166,6 @@ export class FlowParticleLayer {
     this.raf = requestAnimationFrame(this.frame);
 
     if (mode !== this.mode || grid !== this.grid) {
-      // New layer or new data: restart the stream cleanly.
       this.mode = mode;
       this.grid = grid;
       this.clear();
@@ -173,9 +177,9 @@ export class FlowParticleLayer {
     const height = this.height;
     if (!width || !height) return;
 
-    // Trail fade.
+    // Smooth silky trail fade.
     ctx.globalCompositeOperation = 'destination-in';
-    ctx.fillStyle = mode === 'wind' ? 'rgba(0,0,0,0.90)' : 'rgba(0,0,0,0.92)';
+    ctx.fillStyle = mode === 'wind' ? 'rgba(0,0,0,0.915)' : 'rgba(0,0,0,0.93)';
     ctx.fillRect(0, 0, width, height);
     ctx.globalCompositeOperation = 'source-over';
 
@@ -197,19 +201,17 @@ export class FlowParticleLayer {
     const fieldH = Math.abs(se.y - nw.y);
     if (fieldW < 8 || fieldH < 8) return;
 
-    // Pixels per degree at the centre of the visible grid area.
-    const cLon = (west + east) / 2;
-    const cLat = (south + north) / 2;
-    const d = 0.01;
-    const pEast = this.map.project([cLon + d, cLat]);
-    const pWest = this.map.project([cLon - d, cLat]);
-    const pNorth = this.map.project([cLon, cLat + d]);
-    const pSouth = this.map.project([cLon, cLat - d]);
-    const pxPerLon = Math.max(1, (pEast.x - pWest.x) / (2 * d));
-    const pxPerLat = Math.max(1, (pSouth.y - pNorth.y) / (2 * d));
+    // Fast affine screen mapping for all particles (avoids thousands of map.project() calls per frame).
+    const spanLon = Math.max(1e-6, east - west);
+    const spanLat = Math.max(1e-6, north - south);
+    const xScale = (se.x - nw.x) / spanLon;
+    const yScale = (nw.y - se.y) / spanLat; // negative when north is up
+    const pxPerLon = Math.max(1, Math.abs(xScale));
+    const pxPerLat = Math.max(1, Math.abs(yScale));
 
-    // Keep the particle count tied to the visible grid area so density stays even at any zoom.
-    const target = Math.round(clamp((fieldW * fieldH) / 900, 140, 1400));
+    // Adaptive particle density across all-Morocco zoom and close shore zoom.
+    const rawTarget = Math.round(clamp((fieldW * fieldH) / 820, 180, 1500));
+    const target = this.reducedMotion ? Math.round(rawTarget * 0.45) : rawTarget;
     const particles = this.particles;
     if (particles.length > target) particles.length = target;
     while (particles.length < target) {
@@ -226,24 +228,29 @@ export class FlowParticleLayer {
     const visS = bounds.getSouth() - padLat;
     const visN = bounds.getNorth() + padLat;
 
-    const factor = mode === 'wind' ? WIND_PX_PER_UNIT : SWELL_PX_PER_UNIT;
+    const motionScale = this.reducedMotion ? 0.35 : 1;
+    const factor = (mode === 'wind' ? WIND_PX_PER_UNIT : SWELL_PX_PER_UNIT) * motionScale;
     const colors = mode === 'wind' ? WIND_COLORS : SWELL_COLORS;
     const thresholds = mode === 'wind' ? WIND_THRESHOLDS : SWELL_THRESHOLDS;
     const paths = colors.map(() => new Path2D());
 
-    for (const p of particles) {
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
       const f = sampleFlow(grid, p.lat, p.lon, hour);
       const dxPx = f.u * factor * dt;
       const dyPx = f.v * factor * dt;
       const nextLon = p.lon + dxPx / pxPerLon;
       const nextLat = p.lat + dyPx / pxPerLat;
 
-      const a = this.map.project([p.lon, p.lat]);
-      const b = this.map.project([nextLon, nextLat]);
-      if (a.x >= -24 && a.x <= width + 24 && a.y >= -24 && a.y <= height + 24) {
+      const ax = nw.x + (p.lon - west) * xScale;
+      const ay = nw.y - (north - p.lat) * yScale;
+      const bx = nw.x + (nextLon - west) * xScale;
+      const by = nw.y - (north - nextLat) * yScale;
+
+      if (ax >= -24 && ax <= width + 24 && ay >= -24 && ay <= height + 24) {
         const path = paths[colorIndex(f.mag, thresholds)];
-        path.moveTo(a.x, a.y);
-        path.lineTo(b.x, b.y);
+        path.moveTo(ax, ay);
+        path.lineTo(bx, by);
       }
 
       p.lon = nextLon;
@@ -266,9 +273,10 @@ export class FlowParticleLayer {
 
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = mode === 'wind' ? 1.7 : 1.9;
-    ctx.globalAlpha = 0.93;
+    ctx.globalAlpha = 0.92;
     for (let i = 0; i < paths.length; i++) {
+      // Slightly bolder stroke for stronger wind/swell bands for instant visual readability.
+      ctx.lineWidth = (mode === 'wind' ? 1.35 : 1.55) + i * 0.14;
       ctx.strokeStyle = colors[i];
       ctx.stroke(paths[i]);
     }

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { Lang } from '../../types';
-import { ENC_I18N, MONTHS_SHORT, trBait, trBioTag, trCategory, trTech, trTides, trTimes } from './i18n';
+import { ENC_I18N, MONTHS_SHORT, trBait, trCategory, trTech, trTides, trTimes } from './i18n';
 import MoroccoMap from './MoroccoMap';
+import SpeciesDeepGuide from './SpeciesDeepGuide';
 
 type SpeciesLike = Record<string, any>;
 
@@ -229,84 +230,7 @@ export default function SpeciesPage({
         </div>
       )}
 
-      {(species.iucnLabel || species.dietType || species.activityCycle || species.socialBehavior || species.maxLengthCm || species.maxWeightKg || (species.preyItems && species.preyItems.length > 0) || species.appCard?.howToSpot || species.appCard?.howItEatsBait) && (
-        <div
-          className="enc-season-box"
-          style={{ display: 'grid', gap: 12, marginTop: 14 }}
-        >
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-            <div className="enc-season-label" style={{ margin: 0 }}>
-              {lang === 'ar' ? 'السلوك والبيولوجيا والحماية' : lang === 'fr' ? 'Biologie, comportement & statut' : 'Behavior, Biology & Conservation'}
-              {species.family ? ` · ${species.family}` : ''}
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {species.iucnCode && (
-                <span
-                  style={{
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    padding: '3px 9px',
-                    borderRadius: 999,
-                    background: species.iucnCode === 'CR' || species.iucnCode === 'EN' ? '#fee2e2' : species.iucnCode === 'VU' || species.iucnCode === 'NT' ? '#fef3c7' : '#dcfce7',
-                    color: species.iucnCode === 'CR' || species.iucnCode === 'EN' ? '#b91c1c' : species.iucnCode === 'VU' || species.iucnCode === 'NT' ? '#92400e' : '#166534',
-                  }}
-                >
-                  IUCN: {trBioTag(species.iucnLabel || species.iucnCode, lang)}
-                </span>
-              )}
-              {species.hasHazardNote && (
-                <span
-                  style={{
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    padding: '3px 9px',
-                    borderRadius: 999,
-                    background: '#ffedd5',
-                    color: '#c2410c',
-                  }}
-                >
-                  ⚠ {lang === 'ar' ? 'حذر عند التعامل' : lang === 'fr' ? 'Attention manipulation' : 'Handling hazard'}
-                </span>
-              )}
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-            {species.dietType && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🍽 {trBioTag(species.dietType, lang)}</span>}
-            {species.activityCycle && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🕒 {trBioTag(species.activityCycle, lang)}</span>}
-            {species.socialBehavior && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🐟 {trBioTag(species.socialBehavior, lang)}</span>}
-            {species.maxLengthCm != null && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>📏 {species.maxLengthCm} cm max</span>}
-            {species.maxWeightKg != null && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>⚖ {species.maxWeightKg} kg max</span>}
-            {species.depthMinM != null && species.depthMaxM != null && (
-              <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🌊 {species.depthMinM}–{species.depthMaxM} m</span>
-            )}
-          </div>
-
-          {Array.isArray(species.preyItems) && species.preyItems.length > 0 && (
-            <div style={{ fontSize: '0.86rem', color: '#23303d', lineHeight: 1.45 }}>
-              <strong>{lang === 'ar' ? 'الغذاء الطبيعي: ' : lang === 'fr' ? 'Proies naturelles : ' : 'Natural prey: '}</strong>
-              {species.preyItems.join(' · ')}
-            </div>
-          )}
-          {species.appCard?.howToSpot && (
-            <div style={{ fontSize: '0.85rem', color: '#334155', lineHeight: 1.45 }}>
-              <strong>{lang === 'ar' ? 'كيف تتعرف عليه: ' : lang === 'fr' ? 'Comment l’identifier : ' : 'How to spot: '}</strong>
-              {species.appCard.howToSpot}
-            </div>
-          )}
-          {species.appCard?.howItEatsBait && (
-            <div style={{ fontSize: '0.85rem', color: '#334155', lineHeight: 1.45 }}>
-              <strong>{lang === 'ar' ? 'سلوك التغذية: ' : lang === 'fr' ? 'Alimentation : ' : 'Feeding mechanics: '}</strong>
-              {species.appCard.howItEatsBait}
-            </div>
-          )}
-          {species.appCard?.safetyNote && (
-            <div style={{ fontSize: '0.84rem', color: '#b45309', lineHeight: 1.4, background: '#fffbeb', padding: '8px 10px', borderRadius: 10 }}>
-              ⚠ {species.appCard.safetyNote}
-            </div>
-          )}
-        </div>
-      )}
+      <SpeciesDeepGuide species={species} lang={lang} />
 
       <div className="enc-footer-actions">
         {!isOffshore && (

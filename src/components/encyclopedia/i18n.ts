@@ -359,6 +359,15 @@ const BIO_TAGS: Record<string, { fr: string; ar: string }> = {
   'critically endangered': { fr: 'En danger critique', ar: 'مهدد بشكل حرج' },
   'data deficient': { fr: 'Données insuffisantes', ar: 'بيانات غير كافية' },
   'not listed': { fr: 'Non classé', ar: 'غير مصنف' },
+  // Water zones
+  'surf zone': { fr: 'Zone de surf', ar: 'منطقة تكسر الأمواج' },
+  'reef / rocky': { fr: 'Récif / Roche', ar: 'شعاب وصخور' },
+  'sandy / soft': { fr: 'Sable / Fond meuble', ar: 'رمال / قاع ناعم' },
+  'estuary / lagoon': { fr: 'Estuaire / Lagune', ar: 'مصب وادٍ / لاغون' },
+  seagrass: { fr: 'Herbier marin', ar: 'أعشاب بحرية' },
+  'benthic / bottom': { fr: 'Benthique / Fond', ar: 'قاعي (قرب القاع)' },
+  'pelagic / open': { fr: 'Pélagique / Pleine eau', ar: 'مياه مفتوحة' },
+  'deep sea': { fr: 'Eau profonde', ar: 'أعماق سحيقة' },
 };
 
 export function trBioTag(label: string | null | undefined, lang: Lang): string {

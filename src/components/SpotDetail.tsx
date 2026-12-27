@@ -12,6 +12,7 @@ import Sparkline from './Sparkline';
 import WhyScore from './WhyScore';
 import WeatherScene from './WeatherScene';
 import FishRankShowcase from './FishRankShowcase';
+import LivingEcosystemCard from './LivingEcosystemCard';
 import { CheckIcon, CloseIcon, PinIcon, TrashIcon } from './Icons';
 import { getLocalSpotRatingStats, saveLocalSpotRating } from './CommunityView';
 
@@ -1122,6 +1123,18 @@ export default function SpotDetail({
                 onOpenSpecies={onOpenSpecies}
               />
             )}
+
+            <LivingEcosystemCard
+              spot={displaySpot}
+              topSpecies={fishRanked[0] ? (fishById(fishList, fishRanked[0].speciesId) as any) : null}
+              swellM={m.swellWaveHeight}
+              periodS={m.swellWavePeriod}
+              windKmh={w.windSpeed}
+              tideState={String(conditions.tide?.state || 'rising')}
+              depthM={typeof (displaySpot as any).depthM === 'number' ? (displaySpot as any).depthM : null}
+              catchReports={totals.reports}
+              lang={lang}
+            />
 
             {fishTop.map((cand, i) => {
               const fish = fishById(fishList, cand.speciesId);

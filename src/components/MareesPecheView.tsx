@@ -491,10 +491,40 @@ export default function MareesPecheView({
   const show = (id: SectionFilter) => section === 'all' || section === id;
   const srX = 18 + (activeDay.sun.sunriseMin / 1440) * 292;
   const ssX = 18 + (activeDay.sun.sunsetMin / 1440) * 292;
-  const nowTimeStr = (conditions?.iso ?? new Date().toISOString()).slice(11, 16);
+  const nowTimeStr = conditions?.iso
+    ? conditions.iso.slice(11, 16)
+    : new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Casablanca',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+      }).format(new Date());
+
+  const beginnerGuide = lang === 'ar'
+    ? {
+        title: 'دليل مبسط للمبتدئين',
+        tideTip: `المد اليوم ${activeDay.coeffMidday >= 70 ? 'قوي (تيار نشط وسمك جائع)' : activeDay.coeffMidday >= 45 ? 'متوسط (ظروف متوازنة)' : 'هادئ (مناسب للصيد الخفيف)'}.`,
+        bestTip: `أفضل وقت للصيد: ساعتان قبل وبعد المد العالي${activeDay.solunar.majors[0] ? ` + فترة القمر الرئيسية (${activeDay.solunar.majors[0].startStr}–${activeDay.solunar.majors[0].endStr})` : ''}.`,
+      }
+    : lang === 'fr'
+      ? {
+          title: 'Guide simple pour débutants',
+          tideTip: `Coefficient ${activeDay.coeffMidday} : ${activeDay.coeffMidday >= 70 ? 'Marée forte (courant actif, poissons en chasse)' : activeDay.coeffMidday >= 45 ? 'Marée moyenne (conditions équilibrées)' : 'Marée calme (idéal pêche légère)'}.`,
+          bestTip: `Meilleur moment : 2 h avant et après la marée haute${activeDay.solunar.majors[0] ? ` + période majeure (${activeDay.solunar.majors[0].startStr}–${activeDay.solunar.majors[0].endStr})` : ''}.`,
+        }
+      : {
+          title: 'Simple Beginner Guide',
+          tideTip: `Coefficient ${activeDay.coeffMidday}: ${activeDay.coeffMidday >= 70 ? 'Strong tide (active currents, fish feed aggressively)' : activeDay.coeffMidday >= 45 ? 'Moderate tide (balanced shore conditions)' : 'Calm tide (best for light tackle & clear water)'}.`,
+          bestTip: `Best time to fish: 2 hours before & after High Tide${activeDay.solunar.majors[0] ? ` + Major Solunar (${activeDay.solunar.majors[0].startStr}–${activeDay.solunar.majors[0].endStr})` : ''}.`,
+        };
 
   return (
     <div className={`mp-wrap${compact ? ' mp-compact' : ' mp-full'}`} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+      <div className="mp-beginner-card">
+        <strong>💡 {beginnerGuide.title}</strong>
+        <p>{beginnerGuide.tideTip}</p>
+        <p>{beginnerGuide.bestTip}</p>
+      </div>
       {/* MareesPeche-style Cyan Top Header + Date Strip */}
       {!compact && (
         <header className="mp-cyan-bar">
@@ -740,12 +770,12 @@ export default function MareesPecheView({
                 </div>
               </div>
 
-              {/* Teardrop Tide Height Pins Chart (like screenshot 06) */}
-              <div className="mp-chart-box mp-pins-box">
-                <svg viewBox="0 0 330 120" className="mp-tide-svg" aria-label={t.coeffTitle}>
-                  <polygon points="18,16 310,16 310,104 18,104" fill="#e5e7eb" />
-                  <text x={304} y={28} textAnchor="end" fontSize="7.5" fontWeight="700" fill="#0284c7">max {activeDay.maxHistoricalM} m</text>
-                  <text x={24} y={99} textAnchor="start" fontSize="7.5" fontWeight="700" fill="#dc2626">min {activeDay.minHistoricalM} m</text>
+              {/* Teardrop Tide Height Pins Chart */}
+              <div className="mp-chart-box mp-pins-box" dir="ltr">
+                <svg viewBox="0 0 340 124" className="mp-tide-svg" aria-label={t.coeffTitle}>
+                  <polygon points="18,16 322,16 322,106 18,106" fill="#e5e7eb" />
+                  <text x={314} y={28} textAnchor="end" fontSize="7.5" fontWeight="700" fill="#0284c7">max {activeDay.maxHistoricalM} m</text>
+                  <text x={24} y={100} textAnchor="start" fontSize="7.5" fontWeight="700" fill="#dc2626">min {activeDay.minHistoricalM} m</text>
                   {activeDay.extremes.map((ex, i) => {
                     const x = 18 + (ex.minutes / 1440) * 292;
                     const y = 102 - Math.min(4.5, Math.max(0.2, ex.heightM)) * 16;

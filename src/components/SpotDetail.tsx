@@ -906,9 +906,13 @@ export default function SpotDetail({
         </div>
       )}
 
-      {/* Live 24h hour scrubber */}
+      {/* Interactive 24h Forecast Hour Timer */}
       {dayPlan && dayPlan.hours.length > 0 && (
         <section className="dx-strip" aria-label={c.live}>
+          <div className="dx-strip-top-label">
+            <span>🕒 {c.live}</span>
+            <small>{c.tapBar}</small>
+          </div>
           <div className="dx-strip-head">
             <span className="dx-strip-when">
               <strong dir="ltr">{fmtTime(iso, lang)}</strong>
@@ -929,6 +933,36 @@ export default function SpotDetail({
                 {entry.offset === 0 ? t('timeline.now') : c.inH.replace('{h}', String(entry.offset))}
               </span>
             </span>
+          </div>
+          <div className="dx-strip-slider-row" dir="ltr">
+            <button
+              type="button"
+              className="dx-strip-step"
+              disabled={entry.offset <= 0}
+              onClick={() => onOffset(Math.max(0, entry.offset - 1))}
+              aria-label="-1h"
+            >
+              ‹
+            </button>
+            <input
+              type="range"
+              className="dx-strip-range"
+              min={0}
+              max={dayPlan.hours.length - 1}
+              step={1}
+              value={Math.min(dayPlan.hours.length - 1, Math.max(0, entry.offset))}
+              onChange={(e) => onOffset(Number(e.target.value))}
+              aria-label={c.live}
+            />
+            <button
+              type="button"
+              className="dx-strip-step"
+              disabled={entry.offset >= dayPlan.hours.length - 1}
+              onClick={() => onOffset(Math.min(dayPlan.hours.length - 1, entry.offset + 1))}
+              aria-label="+1h"
+            >
+              ›
+            </button>
           </div>
           <div className="dx-strip-bars" role="group" aria-label={c.tapBar} dir="ltr">
             {dayPlan.hours.map((h) => {

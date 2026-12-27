@@ -121,53 +121,6 @@ export default function FishRankShowcase({
 
   return (
     <section className="rank-showcase" aria-label={c.prob}>
-      {/* Interactive Rank #1..#6 selector pills + prev/next controls */}
-      <div className="rank-nav-bar">
-        <div className="rank-pills" role="tablist" aria-label="Top species ranking">
-          {top6.map((item, idx) => {
-            const sp = fishById(fishList, item.speciesId);
-            if (!sp) return null;
-            const active = idx === safeIdx;
-            return (
-              <button
-                key={item.speciesId}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                className={`rank-pill${active ? ' active' : ''}`}
-                onClick={() => scrollToIdx(idx)}
-              >
-                <span className="rank-num">#{idx + 1}</span>
-                <span className="rank-pill-name">{fishName(sp, lang)}</span>
-                <span className="rank-pill-score">{item.score}</span>
-              </button>
-            );
-          })}
-        </div>
-        {top6.length > 1 && (
-          <div className="rank-arrows" aria-label={c.swipeHint}>
-            <button
-              type="button"
-              className="rank-arrow-btn"
-              onClick={() => scrollToIdx(safeIdx - 1)}
-              disabled={safeIdx <= 0}
-              aria-label={c.prev}
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              className="rank-arrow-btn"
-              onClick={() => scrollToIdx(safeIdx + 1)}
-              disabled={safeIdx >= top6.length - 1}
-              aria-label={c.next}
-            >
-              ›
-            </button>
-          </div>
-        )}
-      </div>
-
       {/* Horizontal swipeable / scrollable fish cards */}
       <div
         ref={trackRef}
@@ -198,7 +151,18 @@ export default function FishRankShowcase({
                 </div>
               </div>
 
-              <div className="rank-fish-stage">
+              <div className="rank-fish-stage" dir="ltr">
+                {top6.length > 1 && (
+                  <button
+                    type="button"
+                    className="rank-stage-arrow prev"
+                    onClick={() => scrollToIdx(idx - 1)}
+                    disabled={idx <= 0}
+                    aria-label={c.prev}
+                  >
+                    ‹
+                  </button>
+                )}
                 <img
                   src={`/img/fish/${encodeURIComponent(fish.id)}.webp`}
                   alt={name}
@@ -206,6 +170,17 @@ export default function FishRankShowcase({
                   loading={idx === 0 ? 'eager' : 'lazy'}
                   onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                 />
+                {top6.length > 1 && (
+                  <button
+                    type="button"
+                    className="rank-stage-arrow next"
+                    onClick={() => scrollToIdx(idx + 1)}
+                    disabled={idx >= top6.length - 1}
+                    aria-label={c.next}
+                  >
+                    ›
+                  </button>
+                )}
               </div>
 
               {/* 2x2 Frosted White Metric Cards — full wrap, zero clipped text */}

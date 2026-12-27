@@ -507,21 +507,110 @@ export function trHabitatPhrase(text: string | null | undefined, lang: Lang): st
   let out = String(text);
   if (lang === 'ar') {
     out = out
+      .replace(/deep crevices/gi, 'الشقوق العميقة')
+      .replace(/cliff drop-offs/gi, 'حواف الجروف الصخرية')
+      .replace(/shellfish beds/gi, 'مناطق المحار وبوزروك')
+      .replace(/sand-rock edges/gi, 'الحدود بين الرمل والصخر')
+      .replace(/mixed sand-rock/gi, 'قاع مختلط بين الرمل والصخر')
+      .replace(/sand-mud bays/gi, 'خلجان رملية طينية')
+      .replace(/algae-covered flat rocks/gi, 'صخور مسطحة مغطاة بالطحالب')
+      .replace(/algae ledges/gi, 'حواف صخرية بالطحالب')
       .replace(/rocky reefs/gi, 'شعاب صخرية')
+      .replace(/rocky points/gi, 'رؤوس صخرية')
+      .replace(/rocky shores?/gi, 'شواطئ صخرية')
+      .replace(/shallow rock flats/gi, 'مسطحات صخرية ضحلة')
       .replace(/surf foam/gi, 'رغوة الأمواج')
+      .replace(/flat sandy beaches/gi, 'شواطئ رملية مسطحة')
       .replace(/sandy beaches/gi, 'شواطئ رملية')
       .replace(/sandy bottoms?/gi, 'قاع رملي')
-      .replace(/rocky shores?/gi, 'شواطئ صخرية')
+      .replace(/sand near rocks/gi, 'رمل قرب الصخور')
+      .replace(/first\/second baïnes/gi, 'الحفر الساحلية الأولى والثانية')
+      .replace(/deep channels/gi, 'قنوات عميقة')
+      .replace(/clear cliffs/gi, 'جروف بمياه صافية')
+      .replace(/harbor edges/gi, 'حواف الموانئ')
       .replace(/estuaries/gi, 'مصبات الأودية')
       .replace(/lagoons/gi, 'البحيرات الساحلية')
       .replace(/harbors?|ports?/gi, 'الموانئ')
       .replace(/jetties|breakwaters/gi, 'الحواجز الصخرية')
       .replace(/deep water/gi, 'المياه العميقة')
+      .replace(/midwater/gi, 'وسط العمود المائي')
       .replace(/seagrass/gi, 'الأعشاب البحرية')
       .replace(/open water/gi, 'المياه المفتوحة')
-      .replace(/platins/gi, 'المسطحات الصخرية');
+      .replace(/boulders/gi, 'صخور كبيرة')
+      .replace(/kelp/gi, 'أعشاب بحرية كثيفة')
+      .replace(/platins/gi, 'المسطحات الصخرية')
+      .replace(/\(المسطحات الصخرية\)/gi, '');
   }
   return out;
 }
+
+export function trDepth(depth: string | null | undefined, lang: Lang): string {
+  if (!depth || lang === 'en') return depth || '—';
+  let out = String(depth).replace(/-/g, '–');
+  if (lang === 'ar') {
+    out = out.replace(/\bm\b/gi, 'م');
+  }
+  return out;
+}
+
+export function trBaitPhrase(text: string | null | undefined, lang: Lang): string {
+  if (!text || lang === 'en') return text || '';
+  if (lang === 'fr') return trBait(text, lang);
+  const direct = trBait(text, lang);
+  if (direct !== text) return direct;
+  return String(text)
+    .replace(/sardine pelote/gi, 'بيلوطة السردين')
+    .replace(/sardine paste/gi, 'عجينة السردين')
+    .replace(/sardine strips?/gi, 'شرائح السردين')
+    .replace(/whole sardine/gi, 'سردينة كاملة')
+    .replace(/bread paste/gi, 'عجينة الخبز')
+    .replace(/live mullet/gi, 'بوري حي')
+    .replace(/live shrimp/gi, 'كروفيت حي')
+    .replace(/tiny shrimp|small shrimp/gi, 'كروفيت صغير')
+    .replace(/shrimp|prawns?/gi, 'الروبيان (كروفيت)')
+    .replace(/squid strips?/gi, 'شرائح الكلامار')
+    .replace(/whole squid/gi, 'كلامار كامل')
+    .replace(/squid/gi, 'الكلامار')
+    .replace(/cuttlefish/gi, 'السيبيا')
+    .replace(/octopus/gi, 'الأخطبوط')
+    .replace(/razor clams?/gi, 'الكوطو (موس البحر)')
+    .replace(/mussels?/gi, 'بوزروك')
+    .replace(/marine worms?|small worms?|worms?/gi, 'ديدان البحر')
+    .replace(/crabs?/gi, 'السلطعون (عقريش)')
+    .replace(/sardines?/gi, 'السردين')
+    .replace(/metal jigs?/gi, 'طعم معدني (جيغ)')
+    .replace(/poppers?/gi, 'بوبر سطحي')
+    .replace(/sabiki/gi, 'سابيكي (ريش)')
+    .replace(/sea urchin/gi, 'قنفذ البحر')
+    .replace(/limpets?/gi, 'باتيلا')
+    .replace(/bibi/gi, 'بيبي');
+}
+
+export function trRigPhrase(text: string | null | undefined, lang: Lang): string {
+  if (!text || lang === 'en') return text || '—';
+  let out = String(text);
+  if (lang === 'ar') {
+    out = out
+      .replace(/surfcasting|surf/gi, 'سيرف كاستينغ')
+      .replace(/float/gi, 'عوامة (فلوط)')
+      .replace(/spinning/gi, 'سبينينغ')
+      .replace(/jigging/gi, 'جيغينغ')
+      .replace(/pelote/gi, 'بيلوطة')
+      .replace(/treble/gi, 'سنارة ثلاثية')
+      .replace(/hook/gi, 'سنارة')
+      .replace(/leader/gi, 'ليدر')
+      .replace(/fluorocarbon/gi, 'فلوروكاربون')
+      .replace(/braid/gi, 'بريد')
+      .replace(/sinker/gi, 'رصاصة')
+      .replace(/rod/gi, 'قصبة')
+      .replace(/\bor\b/gi, 'أو')
+      .replace(/\bwith\b/gi, 'مع')
+      .replace(/\bmm\b/gi, 'مم')
+      .replace(/\bcm\b/gi, 'سم')
+      .replace(/(\d)\s*m\b/gi, '$1 م');
+  }
+  return out;
+}
+
 
 

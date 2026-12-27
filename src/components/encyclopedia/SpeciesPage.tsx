@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Lang } from '../../types';
-import { ENC_I18N, MONTHS_SHORT, trBait, trCategory, trHabitatPhrase, trMinSize, trPeak, trSafety, trTech, trTides, trTimes } from './i18n';
+import { ENC_I18N, MONTHS_SHORT, trBaitPhrase, trCategory, trDepth, trHabitatPhrase, trMinSize, trPeak, trRigPhrase, trSafety, trTech, trTides, trTimes } from './i18n';
 import MoroccoMap from './MoroccoMap';
 import SpeciesDeepGuide from './SpeciesDeepGuide';
 
@@ -70,13 +70,21 @@ export default function SpeciesPage({
   const [imgSrc, setImgSrc] = useState<string>(species.image || `/img/fish/${species.id}.webp`);
   const [imgFailed, setImgFailed] = useState(false);
 
-  const rawDesc = locText(species.description, lang) || locText(species.behaviorLoc, lang);
-  const desc = trHabitatPhrase(cleanCopy(rawDesc), lang);
-  const rigText = isOffshore ? species.method || '—' : locText(species.rigLoc || species.rig, lang) || '—';
-  const baitsList = isOffshore ? [] : locList(species.baitsLoc || species.baits, lang).map((b) => trBait(b, lang));
   const techList = Array.isArray(species.techniques) ? species.techniques.map((t: string) => trTech(t, lang)) : [];
+  const depthText = trDepth(species.depth, lang);
+  const peakText = trPeak(species.peak, lang);
+  const habText = trHabitatPhrase(species.habitat, lang);
+
+  const rawDesc = locText(species.description, lang) || locText(species.behaviorLoc, lang);
+  const desc =
+    lang === 'ar'
+      ? `${primaryTitle}${species.scientific ? ` (${species.scientific})` : ''} ${isOffshore ? 'من أسماك الأعماق والقوارب' : 'من الأنواع الساحلية'} في المغرب${habText ? `، يعيش عادة في ${habText}` : ''}${depthText && depthText !== '—' ? ` على أعماق ${depthText}` : ''}${techList.length ? `. يُصاد بطرق: ${techList.join('، ')}` : ''}${peakText ? `. ذروة النشاط: ${peakText}` : ''}.`
+      : trHabitatPhrase(cleanCopy(rawDesc), lang);
+
+  const rigText = isOffshore ? species.method || '—' : trRigPhrase(locText(species.rigLoc || species.rig, lang) || '—', lang);
+  const baitsList = isOffshore ? [] : locList(species.baitsLoc || species.baits, lang).map((b) => trBaitPhrase(b, lang));
   const safetyText = isOffshore
-    ? species.legalNotes || copy.offshoreBadge
+    ? trSafety(species.legalNotes || copy.offshoreBadge, lang)
     : trSafety(species.safety || locText(species.tipLoc, lang) || '—', lang);
 
   const hotspots: string[] = Array.isArray(species.hotspots)
@@ -89,13 +97,13 @@ export default function SpeciesPage({
 
   const factPairs: Array<[string, string, string, string]> = isOffshore
     ? [
-        [copy.depth, species.depth || '—', copy.method, species.method || '—'],
-        [copy.coast, hotspots.slice(0, 2).join(', ') || '—', copy.safetyHeading, trSafety(species.legalNotes || '—', lang)],
+        [copy.depth, depthText, copy.method, species.method || '—'],
+        [copy.coast, hotspots.slice(0, 2).join(' · ') || '—', copy.safetyHeading, trSafety(species.legalNotes || '—', lang)],
       ]
     : [
         [
           copy.depth,
-          species.depth || '—',
+          depthText,
           copy.minSize,
           trMinSize(species.minLegalSize || '—', lang),
         ],
@@ -103,7 +111,7 @@ export default function SpeciesPage({
           copy.waterTemp,
           Array.isArray(species.waterTemp) ? `${species.waterTemp[0]}–${species.waterTemp[1]} °C` : '—',
           copy.idealSwell,
-          Array.isArray(species.idealSwell) ? `${species.idealSwell[0]}–${species.idealSwell[1]} m` : '—',
+          Array.isArray(species.idealSwell) ? `${species.idealSwell[0]}–${species.idealSwell[1]} ${lang === 'ar' ? 'م' : 'm'}` : '—',
         ],
         [
           copy.bestTide,

@@ -200,7 +200,7 @@ export default function SpeciesDeepGuide({
                 color: iucnCode === 'CR' || iucnCode === 'EN' ? '#b91c1c' : iucnCode === 'VU' || iucnCode === 'NT' ? '#92400e' : '#166534',
               }}
             >
-              IUCN: {trBioTag(iucnLabel || iucnCode, lang)}
+              {lang === 'ar' ? 'الحماية:' : 'IUCN:'} {trBioTag(iucnLabel || iucnCode, lang)}
             </span>
           )}
           {hasHazard && (
@@ -312,15 +312,57 @@ export default function SpeciesDeepGuide({
         </div>
       )}
 
-      {/* Safety warning */}
-      {card.safety_note && (
+      {/* Safety warning (localized) */}
+      {hasHazard && (
         <div style={{ fontSize: '0.84rem', color: '#b45309', lineHeight: 1.45, background: '#fffbeb', padding: '10px 12px', borderRadius: 10, border: '1px solid #fde68a' }}>
-          ⚠ {card.safety_note}
+          ⚠ {lang === 'ar'
+            ? 'هذا النوع قد يسبب إصابة أو يحتوي على أشواك سامة / أسنان حادة. استعمل قفازات وملقطاً عند فك السنارة.'
+            : lang === 'fr'
+              ? 'Cette espèce peut présenter un risque (épines venimeuses ou dents tranchantes). Utilisez des gants et une pince.'
+              : card.safety_note || 'Handle with care — potential spines, venom, or sharp teeth. Use gloves and pliers.'}
         </div>
       )}
 
-      {/* Fisherman info cards */}
-      {infoCards.length > 0 && (
+      {/* Localized Tactical Angler Summary for AR / FR */}
+      {lang !== 'en' && (
+        <div
+          style={{
+            background: '#f8fafc',
+            border: '1px solid rgba(15, 28, 46, 0.07)',
+            borderRadius: 12,
+            padding: '12px 14px',
+            fontSize: '0.86rem',
+            color: '#1e293b',
+            lineHeight: 1.6,
+          }}
+        >
+          <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0f766e', marginBottom: 4 }}>
+            {lang === 'ar' ? 'خلاصة سريعة للصياد' : 'Résumé rapide du pêcheur'}
+          </div>
+          {lang === 'ar' ? (
+            <>
+              {dietType ? `نظام الغذاء: ${trBioTag(dietType, 'ar')}` : 'نوع بحري مميز'}
+              {activityCycle ? ` · ينشط بشكل خاص: ${trBioTag(activityCycle, 'ar')}` : ''}
+              {socialBehavior ? ` · السلوك: ${trBioTag(socialBehavior, 'ar')}` : ''}
+              {waterZones.length > 0 ? ` · يتواجد في: ${waterZones.map((z) => trBioTag(z, 'ar')).join('، ')}` : ''}
+              {depthMinM != null && depthMaxM != null ? ` · نطاق العمق: ${depthMinM}–${depthMaxM} م` : ''}
+              {iucnCode === 'CR' || iucnCode === 'EN' ? ' · تنبيه: نوع مهدد بالانقراض، يُنصح بإطلاقه حياً لحماية الثروة السمكية.' : '.'}
+            </>
+          ) : (
+            <>
+              {dietType ? `Régime : ${trBioTag(dietType, 'fr')}` : 'Espèce marine notable'}
+              {activityCycle ? ` · Rythme : ${trBioTag(activityCycle, 'fr')}` : ''}
+              {socialBehavior ? ` · Comportement : ${trBioTag(socialBehavior, 'fr')}` : ''}
+              {waterZones.length > 0 ? ` · Zones : ${waterZones.map((z) => trBioTag(z, 'fr')).join(', ')}` : ''}
+              {depthMinM != null && depthMaxM != null ? ` · Profondeur : ${depthMinM}–${depthMaxM} m` : ''}
+              {iucnCode === 'CR' || iucnCode === 'EN' ? ' · Attention : espèce menacée, remise à l’eau recommandée.' : '.'}
+            </>
+          )}
+        </div>
+      )}
+
+      {/* Fisherman info cards (cleaned English source — only shown in English mode to keep AR/FR strictly localized) */}
+      {lang === 'en' && infoCards.length > 0 && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 10 }}>
           {infoCards.map((ic) => (
             <div
@@ -339,18 +381,11 @@ export default function SpeciesDeepGuide({
         </div>
       )}
 
-      {/* Full Wikipedia Field Notes Accordion */}
-      {sections.length > 0 && (
+      {/* Clean angler-relevant Field Notes Accordion (English only) */}
+      {lang === 'en' && sections.length > 0 && (
         <div style={{ display: 'grid', gap: 6, marginTop: 2 }}>
           <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155' }}>
             {c.deepTitle}
-            {deep?.metrics?.word_count
-              ? lang === 'ar'
-                ? ` (${deep.metrics.word_count} كلمة — نص مرجعي بالإنجليزية)`
-                : lang === 'fr'
-                  ? ` (${deep.metrics.word_count} mots — source anglaise)`
-                  : ` (${deep.metrics.word_count} words)`
-              : ''}
           </div>
           {sections.map(([key, text]) => (
             <details

@@ -2,6 +2,32 @@ const fs = require('fs');
 const data = require('./species.json');
 const offshoreData = require('./offshore.json');
 const methodsData = require('./methods.json');
+const enrichment = fs.existsSync('scripts/enrichment.json') ? require('./enrichment.json') : {};
+
+function mergeEnrichment(id, base) {
+  const e = enrichment[id];
+  if (!e) return base;
+  return {
+    ...base,
+    slug: e.slug || base.slug || id.toLowerCase(),
+    family: e.family || base.family || null,
+    genus: e.genus || base.genus || null,
+    iucnCode: e.iucnCode || null,
+    iucnLabel: e.iucnLabel || null,
+    maxLengthCm: e.maxLengthCm ?? null,
+    maxWeightKg: e.maxWeightKg ?? null,
+    depthMinM: e.depthMinM ?? null,
+    depthMaxM: e.depthMaxM ?? null,
+    dietType: e.dietType && e.dietType !== 'Unspecified' ? e.dietType : null,
+    activityCycle: e.activityCycle && e.activityCycle !== 'Unspecified' ? e.activityCycle : null,
+    socialBehavior: e.socialBehavior && e.socialBehavior !== 'Unspecified' ? e.socialBehavior : null,
+    waterZones: Array.isArray(e.waterZones) ? e.waterZones : [],
+    hasHazardNote: Boolean(e.hasHazardNote),
+    preyItems: Array.isArray(e.preyItems) ? e.preyItems : [],
+    wikipediaUrl: e.wikipediaUrl || base.wiki || null,
+    appCard: e.appCard || null,
+  };
+}
 
 const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 function parseMonths(str) {
@@ -139,7 +165,7 @@ const out = data.map((d) => {
 
   const aliases = [nameEn, nameFr, nameDarija, nameAr, scientific, id, category, ...(EXTRA_ALIASES[scientific] || [])];
 
-  return {
+  return mergeEnrichment(id, {
     id,
     availability: 'shore',
     category,
@@ -184,15 +210,17 @@ const out = data.map((d) => {
     behavior: behaviorLoc,
     tip: tipLoc,
     spots: [],
-  };
+  });
 });
 
-const offshoreOut = offshoreData.map((o) => ({
-  ...o,
-  emoji: emojiFor(o.category),
-  image: `/img/fish/${o.id}.webp`,
-  aliases: [o.nameEn, o.nameFr, o.nameDarija, o.nameAr, o.scientific, o.id, o.category].filter(Boolean),
-}));
+const offshoreOut = offshoreData.map((o) =>
+  mergeEnrichment(o.id, {
+    ...o,
+    emoji: emojiFor(o.category),
+    image: `/img/fish/${o.id}.webp`,
+    aliases: [o.nameEn, o.nameFr, o.nameDarija, o.nameAr, o.scientific, o.id, o.category].filter(Boolean),
+  })
+);
 
 const header = `// Auto-generated from Morocco_Coastal_Offshore_Fishing_Database.xlsx (${out.length} shore + ${offshoreOut.length} offshore species).\n`;
 const body =

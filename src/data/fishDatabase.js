@@ -195,7 +195,55 @@ export const FISH_DATABASE = [
       "fr": "Observe legal size; beware sneaker waves",
       "ar": "Observe legal size; beware sneaker waves"
     },
-    "spots": []
+    "spots": [],
+    "slug": "white-seabream",
+    "family": "Sparidae",
+    "genus": "Diplodus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 45,
+    "maxWeightKg": 1.9,
+    "depthMinM": 0,
+    "depthMaxM": 150,
+    "dietType": "Omnivore",
+    "activityCycle": "Diurnal",
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Surf Zone",
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Seagrass",
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "amphipods & isopods",
+      "gastropods & snails",
+      "marine worms",
+      "sea urchins",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Diplodus_sargus",
+    "appCard": {
+      "quick_summary": "Diplodus sargus, the sargo, common white seabream, or white seabream is a species of marine ray-finned fish belonging to the family Sparidae, which includes the seabreams and porgies.",
+      "how_to_spot": "Diplodus sargus has a deep, somewhat compressed body with a high, arched back. The cheeks and gill cover are scaled.",
+      "where_it_lives": "Duiplodus sargus is found in the northeastern Atlantic from the southern Brittany, the Bay of Biscay and the Atlantic coasts of Spain and Portugal into the Strait of Gibraltar and throughout the...",
+      "depth_range": "0–150 m",
+      "max_size": "Up to 45 cm · 1.9 kg max",
+      "how_it_lives": "Diplodus sargus is a daytime active, omnivorous fish which feeds on algae, sea-urchins, worms, gastropods and amphipods.",
+      "what_it_eats": "Omnivore: Amphipods & isopods, gastropods & snails, marine worms, sea urchins, algae & seaweed",
+      "how_it_eats_bait": "At the front of each jaw there are 8, occasionally 10 in the upper jaw, incisor-like teeth with several rows of molar-like teeth behind them.",
+      "tag_pills": [
+        "Omnivore",
+        "Diurnal",
+        "Schooling",
+        "Surf Zone",
+        "Reef / Rocky",
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Diplodus sargus is commercially fished, with 3,713 tonnes taken in 2008."
+    }
   },
   {
     "id": "SP-02",
@@ -390,7 +438,47 @@ export const FISH_DATABASE = [
       "fr": "Strong crushing jaws",
       "ar": "Strong crushing jaws"
     },
-    "spots": []
+    "spots": [],
+    "slug": "gilthead-seabream",
+    "family": "Sparidae",
+    "genus": "Sparus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 70,
+    "maxWeightKg": 17.2,
+    "depthMinM": 1,
+    "depthMaxM": 150,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Seagrass",
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Gilt-head_bream",
+    "appCard": {
+      "quick_summary": "The gilt-head bream (Sparus aurata), also known as the gilthead, dourade, gilt-head seabream, European seabream or silver seabream, is a species of marine ray-finned fish belonging to the family Sparidae, the seabreams or porgies.",
+      "how_to_spot": "The gilt-head bream has a deep body, with a large, deep head which has its relatively small eyes placed high on the head. The diameter of the eyes is shorter than the length of the snout.",
+      "where_it_lives": "The gilt-head bream is found in the northeastern Atlantic and the Mediterranean from Great Britain and Ireland to possibly as far south as Senegal, including the Canary Islands.",
+      "depth_range": "1–150 m",
+      "max_size": "Up to 70 cm · 17.2 kg max",
+      "how_it_lives": "The gilt-head bream feeds mainly on shellfish, but also some plant material Gilt-head bream are protandrous sequential hermaphrodites, maturing as males by age 2, before some develop ovaries and lose their testes in later life.",
+      "what_it_eats": "Carnivore: Algae & seaweed",
+      "how_it_eats_bait": "The diameter of the eyes is shorter than the length of the snout. It has large and robust teeth in the jaws with four to six large, pointed canine-like teeth in the front the jaws with 2 to 4 rows of blunt, round teeth laterally.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft",
+        "Seagrass",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Gilt-head seabream is an esteemed food fish, but catches of wild fish have been relatively modest, between 6,100 and 9,600 metric tons (6,000 and 9,400 long tons; 6,700 and 10,600 short tons) in..."
+    }
   },
   {
     "id": "SP-03",
@@ -583,7 +671,44 @@ export const FISH_DATABASE = [
       "fr": "Bolts for caves; firm drag",
       "ar": "Bolts for caves; firm drag"
     },
-    "spots": []
+    "spots": [],
+    "slug": "zebra-seabream",
+    "family": "Sparidae",
+    "genus": "Diplodus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 55,
+    "maxWeightKg": 2.7,
+    "depthMinM": 30,
+    "depthMaxM": 80,
+    "dietType": "Omnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Diplodus_cervinus",
+    "appCard": {
+      "quick_summary": "Diplodus cervinus, the zebra sea bream, is a species of marine ray-finned fish belonging to the family Sparidae, which includes the seabreams and porgies.",
+      "how_to_spot": "Diplodus cervinushas an oval shaped body which is deep and compressed with a moderately sharp snout and a thick lipped slightly protrusible mouth.",
+      "where_it_lives": "Diplodus cervinus is found in the eastern AtlanticOcean from the Bay of Biscay to Mauretania, including the Canary Islands, Madeira and the Cape Verde Islands, into the Mediterranean Sea but not the Black Sea.",
+      "depth_range": "30–80 m",
+      "max_size": "Up to 55 cm · 2.7 kg max",
+      "how_it_lives": "Diplodus cervinus is an omnivorous fish which feeds on small invertebrates and seaweeds.",
+      "what_it_eats": "",
+      "how_it_eats_bait": "Diplodus cervinushas an oval shaped body which is deep and compressed with a moderately sharp snout and a thick lipped slightly protrusible mouth.",
+      "tag_pills": [
+        "Omnivore",
+        "Schooling",
+        "Reef / Rocky",
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Diplodus cervinus has many threats to its population."
+    }
   },
   {
     "id": "SP-04",
@@ -779,7 +904,56 @@ export const FISH_DATABASE = [
       "fr": "Mixed schools with white seabream",
       "ar": "Mixed schools with white seabream"
     },
-    "spots": []
+    "spots": [],
+    "slug": "two-banded-seabream",
+    "family": "Sparidae",
+    "genus": "Diplodus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 45,
+    "maxWeightKg": 1.3,
+    "depthMinM": 0,
+    "depthMaxM": 160,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Seagrass",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "amphipods & isopods",
+      "gastropods & snails",
+      "molluscs",
+      "marine worms",
+      "sea urchins",
+      "starfish & brittle stars",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Diplodus_vulgaris",
+    "appCard": {
+      "quick_summary": "Diplodus vulgaris, the common two-banded sea bream, is a species of marine ray-finned fish belonging to the family Sparidae, which includes the seabreams and porgies.",
+      "how_to_spot": "Diplodus vulgaris has an oval shaped, deep, compressed body with a moderately fleshy-lipped slightly protrusible mouth.",
+      "where_it_lives": "Diplodus vulgaris is found in the northeastern Atlantic Ocean from the Canary Islands and Madeira north to the Bay of Biscay and throughout the Mediterranean and Black Sea.",
+      "depth_range": "0–160 m",
+      "max_size": "Up to 45 cm · 1.3 kg max",
+      "how_it_lives": "Diplodus vulgaris is carnivorous, a study of their diet in the Adriatic Sea found that the preyed on crustaceans, molluscs, polychaetes, fish eggs and sea urchins with the most important prey being zooplanktonic copepods and gastropods.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, amphipods & isopods, gastropods & snails, molluscs, marine worms",
+      "how_it_eats_bait": "There are 8 slender brown coloured incisor-like teeth at the front of each jaw with between 3 and 5 rows of molar-like teeth in the upper jaw and between2 and 4 rows of similar teeth in the lower jaw.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Seagrass"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Diplodus vulgaris is subjected to semi-industrial fishing in some parts of the Mediterranean such as Sicily, the Adriatic Sea and Egypt whereas in other areas it is mainly targeted by artisanal..."
+    }
   },
   {
     "id": "SP-05",
@@ -943,7 +1117,51 @@ export const FISH_DATABASE = [
       "fr": "Easy harbor sport",
       "ar": "Easy harbor sport"
     },
-    "spots": []
+    "spots": [],
+    "slug": "annular-seabream",
+    "family": "Sparidae",
+    "genus": "Diplodus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 28,
+    "maxWeightKg": 0.33,
+    "depthMinM": 0,
+    "depthMaxM": 90,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Seagrass"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "gastropods & snails",
+      "molluscs",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Diplodus_annularis",
+    "appCard": {
+      "quick_summary": "Diplodus annularis, the annular seabream is a species of marine ray-finned fish belonging to the family Sparidae, which includes the seabreams and porgies. This species is found in the Eastern Atlantic Ocean and Mediterranean.",
+      "how_to_spot": "Diplodus annularis has a deep, compressed body with an elongated ovate shape. Its dorsal fin is supported by 11 spines and between 11 and 13 soft rays while there are 3 spines and 11 or 12 soft rays supporting the anal fin.",
+      "where_it_lives": "Diplodus annularis is widespread in the Mediterranean Sea, in the Black and Azov Seas and in the Eastern Atlantic Ocean from the Bay of Biscay south to the Straits of Gibraltar, including Madeira and the...",
+      "depth_range": "0–90 m",
+      "max_size": "Up to 28 cm · 330 g max",
+      "how_it_lives": "Diplodus annularis, like other sparids, is mainly predatory and a study in the Gulf of Gabes in Tunisia found that their diet was dominated by molluscs and other bony fishes, with crustaceans and plant material also being important.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, gastropods & snails, molluscs, algae & seaweed",
+      "how_it_eats_bait": "There are 8 incisor-like teeth in the front of each jaw with 1 to 3 rows of molar-like teeth just behind the incisors.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Seagrass"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Diplodus annularis is a target species for commercial fisheries and, in Sicily and the Adriatic, the fishery is semi-industrial while in others it is caught in artisanal fisheries."
+    }
   },
   {
     "id": "SP-06",
@@ -1134,7 +1352,56 @@ export const FISH_DATABASE = [
       "fr": "Strong fighter",
       "ar": "Strong fighter"
     },
-    "spots": []
+    "spots": [],
+    "slug": "sharp-snout-seabream",
+    "family": "Sparidae",
+    "genus": "Diplodus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 60,
+    "maxWeightKg": 1.7,
+    "depthMinM": 0,
+    "depthMaxM": 150,
+    "dietType": "Omnivore",
+    "activityCycle": "Diurnal",
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Surf Zone",
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "amphipods & isopods",
+      "squid & octopus",
+      "algae & seaweed",
+      "detritus & organic matter",
+      "jellyfish & tunicates"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Diplodus_puntazzo",
+    "appCard": {
+      "quick_summary": "Diplodus puntazzo, the sharpsnout seabream, sheephead bream or puntazzo, is a species of marine ray-finned fish belonging to the family Sparidae, which includes the seabreams and porgies.",
+      "how_to_spot": "Diplodus puntazzo has an oval shaped, compressed body with a slightly protrusible mouth which has moderately fleshy lips.",
+      "where_it_lives": "Diplodus puntazzo is found in the eastern Atlantic Ocean with its northern most limit in the southern Bay of Biscay off northern Spain, although it is very uncommon in this area, south to Sierra Leone.",
+      "depth_range": "0–150 m",
+      "max_size": "Up to 60 cm · 1.7 kg max",
+      "how_it_lives": "Diplosus puntazzo is omnivorous, in a study of the diet of fish caught in the Gulf of Gabes plants were found to be the largest proportion, almost 90%, of the diet with fishes and invertebrates being additional components.",
+      "what_it_eats": "Omnivore: Small fish, crustaceans, amphipods & isopods, squid & octopus, algae & seaweed, detritus & organic matter",
+      "how_it_eats_bait": "There are 8 brown coloured incisor-like teeth in the front of both the upper and lower jaw with 3 or 4 rows of smaller molar-like teeth, although these tend to be lost in adults.",
+      "tag_pills": [
+        "Omnivore",
+        "Diurnal",
+        "Schooling",
+        "Surf Zone",
+        "Reef / Rocky",
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Diplodus puntazzo is fished for semi-industrially off Sicily, although elsewhere in its range it is caught mainly by artisinal fishers, as well as by recreational fishers."
+    }
   },
   {
     "id": "SP-07",
@@ -1327,7 +1594,53 @@ export const FISH_DATABASE = [
       "fr": "Feeds right in first surf trough",
       "ar": "Feeds right in first surf trough"
     },
-    "spots": []
+    "spots": [],
+    "slug": "sand-steenbras",
+    "family": "Sparidae",
+    "genus": "Lithognathus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": 1,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Sandy / Soft",
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crabs",
+      "amphipods & isopods",
+      "mussels & clams",
+      "gastropods & snails",
+      "molluscs",
+      "marine worms",
+      "sea urchins"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Sand_steenbras",
+    "appCard": {
+      "quick_summary": "The sand steenbras or striped seabream (Lithognathus mormyrus) is a species of marine fish in the family Sparidae, colloquially known as the common bastardfish for nipping at the legs of swimmers.",
+      "how_to_spot": "The sand steenbras is a moderately deep-bodied fish that can grow to a length of about 55 cm (22 in), with a weight of around 1 kg (2.2 lb), but a more common size is 30 cm (12 in).",
+      "where_it_lives": "The species is widely distributed in shallow seas at depths down to about 150 m (492 ft).",
+      "depth_range": null,
+      "max_size": "1 kg max",
+      "how_it_lives": "The sand steenbras feeds mainly on invertebrates which it picks off the seabed. Its diet includes gastropod molluscs, bivalve molluscs, polychaete worms, crabs, amphipods, copepods, sea urchins and small fish.",
+      "what_it_eats": "Carnivore: Small fish, crabs, amphipods & isopods, mussels & clams, gastropods & snails, molluscs",
+      "how_it_eats_bait": "The sand steenbras feeds mainly on invertebrates which it picks off the seabed.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Sandy / Soft",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "SP-08",
@@ -1518,7 +1831,44 @@ export const FISH_DATABASE = [
       "fr": "Very line-shy",
       "ar": "Very line-shy"
     },
-    "spots": []
+    "spots": [],
+    "slug": "saddled-seabream",
+    "family": "Sparidae",
+    "genus": "Oblada",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 36.6,
+    "maxWeightKg": 0.53,
+    "depthMinM": 0,
+    "depthMaxM": 30,
+    "dietType": "Omnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Seagrass"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Saddled_seabream",
+    "appCard": {
+      "quick_summary": "The saddled seabream (Oblada melanura), also called the saddle bream or oblade, is a species of ray-finned fish belonging to the family Sparidae, which includes the seabreams and porgies.",
+      "how_to_spot": "The saddled seabream has an oblong shaped, somewhat compressed body. The dorsal profile of the head is straight and it has an elongated, sharply pointed snout with a low set horizontal, fleshy lipped mouth.",
+      "where_it_lives": "The saddled seabream is found in the Eastern Atlantic where it ranges from in the Bay of Biscay, Madeira, Cape Verde, Canary Islands and Strait of Gibraltar south to Angola.",
+      "depth_range": "0–30 m",
+      "max_size": "Up to 36.6 cm · 530 g max",
+      "how_it_lives": "The saddled seabream is a gregarious fish, spawning in June and July. This species is an omnivorous fish, but feeds mainly on small invertebrates.",
+      "what_it_eats": "",
+      "how_it_eats_bait": "The dorsal profile of the head is straight and it has an elongated, sharply pointed snout with a low set horizontal, fleshy lipped mouth.",
+      "tag_pills": [
+        "Omnivore",
+        "Schooling",
+        "Reef / Rocky",
+        "Seagrass"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The saddled seabream is valued as a food fish in the Mediterranean where 862 t (848 long tons; 950 short tons) were landed in 2005."
+    }
   },
   {
     "id": "SP-09",
@@ -1699,7 +2049,46 @@ export const FISH_DATABASE = [
       "fr": "Gut immediately (toxic algae risk in summer)",
       "ar": "Gut immediately (toxic algae risk in summer)"
     },
-    "spots": []
+    "spots": [],
+    "slug": "salema-porgy",
+    "family": "Sparidae",
+    "genus": "Sarpa",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 51,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Herbivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Seagrass"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "crustaceans",
+      "algae & seaweed",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Salema_porgy",
+    "appCard": {
+      "quick_summary": "The salema porgy (Sarpa salpa), also known as the dreamfish, salema, cow bream, karanteen, salpa, saupe, strepie or goldline, is a species of marine ray-finned fish belonging to the family Sparidae, which includes the seabreams and porgies.",
+      "how_to_spot": "The salema porgy has a moderately slender, neatly oval body which has a depth which fits into its standard length 2.8 times.",
+      "where_it_lives": "It is found in the eastern Atlantic Ocean, Mediterranean Sea and southwestern Indian Ocean.",
+      "depth_range": null,
+      "max_size": "Up to 51 cm (typ. 30 cm)",
+      "how_it_lives": "This species is a protandrous hermaphrodite. Off South Africa spawning takes place between April and September and there is an annual migration between nursery areas in the Eastern and Western Cape to KwaZulu-Natal.",
+      "what_it_eats": "Herbivore: Crustaceans, algae & seaweed, plankton",
+      "how_it_eats_bait": "There is a single row of notched incisor-like teeth on the upper jaw and pointed incisor-like teeth on the lower jaw, and there are no molar-like teeth.",
+      "tag_pills": [
+        "Herbivore",
+        "Seagrass",
+        "Caution / Hazard"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "SP-10",
@@ -1889,7 +2278,52 @@ export const FISH_DATABASE = [
       "fr": "Bold bite",
       "ar": "Bold bite"
     },
-    "spots": []
+    "spots": [],
+    "slug": "black-seabream",
+    "family": "Sparidae",
+    "genus": "Spondyliosoma",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 60,
+    "maxWeightKg": 1.2,
+    "depthMinM": 5,
+    "depthMaxM": 300,
+    "dietType": "Omnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Seagrass",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Black_seabream",
+    "appCard": {
+      "quick_summary": "The black seabream (Spondyliosoma cantharus) is a species of marine ray-finned fish belonging to the family Sparidae, which includes the seabreams and porgies.",
+      "how_to_spot": "The black seabream has a moderately deep body with a small, round profiled head with a mouth that extends as far back as the front of the eye.",
+      "where_it_lives": "The black seabream has a wide distribution in the eastern Atlantic Ocean from Scandinavia in the north to Namibia in the south, including the Macaronesia, the Mediterranean and the western Black Sea.",
+      "depth_range": "5–300 m",
+      "max_size": "Up to 60 cm · 1.2 kg max",
+      "how_it_lives": "The black seabream is omnivorous, feeding on algae and benthic invertebrates. especially crustaceans. It often gathers in large schools.",
+      "what_it_eats": "Omnivore: Small fish, crustaceans, algae & seaweed",
+      "how_it_eats_bait": "There are 4 to 6 rows of conical and thin teeth, the outer teeth enlarged especially at the front of the jaw, in both jaws. The black seabream is omnivorous, feeding on algae and benthic invertebrates. especially crustaceans.",
+      "tag_pills": [
+        "Omnivore",
+        "Schooling",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Seagrass"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The black seabream is a valued food fish and is an important target species for commercial fisheries, as well as for recreational fishers during the spawning season."
+    }
   },
   {
     "id": "SP-11",
@@ -2078,7 +2512,49 @@ export const FISH_DATABASE = [
       "fr": "Requires +100m casts",
       "ar": "Requires +100m casts"
     },
-    "spots": []
+    "spots": [],
+    "slug": "common-pandora",
+    "family": "Sparidae",
+    "genus": "Pagellus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 60,
+    "maxWeightKg": 3.2,
+    "depthMinM": 0,
+    "depthMaxM": 300,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "squid & octopus",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Common_pandora",
+    "appCard": {
+      "quick_summary": "The common pandora (Pagellus erythrinus), also known as king of the breams, pandora, red pandora or Spanish seabream, is a species of marine ray-finned fish belonging to the family Sparidae, which includes the seabreams and porgies.",
+      "how_to_spot": "The common pandora has an oval, compressed body with a straight dorsal profile to the head. The eye has a diameter that is clearly shorter than the length of the snout.",
+      "where_it_lives": "The common pandora has a wide range along the eastern shores of the Atlantic Ocean, from the coast of West Africa from Guinea Bissau north to the Strait of Gibraltar including Cape Verde, Madeira and the...",
+      "depth_range": "0–300 m",
+      "max_size": "Up to 60 cm · 3.2 kg max",
+      "how_it_lives": "The common pandora is a protogynous hermaphroditism in which the females change sex to become males when they reach lengths between 12.8 and 20.3 cm (5.0 and 8.0 in).",
+      "what_it_eats": "Small fish, crustaceans, squid & octopus, marine worms",
+      "how_it_eats_bait": "The eye has a diameter that is clearly shorter than the length of the snout.",
+      "tag_pills": [
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The common pandora is an important target species for fisheries in the Mediterranean and Atlantic and there are indications that the stocks are being overfished in a number of areas of the..."
+    }
   },
   {
     "id": "SP-12",
@@ -2265,7 +2741,52 @@ export const FISH_DATABASE = [
       "fr": "Juveniles enter harbors at night",
       "ar": "Juveniles enter harbors at night"
     },
-    "spots": []
+    "spots": [],
+    "slug": "axillary-blackspot-seabream",
+    "family": "Sparidae",
+    "genus": "Pagellus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 36,
+    "maxWeightKg": null,
+    "depthMinM": 0,
+    "depthMaxM": 500,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Seagrass",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "shrimp & prawns",
+      "crustaceans",
+      "amphipods & isopods",
+      "molluscs",
+      "squid & octopus",
+      "marine worms",
+      "starfish & brittle stars"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Pagellus_acarne",
+    "appCard": {
+      "quick_summary": "Pagellus acarne, the axillary seabream or Spanish seabream is a species of marine ray-finned fish belonging to the family Sparidae, which includes the seabreams and porgies.",
+      "how_to_spot": "Pagellus acarne has a moderately laterally flattened, fusiform body with a concave dorsal profile to the head above the eyes, a flat space between the eyes and a conical snout.",
+      "where_it_lives": "Pagellus acarne is found in the eastern Atlantic Ocean from the British Isles and Denmark, where it is rare in both regions, south through the Bay of Biscay and Atlantic coast of Iberia to Senegal...",
+      "depth_range": "0–500 m",
+      "max_size": "Up to 36 cm",
+      "how_it_lives": "Pagellus acarne is a carnivorous species, a study in the Gulf of Tunis found that these fishes preyed on 36 species of prey, mainly crustaceans, molluscs and echinoderms.",
+      "what_it_eats": "Carnivore: Small fish, shrimp & prawns, crustaceans, amphipods & isopods, molluscs, squid & octopus",
+      "how_it_eats_bait": "Pagellus acarne has a moderately laterally flattened, fusiform body with a concave dorsal profile to the head above the eyes, a flat space between the eyes and a conical snout.",
+      "tag_pills": [
+        "Carnivore",
+        "Seagrass",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Pagellus acarne is an important species in commercial fisheries throughout its range."
+    }
   },
   {
     "id": "SP-13",
@@ -2451,7 +2972,50 @@ export const FISH_DATABASE = [
       "fr": "Cliff target",
       "ar": "Cliff target"
     },
-    "spots": []
+    "spots": [],
+    "slug": "red-porgy",
+    "family": "Sparidae",
+    "genus": "Pagrus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": 10,
+    "depthMaxM": 80,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Seagrass",
+      "Estuary / Lagoon",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "molluscs"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Red_porgy",
+    "appCard": {
+      "quick_summary": "The red porgy (Pagrus pagrus), also known as the common seabream or Couch's bream, is a species of marine ray-finned fish in the family Sparidae.",
+      "how_to_spot": "The red porgy is a moderately deep-bodied fish with an oblong shaped body. The standard length is 75 cm (30 in), although a more typical length is about half of this.",
+      "where_it_lives": "The red porgy is found in warm coastal waters on either side of the Atlantic Ocean.",
+      "depth_range": "10–80 m",
+      "max_size": null,
+      "how_it_lives": "Red porgies are demersal fish, feeding mostly on or near the seabed on crustaceans, molluscs and small fish. They are protogynous hermaphrodites, with most individuals starting life as females and at some point changing sex to males.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, molluscs",
+      "how_it_eats_bait": "Red porgies are demersal fish, feeding mostly on or near the seabed on crustaceans, molluscs and small fish.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Seagrass",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "SP-14",
@@ -2624,7 +3188,45 @@ export const FISH_DATABASE = [
       "fr": "Apex reef predator",
       "ar": "Apex reef predator"
     },
-    "spots": []
+    "spots": [],
+    "slug": "common-dentex",
+    "family": "Sparidae",
+    "genus": "Dentex",
+    "iucnCode": "VU",
+    "iucnLabel": "Vulnerable",
+    "maxLengthCm": null,
+    "maxWeightKg": 14.3,
+    "depthMinM": 0,
+    "depthMaxM": 200,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Common_dentex",
+    "appCard": {
+      "quick_summary": "The common dentex (Dentex dentex) is a species of marine ray-finned fish belonging to the family Sparidae, which includes the seabreams and porgies. This species is found in the northeastern Atlantic Ocean and the Mediterranean Sea.",
+      "how_to_spot": "The common dentex has the dorsal fin supported by 11 spines, the spines increase in length from the first to the fourth or fifth and then are roughly equal in length from spine 6 to 12, and 11 or 12 soft rays while the anal fin has 3...",
+      "where_it_lives": "The common dentex is found in the northeastern Atlantic Ocean between the Bay of Biscay and Ras Nouadhibouin Mauritania, as well as the Canaries and Madeira. It is rare as far north as the British Isles.",
+      "depth_range": "0–200 m",
+      "max_size": "14.3 kg max",
+      "how_it_lives": "The common dentex is an active predator, feeding on other fish, mollusca and cephalopods.",
+      "what_it_eats": "Carnivore: Small fish, squid & octopus",
+      "how_it_eats_bait": "There are a number of rows of teeth, all are canine-like, with the most well-developed being in the front of the jaws. The common dentex is an active predator, feeding on other fish, mollusca and cephalopods.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Reef / Rocky"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The common dentex is a highly valued food fish with a high commercial value and it has a life history which makes it vulnerable to overfishing, i.e. it is long-lived, slow-growing and is large bodied."
+    }
   },
   {
     "id": "SP-15",
@@ -2786,7 +3388,47 @@ export const FISH_DATABASE = [
       "fr": "Large southern sparid",
       "ar": "Large southern sparid"
     },
-    "spots": []
+    "spots": [],
+    "slug": "pink-dentex",
+    "family": "Sparidae",
+    "genus": "Dentex",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 106,
+    "maxWeightKg": 16.4,
+    "depthMinM": 20,
+    "depthMaxM": 220,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Pink_dentex",
+    "appCard": {
+      "quick_summary": "The pink dentex (Dentex gibbosus) is a species of marine ray-finned fish belonging to the family Sparidae, a family that includes the seabreams and porgies.",
+      "how_to_spot": "The pink dentex has an oval, rather elongate, laterally compressed body. In younger fish the dorsal profile of the head is smoothly convex but as the fish ages it develops an obvious hump on the front of the head.",
+      "where_it_lives": "The pink dentex is found in the eastern Atlantic Ocean from Portugal in the north as far south as Angola, including Madeira, the Canary Islands and São Tomé and Príncipe.",
+      "depth_range": "20–220 m",
+      "max_size": "Up to 106 cm · 16.4 kg max",
+      "how_it_lives": "The pink dentex is a predator which feeds on cephalopods, crustaceans and other fishes.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, squid & octopus",
+      "how_it_eats_bait": "Typical of the genus Dentex there are several rows of canine-like teeth with outer row of teeth being the most robust and the 4 to 6 in the front of the jaws are the largest.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The pink dentex has very palatable flesh but is not subjected to intense commercial fisheries."
+    }
   },
   {
     "id": "SP-16",
@@ -2962,7 +3604,49 @@ export const FISH_DATABASE = [
       "fr": "Top live bait",
       "ar": "Top live bait"
     },
-    "spots": []
+    "spots": [],
+    "slug": "bogue",
+    "family": null,
+    "genus": "Boops",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Estuary / Lagoon",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans",
+      "algae & seaweed",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Boops_boops",
+    "appCard": {
+      "quick_summary": "Boops boops ( BOH-ops; from Ancient Greek βόωψ, lit. 'ox-eyed'), commonly called the bogue, bogue bream, or boce, is a species of seabream native to the eastern Atlantic.",
+      "how_to_spot": "When cleaned and cooked through the pan-fried, broiled or baked fresh methods, Boops boops have been described as good tasting, but when stored, the fishes’ gut microbiota rapidly spread undesired flavors to the rest...",
+      "where_it_lives": "The species is found off the coasts of Europe, Africa, the Azores and the Canary Islands, from Norway to Angola, and in the Mediterranean and Black Seas. It avoids brackish waters such as the Baltic Sea.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "It consumes seaweed, crustaceans, and some plankton, in schools that rise to the surface at night. Individuals can reach 36 cm (14 in), but average 20 cm (7.9 in).",
+      "what_it_eats": "Crustaceans, algae & seaweed, plankton",
+      "how_it_eats_bait": "Typically a unspecified feeder targeting crustaceans, algae & seaweed, plankton.",
+      "tag_pills": [
+        "Schooling",
+        "Estuary / Lagoon",
+        "Pelagic / Open",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The species is commercially fished, with 37,830 tonnes taken in 2008."
+    }
   },
   {
     "id": "PR-01",
@@ -3176,7 +3860,55 @@ export const FISH_DATABASE = [
       "fr": "Observe legal size",
       "ar": "Observe legal size"
     },
-    "spots": []
+    "spots": [],
+    "slug": "european-seabass",
+    "family": null,
+    "genus": "Dicentrarchus",
+    "iucnCode": "NT",
+    "iucnLabel": "Near Threatened",
+    "maxLengthCm": 100,
+    "maxWeightKg": 12,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "sand eels",
+      "crabs",
+      "shrimp & prawns",
+      "crustaceans",
+      "squid & octopus",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/European_seabass",
+    "appCard": {
+      "quick_summary": "European seabass (Dicentrarchus labrax), also known as branzino, European bass, sea bass, common bass, white bass, capemouth, white salmon, white mullet, sea dace, levrek or loup de mer, or lavraki (λαβράκι) is a primarily ocean-going...",
+      "how_to_spot": "Individuals are silvery grey and sometimes a dark-bluish color on the back. In French it is sometimes known as \"bar\" or \"loup de mer\", and in Spanish and Portuguese, it is often referred to as \"robalo\".",
+      "where_it_lives": "European seabass habitats include estuaries, lagoons, coastal waters, and rivers. It is found in a large part of the eastern Atlantic Ocean, from southern Norway to Senegal.",
+      "depth_range": null,
+      "max_size": "Up to 100 cm · 12 kg max",
+      "how_it_lives": "The European seabass hunts as much during the day as it does at night, feeding on small fish (both pelagic, such as sardines, sprats, and sand smelts, and demersal, such as sand eels), polychaetes, cephalopods (such as squid), and...",
+      "what_it_eats": "Carnivore: Small fish, sand eels, crabs, shrimp & prawns, crustaceans, squid & octopus",
+      "how_it_eats_bait": "The European seabass hunts as much during the day as it does at night, feeding on small fish (both pelagic, such as sardines, sprats, and sand smelts, and demersal, such as sand eels), polychaetes, cephalopods (such as squid)...",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Annual catches of wild European seabass are relatively modest, fluctuating between 8,500 and 11,900 tonnes from 2000 to 2009."
+    }
   },
   {
     "id": "PR-02",
@@ -3367,7 +4099,45 @@ export const FISH_DATABASE = [
       "fr": "Tolerates warmer water",
       "ar": "Tolerates warmer water"
     },
-    "spots": []
+    "spots": [],
+    "slug": "spotted-seabass",
+    "family": "Moronidae",
+    "genus": "Dicentrarchus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 70,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "shrimp & prawns",
+      "molluscs"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Spotted_seabass",
+    "appCard": {
+      "quick_summary": "The spotted seabass (Dicentrarchus punctatus) is a species of ray-finned fish belonging to the family Moronidae, the temperate basses.",
+      "how_to_spot": "The spotted seabass can grow up to a size of about 70 cm (28 in); however, it usually only reaches a size of about 30 cm (12 in). It is a silver-grey fish covered in black spots and also has a blue back whilst alive.",
+      "where_it_lives": "The spotted seabass generally lives in brackish water at depths below approximately 30 m (98 ft).",
+      "depth_range": null,
+      "max_size": "Up to 70 cm (typ. 30 cm)",
+      "how_it_lives": "The spotted seabass is almost exclusively carnivorous. Its diet is largely composed of shrimp and molluscs; additionally, it at times eats smaller fish than itself.",
+      "what_it_eats": "Carnivore: Small fish, shrimp & prawns, molluscs",
+      "how_it_eats_bait": "Typically a carnivore feeder targeting small fish, shrimp & prawns, molluscs.",
+      "tag_pills": [
+        "Carnivore",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The spotted seabass is regarded as a highly palatable fish and is commercially harvested using bottom trawls, beach seines, trammel nets and by hook-and-line."
+    }
   },
   {
     "id": "PR-03",
@@ -3551,7 +4321,52 @@ export const FISH_DATABASE = [
       "fr": "Huge fish (10-50+ kg)",
       "ar": "Huge fish (10-50+ kg)"
     },
-    "spots": []
+    "spots": [],
+    "slug": "meagre",
+    "family": "Sciaenidae",
+    "genus": "Argyrosomus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 230,
+    "maxWeightKg": null,
+    "depthMinM": 1,
+    "depthMaxM": 200,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Argyrosomus_regius",
+    "appCard": {
+      "quick_summary": "Argyrosomus regius, also known as the meagre, croaker, jewfish, shade-fish, sowa, kir, corvina, salmon-bass or stone bass, is a species of fish of the family Sciaenidae.",
+      "how_to_spot": "Argyrosomus regius has a relatively large head with quite small eyes, the large mouth is at the terminal position and it has an elongated body. The lateral line is easily seen and extends all the way to the caudal fin.",
+      "where_it_lives": "Distribution Argyrosomus regius is found in the eastern Atlantic from Norway to DR Congo, including the Mediterranean Sea and the Black Sea.",
+      "depth_range": "1–200 m",
+      "max_size": "Up to 2.3 m",
+      "how_it_lives": "Argyrosomus regius is a demersal, oceanodromous fish which is found in inshore waters and on the continental shelf, it can occur close to the bottom as well as in surface and mid-waters.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, squid & octopus",
+      "how_it_eats_bait": "A. regius feeds on fishes and swimming crustaceans and mostly occurs over sand, close to rocks, at depths of 1–200 m (3.3–656.2 ft), but commonly found at 15–100 m (49–328 ft).",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Argyrosomus regius is fished commercially using trawls, long lines, and hand lines."
+    }
   },
   {
     "id": "PR-04",
@@ -3743,7 +4558,52 @@ export const FISH_DATABASE = [
       "fr": "Razor teeth—use pliers",
       "ar": "Razor teeth—use pliers"
     },
-    "spots": []
+    "spots": [],
+    "slug": "bluefish",
+    "family": "Pomatomidae",
+    "genus": "Pomatomus",
+    "iucnCode": "VU",
+    "iucnLabel": "Vulnerable",
+    "maxLengthCm": 130,
+    "maxWeightKg": 14,
+    "depthMinM": 0,
+    "depthMaxM": 15,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Surf Zone",
+      "Reef / Rocky",
+      "Estuary / Lagoon",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "sardines & anchovies",
+      "mackerel & horse mackerel",
+      "shrimp & prawns",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Bluefish",
+    "appCard": {
+      "quick_summary": "The bluefish (Pomatomus saltatrix) is the only extant species of the family Pomatomidae. It is a marine pelagic fish found around the world in temperate and subtropical waters, except for the northern Pacific Ocean.",
+      "how_to_spot": "The spiny first dorsal fin is normally folded back in a groove, as are its pectoral fins. Its single row of teeth in each jaw is uniform in size, knife-edged, and sharp.",
+      "where_it_lives": "It is a marine pelagic fish found around the world in temperate and subtropical waters, except for the northern Pacific Ocean.",
+      "depth_range": "0–15 m",
+      "max_size": "Up to 130 cm (typ. 60 cm) · 14 kg max",
+      "how_it_lives": "Adult bluefish are typically 30–60 cm (12–24 in) long, with a maximum reported size of 130 cm (51 in) and 14 kg (31 lb). They reproduce during spring and summer, and can live up to 9 years.",
+      "what_it_eats": "Carnivore: Sardines & anchovies, mackerel & horse mackerel, shrimp & prawns, squid & octopus",
+      "how_it_eats_bait": "They are fast swimmers that prey on schools of forage fish, and continue attacking them in feeding frenzies even after they appear to have eaten their fill. Wading or swimming among feeding bluefish schools can be dangerous.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Surf Zone",
+        "Reef / Rocky",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "In Australia, bluefish, called \"tailor\", are caught on the east coast from Fraser Island in Queensland around the Australian coastline to Point Quobba in Western Australia, including Tasmania."
+    }
   },
   {
     "id": "PR-05",
@@ -3909,7 +4769,43 @@ export const FISH_DATABASE = [
       "fr": "Explosive surface strikes",
       "ar": "Explosive surface strikes"
     },
-    "spots": []
+    "spots": [],
+    "slug": "leerfish",
+    "family": "Trachinotidae",
+    "genus": "Lichia",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Leerfish",
+    "appCard": {
+      "quick_summary": "The leerfish or garrick (Lichia amia) is a species of marine fish in the family Trachinotidae. It is the only extant member of the genus Lichia.",
+      "how_to_spot": "",
+      "where_it_lives": "They inhabit the coastal wave zone where they form small shoals to hunt other smaller fish, favouring mullets.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "They inhabit the coastal wave zone where they form small shoals to hunt other smaller fish, favouring mullets.",
+      "what_it_eats": "Small fish",
+      "how_it_eats_bait": "They inhabit the coastal wave zone where they form small shoals to hunt other smaller fish, favouring mullets.",
+      "tag_pills": [
+        "Schooling",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "PR-06",
@@ -4070,7 +4966,52 @@ export const FISH_DATABASE = [
       "fr": "Blistering first run",
       "ar": "Blistering first run"
     },
-    "spots": []
+    "spots": [],
+    "slug": "greater-amberjack",
+    "family": "Carangidae",
+    "genus": "Seriola",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": 80.6,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Piscivore / Predator",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "mackerel & horse mackerel",
+      "crustaceans",
+      "squid & octopus",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Greater_amberjack",
+    "appCard": {
+      "quick_summary": "The greater amberjack (Seriola dumerili), also known as the allied kingfish, great amberfish, greater yellowtail, jenny lind, sea donkey, purplish amberjack, reef donkey, rock salmon, sailors choice, yellowtail, and yellow trevally, is...",
+      "how_to_spot": "The greater amberjack is a large predatory fish which has a body colouring which varies from brownish to bluish-grey on the dorsal surfaces contrasting with the silvery-white underparts.",
+      "where_it_lives": "The greater amberjack is found as solitary individuals or in small to moderate-sized schools, which are epibenthic and pelagic and occur in the vicinity of reefs, deep offshore caves, drop-offs, rocky...",
+      "depth_range": null,
+      "max_size": "80.6 kg max",
+      "how_it_lives": "Habitat The greater amberjack is found as solitary individuals or in small to moderate-sized schools, which are epibenthic and pelagic and occur in the vicinity of reefs, deep offshore caves, drop-offs, rocky outcrops, and...",
+      "what_it_eats": "Piscivore / Predator: Small fish, mackerel & horse mackerel, crustaceans, squid & octopus, plankton",
+      "how_it_eats_bait": "A diagonal sooty stripe starts at the snout and runs along the centre of the back dorsal fin; another dark stripe runs from the upper jaw, across the eye to in front of the first dorsal fin.",
+      "tag_pills": [
+        "Piscivore / Predator",
+        "Schooling",
+        "Reef / Rocky",
+        "Pelagic / Open",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The greater amberjack is an important food fish and is a commercial quarry species, and the species has been used in aquaculture in the Mediterranean since the 1980s."
+    }
   },
   {
     "id": "PR-07",
@@ -4232,7 +5173,46 @@ export const FISH_DATABASE = [
       "fr": "Slow twitching retrieve",
       "ar": "Slow twitching retrieve"
     },
-    "spots": []
+    "spots": [],
+    "slug": "european-barracuda",
+    "family": null,
+    "genus": "Sphyraena",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": 5.6,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "amphipods & isopods",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Sphyraena_sphyraena",
+    "appCard": {
+      "quick_summary": "Sphyraena sphyraena, also known as the European barracuda or Mediterranean barracuda, is a ray-finned predatory fish of the Mediterranean basin and the warmer waters of the Atlantic Ocean.",
+      "how_to_spot": "Sphyraena sphyraena has a long, compressed body with a circular cross-section covered with small, cycloid scales. It has a large mouth with an underbite, lined with prominent sharp teeth.",
+      "where_it_lives": "Ecology Sphyraena sphyraena is normally a pelagic species found high in the water column, but smaller fish often found near bottom of the water column.",
+      "depth_range": null,
+      "max_size": "5.6 kg max",
+      "how_it_lives": "Sphyraena sphyraena is normally a pelagic species found high in the water column, but smaller fish often found near bottom of the water column. The main food is other fish but sometimes includes cephalopods and crustaceans.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, amphipods & isopods, squid & octopus",
+      "how_it_eats_bait": "It has a large mouth with an underbite, lined with prominent sharp teeth.",
+      "tag_pills": [
+        "Carnivore",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "It is caught in some quantities by commercial fisheries and it is an important game fish."
+    }
   },
   {
     "id": "PR-08",
@@ -4406,7 +5386,47 @@ export const FISH_DATABASE = [
       "fr": "Follow diving gulls",
       "ar": "Follow diving gulls"
     },
-    "spots": []
+    "spots": [],
+    "slug": "atlantic-bonito",
+    "family": "Scombridae",
+    "genus": "Sarda",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 75,
+    "maxWeightKg": 6,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Sandy / Soft",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "mackerel & horse mackerel",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Atlantic_bonito",
+    "appCard": {
+      "quick_summary": "The Atlantic bonito (Sarda sarda) is a large mackerel-like fish of the family Scombridae. It is common in shallow waters of the Atlantic Ocean, the Mediterranean Sea, and the Black Sea, where it is an important commercial and game fish.",
+      "how_to_spot": "Atlantic bonito belong to a group which have the dorsal fins very near, or separated by a narrow interspace. Its body is completely scaled, with those scales in the pectoral fin area and the lateral line usually larger in size.",
+      "where_it_lives": "Diet Atlantic bonito eat mackerel, menhaden, alewives, silversides, sand lances, and other fishes, as well as squid.",
+      "depth_range": null,
+      "max_size": "Up to 75 cm · 6 kg max",
+      "how_it_lives": "Normally, it travels in fairly large schools and is common offshore in the vicinity of New York City, where it is known as \"skipjack\" because of its habit of jumping from the water. (However, the name \"skipjack\" more commonly...",
+      "what_it_eats": "Small fish, mackerel & horse mackerel, squid & octopus",
+      "how_it_eats_bait": "Bonitos (fishes in the genus Sarda) differ from tuna by their compressed bodies, their lack of teeth on the roof of the mouth, and certain differences in colouration.",
+      "tag_pills": [
+        "Schooling",
+        "Sandy / Soft",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Bonito are often captured by tuna fishermen when trolling for bigger game."
+    }
   },
   {
     "id": "PR-09",
@@ -4568,7 +5588,56 @@ export const FISH_DATABASE = [
       "fr": "Very fast runs",
       "ar": "Very fast runs"
     },
-    "spots": []
+    "spots": [],
+    "slug": "little-tunny",
+    "family": "Scombridae",
+    "genus": "Euthynnus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": 12,
+    "depthMinM": 30,
+    "depthMaxM": 40,
+    "dietType": "Carnivore",
+    "activityCycle": "Nocturnal",
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Estuary / Lagoon",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "sardines & anchovies",
+      "mackerel & horse mackerel",
+      "crustaceans",
+      "gastropods & snails",
+      "squid & octopus",
+      "marine worms",
+      "jellyfish & tunicates"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Little_tunny",
+    "appCard": {
+      "quick_summary": "The little tunny (Euthynnus alletteratus), also known as the little tuna, false albacore, or erroneously as the blue bonito, is a species of tuna in the family Scombridae.",
+      "how_to_spot": "The little tunny is small in body size compared to other tuna species. It has a compact and stream-lined body built to facilitate bursts of speed, as well as endurance while swimming.",
+      "where_it_lives": "The little tunny is found in the neritic waters of the temperate and tropical zones in the Atlantic Ocean. It can also be found in the waters of the Mediterranean Sea and the Black Sea.",
+      "depth_range": "30–40 m",
+      "max_size": "12 kg max",
+      "how_it_lives": "Little tunny spawn in water that is at least 25 °C (77 °F) in the months of April through November in the Atlantic Ocean.",
+      "what_it_eats": "Carnivore: Small fish, sardines & anchovies, mackerel & horse mackerel, crustaceans, gastropods & snails, squid & octopus",
+      "how_it_eats_bait": "It has a large mouth with rigid jaws and a slightly protruding lower jaw, with a single row of small, inwardly curved, cone-shaped teeth on the palate.",
+      "tag_pills": [
+        "Carnivore",
+        "Nocturnal",
+        "Schooling",
+        "Reef / Rocky",
+        "Estuary / Lagoon",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "As with many inshore gamefish like bluefish and striped bass, schools of little tunny are usually indicated by flocks of birds diving in coastal waters."
+    }
   },
   {
     "id": "PR-10",
@@ -4755,7 +5824,36 @@ export const FISH_DATABASE = [
       "fr": "Soft mouth",
       "ar": "Soft mouth"
     },
-    "spots": []
+    "spots": [],
+    "slug": "white-trevally",
+    "family": "Carangidae",
+    "genus": "Pseudocaranx",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 120,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/White_trevally",
+    "appCard": {
+      "quick_summary": "The white trevally (Pseudocaranx dentex), also known as striped jack,) is a jack of the family Carangidae widespread in tropical and warm temperate areas between 40°N and 47°S, in the Atlantic, Mediterranean, Indian, and Pacific Oceans.",
+      "how_to_spot": "The white trevally (Pseudocaranx dentex), also known as striped jack,) is a jack of the family Carangidae widespread in tropical and warm temperate areas between 40°N and 47°S, in the Atlantic, Mediterranean, Indian...",
+      "where_it_lives": "",
+      "depth_range": null,
+      "max_size": "Up to 120 cm",
+      "how_it_lives": "",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": "The IGFA all-tackle world record for the species sits at 15.25 kg (33 lb 10 oz) caught near Tokyo, Japan in 1998."
+    }
   },
   {
     "id": "PL-01",
@@ -4922,7 +6020,51 @@ export const FISH_DATABASE = [
       "fr": "Top live bait",
       "ar": "Top live bait"
     },
-    "spots": []
+    "spots": [],
+    "slug": "flathead-thinlip-mullet",
+    "family": "Mugilidae",
+    "genus": "Mugil",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 100,
+    "maxWeightKg": 8,
+    "depthMinM": 0,
+    "depthMaxM": 120,
+    "dietType": "Carnivore",
+    "activityCycle": "Diurnal",
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "algae & seaweed",
+      "plankton",
+      "detritus & organic matter"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Flathead_grey_mullet",
+    "appCard": {
+      "quick_summary": "The striped mullet (Mugil cephalus) is an important food fish species in the mullet family Mugilidae. It is found in coastal temperate, subtropical, and tropical waters worldwide.",
+      "how_to_spot": "The back of the fish is olive-green; the sides are silvery and shade to white towards the belly. The fish may have six or seven distinctive, lateral, horizontal stripes.",
+      "where_it_lives": "It is found in coastal temperate, subtropical, and tropical waters worldwide. The striped mullet is a mainly diurnal coastal species that often enters estuaries and rivers.",
+      "depth_range": "0–120 m",
+      "max_size": "Up to 100 cm · 8 kg max",
+      "how_it_lives": "The striped mullet is a mainly diurnal coastal species that often enters estuaries and rivers. It usually schools over sand or mud bottoms, feeding on zooplankton, dead plant matter, microalgae, and detritus.",
+      "what_it_eats": "Carnivore: Algae & seaweed, plankton, detritus & organic matter",
+      "how_it_eats_bait": "It usually schools over sand or mud bottoms, feeding on zooplankton, dead plant matter, microalgae, and detritus. The adult fish normally feed on algae in fresh water.",
+      "tag_pills": [
+        "Carnivore",
+        "Diurnal",
+        "Schooling",
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The striped mullet is an important food fish around the world, and it is both fished and farmed."
+    }
   },
   {
     "id": "PL-02",
@@ -5099,7 +6241,52 @@ export const FISH_DATABASE = [
       "fr": "Schools under lights",
       "ar": "Schools under lights"
     },
-    "spots": []
+    "spots": [],
+    "slug": "horse-mackerel",
+    "family": "Carangidae",
+    "genus": "Trachurus",
+    "iucnCode": "VU",
+    "iucnLabel": "Vulnerable",
+    "maxLengthCm": 60,
+    "maxWeightKg": 1.5,
+    "depthMinM": 100,
+    "depthMaxM": 300,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Sandy / Soft",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "sardines & anchovies",
+      "mackerel & horse mackerel",
+      "crustaceans",
+      "amphipods & isopods",
+      "molluscs",
+      "marine worms",
+      "jellyfish & tunicates"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Atlantic_horse_mackerel",
+    "appCard": {
+      "quick_summary": "The Atlantic horse mackerel (Trachurus trachurus), also known as the European horse mackerel or common scad, is a species of jack mackerel in the family Carangidae, which includes the jacks, pompanos and trevallies.",
+      "how_to_spot": "The Atlantic horse mackerel has quite a slender, quite compressed body with a large head in which the rear of the upper jaw reaches the front of the eye and the lower jaw projects beyond the upper jaw.",
+      "where_it_lives": "The Atlantic horse mackerel is a benthopelagic species which normally occurs over sandy substrates at depths of 100–200 m (50–110 fathoms; 330–660 ft), although it has been reported as deep as 1,050 m (570...",
+      "depth_range": "100–300 m",
+      "max_size": "Up to 60 cm · 1.5 kg max",
+      "how_it_lives": "The Atlantic horse mackerel is a benthopelagic species which normally occurs over sandy substrates at depths of 100–200 m (50–110 fathoms; 330–660 ft), although it has been reported as deep as 1,050 m (570 fathoms; 3,440 ft) and it is...",
+      "what_it_eats": "Small fish, sardines & anchovies, mackerel & horse mackerel, crustaceans, amphipods & isopods, molluscs",
+      "how_it_eats_bait": "The Atlantic horse mackerel has quite a slender, quite compressed body with a large head in which the rear of the upper jaw reaches the front of the eye and the lower jaw projects beyond the upper jaw.",
+      "tag_pills": [
+        "Schooling",
+        "Sandy / Soft",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The Atlantic horse mackerel is fished for commercially using trawls, longlines, purse seines (using artificial light), traps and on line gear."
+    }
   },
   {
     "id": "PL-03",
@@ -5273,7 +6460,43 @@ export const FISH_DATABASE = [
       "fr": "Bleed immediately",
       "ar": "Bleed immediately"
     },
-    "spots": []
+    "spots": [],
+    "slug": "chub-mackerel",
+    "family": null,
+    "genus": "Scomber",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "mackerel & horse mackerel"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Atlantic_chub_mackerel",
+    "appCard": {
+      "quick_summary": "Atlantic chub mackerel (Scomber colias), also known as tinker mackerel, is a pelagic schooling species of mackerel found in the Atlantic Ocean, the Mediterranean Sea, and the Black Sea.",
+      "how_to_spot": "The Atlantic chub mackerel is a long, streamlined fish with a deeply forked tail, is all covered with very small fish scale.",
+      "where_it_lives": "Atlantic chub mackerel (Scomber colias), also known as tinker mackerel, is a pelagic schooling species of mackerel found in the Atlantic Ocean, the Mediterranean Sea, and the Black Sea.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "Atlantic chub mackerel is an important pelagic forage species.",
+      "what_it_eats": "Mackerel & horse mackerel",
+      "how_it_eats_bait": "Typically a unspecified feeder targeting mackerel & horse mackerel.",
+      "tag_pills": [
+        "Schooling",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "This fish is particularly abundant in the eastern Mediterranean."
+    }
   },
   {
     "id": "PL-04",
@@ -5447,7 +6670,54 @@ export const FISH_DATABASE = [
       "fr": "Green bones natural",
       "ar": "Green bones natural"
     },
-    "spots": []
+    "spots": [],
+    "slug": "garfish",
+    "family": null,
+    "genus": "Belone",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 75,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Sandy / Soft",
+      "Seagrass",
+      "Estuary / Lagoon",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "sardines & anchovies",
+      "mackerel & horse mackerel",
+      "sand eels",
+      "crustaceans",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Garfish",
+    "appCard": {
+      "quick_summary": "The garfish (Belone belone), also known as the garpike, needlefish or sea needle, is a pelagic, oceanodromous needlefish found in brackish and marine waters of the Atlantic Ocean and the Mediterranean, Caribbean, Black, and Baltic Seas.",
+      "how_to_spot": "The garfish is a long and slender fish with a laterally compressed body, and grows to about 50 to 75 cm (20 to 30 in) in length. The jaws are elongated and armed with sharp teeth.",
+      "where_it_lives": "The garfish (Belone belone), also known as the garpike, needlefish or sea needle, is a pelagic, oceanodromous needlefish found in brackish and marine waters of the Atlantic Ocean and the Mediterranean...",
+      "depth_range": null,
+      "max_size": "Up to 75 cm",
+      "how_it_lives": "Garfish are pelagic fish which live close to the water surface. They eat small fish and have a migratory pattern similar to that of the mackerel, arriving a short time before the latter to spawn.",
+      "what_it_eats": "Carnivore: Small fish, sardines & anchovies, mackerel & horse mackerel, sand eels, crustaceans, algae & seaweed",
+      "how_it_eats_bait": "The jaws are elongated and armed with sharp teeth. They also feed on free-swimming crustaceans.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Sandy / Soft",
+        "Seagrass",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Garfish are sometimes caught as bycatch, mainly in fixed nets along the coast in shallow waters."
+    }
   },
   {
     "id": "PL-05",
@@ -5619,7 +6889,40 @@ export const FISH_DATABASE = [
       "fr": "Runs parallel to shore",
       "ar": "Runs parallel to shore"
     },
-    "spots": []
+    "spots": [],
+    "slug": "pompano",
+    "family": "Carangidae",
+    "genus": null,
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": 120,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Pompano",
+    "appCard": {
+      "quick_summary": "Pompanos ( POM-pə-noh) are marine fish in the genus Trachinotus in the subfamily Trachinotinae in the family Trachinotidae. Pompano may also refer to various other, similarly shaped members of Carangidae, or the order Perciformes.",
+      "how_to_spot": "Their appearance is of deep-bodied fishes, exhibiting strong lateral compression, with a rounded face and pronounced curve to the anterior portion of their dorsal profile.",
+      "where_it_lives": "",
+      "depth_range": null,
+      "max_size": "Up to 120 cm",
+      "how_it_lives": "",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Of the 21 recognized species, most are valued as food and some are considered game fish, including the permit (T. falcatus)."
+    }
   },
   {
     "id": "PL-06",
@@ -5785,7 +7088,49 @@ export const FISH_DATABASE = [
       "fr": "Core baitfish",
       "ar": "Core baitfish"
     },
-    "spots": []
+    "spots": [],
+    "slug": "sardine-pilchard",
+    "family": null,
+    "genus": "Sardina",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 27.5,
+    "maxWeightKg": null,
+    "depthMinM": 10,
+    "depthMaxM": 100,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "sardines & anchovies",
+      "crustaceans",
+      "amphipods & isopods",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/European_pilchard",
+    "appCard": {
+      "quick_summary": "The European pilchard (Sardina pilchardus) is a species of ray-finned fish in the monotypic genus Sardina. The young of the species are among the many fish that are sometimes called sardines.",
+      "how_to_spot": "The European pilchard is a small to medium-sized (15–25cm in length) somewhat elongated, herring-like fish.",
+      "where_it_lives": "The European pilchard occurs in the northeastern Atlantic Ocean, the Mediterranean Sea and the Black Sea.",
+      "depth_range": "10–100 m",
+      "max_size": "Up to 27.5 cm",
+      "how_it_lives": "In the Mediterranean, the European pilchard moves offshore in the autumn, preferring the deeper cooler waters and constant salinity out at sea to the variable temperatures and salinities of inshore waters.",
+      "what_it_eats": "Carnivore: Sardines & anchovies, crustaceans, amphipods & isopods, plankton",
+      "how_it_eats_bait": "The zooplankton is largely copepods and their larvae, which make daily vertical migrations to feed near the surface at night, and this is when the adult pilchards feed on them; juveniles feed during the day as well.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Pelagic / Open",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "There are important fisheries for this species in most of its range."
+    }
   },
   {
     "id": "PL-07",
@@ -5950,7 +7295,49 @@ export const FISH_DATABASE = [
       "fr": "Live bait for bass/squid",
       "ar": "Live bait for bass/squid"
     },
-    "spots": []
+    "spots": [],
+    "slug": "sand-smelt",
+    "family": "Atherinidae",
+    "genus": "Atherina",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Sand_smelt",
+    "appCard": {
+      "quick_summary": "The sand smelt (Atherina presbyter) is a species of marine ray-finned fish belonging to the family Atherinidae, the silversides. This species is found in the Northeastern Atlantic Ocean.",
+      "how_to_spot": "",
+      "where_it_lives": "The sand smelt is found in the Northeastern Atlantic Ocean, from the Kattegat and Scotland south to Mauritania and into the Western Mediterranean.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "Sand smelt are a schooling species which undertake seasonal migrations in the Atlantic. They are carnivorous and prey on small crustaceans and fish larvae.",
+      "what_it_eats": "Carnivore: Crustaceans, algae & seaweed",
+      "how_it_eats_bait": "Typically a carnivore feeder targeting crustaceans, algae & seaweed.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "FL-01",
@@ -6113,7 +7500,46 @@ export const FISH_DATABASE = [
       "fr": "Wait 5-10s before setting hook",
       "ar": "Wait 5-10s before setting hook"
     },
-    "spots": []
+    "spots": [],
+    "slug": "common-sole",
+    "family": "Soleidae",
+    "genus": "Solea",
+    "iucnCode": "DD",
+    "iucnLabel": "Data Deficient",
+    "maxLengthCm": 70,
+    "maxWeightKg": null,
+    "depthMinM": 0,
+    "depthMaxM": 200,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans",
+      "molluscs",
+      "marine worms",
+      "detritus & organic matter"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Common_sole",
+    "appCard": {
+      "quick_summary": "The common sole, Dover sole, or black sole (Solea solea) is a species of flatfish in the family Soleidae. It is one of the largest fish in the Solea genus.",
+      "how_to_spot": "The small eyes are close to each other on the right side of the body. This allows the fish to lie half-buried in the sand, waiting for passing prey.",
+      "where_it_lives": "It prefers relatively shallow water (10–60 m) with sand or mud covering the bottom, but can be found at depths of up to 200 m. Its preferred temperature range is 8–24 °C.",
+      "depth_range": "0–200 m",
+      "max_size": "Up to 70 cm",
+      "how_it_lives": "An ectoparasite of the common sole is the leech Hemibdella soleae. The larvae settle on the upper surface of the fish, the only part not buried in the sediment.",
+      "what_it_eats": "Carnivore: Crustaceans, molluscs, marine worms, detritus & organic matter",
+      "how_it_eats_bait": "The Dover sole feeds at night.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Chefs prize Dover sole for its mild, buttery, sweet flavour and versatility, and for its ease of filleting."
+    }
   },
   {
     "id": "FL-02",
@@ -6285,7 +7711,44 @@ export const FISH_DATABASE = [
       "fr": "Ambush predator",
       "ar": "Ambush predator"
     },
-    "spots": []
+    "spots": [],
+    "slug": "turbot-brill",
+    "family": "Scophthalmidae",
+    "genus": "Psetta",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": 25,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Turbot",
+    "appCard": {
+      "quick_summary": "The turbot ( TUR-bət), Scophthalmus maximus, is a relatively large species of flatfish in the family Scophthalmidae. It is a demersal fish native to marine or brackish waters of the Northeast Atlantic, Baltic Sea and the Mediterranean Sea.",
+      "how_to_spot": "The turbot is a large left eyed flatfish found primarily close to shore in sandy shallow waters throughout the Mediterranean, the Baltic Sea, the Black Sea, and the North Atlantic.",
+      "where_it_lives": "It is a demersal fish native to marine or brackish waters of the Northeast Atlantic, Baltic Sea and the Mediterranean Sea.",
+      "depth_range": null,
+      "max_size": "25 kg max",
+      "how_it_lives": "",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Turbot is highly prized as a food fish for its delicate flavour, and is also known as brat, breet, or britt."
+    }
   },
   {
     "id": "FL-03",
@@ -6442,7 +7905,52 @@ export const FISH_DATABASE = [
       "fr": "Tolerates low salinity",
       "ar": "Tolerates low salinity"
     },
-    "spots": []
+    "spots": [],
+    "slug": "european-flounder",
+    "family": null,
+    "genus": "Platichthys",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 60,
+    "maxWeightKg": 2.93,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": "Nocturnal",
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "mussels & clams",
+      "gastropods & snails",
+      "molluscs",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/European_flounder",
+    "appCard": {
+      "quick_summary": "The European flounder (Platichthys flesus) is a flatfish of European coastal waters from the White Sea in the north to the Mediterranean and the Black Sea in the south.",
+      "how_to_spot": "The European flounder is a flatfish with an oval-shaped body with a width about half its length. The maximum recorded length is 60 centimetres (24 in) and the maximum recorded weight 2.93 kilograms (6.5 lb).",
+      "where_it_lives": "The European flounder is native to the north eastern Atlantic Ocean and the Mediterranean Sea.",
+      "depth_range": null,
+      "max_size": "Up to 60 cm · 2.93 kg max",
+      "how_it_lives": "The European flounder lives and feeds on the seabed and in the waters immediately above. It is mainly nocturnal and during the day rests on the sea floor, semi-submerging itself in the substrate.",
+      "what_it_eats": "Carnivore: Small fish, mussels & clams, gastropods & snails, molluscs, marine worms",
+      "how_it_eats_bait": "The fish has a small mouth at the end of its bluntly pointed snout. The European flounder lives and feeds on the seabed and in the waters immediately above.",
+      "tag_pills": [
+        "Carnivore",
+        "Nocturnal",
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The European flounder is used for human consumption but is not so highly esteemed as the European plaice or common sole (Solea solea)."
+    }
   },
   {
     "id": "DR-01",
@@ -6627,7 +8135,50 @@ export const FISH_DATABASE = [
       "fr": "Same zone as bass/steenbras",
       "ar": "Same zone as bass/steenbras"
     },
-    "spots": []
+    "spots": [],
+    "slug": "shi-drum",
+    "family": null,
+    "genus": "Umbrina",
+    "iucnCode": "VU",
+    "iucnLabel": "Vulnerable",
+    "maxLengthCm": 73,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "molluscs",
+      "squid & octopus",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Umbrina_cirrosa",
+    "appCard": {
+      "quick_summary": "Umbrina cirrosa, the shi drum, is a species of marine fish from the warmer waters of the eastern Atlantic Ocean, Mediterranean Sea and the Black Sea.",
+      "how_to_spot": "Umbrina cirrosa has a moderately elongated body which is deep and laterally compressed.",
+      "where_it_lives": "Umbrina cirrosa is a demersal species which is found in inshore waters, over both rock and sandy sea beds. The juveniles occur in estuaries.",
+      "depth_range": null,
+      "max_size": "Up to 73 cm (typ. 40 cm)",
+      "how_it_lives": "Umbrina cirrosa is a demersal species which is found in inshore waters, over both rock and sandy sea beds. The juveniles occur in estuaries.",
+      "what_it_eats": "Carnivore: Molluscs, squid & octopus, marine worms",
+      "how_it_eats_bait": "Its small mouth has an inferior setting and contains villiform teeth while on its chin there is a short and rigid barbel which is perforated by a pore at its tip.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Umbrina cirrosa has been recorded as being landed by fishermen in seven Mediterranean countries, the largest catches have been in Turkey and Italy."
+    }
   },
   {
     "id": "DR-02",
@@ -6798,7 +8349,50 @@ export const FISH_DATABASE = [
       "fr": "Check local protection rules",
       "ar": "Check local protection rules"
     },
-    "spots": []
+    "spots": [],
+    "slug": "brown-meagre",
+    "family": "Sciaenidae",
+    "genus": "Sciaena",
+    "iucnCode": "NT",
+    "iucnLabel": "Near Threatened",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": 5,
+    "depthMaxM": 200,
+    "dietType": null,
+    "activityCycle": "Nocturnal",
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Seagrass",
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Brown_meagre",
+    "appCard": {
+      "quick_summary": "The brown meagre or corb (Sciaena umbra) is a species of marine ray-finned fish belonging to the family Sciaenidae, the drums and croakers.",
+      "how_to_spot": "The brown meagre is usually between 30–40 cm (12–16 in) in length but may grow to 60 cm (24 in). It has a flat belly and a strongly arched back, giving it an easily recognizable shape.",
+      "where_it_lives": "The brown meagre is found at depths between 5–200 m (16–656 ft), mainly over rocky and sandy substrates. Juveniles also enter estuarine environments.",
+      "depth_range": "5–200 m",
+      "max_size": null,
+      "how_it_lives": "The brown meagre is a rather nocturnal fish, but it can occasionally be found during the day among beds of seagrass and on rocky bottoms in the vicinity of caves or large crevices (where it can shelter).",
+      "what_it_eats": "Small fish, crustaceans, algae & seaweed",
+      "how_it_eats_bait": "The body is laterally compressed and the large, horizontal mouth reaches the level of the eye and contains villiform teeth. This species is social and lives in small groups, and it feeds off small fishes, crustaceans and algae.",
+      "tag_pills": [
+        "Nocturnal",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Seagrass"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The brown meagre is a commercial species throughout the Mediterranean basin and is fished mainly by spear fishing, trammel nets, and gill nets."
+    }
   },
   {
     "id": "SD-01",
@@ -6959,7 +8553,36 @@ export const FISH_DATABASE = [
       "fr": "Uses chin barbels",
       "ar": "Uses chin barbels"
     },
-    "spots": []
+    "spots": [],
+    "slug": "red-mullet",
+    "family": null,
+    "genus": "Mullus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": 1,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Striped_red_mullet",
+    "appCard": {
+      "quick_summary": "The striped red mullet or surmullet (Mullus surmuletus) is a species of goatfish found in the Mediterranean Sea, eastern North Atlantic Ocean, and the Black Sea.",
+      "how_to_spot": "The striped red mullet or surmullet (Mullus surmuletus) is a species of goatfish found in the Mediterranean Sea, eastern North Atlantic Ocean, and the Black Sea.",
+      "where_it_lives": "The striped red mullet or surmullet (Mullus surmuletus) is a species of goatfish found in the Mediterranean Sea, eastern North Atlantic Ocean, and the Black Sea.",
+      "depth_range": null,
+      "max_size": "1 kg max",
+      "how_it_lives": "",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": "This is a commercially important species and is also sought after as a game fish."
+    }
   },
   {
     "id": "SD-02",
@@ -7127,7 +8750,53 @@ export const FISH_DATABASE = [
       "fr": "EXTREME VENOM: pliers only; hot water (45°C)",
       "ar": "EXTREME VENOM: pliers only; hot water (45°C)"
     },
-    "spots": []
+    "spots": [],
+    "slug": "greater-lesser-weever",
+    "family": "Trachinidae",
+    "genus": "Trachinus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 39.6,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Piscivore / Predator",
+    "activityCycle": null,
+    "socialBehavior": "Territorial",
+    "waterZones": [
+      "Sandy / Soft",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "amphipods & isopods",
+      "mussels & clams",
+      "squid & octopus",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Greater_weever",
+    "appCard": {
+      "quick_summary": "The greater weever (Trachinus draco) is a species of marine ray-finned fish in the family Trachinidae.",
+      "how_to_spot": "The greater weever is an elongated and laterally flattened fish with a distinct superior mouth that is inclined upwards. The lower jaw is longer than the upper jaw.",
+      "where_it_lives": "The weight ranges from 6.96 to 131.76 g (0.246 to 4.648 oz) for females and from 5.34 to 75.84 g (0.188 to 2.675 oz) for males.⁠ While the largest female recorded in the Eastern Black Sea was 25.8 cm (10.2...",
+      "depth_range": null,
+      "max_size": "Up to 39.6 cm",
+      "how_it_lives": "The greater weever is an ambush predator that digs itself into fine sand during daytime, with only its eyes and the tip of the dorsal fin exposed.⁠ There it lurks until potential prey approaches, which it then attacks in a swift and...",
+      "what_it_eats": "Piscivore / Predator: Small fish, amphipods & isopods, mussels & clams, squid & octopus, plankton",
+      "how_it_eats_bait": "The lower jaw is longer than the upper jaw.",
+      "tag_pills": [
+        "Piscivore / Predator",
+        "Territorial",
+        "Sandy / Soft",
+        "Pelagic / Open",
+        "Benthic / Bottom",
+        "Caution / Hazard"
+      ],
+      "safety_note": "The five to seven spiny fin rays on its first dorsal fin and the thorns on each of the gill covers have venom glands at their basis.⁠ The greater weever is an ambush predator...",
+      "fishing_food_value": "The most common incident regarding humans is strongly connected with T. draco's typical behaviour: burrowing in the sand of shallow waters."
+    }
   },
   {
     "id": "RK-01",
@@ -7300,7 +8969,51 @@ export const FISH_DATABASE = [
       "fr": "Protected / 45cm+ min size",
       "ar": "Protected / 45cm+ min size"
     },
-    "spots": []
+    "spots": [],
+    "slug": "dusky-grouper",
+    "family": null,
+    "genus": "Epinephelus",
+    "iucnCode": "VU",
+    "iucnLabel": "Vulnerable",
+    "maxLengthCm": 150,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": "Solitary",
+    "waterZones": [
+      "Reef / Rocky",
+      "Seagrass",
+      "Estuary / Lagoon",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "molluscs",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Epinephelus_marginatus",
+    "appCard": {
+      "quick_summary": "Epinephelus marginatus (Latin pronunciation: [epiːˈnepʰelus marɡiˈnaːtus]), the dusky grouper, yellowbelly rock cod, or yellowbelly grouper, is a species of fish in the grouper family, Epinephelidae.",
+      "how_to_spot": "Epinephelus marginatus is a very large, oval-bodied, large-headed fish with a wide mouth, which has a protruding lower jaw. Eleven spines and 13–16 soft rays are in the dorsal fin.",
+      "where_it_lives": "Epinephelus marginatus is demersal, normally found in and around rocky reefs from surface waters down to as much as 300 metres (980 ft) in depth. It often occurs in the vicinity of beds of Posidonia sea grass.",
+      "depth_range": null,
+      "max_size": "Up to 1.5 m (typ. 90 cm)",
+      "how_it_lives": "Epinephelus marginatus adults are solitary and territorial, preferring areas with a rocky substrate, but both adults and juveniles enter brackish waters, such as estuaries. Their main foods are molluscs, crustaceans, and octopuses.",
+      "what_it_eats": "Small fish, crustaceans, molluscs, squid & octopus",
+      "how_it_eats_bait": "Epinephelus marginatus is a very large, oval-bodied, large-headed fish with a wide mouth, which has a protruding lower jaw.",
+      "tag_pills": [
+        "Solitary",
+        "Reef / Rocky",
+        "Seagrass",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Epinephelus marginatus is a popular food fish and is caught across its range by commercial fishermen, while large adult fish are targeted as trophies by spear fishing, and are readily taken by..."
+    }
   },
   {
     "id": "RK-02",
@@ -7488,7 +9201,52 @@ export const FISH_DATABASE = [
       "fr": "Beginner-friendly",
       "ar": "Beginner-friendly"
     },
-    "spots": []
+    "spots": [],
+    "slug": "comber",
+    "family": "Serranidae",
+    "genus": "Serranus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Solitary",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Seagrass"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crabs",
+      "crustaceans",
+      "squid & octopus",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Comber_(fish)",
+    "appCard": {
+      "quick_summary": "The comber (; Serranus cabrilla) is a species of marine ray-finned fish from the family Serranidae, the sea basses. It is widely distributed in the eastern North and South Atlantic Oceans and into the southwestern Indian Ocean.",
+      "how_to_spot": "The comber has a relatively stout body with a large head and a prominent jaw. It has two dorsal fins, the first has 11 thin spines and is joined to the second, which has 13–15 branched rays.",
+      "where_it_lives": "The comber occurs over the continental shelf and upper continental slope among rocks, Posidonia beds, and where there are substrates of sand and mud. It can be found to depths of 450 metres (1,480 ft).",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "The comber occurs over the continental shelf and upper continental slope among rocks, Posidonia beds, and where there are substrates of sand and mud. It can be found to depths of 450 metres (1,480 ft).",
+      "what_it_eats": "Carnivore: Small fish, crabs, crustaceans, squid & octopus, marine worms",
+      "how_it_eats_bait": "The comber has a relatively stout body with a large head and a prominent jaw. It is a predatory species which feeds mainly on crustaceans.",
+      "tag_pills": [
+        "Carnivore",
+        "Solitary",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Seagrass"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The comber is of low commercial value, approximately 1,000 tons are landed from European waters."
+    }
   },
   {
     "id": "RK-03",
@@ -7685,7 +9443,47 @@ export const FISH_DATABASE = [
       "fr": "Pull out of kelp fast",
       "ar": "Pull out of kelp fast"
     },
-    "spots": []
+    "spots": [],
+    "slug": "ballan-rainbow-wrasse",
+    "family": "Labridae",
+    "genus": "Labrus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": 4.4,
+    "depthMinM": 1,
+    "depthMaxM": 50,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crabs",
+      "crustaceans",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Ballan_wrasse",
+    "appCard": {
+      "quick_summary": "The ballan wrasse (Labrus bergylta) is a species of marine ray-finned fish from the family Labridae, the wrasses. It is found in the eastern Atlantic Ocean, where it inhabits rocky areas.",
+      "how_to_spot": "The ballan wrasse is a large, heavy bodied wrasse with a relatively deep body and large head.",
+      "where_it_lives": "They can be found at depths from 1 to 50 m (3.3 to 164.0 ft) amongst rocks, seaweed and reefs. All ballan wrasses are female for their first four to 14 years before a few change into males.",
+      "depth_range": "1–50 m",
+      "max_size": "4.4 kg max",
+      "how_it_lives": "They can be found at depths from 1 to 50 m (3.3 to 164.0 ft) amongst rocks, seaweed and reefs. All ballan wrasses are female for their first four to 14 years before a few change into males.",
+      "what_it_eats": "Carnivore: Crabs, crustaceans, algae & seaweed",
+      "how_it_eats_bait": "It has a smallish mouth which is surrounded by thick, fleshy, rather wrinkled lips, and the jaws are armed with a single row of robust teeth which are sharp and pointed in young fish but blunter and more worn in older fish.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "This species is popular as a food fish in the Orkney Islands off the north-eastern coast of Scotland, and in Galway, a county in the west of Ireland."
+    }
   },
   {
     "id": "RK-04",
@@ -7872,7 +9670,51 @@ export const FISH_DATABASE = [
       "fr": "VENOMOUS spines—use gripper",
       "ar": "VENOMOUS spines—use gripper"
     },
-    "spots": []
+    "spots": [],
+    "slug": "black-red-scorpionfish",
+    "family": null,
+    "genus": "Scorpaena",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 37,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Piscivore / Predator",
+    "activityCycle": null,
+    "socialBehavior": "Solitary",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Black_scorpionfish",
+    "appCard": {
+      "quick_summary": "The black scorpionfish (Scorpaena porcus), also known as the European scorpionfish or small-scaled scorpionfish, is a venomous scorpionfish, common in marine subtropical waters.",
+      "how_to_spot": "The black scorpionfish has a maximum length of about 37 cm (15 in), but a more normal adult length is around 15 cm (6 in). The head is broad with a short snout and upwardly angled mouth.",
+      "where_it_lives": "The black scorpionfish is native to the eastern Atlantic Ocean, the Mediterranean Sea, and the Black Sea.",
+      "depth_range": null,
+      "max_size": "Up to 37 cm",
+      "how_it_lives": "The black scorpionfish is a benthic species and is usually found resting among seaweed and on rocks. It is usually solitary and is not territorial.",
+      "what_it_eats": "Piscivore / Predator: Small fish, crustaceans, algae & seaweed",
+      "how_it_eats_bait": "The head is broad with a short snout and upwardly angled mouth. Like all the members of the Scorpaeninae subfamily, it is an ambush predator.",
+      "tag_pills": [
+        "Piscivore / Predator",
+        "Solitary",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Benthic / Bottom",
+        "Caution / Hazard"
+      ],
+      "safety_note": "The black scorpionfish (Scorpaena porcus), also known as the European scorpionfish or small-scaled scorpionfish, is a venomous scorpionfish, common in marine subtropical waters.",
+      "fishing_food_value": null
+    }
   },
   {
     "id": "RK-05",
@@ -8042,7 +9884,53 @@ export const FISH_DATABASE = [
       "fr": "Mildly venomous spines",
       "ar": "Mildly venomous spines"
     },
-    "spots": []
+    "spots": [],
+    "slug": "marbled-spinefoot",
+    "family": "Siganidae",
+    "genus": "Siganus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 40,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Herbivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "amphipods & isopods",
+      "algae & seaweed",
+      "plankton",
+      "jellyfish & tunicates"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Siganus_rivulatus",
+    "appCard": {
+      "quick_summary": "Siganus rivulatus, the marbled spinefoot, rivulated rabbitfish or surf parrotfish, is a gregarious, largely herbivorous ray-finned fish of the family Siganidae.",
+      "how_to_spot": "Siganus rivulatus has a laterally compressed body which has a standard length of 2.7-3.4 times the greatest body depth.",
+      "where_it_lives": "Biology Siganus rivulatus occurs in shallow waters over substrates clothed with algae, including rocky and sandy as well as areas where the algae grows among sea grass beds at depths of less than 15m.",
+      "depth_range": null,
+      "max_size": "Up to 40 cm",
+      "how_it_lives": "Siganus rivulatus occurs in shallow waters over substrates clothed with algae, including rocky and sandy as well as areas where the algae grows among sea grass beds at depths of less than 15m.",
+      "what_it_eats": "Herbivore: Amphipods & isopods, algae & seaweed, plankton, jellyfish & tunicates",
+      "how_it_eats_bait": "The longest spine in the dorsal fin is shorter than the distance between the front of the eye and the posterior edge of the operculum while the length of the longest dorsal ray is equal to or less than the length of the snout.",
+      "tag_pills": [
+        "Herbivore",
+        "Schooling",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Caution / Hazard"
+      ],
+      "safety_note": "The slender spines are barbed and bear venom.",
+      "fishing_food_value": "Siganus rivulatus is a quarry species for fisheries throughout much of its distribution and can be an important component of local artisanal fisheries."
+    }
   },
   {
     "id": "RK-06",
@@ -8225,7 +10113,57 @@ export const FISH_DATABASE = [
       "fr": "Hard beak steals soft baits",
       "ar": "Hard beak steals soft baits"
     },
-    "spots": []
+    "spots": [],
+    "slug": "grey-triggerfish",
+    "family": "Balistidae",
+    "genus": "Balistes",
+    "iucnCode": "VU",
+    "iucnLabel": "Vulnerable",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Territorial",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "crabs",
+      "barnacles",
+      "molluscs",
+      "marine worms",
+      "sea urchins",
+      "starfish & brittle stars",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Grey_triggerfish",
+    "appCard": {
+      "quick_summary": "The grey triggerfish (Balistes capriscus), or gray triggerfish, is a species of ray-finned fish in the triggerfish family Balistidae.",
+      "how_to_spot": "The grey triggerfish is a medium-sized fish that can grow to 60 cm (24 in), but a more common length is 44 cm (17 in). The small beak-like mouth at the tip of the snout has fleshy lips.",
+      "where_it_lives": "The grey triggerfish is principally a fish of shallow waters in the western Atlantic Ocean.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "Locomotion in the grey triggerfish is by means of undulations of the dorsal fins. If threatened, the fish can work its way into a protective crevice and wedge itself in place by erecting its front dorsal spine.",
+      "what_it_eats": "Carnivore: Small fish, crabs, barnacles, molluscs, marine worms, sea urchins",
+      "how_it_eats_bait": "The small beak-like mouth at the tip of the snout has fleshy lips.",
+      "tag_pills": [
+        "Carnivore",
+        "Territorial",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Caution / Hazard"
+      ],
+      "safety_note": "The flesh is of high quality but the consumption of this fish has been linked to isolated cases of ciguatera poisoning.",
+      "fishing_food_value": "The grey triggerfish is fished recreationally around Florida and elsewhere."
+    }
   },
   {
     "id": "RK-07",
@@ -8403,7 +10341,45 @@ export const FISH_DATABASE = [
       "fr": "Violent rolling when landed",
       "ar": "Violent rolling when landed"
     },
-    "spots": []
+    "spots": [],
+    "slug": "european-conger",
+    "family": "Congridae",
+    "genus": "Conger",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 300,
+    "maxWeightKg": 160,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": "Nocturnal",
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/European_conger",
+    "appCard": {
+      "quick_summary": "The European conger (Conger conger) is a species of conger of the family Congridae. It is the heaviest eel in the world and native to the northeast Atlantic, including the Mediterranean Sea.",
+      "how_to_spot": "European congers have an average adult length of 1.5 m (5 ft), a maximum known length of around 3 m (9.8 ft) and maximum weight of roughly 72 kg (159 lb), but possibly up to 160 kg (350 lb), making them the largest eels in the world by...",
+      "where_it_lives": "This species can be found in the eastern Atlantic from Norway and Iceland to Senegal, and also in the Mediterranean and Black Sea at 0–500 m (0–1,640 ft) of depth, although they may reach depths of 3,600 m...",
+      "depth_range": null,
+      "max_size": "Up to 3.0 m (typ. 150 cm) · 160 kg max",
+      "how_it_lives": "Conger eels have habits similar to moray eels. They usually live amongst rocks in holes, or \"eel pits\", sometimes in one hole together with moray eels.",
+      "what_it_eats": "Carnivore: Crustaceans, squid & octopus",
+      "how_it_eats_bait": "The snout is rounded and prominent, with lateral olfactory holes. The conical teeth are arranged in rows on the jaws.",
+      "tag_pills": [
+        "Carnivore",
+        "Nocturnal",
+        "Reef / Rocky"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Historic evidence of human consumption of European congers dates to the Middle Pleistocene during the Last Interglacial."
+    }
   },
   {
     "id": "RK-08",
@@ -8576,7 +10552,47 @@ export const FISH_DATABASE = [
       "fr": "SEVERE bite hazard—cut line",
       "ar": "SEVERE bite hazard—cut line"
     },
-    "spots": []
+    "spots": [],
+    "slug": "mediterranean-moray",
+    "family": null,
+    "genus": "Muraena",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": 15,
+    "depthMinM": 1,
+    "depthMaxM": 801,
+    "dietType": "Piscivore / Predator",
+    "activityCycle": "Nocturnal",
+    "socialBehavior": "Solitary",
+    "waterZones": [
+      "Reef / Rocky"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "crabs",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Mediterranean_moray",
+    "appCard": {
+      "quick_summary": "The Mediterranean moray (Muraena helena) is a species of fish in the Muraenidae family. It has a long eel-like body and is found in the eastern Atlantic Ocean and Mediterranean Sea.",
+      "how_to_spot": "The Mediterranean moray has an elongated, eel-like body and can reach a length of 1.5 metres (4 ft 11 in) and weigh over 15 kilograms. Its coloration varies from dark grey to dark brown with fine dark spots.",
+      "where_it_lives": "It has a long eel-like body and is found in the eastern Atlantic Ocean and Mediterranean Sea.",
+      "depth_range": "1–801 m",
+      "max_size": "15 kg max",
+      "how_it_lives": "The Mediterranean moray inhabits the coastal waters of the eastern Atlantic Ocean from the British Isles to the coast of Senegal; the waters of the Canary Islands and the Azores; and the Mediterranean Sea.",
+      "what_it_eats": "Piscivore / Predator: Crabs, squid & octopus",
+      "how_it_eats_bait": "Pectoral fins are absent, teeth are long and sharp-pointed (like other morays), and the mouth is long and robust and reaches behind the gills. It hunts fish, crabs and cephalopods, but also feeds on dead animals.",
+      "tag_pills": [
+        "Piscivore / Predator",
+        "Nocturnal",
+        "Solitary",
+        "Reef / Rocky",
+        "Caution / Hazard"
+      ],
+      "safety_note": "The bite of the Mediterranean moray can be dangerous mainly due to the mildly toxic slime of its skin.",
+      "fishing_food_value": "Historic evidence of human consumption of Mediterranean morays dates to the Middle Pleistocene during the Last Interglacial, where the Neanderthal site at Gruta da Figueira Brava, Portugal, shows..."
+    }
   },
   {
     "id": "CE-01",
@@ -8735,7 +10751,47 @@ export const FISH_DATABASE = [
       "fr": "Crisp jerks + 5s pause",
       "ar": "Crisp jerks + 5s pause"
     },
-    "spots": []
+    "spots": [],
+    "slug": "european-squid",
+    "family": "Loliginidae",
+    "genus": "Loligo",
+    "iucnCode": "DD",
+    "iucnLabel": "Data Deficient",
+    "maxLengthCm": 40,
+    "maxWeightKg": null,
+    "depthMinM": 20,
+    "depthMaxM": 250,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/European_squid",
+    "appCard": {
+      "quick_summary": "The European squid or common squid (Loligo vulgaris) is a large squid belonging to the family Loliginidae. It occurs abundantly in coastal waters from the North Sea to at least the west coast of Africa.",
+      "how_to_spot": "The European squid has a long, moderately slender and cylindrical body. Rhomboid fins comprise two-thirds of the mantle length, though locomotion is via jet propulsion.",
+      "where_it_lives": "The European squid is a neritic, semidemersal species, which undertakes distinct horizontal and vertical migrations, depending on the environment.",
+      "depth_range": "20–250 m",
+      "max_size": "Up to 40 cm (typ. 25 cm)",
+      "how_it_lives": "This species can be found at depths from the surface to about 500 m, but it is most abundant between 20 and 250 m (deeper during the winter).",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, squid & octopus",
+      "how_it_eats_bait": "Typically a carnivore feeder targeting small fish, crustaceans, squid & octopus.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The European squid is a commercially valuable species."
+    }
   },
   {
     "id": "CE-02",
@@ -8880,7 +10936,47 @@ export const FISH_DATABASE = [
       "fr": "Deeper near bottom",
       "ar": "Deeper near bottom"
     },
-    "spots": []
+    "spots": [],
+    "slug": "shortfin-squid",
+    "family": "Ommastrephidae",
+    "genus": "Illex",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 32,
+    "maxWeightKg": null,
+    "depthMinM": 200,
+    "depthMaxM": 600,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans",
+      "squid & octopus",
+      "marine worms",
+      "jellyfish & tunicates"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Illex_coindetii",
+    "appCard": {
+      "quick_summary": "Illex coindetii, commonly known as the southern shortfin squid or broadtail shortfin squid, is a species of neritic squids in the family Ommastrephidae. They are found in the Mediterranean Sea and on both sides of the north Atlantic Ocean.",
+      "how_to_spot": "Mature specimens of Illex coindetii from different populations can vary significantly in both size and form. They are sexually dimorphic, with females being typically larger than males.",
+      "where_it_lives": "Illex coindetii is the most widespread species in the genus Illex.",
+      "depth_range": "200–600 m",
+      "max_size": "Up to 32 cm (typ. 20 cm)",
+      "how_it_lives": "Illex coindetii inhabit muddy, sandy, and silty bottoms often in association with sea pens of the genus Funiculina.",
+      "what_it_eats": "Crustaceans, squid & octopus, marine worms, jellyfish & tunicates",
+      "how_it_eats_bait": "The eight arms bear two rows of suckers with teeth. The lower beak has a straight and long jaw edge and wide and long wings with no lobes.",
+      "tag_pills": [
+        "Sandy / Soft",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "CE-03",
@@ -9034,7 +11130,54 @@ export const FISH_DATABASE = [
       "fr": "#1 meagre bait",
       "ar": "#1 meagre bait"
     },
-    "spots": []
+    "spots": [],
+    "slug": "common-cuttlefish",
+    "family": null,
+    "genus": "Sepia",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 45,
+    "maxWeightKg": 4,
+    "depthMinM": 100,
+    "depthMaxM": 200,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crabs",
+      "shrimp & prawns",
+      "crustaceans",
+      "mussels & clams",
+      "gastropods & snails",
+      "molluscs",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Common_cuttlefish",
+    "appCard": {
+      "quick_summary": "The common cuttlefish or European common cuttlefish (Sepia officinalis) is one of the largest and best-known cuttlefish species.",
+      "how_to_spot": "The common cuttlefish is one of the largest species of cuttlefish with a mantle length reaching up to 45 cm (18 in) and a mass of 4 kg (8.8 lb) on a presumed male, although this is for an exceptional specimen in temperate waters...",
+      "where_it_lives": "It lives on sand and mud seabeds and it can tolerate brackish water conditions.",
+      "depth_range": "100–200 m",
+      "max_size": "Up to 45 cm · 4 kg max",
+      "how_it_lives": "Cuttlefish reach sexual maturity between 14 and 18 months of age.",
+      "what_it_eats": "Carnivore: Crabs, shrimp & prawns, crustaceans, mussels & clams, gastropods & snails, molluscs",
+      "how_it_eats_bait": "The common cuttlefish has two highly developed eyes, eight arms which are located around the mouth and are used to hold and manipulate prey, two specialized feeding tentacles which are used to ambush prey, and a beak housing a...",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Sepia officinalis is a species that is commonly fished in the Mediterranean, including countries like Greece and Spain."
+    }
   },
   {
     "id": "CE-04",
@@ -9197,7 +11340,45 @@ export const FISH_DATABASE = [
       "fr": "STRICT biological rest & min weight",
       "ar": "STRICT biological rest & min weight"
     },
-    "spots": []
+    "spots": [],
+    "slug": "common-octopus",
+    "family": null,
+    "genus": "Octopus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 100,
+    "maxWeightKg": 9,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "molluscs",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Common_octopus",
+    "appCard": {
+      "quick_summary": "The common octopus (Octopus vulgaris) is a mollusk belonging to the class Cephalopoda. Octopus vulgaris is one of the most studied of all the octopus species, and also one of the most intelligent.",
+      "how_to_spot": "Octopus vulgaris grows to 25 cm (10 inches) in mantle length with arms up to 1 m (3.3 feet) long. It lives for 1–2 years and may weigh up to 9 kg (20 pounds).",
+      "where_it_lives": "The common octopus has worldwide distribution in tropical, subtropical and temperate waters throughout the world.",
+      "depth_range": null,
+      "max_size": "Up to 100 cm · 9 kg max",
+      "how_it_lives": "Spawning of O. vulgaris extends from December to September with a unique peak in spring months.",
+      "what_it_eats": "Carnivore: Molluscs, squid & octopus",
+      "how_it_eats_bait": "Typically a carnivore feeder targeting molluscs, squid & octopus.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Caution / Hazard"
+      ],
+      "safety_note": "It also possesses venom to subdue its prey.",
+      "fishing_food_value": null
+    }
   },
   {
     "id": "CR-01",
@@ -9358,7 +11539,56 @@ export const FISH_DATABASE = [
       "fr": "Staple gilthead bait",
       "ar": "Staple gilthead bait"
     },
-    "spots": []
+    "spots": [],
+    "slug": "shore-velvet-crab",
+    "family": null,
+    "genus": "Carcinus",
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": "Diurnal",
+    "socialBehavior": null,
+    "waterZones": [
+      "Surf Zone",
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Seagrass",
+      "Estuary / Lagoon",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crabs",
+      "crustaceans",
+      "mussels & clams",
+      "molluscs",
+      "marine worms",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Carcinus_maenas",
+    "appCard": {
+      "quick_summary": "Carcinus maenas is a common littoral crab. It is known by different names around the world.",
+      "how_to_spot": "Carcinus maenas has a carapace up to 60 mm (2.4 in) long and 90 mm (3.5 in) wide, but can be larger outside its native range, reaching 100 mm (3.9 in) wide in British Columbia.",
+      "where_it_lives": "In 1989, the species was found in San Francisco Bay, California, on the Pacific Coast of the United States.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "Carcinus maenas can live in all types of protected and semiprotected marine and estuarine habitats, including those with mud, sand, or rock substrates, submerged aquatic vegetation, and emergent marsh, although soft bottoms are preferred.",
+      "what_it_eats": "Carnivore: Crabs, crustaceans, mussels & clams, molluscs, marine worms, algae & seaweed",
+      "how_it_eats_bait": "The carapace has five short teeth along the rim behind each eye, and three undulations between the eyes.",
+      "tag_pills": [
+        "Carnivore",
+        "Diurnal",
+        "Surf Zone",
+        "Reef / Rocky",
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Carcinus maenas is fished on a small scale in the northeast Atlantic Ocean, with about 1200 tonnes being caught annually, mostly in France and the United Kingdom."
+    }
   },
   {
     "id": "CR-02",
@@ -9503,7 +11733,47 @@ export const FISH_DATABASE = [
       "fr": "24cm min size; berried females protected",
       "ar": "24cm min size; berried females protected"
     },
-    "spots": []
+    "spots": [],
+    "slug": "spiny-lobster",
+    "family": null,
+    "genus": "Palinurus",
+    "iucnCode": "VU",
+    "iucnLabel": "Vulnerable",
+    "maxLengthCm": 60,
+    "maxWeightKg": null,
+    "depthMinM": 20,
+    "depthMaxM": 70,
+    "dietType": "Carnivore",
+    "activityCycle": "Nocturnal",
+    "socialBehavior": null,
+    "waterZones": [
+      "Surf Zone",
+      "Reef / Rocky"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crabs",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Palinurus_elephas",
+    "appCard": {
+      "quick_summary": "Palinurus elephas is a commonly caught species of spiny lobster from the East Atlantic Ocean and the Mediterranean Sea.",
+      "how_to_spot": "P. elephas may reach up to 60 cm (24 in) long, although rarely longer than 40 cm (16 in), and usually 25–30 cm (10–12 in). Few achieve their maximum weight of several kilograms.",
+      "where_it_lives": "Palinurus elephas is a common species of spiny lobster, found in the eastern Atlantic Ocean, from southern Norway to Morocco and the Azores, and in the Mediterranean Sea, except its eastern extremes.",
+      "depth_range": "20–70 m",
+      "max_size": "Up to 60 cm (typ. 30 cm)",
+      "how_it_lives": "The breeding season is in September and October, with the female brooding the reddish eggs. These eggs hatch about six months later in the spring as flattened, leaf-shaped, planktonic larvae (phyllosoma larvae).",
+      "what_it_eats": "Carnivore: Crabs, marine worms",
+      "how_it_eats_bait": "It is nocturnal and feeds on small worms, crabs or dead animals.",
+      "tag_pills": [
+        "Carnivore",
+        "Nocturnal",
+        "Surf Zone",
+        "Reef / Rocky"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "It is a much sought-after delicacy and is widely caught for food around the Mediterranean Sea and the Atlantic coasts of Morocco, Portugal, Spain and southern France, mostly with lobster pots."
+    }
   },
   {
     "id": "SH-01",
@@ -9659,7 +11929,46 @@ export const FISH_DATABASE = [
       "fr": "Check ONSSA advisories",
       "ar": "Check ONSSA advisories"
     },
-    "spots": []
+    "spots": [],
+    "slug": "mussels",
+    "family": "Mytilidae",
+    "genus": "Mytilus",
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": null,
+    "maxWeightKg": 0.02,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Planktivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Surf Zone",
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "mussels & clams",
+      "molluscs"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Mediterranean_mussel",
+    "appCard": {
+      "quick_summary": "The Mediterranean mussel (Mytilus galloprovincialis) is a species of bivalve, a marine mollusc in the family Mytilidae. It is an invasive species in many parts of the world, and also an object of aquaculture.",
+      "how_to_spot": "This animal grows up to 140 mm in length. It is a smooth-shelled mussel with a slightly broader base than that of the black mussel (Choromytilus meridionalis), with which it is often confused in South Africa.",
+      "where_it_lives": "M. galloprovincialis will often hybridize with its sister taxa, the closely related Mytilus edulis and Mytilus trossulus, when they are found in the same locality.",
+      "depth_range": null,
+      "max_size": "20 g max",
+      "how_it_lives": "The Mediterranean mussel is a filter feeder. It is rare subtidally, which is an alternate means of distinguishing it from the black mussel in South Africa.",
+      "what_it_eats": "Planktivore: Mussels & clams, molluscs",
+      "how_it_eats_bait": "The Mediterranean mussel is a filter feeder.",
+      "tag_pills": [
+        "Planktivore",
+        "Surf Zone",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "It is an invasive species in many parts of the world, and also an object of aquaculture."
+    }
   },
   {
     "id": "SH-02",
@@ -9790,7 +12099,48 @@ export const FISH_DATABASE = [
       "fr": "EXTREME wave hazard",
       "ar": "EXTREME wave hazard"
     },
-    "spots": []
+    "spots": [],
+    "slug": "gooseneck-barnacle",
+    "family": null,
+    "genus": "Pollicipes",
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Planktivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "shrimp & prawns",
+      "crustaceans",
+      "amphipods & isopods",
+      "barnacles",
+      "molluscs",
+      "detritus & organic matter"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Pollicipes_pollicipes",
+    "appCard": {
+      "quick_summary": "Pollicipes pollicipes, known as the goose neck barnacle, goose barnacle or leaf barnacle is a species of goose barnacle, also well known under the taxonomic synonym Pollicipes cornucopia.",
+      "how_to_spot": "",
+      "where_it_lives": "It is closely related to Pollicipes polymerus, a species with the same common names, but found on the Pacific coast of North America, and to Pollicipes elegans a species from the coast of Chile.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "Pollicipes pollicipes grows in groups on rocks, as well as on the hulls of shipwrecks and on driftwood.",
+      "what_it_eats": "Planktivore: Shrimp & prawns, crustaceans, amphipods & isopods, barnacles, molluscs, detritus & organic matter",
+      "how_it_eats_bait": "It is a filter feeder, living on particles that it can glean from the water passing over its extended cirri; these possess a complex assortment of setae, enabling P. pollicipes to have a varied diet, including diatoms...",
+      "tag_pills": [
+        "Planktivore",
+        "Reef / Rocky"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "SH-03",
@@ -9944,7 +12294,38 @@ export const FISH_DATABASE = [
       "fr": "Top surf bait",
       "ar": "Top surf bait"
     },
-    "spots": []
+    "spots": [],
+    "slug": "razor-clam-carpet-shell",
+    "family": "Solenidae",
+    "genus": "Solen",
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [
+      "mussels & clams"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Solen_marginatus",
+    "appCard": {
+      "quick_summary": "Solen marginatus, common name \"grooved razor shell\" (Portuguese: lingueirão Italian: cannolicchio), is a species of marine bivalve in the family Solenidae.",
+      "how_to_spot": "Solen marginatus, common name \"grooved razor shell\" (Portuguese: lingueirão Italian: cannolicchio), is a species of marine bivalve in the family Solenidae.",
+      "where_it_lives": "",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "",
+      "what_it_eats": "Mussels & clams",
+      "how_it_eats_bait": "Typically a unspecified feeder targeting mussels & clams.",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "RS-01",
@@ -10115,7 +12496,59 @@ export const FISH_DATABASE = [
       "fr": "VENOMOUS tail spine—cut line",
       "ar": "VENOMOUS tail spine—cut line"
     },
-    "spots": []
+    "spots": [],
+    "slug": "stingray-bull-ray",
+    "family": "Dasyatidae",
+    "genus": "Dasyatis",
+    "iucnCode": "VU",
+    "iucnLabel": "Vulnerable",
+    "maxLengthCm": 35,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": "Nocturnal",
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "crabs",
+      "shrimp & prawns",
+      "crustaceans",
+      "mussels & clams",
+      "molluscs",
+      "squid & octopus",
+      "marine worms",
+      "detritus & organic matter"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Common_stingray",
+    "appCard": {
+      "quick_summary": "The common stingray (Dasyatis pastinaca) is a species of stingray in the family Dasyatidae, found in the northeastern Atlantic Ocean and the Mediterranean and Black Seas.",
+      "how_to_spot": "The common stingray has been reported to reach a width of 1.4 m (4.6 ft) and a length of 2.5 m (8.2 ft), though a width of 45 cm (18 in) is more typical.",
+      "where_it_lives": "The common stingray is found throughout the Mediterranean and Black Seas.",
+      "depth_range": null,
+      "max_size": "Up to 35 cm",
+      "how_it_lives": "Encountered singly or in \"social\" groups, the common stingray appears to segregate by sex to some degree and may be more active at night, tending to bury itself in sediment during daytime.",
+      "what_it_eats": "Carnivore: Small fish, crabs, shrimp & prawns, crustaceans, mussels & clams, molluscs",
+      "how_it_eats_bait": "The leading margins of the disc are almost straight and converge on a pointed, slightly protruding snout; the trailing margins of the disc are convex.",
+      "tag_pills": [
+        "Carnivore",
+        "Nocturnal",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Caution / Hazard"
+      ],
+      "safety_note": "A stinging spine with strong serrations, measuring up to 35 cm (14 in) long and equipped with a venom gland at its base, is positioned about a third of the distance along the tail.",
+      "fishing_food_value": "Though not aggressive, the common stingray can inflict an excruciating wound with its serrated, venomous tail spine."
+    }
   },
   {
     "id": "RS-02",
@@ -10299,7 +12732,36 @@ export const FISH_DATABASE = [
       "fr": "Release juveniles",
       "ar": "Release juveniles"
     },
-    "spots": []
+    "spots": [],
+    "slug": "smooth-hound-catshark",
+    "family": "Triakidae",
+    "genus": "Mustelus",
+    "iucnCode": "EN",
+    "iucnLabel": "Endangered",
+    "maxLengthCm": 150,
+    "maxWeightKg": null,
+    "depthMinM": 5,
+    "depthMaxM": 625,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Common_smooth-hound",
+    "appCard": {
+      "quick_summary": "The common smooth-hound (Mustelus mustelus) is a houndshark of the family Triakidae.",
+      "how_to_spot": "The common smooth-hound has a grey-brown back and is white on its underneath. It is often confused with the starry smooth-hound, which has white spots on its back.",
+      "where_it_lives": "It is found in the eastern Atlantic Ocean from the British Isles to South Africa, and in the Mediterranean Sea, Madeira, and the Canary Islands at depths ranging from 5 to 625 metres (20 to 2,050 feet)...",
+      "depth_range": "5–625 m",
+      "max_size": "Up to 1.5 m",
+      "how_it_lives": "The common smooth-hound has a grey-brown back and is white on its underneath. It is often confused with the starry smooth-hound, which has white spots on its back.",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "RS-03",
@@ -10471,7 +12933,45 @@ export const FISH_DATABASE = [
       "fr": "CRITICALLY ENDANGERED—release immediately",
       "ar": "CRITICALLY ENDANGERED—release immediately"
     },
-    "spots": []
+    "spots": [],
+    "slug": "common-guitarfish",
+    "family": "Rhinobatidae",
+    "genus": "Rhinobatos",
+    "iucnCode": "CR",
+    "iucnLabel": "Critically Endangered",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Common_guitarfish",
+    "appCard": {
+      "quick_summary": "The common guitarfish (Rhinobatos rhinobatos) is a species of cartilaginous fish in the family Rhinobatidae. It is native to the eastern Atlantic Ocean and the Mediterranean Sea.",
+      "how_to_spot": "The common guitarfish can grow to about 147 cm (58 in), but a more normal length is about 80 cm (30 in). The dorsal surface is khaki-brown, and the underparts are white.",
+      "where_it_lives": "Distribution The common guitarfish is found in the North Atlantic Ocean from the Bay of Biscay to Angola and in the southern Mediterranean Sea.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "The common guitarfish is a benthic fish, cruising just above the sandy or muddy seabed and foraging for crustaceans, other invertebrates and fish.",
+      "what_it_eats": "Carnivore: Crustaceans",
+      "how_it_eats_bait": "Typically a carnivore feeder targeting crustaceans.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "SP-17",
@@ -10656,7 +13156,46 @@ export const FISH_DATABASE = [
       "fr": "Strong fighter; same zone as SP-14",
       "ar": "Strong fighter; same zone as SP-14"
     },
-    "spots": []
+    "spots": [],
+    "slug": "redbanded-seabream",
+    "family": "Sparidae",
+    "genus": null,
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": 130,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "molluscs",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Pagrus",
+    "appCard": {
+      "quick_summary": "Pagrus is a genus of marine ray-finned fishes belonging to the family Sparidae, which includes the seabreams and porgies. These fishes are found in the Western Pacific Ocean, Atlantic Ocean and Mediterranean Sea.",
+      "how_to_spot": "Pagrus seabreams are characterised by having oblong, compressed bodies with deep heads which have rounded dorsal profiles. The rear nostril is oblong, the front nostril is a slit.",
+      "where_it_lives": "Pagrus seabreams are found in the Atlantic Ocean, where P. pagrus occurs on both sides of the Ocean and in the Mediterranean, while the eastern Atlantic and the Mediterranean Sea have two other native...",
+      "depth_range": null,
+      "max_size": "Up to 130 cm",
+      "how_it_lives": "Pagrus seabreams are carnivores, using their crushing molars to feed on molluscs and crustaceans but they have also been found to eat softer bodied prey such as cephalopods and fishes.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, molluscs, squid & octopus",
+      "how_it_eats_bait": "There are two rows of teeth in the jaws, the front row is made up of between 6 and 6 sharp, canine-like teeth with molar-like teeth to the rear of them.",
+      "tag_pills": [
+        "Carnivore",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Pagrus seabreams are valued as food fishes, as well as being used to produce fish meal and fish oil, and are targeted by fisheries wherever they occur."
+    }
   },
   {
     "id": "SP-18",
@@ -10834,7 +13373,38 @@ export const FISH_DATABASE = [
       "fr": "Schools w/ SP-01 in southern Morocco",
       "ar": "Schools w/ SP-01 in southern Morocco"
     },
-    "spots": []
+    "spots": [],
+    "slug": "senegal-seabream",
+    "family": "Sparidae",
+    "genus": null,
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": 60,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Diplodus",
+    "appCard": {
+      "quick_summary": "Diplodus is a genus of marine ray-finned fish belonging the family Sparidae, which includes the seabreams and porgies. These fishes are found in the Atlantic Ocean, the Mediterranean Sea and the western Indian Ocean.",
+      "how_to_spot": "Diplodus seabreams have deep bodies with an elongated ovate shape. There are between 8 and 12 incisor-like teeth in the front of the upper jaw, the rest of the teeth are molar like.",
+      "where_it_lives": "These fishes are found in the Atlantic Ocean, the Mediterranean Sea and the western Indian Ocean.",
+      "depth_range": null,
+      "max_size": "Up to 60 cm",
+      "how_it_lives": "",
+      "what_it_eats": "Small fish",
+      "how_it_eats_bait": "There are between 8 and 12 incisor-like teeth in the front of the upper jaw, the rest of the teeth are molar like.",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "PR-11",
@@ -11008,7 +13578,47 @@ export const FISH_DATABASE = [
       "fr": "Similar to PR-07; more abundant southward",
       "ar": "Similar to PR-07; more abundant southward"
     },
-    "spots": []
+    "spots": [],
+    "slug": "yellowmouth-barracuda",
+    "family": "Sphyraenidae",
+    "genus": "Sphyraena",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": 0,
+    "depthMaxM": 30,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Sandy / Soft"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "mackerel & horse mackerel",
+      "crustaceans",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Sphyraena_viridensis",
+    "appCard": {
+      "quick_summary": "Sphyraena viridensis, the yellowmouth barracuda or yellow barracuda, is a predatory ray-finned fish from the family Sphyraenidae, the barracudas. It is found in the warmer waters of the eastern Atlantic Ocean and the Mediterranean.",
+      "how_to_spot": "Sphyraena viridensis has a fusiform body with a long, streamlined pointed snout which has a long mouth lined with two rows of sharp, fang-like teeth and a jutting lower jaw.",
+      "where_it_lives": "It is found in the warmer waters of the eastern Atlantic Ocean and the Mediterranean. Unidentifiable fish remains were found in nearly 20% of the specimens sampled.",
+      "depth_range": "0–30 m",
+      "max_size": null,
+      "how_it_lives": "In summer, S. viridensis may form schools of up to 200 fish (although most schools only number 30-40 fish) in areas where there are strong currents.",
+      "what_it_eats": "Carnivore: Small fish, mackerel & horse mackerel, crustaceans, squid & octopus",
+      "how_it_eats_bait": "Sphyraena viridensis has a fusiform body with a long, streamlined pointed snout which has a long mouth lined with two rows of sharp, fang-like teeth and a jutting lower jaw.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Sphyraena viridensis is landed in small quantities in the eastern Mediterranean by fishermen using in trammel-nets and beach-seines."
+    }
   },
   {
     "id": "RK-09",
@@ -11210,7 +13820,48 @@ export const FISH_DATABASE = [
       "fr": "Mildly venomous dorsal spines; strong crushing bite; handle with gloves/pliers",
       "ar": "Mildly venomous dorsal spines; strong crushing bite; handle with gloves/pliers"
     },
-    "spots": []
+    "spots": [],
+    "slug": "lusitanian-toadfish",
+    "family": null,
+    "genus": "Halobatrachus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 50,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Solitary",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "molluscs"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Lusitanian_toadfish",
+    "appCard": {
+      "quick_summary": "The Lusitanian toadfish (Halobatrachus didactylus) is a species of toadfish found along the Atlantic and Mediterranean Coasts of western Europe and western Africa, from the Bay of Biscay to Ghana, with an isolated and old northern...",
+      "how_to_spot": "",
+      "where_it_lives": "The Lusitanian toadfish is a sedentary fish which is found in substrates consisting of soft sand or mud and which often lies partially buried or conceals itself in rock crevices.",
+      "depth_range": null,
+      "max_size": "Up to 50 cm",
+      "how_it_lives": "They are solitary fish of shallow waters.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, molluscs",
+      "how_it_eats_bait": "It is a predator feeding on crustaceans, molluscs and smaller fish.",
+      "tag_pills": [
+        "Carnivore",
+        "Solitary",
+        "Reef / Rocky",
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "This species is of minor importance to local commercial fisheries."
+    }
   },
   {
     "id": "RK-10",
@@ -11397,7 +14048,49 @@ export const FISH_DATABASE = [
       "fr": "Observe strict regional size/quota limits (often overfished)",
       "ar": "Observe strict regional size/quota limits (often overfished)"
     },
-    "spots": []
+    "spots": [],
+    "slug": "white-grouper",
+    "family": "Serranidae",
+    "genus": "Epinephelus",
+    "iucnCode": "NT",
+    "iucnLabel": "Near Threatened",
+    "maxLengthCm": null,
+    "maxWeightKg": 25,
+    "depthMinM": 20,
+    "depthMaxM": 200,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crabs",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/White_grouper",
+    "appCard": {
+      "quick_summary": "The white grouper (Epinephelus aeneus) is a species of marine ray-finned fish, a grouper from the subfamily Epinephelinae which is part of the family Serranidae, which also includes the anthias and sea basses.",
+      "how_to_spot": "The white grouper has a head which is longer than its body is deep, the standard length being 3 to 3.6 times the depth of the body. The dorsal profile is convex between the eyes.",
+      "where_it_lives": "The white grouper occurs on substrates of rock or mud and sand while the juveniles are found in coastal lagoons and estuaries, and adults are found at depths between 20 and 200 metres (66 and 656 ft).",
+      "depth_range": "20–200 m",
+      "max_size": "25 kg max",
+      "how_it_lives": "The white grouper occurs on substrates of rock or mud and sand while the juveniles are found in coastal lagoons and estuaries, and adults are found at depths between 20 and 200 metres (66 and 656 ft).",
+      "what_it_eats": "Carnivore: Small fish, crabs, squid & octopus",
+      "how_it_eats_bait": "Typically a carnivore feeder targeting small fish, crabs, squid & octopus.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The white grouper is a very important quarry species for fisheries throughout its range, fishermen use hook-and-line and trawls to catch it."
+    }
   },
   {
     "id": "RK-11",
@@ -11582,7 +14275,41 @@ export const FISH_DATABASE = [
       "fr": "Protected/regulated in several zones; check local size",
       "ar": "Protected/regulated in several zones; check local size"
     },
-    "spots": []
+    "spots": [],
+    "slug": "goldblotch-grouper",
+    "family": "Epinephelidae",
+    "genus": "Epinephelus",
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": 140,
+    "maxWeightKg": null,
+    "depthMinM": 0,
+    "depthMaxM": 200,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Epinephelus_costae",
+    "appCard": {
+      "quick_summary": "Epinephelus costae, the gold-blotch grouper, is a marine ray-finned fish in the grouper family Epinephelidae. It occurs in the eastern Atlantic Ocean and the Mediterranean Sea, where it can be found in shallow coastal waters.",
+      "how_to_spot": "The gold-blotch grouper grows up 1.4 m SL. The striped juveniles look strikingly different from adult fish, such that they were considered different species until 1882.",
+      "where_it_lives": "The gold-blotch grouper can be found in shallow coastal waters, usually at depths of less than 80 m. However, it may venture to depths of up to 200 m.",
+      "depth_range": "0–200 m",
+      "max_size": "Up to 140 cm",
+      "how_it_lives": "The overwhelming majority of the gold-blotch grouper's diet is composed of fish, but it will also feed on crustaceans and cephalopods.",
+      "what_it_eats": "Carnivore: Crustaceans, squid & octopus",
+      "how_it_eats_bait": "The overwhelming majority of the gold-blotch grouper's diet is composed of fish, but it will also feed on crustaceans and cephalopods.",
+      "tag_pills": [
+        "Carnivore"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "RK-12",
@@ -11755,7 +14482,48 @@ export const FISH_DATABASE = [
       "fr": "Strong fighter; respect minimum size",
       "ar": "Strong fighter; respect minimum size"
     },
-    "spots": []
+    "spots": [],
+    "slug": "mottled-grouper",
+    "family": "Serranidae",
+    "genus": "Mycteroperca",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 144,
+    "maxWeightKg": 49.7,
+    "depthMinM": 1,
+    "depthMaxM": 30,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "molluscs"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Mottled_grouper",
+    "appCard": {
+      "quick_summary": "The mottled grouper (Mycteroperca rubra) is a species of marine ray-finned fish, a grouper from the subfamily Epinephelinae which is part of the family Serranidae, which also includes the anthias and sea basses.",
+      "how_to_spot": "The mottled grouper has an oblong, compressed body which has a depth which is less than the length of its head, its standard length is 2.8 to 3.2 times its depth.",
+      "where_it_lives": "The mottled grouper is a demersal species which occurs over rocky reefs and adjacent sandy substrates as deep as 200 metres (660 ft).",
+      "depth_range": "1–30 m",
+      "max_size": "Up to 144 cm · 49.7 kg max",
+      "how_it_lives": "The mottled grouper is a demersal species which occurs over rocky reefs and adjacent sandy substrates as deep as 200 metres (660 ft).",
+      "what_it_eats": "Carnivore: Small fish, molluscs",
+      "how_it_eats_bait": "They are usually reddish brown in colour, often mottled with black or pale grey spots and having a black streak above the upper jaw. It feeds on molluscs and small fishes.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The mottled grouper is not caught commercially because of its scarcity in the Mediterranean but is more commonly caught off Africa."
+    }
   },
   {
     "id": "RK-13",
@@ -11932,7 +14700,36 @@ export const FISH_DATABASE = [
       "fr": "Harmless small bycatch",
       "ar": "Harmless small bycatch"
     },
-    "spots": []
+    "spots": [],
+    "slug": "brown-comber",
+    "family": "Serraninae",
+    "genus": "Serranus",
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Serranus",
+    "appCard": {
+      "quick_summary": "Serranus is a genus of fish in the family Serranidae. It is one of five genera known commonly as the \"Atlantic dwarf sea basses\".",
+      "how_to_spot": "Robins & Starck, 1961 (Snow bass) Serranus drewesi Iwamoto, 2018 (Drewes' bass) Serranus flaviventris (Cuvier, 1829) (Twin-spot bass) Serranus fusculus (Poey, 1861) (twospot sea bass) Serranus hepatus (Linnaeus...",
+      "where_it_lives": "",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "These fish are hermaphrodites, each individual possessing functional male and female reproductive tissues. When a pair spawns, one fish acts as a male and the other acts as a female.",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "RK-14",
@@ -12110,7 +14907,48 @@ export const FISH_DATABASE = [
       "fr": "VENOMOUS dorsal/gill spines; do not grab barehanded",
       "ar": "VENOMOUS dorsal/gill spines; do not grab barehanded"
     },
-    "spots": []
+    "spots": [],
+    "slug": "small-scaled-scorpionfish",
+    "family": null,
+    "genus": "Scorpaena",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 20,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Solitary",
+    "waterZones": [
+      "Reef / Rocky",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "crustaceans"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Small_red_scorpionfish",
+    "appCard": {
+      "quick_summary": "Small red scorpionfish (Scorpaena notata) is a venomous scorpionfish, common in marine subtropical waters.",
+      "how_to_spot": "The small red scorpionfish has a maximum length of about 20 cm (8 in) but a more normal adult length is around 15 cm (6 in). The head is broad with a short snout and upwardly angled mouth.",
+      "where_it_lives": "The small red scorpionfish is native to the subtropical eastern Atlantic Ocean, the Mediterranean Sea and the Black Sea.",
+      "depth_range": null,
+      "max_size": "Up to 20 cm",
+      "how_it_lives": "The small red scorpionfish is a benthic species and is usually found resting on rocks. It is usually solitary, and it feeds on small fishes, crustaceans and other bottom-dwelling invertebrates.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans",
+      "how_it_eats_bait": "The head is broad with a short snout and upwardly angled mouth. It is usually solitary, and it feeds on small fishes, crustaceans and other bottom-dwelling invertebrates.",
+      "tag_pills": [
+        "Carnivore",
+        "Solitary",
+        "Reef / Rocky",
+        "Benthic / Bottom",
+        "Caution / Hazard"
+      ],
+      "safety_note": "Small red scorpionfish (Scorpaena notata) is a venomous scorpionfish, common in marine subtropical waters.",
+      "fishing_food_value": null
+    }
   },
   {
     "id": "RK-15",
@@ -12302,7 +15140,47 @@ export const FISH_DATABASE = [
       "fr": "Harmless; great for beginners & rockpooling",
       "ar": "Harmless; great for beginners & rockpooling"
     },
-    "spots": []
+    "spots": [],
+    "slug": "rock-goby",
+    "family": null,
+    "genus": "Gobius",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": 0,
+    "depthMaxM": 15,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crabs",
+      "amphipods & isopods",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Rock_goby",
+    "appCard": {
+      "quick_summary": "The rock goby (Gobius paganellus) is a small coastal goby of eastern Atlantic waters, from Scotland to Senegal.",
+      "how_to_spot": "The rock goby is usually black with white blotches, but they can change color, and males are much more black when guarding the eggs. The neck area lacks scales and there is a pale band on the top of the first dorsal fin.",
+      "where_it_lives": "The rock goby is found in the temperate East Atlantic and the Mediterranean Sea. Its range extends from western Scotland southwards to the Azores and Senegal, most of the Mediterranean Sea and the Black Sea.",
+      "depth_range": "0–15 m",
+      "max_size": null,
+      "how_it_lives": "The rock goby eats small crabs and amphipods, polychaetes, larva, small fish, Calanus, copepod, and mites. The rock goby reproduces in spring.",
+      "what_it_eats": "Small fish, crabs, amphipods & isopods, marine worms",
+      "how_it_eats_bait": "Typically a unspecified feeder targeting small fish, crabs, amphipods & isopods, marine worms.",
+      "tag_pills": [
+        "Reef / Rocky",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "RK-16",
@@ -12493,7 +15371,49 @@ export const FISH_DATABASE = [
       "fr": "Harmless; largest European/Moroccan goby (up to 27 cm)",
       "ar": "Harmless; largest European/Moroccan goby (up to 27 cm)"
     },
-    "spots": []
+    "spots": [],
+    "slug": "giant-goby",
+    "family": null,
+    "genus": "Gobius",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 27,
+    "maxWeightKg": null,
+    "depthMinM": 10,
+    "depthMaxM": 35,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Surf Zone",
+      "Reef / Rocky",
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crabs",
+      "amphipods & isopods",
+      "marine worms",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Giant_goby",
+    "appCard": {
+      "quick_summary": "The giant goby (Gobius cobitis) is a species of goby native to coastal marine and brackish waters of the eastern Atlantic, the Mediterranean Sea and the Black Sea at depths of 10 to 35 metres (33 to 115 ft).",
+      "how_to_spot": "The giant goby, which grows to 27 centimetres (11 in) in length, is greyish to olive brown with 'pepper and salt' markings. These are especially notable in smaller specimens.",
+      "where_it_lives": "The giant goby inhabits rock pools high up in the intertidal zone of sheltered shores.",
+      "depth_range": "10–35 m",
+      "max_size": "Up to 27 cm",
+      "how_it_lives": "",
+      "what_it_eats": "Crabs, amphipods & isopods, marine worms, algae & seaweed",
+      "how_it_eats_bait": "This species has been recorded to feed upon polychaete worms, green algae of the genus Ulva, amphipods, crabs and insects.",
+      "tag_pills": [
+        "Surf Zone",
+        "Reef / Rocky",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "This species is of minor importance to commercial fisheries and is also popular as a game fish."
+    }
   },
   {
     "id": "RK-17",
@@ -12670,7 +15590,48 @@ export const FISH_DATABASE = [
       "fr": "Harmless",
       "ar": "Harmless"
     },
-    "spots": []
+    "spots": [],
+    "slug": "black-goby",
+    "family": null,
+    "genus": "Gobius",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 18,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Seagrass",
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Black_goby",
+    "appCard": {
+      "quick_summary": "The black goby (Gobius niger) is a species of ray-finned fish found in the Eastern Atlantic and Mediterranean Sea and Black Sea. It inhabits estuaries, lagoons, and inshore water over seagrass and algae.",
+      "how_to_spot": "The black goby is deeper-bodied than the common goby, sand goby and two-spotted goby with a more rounded snout and generally a larger size.",
+      "where_it_lives": "The black goby is native to shallow waters in the eastern Atlantic Ocean, the Mediterranean Sea and the Black Sea.",
+      "depth_range": null,
+      "max_size": "Up to 18 cm",
+      "how_it_lives": "The black goby feeds on small invertebrates on the seabed. It breeds in the summer at which time the male creates a territory in a shallow weedy area and prepares a nest on a clean piece of seabed.",
+      "what_it_eats": "Carnivore: Small fish, algae & seaweed",
+      "how_it_eats_bait": "The black goby is deeper-bodied than the common goby, sand goby and two-spotted goby with a more rounded snout and generally a larger size.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft",
+        "Seagrass",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "RK-18",
@@ -12848,7 +15809,48 @@ export const FISH_DATABASE = [
       "fr": "Harmless; slippery skin",
       "ar": "Harmless; slippery skin"
     },
-    "spots": []
+    "spots": [],
+    "slug": "tompot-blenny",
+    "family": null,
+    "genus": "Parablennius",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 30,
+    "maxWeightKg": null,
+    "depthMinM": 3,
+    "depthMaxM": 32,
+    "dietType": "Carnivore",
+    "activityCycle": "Crepuscular",
+    "socialBehavior": "Territorial",
+    "waterZones": [
+      "Reef / Rocky",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "shrimp & prawns",
+      "crustaceans"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Tompot_blenny",
+    "appCard": {
+      "quick_summary": "The tompot blenny (Parablennius gattorugine) is a species of combtooth blenny from the north eastern Atlantic Ocean which is found in shallow, coastal waters off western Europe, the Mediterranean and North Africa.",
+      "how_to_spot": "The tompot blenny is a relatively large blenny with an elongated body, large head and large eyes which grows to up to 30 centimetres (12 in) in length. The eyes are bicoloured with their top part being brown and the bottom part is white.",
+      "where_it_lives": "Tompot blennies are very territorial and their territories are centred around a crevice in the rocky reef which the fish uses for shelter.",
+      "depth_range": "3–32 m",
+      "max_size": "Up to 30 cm",
+      "how_it_lives": "Habitat Tompot blennies are very territorial and their territories are centred around a crevice in the rocky reef which the fish uses for shelter.",
+      "what_it_eats": "Carnivore: Shrimp & prawns, crustaceans",
+      "how_it_eats_bait": "Tompot blennies have sharp, comb-like teeth which they use to scrape food from the substrate. They feed on sea anemones and on other invertebrates such as prawns and other crustaceans.",
+      "tag_pills": [
+        "Carnivore",
+        "Crepuscular",
+        "Territorial",
+        "Reef / Rocky",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "RK-19",
@@ -13022,7 +16024,36 @@ export const FISH_DATABASE = [
       "fr": "Harmless; catch & release",
       "ar": "Harmless; catch & release"
     },
-    "spots": []
+    "spots": [],
+    "slug": "shanny-peacock-blenny",
+    "family": null,
+    "genus": "Salaria",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 13,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Peacock_blenny",
+    "appCard": {
+      "quick_summary": "Salaria pavo, the peacock blenny, is a species of combtooth blenny found in the eastern Atlantic coast from France to Morocco; also in the Mediterranean Sea, Black Sea and the eastern Adriatic Sea.",
+      "how_to_spot": "",
+      "where_it_lives": "Salaria pavo, the peacock blenny, is a species of combtooth blenny found in the eastern Atlantic coast from France to Morocco; also in the Mediterranean Sea, Black Sea and the eastern Adriatic Sea.",
+      "depth_range": null,
+      "max_size": "Up to 13 cm",
+      "how_it_lives": "This species has colonised the northern Red Sea by anti-Lessepsian migration through the Suez Canal.",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "RK-20",
@@ -13195,7 +16226,52 @@ export const FISH_DATABASE = [
       "fr": "Harmless; vibrant ornamental coloration",
       "ar": "Harmless; vibrant ornamental coloration"
     },
-    "spots": []
+    "spots": [],
+    "slug": "ornate-wrasse",
+    "family": null,
+    "genus": "Thalassoma",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": 0,
+    "depthMaxM": 50,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Solitary",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Seagrass",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "molluscs",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Ornate_wrasse",
+    "appCard": {
+      "quick_summary": "The ornate wrasse (Thalassoma pavo) is a species of wrasse native to the rocky coasts of the eastern Atlantic Ocean and the Mediterranean Sea.",
+      "how_to_spot": "The ornate wrasse shows sexual dichromatism. the females are greenish-brown with a dark bar on each scale and five bluish vertical stripes. Males have red heads with blue markings.",
+      "where_it_lives": "The ornate wrasse occurs in on rocky areas where there are growths of algae and Posidonia sea grass beds, it is found from 0 to 50 metres (0 to 164 ft).",
+      "depth_range": "0–50 m",
+      "max_size": null,
+      "how_it_lives": "The ornate wrasse occurs in on rocky areas where there are growths of algae and Posidonia sea grass beds, it is found from 0 to 50 metres (0 to 164 ft).",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, molluscs, algae & seaweed",
+      "how_it_eats_bait": "The snout is short with a small, terminal mouth and thick lips. Its diet consists of small molluscs and crustaceans and the juveniles will act as cleaner fish, feeding on the ectoparasites taken off the skin of other fishes.",
+      "tag_pills": [
+        "Carnivore",
+        "Solitary",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Seagrass"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The ornate wrasse is a quarry species for local fisheries in the eastern Mediterranean and in the Macaronesian archipelagoes, it is fished for using both hook and line and traps."
+    }
   },
   {
     "id": "RK-21",
@@ -13384,7 +16460,47 @@ export const FISH_DATABASE = [
       "fr": "Harmless; brightly colored males",
       "ar": "Harmless; brightly colored males"
     },
-    "spots": []
+    "spots": [],
+    "slug": "cuckoo-wrasse",
+    "family": null,
+    "genus": "Labrus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 40,
+    "maxWeightKg": null,
+    "depthMinM": 2,
+    "depthMaxM": 200,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": "Solitary",
+    "waterZones": [
+      "Reef / Rocky"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "molluscs",
+      "marine worms",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Cuckoo_wrasse",
+    "appCard": {
+      "quick_summary": "The cuckoo wrasse (Labrus mixtus) is a species of wrasse native to the eastern Atlantic Ocean from Norway to Senegal, including the Azores and Madeira. It is also found in the Mediterranean Sea.",
+      "how_to_spot": "The cuckoo wrasse has a long, pointed head, its body is slimmer and more elongated in shape than the ballan wrasse (Labrus bergylta), with which it is sympatric in the north eastern Atlantic.",
+      "where_it_lives": "The cuckoo wrasse is found where there are rocks and other hard substrates in the algal zone at depths of 2–200 metres (6 ft 7 in – 656 ft 2 in), but are mainly found between 20–80 metres (66–262 ft).",
+      "depth_range": "2–200 m",
+      "max_size": "Up to 40 cm",
+      "how_it_lives": "The cuckoo wrasse is found where there are rocks and other hard substrates in the algal zone at depths of 2–200 metres (6 ft 7 in – 656 ft 2 in), but are mainly found between 20–80 metres (66–262 ft).",
+      "what_it_eats": "Small fish, crustaceans, molluscs, marine worms, algae & seaweed",
+      "how_it_eats_bait": "Like the ballan wrasse, the cuckoo wrasse has a small mouth with thick fleshy, folded lips and a single row of canine-like teeth in each jaw.",
+      "tag_pills": [
+        "Solitary",
+        "Reef / Rocky"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The cuckoo wrasse is occasionally eaten, but wrasse flesh is not popular in many places, for example in Britain, so it is not much in demand from commercial fisheries."
+    }
   },
   {
     "id": "RK-22",
@@ -13569,7 +16685,48 @@ export const FISH_DATABASE = [
       "fr": "Sharp beak; strong fighter",
       "ar": "Sharp beak; strong fighter"
     },
-    "spots": []
+    "spots": [],
+    "slug": "mediterranean-parrotfish",
+    "family": null,
+    "genus": "Sparisoma",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 52,
+    "maxWeightKg": null,
+    "depthMinM": 0,
+    "depthMaxM": 50,
+    "dietType": "Carnivore",
+    "activityCycle": "Diurnal",
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Seagrass",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Sparisoma_cretense",
+    "appCard": {
+      "quick_summary": "The Mediterranean parrotfish (Sparisoma cretense), also known as the European parrotfish, is a species of parrotfish found at depths up to 50 m (160 ft) along rocky shores in the Mediterranean and the eastern Atlantic, from Portugal...",
+      "how_to_spot": "As its relatives, this parrotfish starts as female and then changes to male (known as the terminal phase). However, unlike most of its relatives, it is a secondary gonochorist.",
+      "where_it_lives": "The Mediterranean parrotfish (Sparisoma cretense), also known as the European parrotfish, is a species of parrotfish found at depths up to 50 m (160 ft) along rocky shores in the Mediterranean and the...",
+      "depth_range": "0–50 m",
+      "max_size": "Up to 52 cm",
+      "how_it_lives": "The Mediterranean parrotfish feeds primarily on epilithic and coralline algae, but may also take epiphytic algae (growing on seagrass) and small invertebrates. The jaws and dentition are specially adapted to this feeding.",
+      "what_it_eats": "Carnivore: Algae & seaweed",
+      "how_it_eats_bait": "The Mediterranean parrotfish feeds primarily on epilithic and coralline algae, but may also take epiphytic algae (growing on seagrass) and small invertebrates. The jaws and dentition are specially adapted to this feeding.",
+      "tag_pills": [
+        "Carnivore",
+        "Diurnal",
+        "Reef / Rocky",
+        "Seagrass",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Sparisoma cretense is a quarry of spearfishers in the Canary Islands."
+    }
   },
   {
     "id": "RK-23",
@@ -13727,7 +16884,45 @@ export const FISH_DATABASE = [
       "fr": "Harmless; dives headfirst into sand when alarmed",
       "ar": "Harmless; dives headfirst into sand when alarmed"
     },
-    "spots": []
+    "spots": [],
+    "slug": "pearly-razorfish",
+    "family": null,
+    "genus": "Xyrichtys",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": 1,
+    "depthMaxM": 20,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans",
+      "molluscs",
+      "starfish & brittle stars"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Pearly_razorfish",
+    "appCard": {
+      "quick_summary": "The pearly razorfish (Xyrichtys novacula), also known as the cleaver wrasse, is a species of wrasse found in the Atlantic Ocean and the Mediterranean Sea.",
+      "how_to_spot": "The pearly razorfish can reach 38 cm (15 in) in total length, though most individuals do not exceed 20 cm (7.9 in). Its body is elongated and very compressed laterally, and the head is flattened, with a steep profile and sharp teeth.",
+      "where_it_lives": "The pearly razorfish is widespread throughout the subtropical and tropical Atlantic Ocean; it also occurs in the Mediterranean Sea.",
+      "depth_range": "1–20 m",
+      "max_size": null,
+      "how_it_lives": "The pearly razorfish feeds on small invertebrates such as crustaceans, mollusks and echinoderms. It can bury itself rapidly in the bottom when disturbed.",
+      "what_it_eats": "Carnivore: Crustaceans, molluscs, starfish & brittle stars",
+      "how_it_eats_bait": "Its body is elongated and very compressed laterally, and the head is flattened, with a steep profile and sharp teeth.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "It is of minor importance to local commercial fisheries and is popular as a game fish."
+    }
   },
   {
     "id": "RK-24",
@@ -13905,7 +17100,52 @@ export const FISH_DATABASE = [
       "fr": "Harmless; used as live bait for predators",
       "ar": "Harmless; used as live bait for predators"
     },
-    "spots": []
+    "spots": [],
+    "slug": "mediterranean-chromis",
+    "family": "Pomacentridae",
+    "genus": "Chromis",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 25,
+    "maxWeightKg": null,
+    "depthMinM": 2,
+    "depthMaxM": 40,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "amphipods & isopods",
+      "mussels & clams",
+      "gastropods & snails",
+      "algae & seaweed",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Chromis_chromis",
+    "appCard": {
+      "quick_summary": "Chromis chromis, the damselfish or Mediterranean chromis, is a small species of ray-finned fish of the family Pomacentridae from the Eastern Atlantic and Mediterranean.",
+      "how_to_spot": "Chromis chromis has an oval and laterally compressed body with an noticeably large eye. Its mouth is strongly protractile, reaching to below the centre of the eye, with small canine-like teeth set in 3 rows on the jaws.",
+      "where_it_lives": "Chromis chromis occurs in the Black Sea, Mediterranean Sea and eastern Atlantic, from Portugal to Angola including the Macaronesian Islands and the Gulf of Guinea Islands, appearing to be commoner off...",
+      "depth_range": "2–40 m",
+      "max_size": "Up to 25 cm",
+      "how_it_lives": "Spawning depends on location, but it occurs during summer. The male and females pair up and engage in courtship behaviour and the eggs are laid in a nest which is created on rocky, sometimes sandy bottoms.",
+      "what_it_eats": "Carnivore: Amphipods & isopods, mussels & clams, gastropods & snails, algae & seaweed, plankton",
+      "how_it_eats_bait": "Its mouth is strongly protractile, reaching to below the centre of the eye, with small canine-like teeth set in 3 rows on the jaws. It feeds on small zooplankton and benthic algae.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Due to small size Chromis chromis has minor role in commercial fishing."
+    }
   },
   {
     "id": "RK-25",
@@ -14070,7 +17310,46 @@ export const FISH_DATABASE = [
       "fr": "Catch & release; nocturnal cave dweller",
       "ar": "Catch & release; nocturnal cave dweller"
     },
-    "spots": []
+    "spots": [],
+    "slug": "cardinalfish",
+    "family": "Apogonidae",
+    "genus": "Apogon",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 15,
+    "maxWeightKg": null,
+    "depthMinM": 2,
+    "depthMaxM": 20,
+    "dietType": "Carnivore",
+    "activityCycle": "Nocturnal",
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Apogon_imberbis",
+    "appCard": {
+      "quick_summary": "Apogon imberbis, the cardinalfish, the Mediterranean cardinalfish or king of the mullets, is a species of ray-finned fish, a cardinalfish belonging to the family Apogonidae.",
+      "how_to_spot": "Apogon imberbis has a compressed, ovate body with a large head and a very large eye head large which is much larger than the snout.",
+      "where_it_lives": "Biology Apogon imberbis is frequently found on rocky reefs as well as artificial structured reefs from 2-20m in depth. In a study in southern Italy, especially where there are rocky cliffs and caves.",
+      "depth_range": "2–20 m",
+      "max_size": "Up to 15 cm",
+      "how_it_lives": "Apogon imberbis is frequently found on rocky reefs as well as artificial structured reefs from 2-20m in depth. In a study in southern Italy, especially where there are rocky cliffs and caves.",
+      "what_it_eats": "Carnivore: Small fish, plankton",
+      "how_it_eats_bait": "Apogon imberbis has a compressed, ovate body with a large head and a very large eye head large which is much larger than the snout.",
+      "tag_pills": [
+        "Carnivore",
+        "Nocturnal",
+        "Schooling",
+        "Reef / Rocky"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Apogon imberbis is occasionally used as bait for hook and line fishing but in some parts of its range it is consumed by humans."
+    }
   },
   {
     "id": "RK-26",
@@ -14254,7 +17533,51 @@ export const FISH_DATABASE = [
       "fr": "CRITICALLY ENDANGERED (IUCN); strict regulations / C&R recommended",
       "ar": "CRITICALLY ENDANGERED (IUCN); strict regulations / C&R recommended"
     },
-    "spots": []
+    "spots": [],
+    "slug": "european-eel",
+    "family": null,
+    "genus": "Anguilla",
+    "iucnCode": "CR",
+    "iucnLabel": "Critically Endangered",
+    "maxLengthCm": 133,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans",
+      "molluscs",
+      "marine worms",
+      "algae & seaweed",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/European_eel",
+    "appCard": {
+      "quick_summary": "The European eel (Anguilla anguilla) is a species of eel. Their life history was a mystery for thousands of years, and mating in the wild has not yet been observed.",
+      "how_to_spot": "European eels undergo five stages of development in their lifecycle: larva (leptocephalus), glass eel, elver, yellow eel, and silver eel.",
+      "where_it_lives": "Eels usually find and compete for shelter by hiding in plants or in tube-shaped crevices in rocks.",
+      "depth_range": null,
+      "max_size": "Up to 133 cm",
+      "how_it_lives": "Eels tend to range 0–700 metres (0–2,297 ft) underwater. After spawning in the Sargasso Sea, they disperse northwards throughout the Atlantic Ocean, its coasts, and the rivers that empty into it.",
+      "what_it_eats": "Carnivore: Crustaceans, molluscs, marine worms, algae & seaweed, plankton",
+      "how_it_eats_bait": "Feeding occurs mainly at night via scent, with prey consisting of worms, fish (including ones too big to eat without biting off chunks), mollusks such as slugs, crustaceans such as crayfish, and occasionally plankton, when...",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Diseases can be spread rapidly in the highly populated environments of fisheries if quarantine measures are not taken immediately upon arrival of new eels."
+    }
   },
   {
     "id": "RK-27",
@@ -14426,7 +17749,36 @@ export const FISH_DATABASE = [
       "fr": "Harmless; slippery",
       "ar": "Harmless; slippery"
     },
-    "spots": []
+    "spots": [],
+    "slug": "three-bearded-rockling",
+    "family": null,
+    "genus": "Gaidropsarus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 60,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Three-bearded_rockling",
+    "appCard": {
+      "quick_summary": "The three-bearded rockling (Gaidropsarus vulgaris) is found in European waters from the central Norwegian coast and the Faroe Islands, through the North Sea, and around the British Isles to the region around the western Mediterranean.",
+      "how_to_spot": "Their coloration varies from dusky to pale, with large chocolate-brown spots on the head and body, and fin coloration varies with location.",
+      "where_it_lives": "The three-bearded rockling (Gaidropsarus vulgaris) is found in European waters from the central Norwegian coast and the Faroe Islands, through the North Sea, and around the British Isles to the region...",
+      "depth_range": null,
+      "max_size": "Up to 60 cm",
+      "how_it_lives": "",
+      "what_it_eats": "",
+      "how_it_eats_bait": "Three barbels, one on the bottom jaw and two on the snout, provide the fish with its common name.",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "RK-28",
@@ -14577,7 +17929,42 @@ export const FISH_DATABASE = [
       "fr": "Non-target; catch & release",
       "ar": "Non-target; catch & release"
     },
-    "spots": []
+    "spots": [],
+    "slug": "shore-clingfish",
+    "family": "Gobiesocidae",
+    "genus": "Lepadogaster",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "detritus & organic matter"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Shore_clingfish",
+    "appCard": {
+      "quick_summary": "The shore clingfish (Lepadogaster lepadogaster) is a clingfish of the family Gobiesocidae. It is found in the Mediterranean Sea and adjacent Atlantic Ocean north to Galicia, Spain.",
+      "how_to_spot": "For instance, the clingfish has a triangular shaped head and a flattened body.",
+      "where_it_lives": "L. lepadogaster often inhabits underwater boulder fields consisting of smooth rocks and large pebbles. Its length is up to 65 mm.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "L. lepadogaster often inhabits underwater boulder fields consisting of smooth rocks and large pebbles. Its length is up to 65 mm.",
+      "what_it_eats": "Detritus & organic matter",
+      "how_it_eats_bait": "This is evident in both L. lepadogaster's swimming speed and in its more frequent feeding periods The shore clingfish survives by consisting on a diet of mostly detritus material, meaning that it lives off the dead organic...",
+      "tag_pills": [
+        "Reef / Rocky"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "SP-19",
@@ -14775,7 +18162,46 @@ export const FISH_DATABASE = [
       "fr": "Observe legal size; powerful fighter",
       "ar": "Observe legal size; powerful fighter"
     },
-    "spots": []
+    "spots": [],
+    "slug": "bluespotted-seabream",
+    "family": "Sparidae",
+    "genus": null,
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": 130,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "molluscs",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Pagrus",
+    "appCard": {
+      "quick_summary": "Pagrus is a genus of marine ray-finned fishes belonging to the family Sparidae, which includes the seabreams and porgies. These fishes are found in the Western Pacific Ocean, Atlantic Ocean and Mediterranean Sea.",
+      "how_to_spot": "Pagrus seabreams are characterised by having oblong, compressed bodies with deep heads which have rounded dorsal profiles. The rear nostril is oblong, the front nostril is a slit.",
+      "where_it_lives": "Pagrus seabreams are found in the Atlantic Ocean, where P. pagrus occurs on both sides of the Ocean and in the Mediterranean, while the eastern Atlantic and the Mediterranean Sea have two other native...",
+      "depth_range": null,
+      "max_size": "Up to 130 cm",
+      "how_it_lives": "Pagrus seabreams are carnivores, using their crushing molars to feed on molluscs and crustaceans but they have also been found to eat softer bodied prey such as cephalopods and fishes.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, molluscs, squid & octopus",
+      "how_it_eats_bait": "There are two rows of teeth in the jaws, the front row is made up of between 6 and 6 sharp, canine-like teeth with molar-like teeth to the rear of them.",
+      "tag_pills": [
+        "Carnivore",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Pagrus seabreams are valued as food fishes, as well as being used to produce fish meal and fish oil, and are targeted by fisheries wherever they occur."
+    }
   },
   {
     "id": "SP-20",
@@ -14964,7 +18390,47 @@ export const FISH_DATABASE = [
       "fr": "Major Moroccan commercial & recreational sparid",
       "ar": "Major Moroccan commercial & recreational sparid"
     },
-    "spots": []
+    "spots": [],
+    "slug": "red-pandora",
+    "family": "Sparidae",
+    "genus": "Pagellus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 42,
+    "maxWeightKg": null,
+    "depthMinM": 1,
+    "depthMaxM": 250,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "squid & octopus",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Pagellus_bellottii",
+    "appCard": {
+      "quick_summary": "Pagellus bellottii, the red pandora, is a species of marine ray-finned fish belonging to the family Sparidae, the sea breams and porgies. This species is found in the eastern Atlantic Ocean and the Mediterranean Sea.",
+      "how_to_spot": "Pagellus bellottii has an oblong, laterally compressed body with a large head which has a convex dorsal profile, more defined in adults.There are scales on the cheeks and gill cover and the scales on the head extend as far as the front...",
+      "where_it_lives": "Pagellus bellottii is found in the eastern AtlanticOcean from the ]Straits of Gibraltar and the Canary Islands south along the western coast of Africa as far as Angola.",
+      "depth_range": "1–250 m",
+      "max_size": "Up to 42 cm",
+      "how_it_lives": "Pagellus bellottii is mainly carnivorous and its diet includes crustaceans, cephalopods, small fish, Amphioxus and worms. It is a schooling fish, especially at depths of less than 100 m (330 ft).",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, squid & octopus, marine worms",
+      "how_it_eats_bait": "The small, terminal mouth is slightly oblique and there is a band of at least 8 conical and slender teeth in the front of each jaw and two rows of molar-like teeth at the back of the jaws.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Pagellus bellottii is one of the most important target species for commercial fisheries along the coast of western Africa."
+    }
   },
   {
     "id": "SP-21",
@@ -15147,7 +18613,38 @@ export const FISH_DATABASE = [
       "fr": "Powerful teeth & jaw",
       "ar": "Powerful teeth & jaw"
     },
-    "spots": []
+    "spots": [],
+    "slug": "canary-dentex",
+    "family": "Sparidae",
+    "genus": null,
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": 106,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Dentex",
+    "appCard": {
+      "quick_summary": "Dentex is a genus of marine ray-finned fishes belonging to the family Sparidae, which includes the seabreams and porgies. The fishes in this genus are found in the eastern Atlantic Ocean and the eastern Indian and Western Pacific Oceans.",
+      "how_to_spot": "Dentex seabreams are characterised within the Sparidae by the possession of a series of sharp conical teeth in each jaw, 4 in the upper jaw and 6 in the lower jaw, These teeth are enlarged and canine-like and they have no molar-like teeth.",
+      "where_it_lives": "The fishes in this genus are found in the eastern Atlantic Ocean and the eastern Indian and Western Pacific Oceans.",
+      "depth_range": null,
+      "max_size": "Up to 106 cm",
+      "how_it_lives": "",
+      "what_it_eats": "Small fish",
+      "how_it_eats_bait": "Dentex seabreams are characterised within the Sparidae by the possession of a series of sharp conical teeth in each jaw, 4 in the upper jaw and 6 in the lower jaw, These teeth are enlarged and canine-like and they have no...",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "SP-22",
@@ -15325,7 +18822,38 @@ export const FISH_DATABASE = [
       "fr": "Named after Morocco!",
       "ar": "Named after Morocco!"
     },
-    "spots": []
+    "spots": [],
+    "slug": "morocco-dentex",
+    "family": "Sparidae",
+    "genus": null,
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": 106,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Dentex",
+    "appCard": {
+      "quick_summary": "Dentex is a genus of marine ray-finned fishes belonging to the family Sparidae, which includes the seabreams and porgies. The fishes in this genus are found in the eastern Atlantic Ocean and the eastern Indian and Western Pacific Oceans.",
+      "how_to_spot": "Dentex seabreams are characterised within the Sparidae by the possession of a series of sharp conical teeth in each jaw, 4 in the upper jaw and 6 in the lower jaw, These teeth are enlarged and canine-like and they have no molar-like teeth.",
+      "where_it_lives": "The fishes in this genus are found in the eastern Atlantic Ocean and the eastern Indian and Western Pacific Oceans.",
+      "depth_range": null,
+      "max_size": "Up to 106 cm",
+      "how_it_lives": "",
+      "what_it_eats": "Small fish",
+      "how_it_eats_bait": "Dentex seabreams are characterised within the Sparidae by the possession of a series of sharp conical teeth in each jaw, 4 in the upper jaw and 6 in the lower jaw, These teeth are enlarged and canine-like and they have no...",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "SP-23",
@@ -15485,7 +19013,38 @@ export const FISH_DATABASE = [
       "fr": "Usually offshore/deep; occasional deep-cliff catch",
       "ar": "Usually offshore/deep; occasional deep-cliff catch"
     },
-    "spots": []
+    "spots": [],
+    "slug": "large-eye-dentex",
+    "family": "Sparidae",
+    "genus": null,
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": 106,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Dentex",
+    "appCard": {
+      "quick_summary": "Dentex is a genus of marine ray-finned fishes belonging to the family Sparidae, which includes the seabreams and porgies. The fishes in this genus are found in the eastern Atlantic Ocean and the eastern Indian and Western Pacific Oceans.",
+      "how_to_spot": "Dentex seabreams are characterised within the Sparidae by the possession of a series of sharp conical teeth in each jaw, 4 in the upper jaw and 6 in the lower jaw, These teeth are enlarged and canine-like and they have no molar-like teeth.",
+      "where_it_lives": "The fishes in this genus are found in the eastern Atlantic Ocean and the eastern Indian and Western Pacific Oceans.",
+      "depth_range": null,
+      "max_size": "Up to 106 cm",
+      "how_it_lives": "",
+      "what_it_eats": "Small fish",
+      "how_it_eats_bait": "Dentex seabreams are characterised within the Sparidae by the possession of a series of sharp conical teeth in each jaw, 4 in the upper jaw and 6 in the lower jaw, These teeth are enlarged and canine-like and they have no...",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "SP-24",
@@ -15675,7 +19234,50 @@ export const FISH_DATABASE = [
       "fr": "Observe size limit",
       "ar": "Observe size limit"
     },
-    "spots": []
+    "spots": [],
+    "slug": "west-coast-steenbras",
+    "family": "Sparidae",
+    "genus": "Lithognathus",
+    "iucnCode": "EN",
+    "iucnLabel": "Endangered",
+    "maxLengthCm": null,
+    "maxWeightKg": 19.3,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Surf Zone",
+      "Reef / Rocky",
+      "Sandy / Soft"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crabs",
+      "mussels & clams",
+      "molluscs",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/West_coast_seabream",
+    "appCard": {
+      "quick_summary": "The west coast seabream or west coast steenbras (Lithognathus aureti) is a species of marine fish in the family Sparidae. It is found in very shallow water off the coasts of to Angola, Namibia and South Africa.",
+      "how_to_spot": "The west coast seabream is a deep-bodied fish that can grow to a length of about 100 cm (39 in). The maximum recorded weight is 19.3 kilograms (43 lb).",
+      "where_it_lives": "Endemic to the coast of southwestern Africa, the west coast seabream's range extends from Rio Longa, in Angola, to Cape Town, South Africa, but it is uncommon outside Namibian waters.",
+      "depth_range": null,
+      "max_size": "19.3 kg max",
+      "how_it_lives": "The west coast seabream feeds on invertebrates on the seabed such as crabs, polychaete worms and bivalve molluscs. This fish is a protandric hermaphrodite.",
+      "what_it_eats": "Carnivore: Crabs, mussels & clams, molluscs, marine worms",
+      "how_it_eats_bait": "There are no scales on the snout and the upper jaw is protrusible. The teeth are small, with a single outer row of pointed teeth and two inner rows of small molars.",
+      "tag_pills": [
+        "Carnivore",
+        "Surf Zone",
+        "Reef / Rocky",
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "SP-25",
@@ -15847,7 +19449,48 @@ export const FISH_DATABASE = [
       "fr": "Harmless schooling species",
       "ar": "Harmless schooling species"
     },
-    "spots": []
+    "spots": [],
+    "slug": "blotched-picarel-picarel",
+    "family": null,
+    "genus": "Spicara",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 25,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Sandy / Soft",
+      "Seagrass",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Spicara_maena",
+    "appCard": {
+      "quick_summary": "Spicara maena, the blotched picarel, is a species of ray-finned fish native to the eastern Atlantic Ocean, the Mediterranean Sea and the Black Sea.",
+      "how_to_spot": "Spicara maena is a fairly deep-bodied fish, with males reaching a maximum length of about 25 cm (10 in) and females 21 cm (8 in). The upper jaw is protrusible and the mouth contains several rows of small teeth.",
+      "where_it_lives": "Spicara maena is found in the Eastern Atlantic, the Mediterranean Sea and the Black Sea. Its Atlantic range extends from Morocco and the Canary Islands northwards to Portugal.",
+      "depth_range": null,
+      "max_size": "Up to 25 cm",
+      "how_it_lives": "Spicara maena is a gregarious fish that moves in schools and feeds on small benthic invertebrates and zooplankton. It is a protogynous hermaphrodite, starting life as a female and later changing into a male.",
+      "what_it_eats": "Carnivore: Plankton",
+      "how_it_eats_bait": "The upper jaw is protrusible and the mouth contains several rows of small teeth. Spicara maena is a gregarious fish that moves in schools and feeds on small benthic invertebrates and zooplankton.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Sandy / Soft",
+        "Seagrass",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "This fish is fished commercially in some areas."
+    }
   },
   {
     "id": "PR-12",
@@ -16018,7 +19661,49 @@ export const FISH_DATABASE = [
       "fr": "Powerful pelagic fighter",
       "ar": "Powerful pelagic fighter"
     },
-    "spots": []
+    "spots": [],
+    "slug": "almaco-jack",
+    "family": "Carangidae",
+    "genus": "Seriola",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": 5,
+    "depthMaxM": 160,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "crabs",
+      "shrimp & prawns",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Longfin_yellowtail",
+    "appCard": {
+      "quick_summary": "The longfin yellowtail (Seriola rivoliana), also known as the almaco or silvercoat jack, deep-water, falcate, European or highfin amberjack, rock salmon, longfin or yellow kingfish, is a game fish of the family Carangidae; they are in...",
+      "how_to_spot": "The longfin yellowtail has a less elongated, more flattened body than most jack species. Their dorsal fin and anal fins are elongated, and their outer edges have a definite sickle shape.",
+      "where_it_lives": "The longfin yellowtail is a pelagic species, which are found in open-ocean zones in the vast deep waters beyond the continental shelf.",
+      "depth_range": "5–160 m",
+      "max_size": null,
+      "how_it_lives": "The unusual stamina of the longfin yellowtail makes them a prime target for sport fishing in deep waters. Almaco jack are subject to skin-based parasites.",
+      "what_it_eats": "Carnivore: Small fish, crabs, shrimp & prawns, squid & octopus",
+      "how_it_eats_bait": "Typically a carnivore feeder targeting small fish, crabs, shrimp & prawns, squid & octopus.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Pelagic / Open",
+        "Caution / Hazard"
+      ],
+      "safety_note": "Eating almaco jack may cause a disease in humans called ciguatera, through bioaccumulation of ciguatoxin produced by a microscopic organism called dinoflagellate.",
+      "fishing_food_value": "Longfin yellowtails are farmed/ranched in deep water near the Island of Hawaii under the brand name Hawaiian Kampachi; and in La Paz, Baja California Sur, Mexico under the brand name: Baja..."
+    }
   },
   {
     "id": "PR-13",
@@ -16190,7 +19875,59 @@ export const FISH_DATABASE = [
       "fr": "Relentless fighter on light tackle",
       "ar": "Relentless fighter on light tackle"
     },
-    "spots": []
+    "spots": [],
+    "slug": "blue-runner",
+    "family": null,
+    "genus": "Caranx",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 70,
+    "maxWeightKg": 5.05,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Seagrass",
+      "Estuary / Lagoon",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "mackerel & horse mackerel",
+      "crabs",
+      "shrimp & prawns",
+      "crustaceans",
+      "amphipods & isopods",
+      "plankton",
+      "jellyfish & tunicates"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Blue_runner",
+    "appCard": {
+      "quick_summary": "The blue runner (Caranx crysos), also known as the bluestripe jack, Egyptian scad, hardtail jack, or hardnose, is a common species of moderately large marine fish classified in the jack family, Carangidae.",
+      "how_to_spot": "The blue runner is moderately large in size, growing to a maximum confirmed length of 70 cm and 5.05 kg in weight, but is more common at lengths less than 35 cm.",
+      "where_it_lives": "The blue runner is primarily an inshore fish throughout most of its range, but it is known to live on reefs in water depths greater than 100 m.",
+      "depth_range": null,
+      "max_size": "Up to 70 cm · 5.05 kg max",
+      "how_it_lives": "The blue runner normally moves either in small schools or as solitary individuals, although large aggregations of up to 10,000 individuals are known in unusual circumstances.",
+      "what_it_eats": "Carnivore: Small fish, mackerel & horse mackerel, crabs, shrimp & prawns, crustaceans, amphipods & isopods",
+      "how_it_eats_bait": "The blue runner is morphologically similar to a number of other carangids, having an elongated, moderately compressed body with dorsal and ventral profiles of approximately equal convexity and a slightly pointed snout.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Seagrass",
+        "Caution / Hazard"
+      ],
+      "safety_note": "Although some people consider them low-quality table fish,, if they are filleted carefully and the blood line and dark red areas are removed, they are often prized for sushi...",
+      "fishing_food_value": "The blue runner is a highly important species to commercial fisheries throughout parts of its range."
+    }
   },
   {
     "id": "PR-14",
@@ -16363,7 +20100,54 @@ export const FISH_DATABASE = [
       "fr": "Harmless; great sport & baitfish",
       "ar": "Harmless; great sport & baitfish"
     },
-    "spots": []
+    "spots": [],
+    "slug": "false-scad",
+    "family": "Carangidae",
+    "genus": "Caranx",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 60,
+    "maxWeightKg": 1,
+    "depthMinM": 15,
+    "depthMaxM": 200,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "mackerel & horse mackerel",
+      "crustaceans",
+      "amphipods & isopods",
+      "molluscs",
+      "squid & octopus",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/False_scad",
+    "appCard": {
+      "quick_summary": "The false scad (Caranx rhonchus), also known as the spotfin scad, ten-finned horse mackerel and yellow horse mackerel, is a species of medium-sized marine fish classified in the jack family Carangidae.",
+      "how_to_spot": "The false scad is a moderately large species, growing to a known maximum length of 60 cm and a weight of 1 kg, although is more common at lengths of around 35 cm.",
+      "where_it_lives": "The false scad is distributed throughout the tropical and temperate waters of the eastern Atlantic Ocean, although the species is more abundant in certain regions of its range.",
+      "depth_range": "15–200 m",
+      "max_size": "Up to 60 cm · 1 kg max",
+      "how_it_lives": "The false scad is a schooling species, forming large protective masses, often mingling with other semi-pelagic fishes.",
+      "what_it_eats": "Carnivore: Small fish, mackerel & horse mackerel, crustaceans, amphipods & isopods, molluscs, squid & octopus",
+      "how_it_eats_bait": "The false scad has a well-developed adipose eyelid, particularly posteriorly, with both the jaws containing irregular narrow bands of fine teeth.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The false scad is of major importance to commercial fisheries throughout its range, with fisheries off Morocco, Senegal and in the Mediterranean taking the highest numbers of fish."
+    }
   },
   {
     "id": "PR-15",
@@ -16535,7 +20319,60 @@ export const FISH_DATABASE = [
       "fr": "Extremely strong brute fighter",
       "ar": "Extremely strong brute fighter"
     },
-    "spots": []
+    "spots": [],
+    "slug": "crevalle-jack",
+    "family": null,
+    "genus": "Caranx",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 125,
+    "maxWeightKg": 32,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Planktivore",
+    "activityCycle": "Diurnal",
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Seagrass",
+      "Estuary / Lagoon",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "crabs",
+      "shrimp & prawns",
+      "crustaceans",
+      "amphipods & isopods",
+      "molluscs",
+      "squid & octopus",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Crevalle_jack",
+    "appCard": {
+      "quick_summary": "The crevalle jack (Caranx hippos), also known as the common jack, black-tailed trevally, couvalli jack, black cavalli, jack crevale, or yellow cavalli is a common species of large marine fish classified within the jack family, Carangidae.",
+      "how_to_spot": "The crevalle jack is one of the largest members of Caranx, growing to a known maximum length of 125 cm and a weight of 32 kg, although it is generally uncommon at lengths greater than 65 cm.",
+      "where_it_lives": "The crevalle jack lives in both inshore and offshore habitats, with larger adults preferring deeper waters than juveniles.",
+      "depth_range": null,
+      "max_size": "Up to 125 cm · 32 kg max",
+      "how_it_lives": "The crevalle jack is one of the most abundant large carangids in the Atlantic Ocean, with at least two systematic studies placing it within the top five most abundant species of that region, namely lagoons in Nigeria and Chiapas, Mexico.",
+      "what_it_eats": "Planktivore: Small fish, crabs, shrimp & prawns, crustaceans, amphipods & isopods, molluscs",
+      "how_it_eats_bait": "The eye is covered by a well-developed adipose eyelid, and the posterior extremity of the jaw is vertically under or past the posterior margin of the eye.",
+      "tag_pills": [
+        "Planktivore",
+        "Diurnal",
+        "Schooling",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Seagrass",
+        "Caution / Hazard"
+      ],
+      "safety_note": "The crevalle jack has been implicated in several cases of ciguatera poisoning, although appears less likely to be a carrier than the horse-eye jack.",
+      "fishing_food_value": "The crevalle jack is a highly important species to commercial fisheries throughout its range, with the greatest quantity of the species taken from the eastern Atlantic."
+    }
   },
   {
     "id": "PR-16",
@@ -16714,7 +20551,46 @@ export const FISH_DATABASE = [
       "fr": "Harmless; prime live bait",
       "ar": "Harmless; prime live bait"
     },
-    "spots": []
+    "spots": [],
+    "slug": "mediterranean-horse-mackerel",
+    "family": "Carangidae",
+    "genus": "Trachurus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 60,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Estuary / Lagoon",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "mackerel & horse mackerel",
+      "crustaceans"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Mediterranean_horse_mackerel",
+    "appCard": {
+      "quick_summary": "The Mediterranean horse mackerel (Trachurus mediterraneus), also known as the Black Sea horse mackerel, horse mackerel, Mediterranean scad, common scad, or simply scad, is a species of mackerel in the family Carangidae found in the...",
+      "how_to_spot": "The Mediterranean horse mackerel has an elongated, compressed body (up to 60 cm (24 in) in length, common length 30 cm (12 in)) with a large head and projected lower jaw.",
+      "where_it_lives": "The Mediterranean horse mackerel is found in subtropical waters throughout the eastern Atlantic Ocean from the Bay of Biscay to Mauritania, as well as the Mediterranean Sea, the Aegean archipelago, the...",
+      "depth_range": null,
+      "max_size": "Up to 60 cm",
+      "how_it_lives": "A marine species that prefers brackish water and subtropical temperatures, the Mediterranean horse mackerel is oceandromous, that is it migrates within its native bodies of water.",
+      "what_it_eats": "Mackerel & horse mackerel, crustaceans",
+      "how_it_eats_bait": "The Mediterranean horse mackerel has an elongated, compressed body (up to 60 cm (24 in) in length, common length 30 cm (12 in)) with a large head and projected lower jaw. Its upper jaw, or maxilla, is also large and wide.",
+      "tag_pills": [
+        "Schooling",
+        "Estuary / Lagoon",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The Mediterranean horse mackerel is an important resource in the Mediterranean Sea and the Black Sea region."
+    }
   },
   {
     "id": "PR-17",
@@ -16898,7 +20774,43 @@ export const FISH_DATABASE = [
       "fr": "Close relative of meagre (corvina)",
       "ar": "Close relative of meagre (corvina)"
     },
-    "spots": []
+    "spots": [],
+    "slug": "cassava-bobo-croaker",
+    "family": null,
+    "genus": "Pseudotolithus",
+    "iucnCode": "EN",
+    "iucnLabel": "Endangered",
+    "maxLengthCm": 114,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "shrimp & prawns",
+      "crustaceans"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Pseudotolithus_senegalensis",
+    "appCard": {
+      "quick_summary": "Pseudotolithus senegalensis, the cassava drum, is a large fish found on the coast of West Africa. It can grow up to a maximum length of 114 cm with a common length of about 50 cm for adults.",
+      "how_to_spot": "Pseudotolithus senegalensis is congeneric to P. typhus, it has a greyish brown color above that becomes paler beneath. Head has lateral eyes, a lower jaw that projects slightly above the upper jaw and large a mouth.",
+      "where_it_lives": "Pseudotolithus senegalensis, the cassava drum, is a large fish found on the coast of West Africa. Distribution Pseudotolithus senegalensis is found in the Eastern Atlantic along the West African coast.",
+      "depth_range": null,
+      "max_size": "Up to 114 cm",
+      "how_it_lives": "",
+      "what_it_eats": "Shrimp & prawns, crustaceans",
+      "how_it_eats_bait": "Head has lateral eyes, a lower jaw that projects slightly above the upper jaw and large a mouth.",
+      "tag_pills": [
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "PR-18",
@@ -17069,7 +20981,47 @@ export const FISH_DATABASE = [
       "fr": "Harmless; deep flat silver body",
       "ar": "Harmless; deep flat silver body"
     },
-    "spots": []
+    "spots": [],
+    "slug": "african-lookdown",
+    "family": "Carangidae",
+    "genus": "Selene",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 39,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Sandy / Soft",
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Selene_setapinnis",
+    "appCard": {
+      "quick_summary": "Selene setapinnis, the Atlantic moonfish, is a West Atlantic fish belonging to the family Carangidae.",
+      "how_to_spot": "The Atlantic moonfish is a slender, deep-bodied fish that is extremely compressed. It has a dorsal fin with 8 spines and an anal fin with 2 spines.",
+      "where_it_lives": "Atlantic moonfish can be found in schools at the bottoms of inshore waters. Juveniles can be found on muddy bottoms of brackish waters.",
+      "depth_range": null,
+      "max_size": "Up to 39 cm",
+      "how_it_lives": "Habitat Atlantic moonfish can be found in schools at the bottoms of inshore waters.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans",
+      "how_it_eats_bait": "The upper jaw is short and lower jaw is protruding, extending longer than the upper jaw. Adults feed on small fish and crustaceans.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Sandy / Soft",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "PL-08",
@@ -17249,7 +21201,46 @@ export const FISH_DATABASE = [
       "fr": "Distinctive golden spot on gill cover",
       "ar": "Distinctive golden spot on gill cover"
     },
-    "spots": []
+    "spots": [],
+    "slug": "golden-grey-mullet",
+    "family": "Mugilidae",
+    "genus": "Chelon",
+    "iucnCode": "NT",
+    "iucnLabel": "Near Threatened",
+    "maxLengthCm": 60,
+    "maxWeightKg": 1.5,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Golden_grey_mullet",
+    "appCard": {
+      "quick_summary": "The golden grey mullet (Chelon auratus) is a species of euryhaline ray-finned fish belonging to the family Mugilidae, the mullets or grey mullets. This species is found in the Eastern Atlantic Ocean and the Mediterranean Sea Basin.",
+      "how_to_spot": "It has hydrodynamic, very elegant elongated, more or less cylindrical body, with strong tail-fin. It has dark grey back that transit into silver white toward the belly with several grey horizontal stripes.",
+      "where_it_lives": "It is present in Eastern Atlantic from Scotland to Cape verde, in the Mediterranean and Black Sea and in coastal waters from southern Norway and Sweden (but not Baltic) to Morocco.",
+      "depth_range": null,
+      "max_size": "Up to 60 cm · 1.5 kg max",
+      "how_it_lives": "",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "In many countries there is a minimum allowed fish length for golden grey mullet of 20 centimetres (7.9 in)."
+    }
   },
   {
     "id": "PL-09",
@@ -17429,7 +21420,48 @@ export const FISH_DATABASE = [
       "fr": "Fights surprisingly hard on light float gear",
       "ar": "Fights surprisingly hard on light float gear"
     },
-    "spots": []
+    "spots": [],
+    "slug": "thicklip-grey-mullet",
+    "family": "Mugilidae",
+    "genus": "Chelon",
+    "iucnCode": "NT",
+    "iucnLabel": "Near Threatened",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Estuary / Lagoon",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "algae & seaweed",
+      "detritus & organic matter"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Thicklip_grey_mullet",
+    "appCard": {
+      "quick_summary": "The thicklip grey mullet, Chelon labrosus, is a coastal fish of the family Mugilidae. It typically is about 32 cm (13 in) long, with 75 cm (30 in) being the maximum recorded.",
+      "how_to_spot": "",
+      "where_it_lives": "It is a common fish of shallow, sheltered coasts, estuaries, and around power station and sewer outfalls; it can also enter fresh water areas. Both eggs and fry are pelagic.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "This species is partially migratory, heading northwards in summer.",
+      "what_it_eats": "Carnivore: Algae & seaweed, detritus & organic matter",
+      "how_it_eats_bait": "It feeds mainly on benthic diatoms, epiphytic algae, small invertebrates and detritus.",
+      "tag_pills": [
+        "Carnivore",
+        "Estuary / Lagoon",
+        "Pelagic / Open",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The thicklip grey mullet is valued both as a food fish and as a tenacious game fish."
+    }
   },
   {
     "id": "PL-10",
@@ -17588,7 +21620,49 @@ export const FISH_DATABASE = [
       "fr": "Harmless",
       "ar": "Harmless"
     },
-    "spots": []
+    "spots": [],
+    "slug": "leaping-mullet",
+    "family": "Mugilidae",
+    "genus": "Chelon",
+    "iucnCode": "NT",
+    "iucnLabel": "Near Threatened",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "algae & seaweed",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Leaping_mullet",
+    "appCard": {
+      "quick_summary": "The leaping mullet (Chelon saliens) is a species of fish in the family Mugilidae. It is found in coastal waters and estuaries in the northeast Atlantic, ranging from Morocco to France, and including the Mediterranean and Black Sea.",
+      "how_to_spot": "The leaping mullet is greyish brown above and silvery beneath, with golden reflections on the flank. The fins are orangish-brown.",
+      "where_it_lives": "It is found in coastal waters and estuaries in the northeast Atlantic, ranging from Morocco to France, and including the Mediterranean and Black Sea.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "The leaping mullet breeds in the summer. Between five hundred and two thousand eggs are produced and fertilisation is external.",
+      "what_it_eats": "Carnivore: Algae & seaweed, plankton",
+      "how_it_eats_bait": "The newly hatched fry feed get their nourishment from the yolk sac and grow rapidly. Juveniles feed on zooplankton at first and then benthic organisms.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "PL-11",
@@ -17754,7 +21828,38 @@ export const FISH_DATABASE = [
       "fr": "Harmless; excellent food & live bait",
       "ar": "Harmless; excellent food & live bait"
     },
-    "spots": []
+    "spots": [],
+    "slug": "blue-jack-mackerel",
+    "family": "Carangidae",
+    "genus": "Trachurus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 60,
+    "maxWeightKg": null,
+    "depthMinM": 0,
+    "depthMaxM": 370,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [
+      "mackerel & horse mackerel"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Blue_jack_mackerel",
+    "appCard": {
+      "quick_summary": "The blue jack mackerel (Trachurus picturatus) is a species of mackerel-like fish in the family Carangidae. Their maximum reported length is 60 cm, with a common length of 25 cm.",
+      "how_to_spot": "",
+      "where_it_lives": "",
+      "depth_range": "0–370 m",
+      "max_size": "Up to 60 cm",
+      "how_it_lives": "",
+      "what_it_eats": "Mackerel & horse mackerel",
+      "how_it_eats_bait": "Typically a unspecified feeder targeting mackerel & horse mackerel.",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "PL-12",
@@ -17915,7 +22020,46 @@ export const FISH_DATABASE = [
       "fr": "Harmless; top baitfish for meagre & bluefish",
       "ar": "Harmless; top baitfish for meagre & bluefish"
     },
-    "spots": []
+    "spots": [],
+    "slug": "madeiran-sardinella",
+    "family": null,
+    "genus": "Sardinella",
+    "iucnCode": "VU",
+    "iucnLabel": "Vulnerable",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Estuary / Lagoon",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Sardinella_maderensis",
+    "appCard": {
+      "quick_summary": "Sardinella maderensis (Madeiran sardinella) is a species of small ray-finned fish in the genus Sardinella which is found in the Eastern Atlantic and Southeastern Mediterranean. it is a silvery fish similar to the round sardinella...",
+      "how_to_spot": "These fish have a median number of gill rakers and their upper pectoral fin rays are white on the outer side with a black membrane in between.",
+      "where_it_lives": "These Sardinella can handle very low salinities when they travel into estuaries and lagoons and spend most of their lives near the surface of the water. They feed on phytoplankton and fish larvae.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "It feeds on phytoplankton and fish larvae and is a pelagic, oceanodromous species that forms schools in coastal waters, often mixed with S. aurita.",
+      "what_it_eats": "Carnivore: Plankton",
+      "how_it_eats_bait": "It feeds on phytoplankton and fish larvae and is a pelagic, oceanodromous species that forms schools in coastal waters, often mixed with S. aurita.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Estuary / Lagoon",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "PL-13",
@@ -18087,7 +22231,42 @@ export const FISH_DATABASE = [
       "fr": "Check seasonal conservation closures; many bones",
       "ar": "Check seasonal conservation closures; many bones"
     },
-    "spots": []
+    "spots": [],
+    "slug": "twaite-shad",
+    "family": "Alosidae",
+    "genus": "Alosa",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "sardines & anchovies"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Twait_shad",
+    "appCard": {
+      "quick_summary": "The twait shad or twaite shad (Alosa fallax) is a species of fish in the family Alosidae.",
+      "how_to_spot": "The twait shad is a typical herring-type fish and much resembles the allis shad. It has no lateral line and the belly is more rounded than that of the sprat and Baltic herring.",
+      "where_it_lives": "It is found in the eastern Atlantic Ocean and the Mediterranean Sea and is an anadromous fish which lives in the sea but migrates into fresh water to spawn.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "Alosa fallax has a similar lifecycle to A. alosa (allis shad). They are known to live in sympatry.",
+      "what_it_eats": "Sardines & anchovies",
+      "how_it_eats_bait": "They primarily live at sea on feeding grounds and migrate to their spawning grounds between April and June once they are sexually mature.",
+      "tag_pills": [
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "PL-14",
@@ -18245,7 +22424,42 @@ export const FISH_DATABASE = [
       "fr": "Historically overfished; handle gently / C&R if required",
       "ar": "Historically overfished; handle gently / C&R if required"
     },
-    "spots": []
+    "spots": [],
+    "slug": "allis-shad",
+    "family": null,
+    "genus": "Alosa",
+    "iucnCode": "CR",
+    "iucnLabel": "Critically Endangered",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Estuary / Lagoon"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "sardines & anchovies"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Allis_shad",
+    "appCard": {
+      "quick_summary": "The allis shad (Alosa alosa) is a widespread Northeast Atlantic species of fish in the Alosidae family. It is an anadromous fish which migrates into fresh water to spawn.",
+      "how_to_spot": "The allis shad is a typical herring-type fish. It has no lateral line and a somewhat rounded belly.",
+      "where_it_lives": "It is found in the eastern Atlantic Ocean, the western Baltic Sea and the western Mediterranean Sea.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "Alosa alosa has a similar lifecycle to that of the twait shad A. fallax. They are known to live in sympatry, and the two species can hybridize.",
+      "what_it_eats": "Sardines & anchovies",
+      "how_it_eats_bait": "They primarily live at sea on feeding grounds and migrate to their spawning grounds between April and June once they are sexually mature.",
+      "tag_pills": [
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "PL-15",
@@ -18416,7 +22630,45 @@ export const FISH_DATABASE = [
       "fr": "Harmless; spectacular blue-rimmed pectoral \"wings\"",
       "ar": "Harmless; spectacular blue-rimmed pectoral \"wings\""
     },
-    "spots": []
+    "spots": [],
+    "slug": "flying-gurnard",
+    "family": "Dactylopteridae",
+    "genus": "Dactylopterus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 50,
+    "maxWeightKg": 1.8,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "mussels & clams",
+      "detritus & organic matter"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Flying_gurnard",
+    "appCard": {
+      "quick_summary": "The flying gurnard (Dactylopterus volitans), also known as the helmet gurnard, is a species of Syngnathiformes fish belonging to the family Dactylopteridae.",
+      "how_to_spot": "It reaches up to 50 cm (20 in) in length and 1.8 kg (4.0 lb) in weight. This fish is variable in coloration, being brownish or greenish with reddish or yellowish patches.",
+      "where_it_lives": "It is native to the Atlantic Ocean being found on both sides.",
+      "depth_range": null,
+      "max_size": "Up to 50 cm · 1.8 kg max",
+      "how_it_lives": "The fish's main diet consists of small fish, bivalves, and crustaceans. They will use their pectoral fins to dig into the sediment to access prey items living within the sediments.",
+      "what_it_eats": "Small fish, crustaceans, mussels & clams, detritus & organic matter",
+      "how_it_eats_bait": "Then they capture it by using oral suction feeding.",
+      "tag_pills": [
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "FL-04",
@@ -18589,7 +22841,49 @@ export const FISH_DATABASE = [
       "fr": "Observe min legal size; prized table fish",
       "ar": "Observe min legal size; prized table fish"
     },
-    "spots": []
+    "spots": [],
+    "slug": "senegalese-sole",
+    "family": "Soleidae",
+    "genus": "Solea",
+    "iucnCode": "DD",
+    "iucnLabel": "Data Deficient",
+    "maxLengthCm": 60,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans",
+      "mussels & clams",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Solea_senegalensis",
+    "appCard": {
+      "quick_summary": "The Senegalese sole (Solea senegalensis) is a species of flatfish in the family Soleidae. It is found in the eastern Atlantic and the Mediterranean Sea.",
+      "how_to_spot": "The Senegalese sole is very similar to the common sole and like it, it has a flattened, oval body with the dorsal fin starting on the upper profile of the head to the front of the upper eye.",
+      "where_it_lives": "The Selegalese sole is a demersal flatfish which occurs on sandy or muddy bottoms of varied habitats, from brackish lagoons and shallow waters to coastal regions where the water can be 100 m in depth.",
+      "depth_range": null,
+      "max_size": "Up to 60 cm (typ. 45 cm)",
+      "how_it_lives": "The Selegalese sole is a demersal flatfish which occurs on sandy or muddy bottoms of varied habitats, from brackish lagoons and shallow waters to coastal regions where the water can be 100 m in depth.",
+      "what_it_eats": "Carnivore: Crustaceans, mussels & clams, marine worms",
+      "how_it_eats_bait": "The adults feed mainly on small benthic invertebrates like polychaetes and bivalves, as well as small crustaceans.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "In Europe, both the common and the Senegalese sole are landed and marketed, and there is little distinction made between them in official statistics."
+    }
   },
   {
     "id": "FL-05",
@@ -18766,7 +23060,42 @@ export const FISH_DATABASE = [
       "fr": "Harmless; high culinary value",
       "ar": "Harmless; high culinary value"
     },
-    "spots": []
+    "spots": [],
+    "slug": "sand-sole",
+    "family": "Soleidae",
+    "genus": "Pegusa",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 40,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Sand_sole",
+    "appCard": {
+      "quick_summary": "The sand sole (Pegusa lascaris) is a fish species in the family Soleidae. It is a marine, subtropical, demersal fish up to 40 centimetres (16 in) long.",
+      "how_to_spot": "",
+      "where_it_lives": "The sand sole (Pegusa lascaris) is a fish species in the family Soleidae. It is a marine, subtropical, demersal fish up to 40 centimetres (16 in) long.",
+      "depth_range": null,
+      "max_size": "Up to 40 cm",
+      "how_it_lives": "",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [
+        "Sandy / Soft",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "FL-06",
@@ -18926,7 +23255,47 @@ export const FISH_DATABASE = [
       "fr": "Small delicate flatfish; popular fried",
       "ar": "Small delicate flatfish; popular fried"
     },
-    "spots": []
+    "spots": [],
+    "slug": "wedge-sole",
+    "family": "Soleidae",
+    "genus": "Dicologlossa",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 30,
+    "maxWeightKg": null,
+    "depthMinM": 10,
+    "depthMaxM": 450,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans",
+      "mussels & clams",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Wedge_sole",
+    "appCard": {
+      "quick_summary": "The wedge sole (Dicologlossa cuneata), is a flatfish of the family Soleidae.",
+      "how_to_spot": "Wedge soles are a flatfish having a maximum size of 30 cm (12 in). Several characteristics permit their distinction from other Soleidae, notably the juveniles of other species with which it is sometimes confused.",
+      "where_it_lives": "The wedge sole is found on sandy or sand-mud bottoms at depths of 15 - 40m, although it has been found at depths of 115m along the inner shelf of the Gulf of Cadiz and at 400m off Mauritania.",
+      "depth_range": "10–450 m",
+      "max_size": "Up to 30 cm",
+      "how_it_lives": "The wedge sole is found on sandy or sand-mud bottoms at depths of 15 - 40m, although it has been found at depths of 115m along the inner shelf of the Gulf of Cadiz and at 400m off Mauritania.",
+      "what_it_eats": "Carnivore: Crustaceans, mussels & clams, marine worms",
+      "how_it_eats_bait": "The angular snout covers a little of the lower jaw.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The legal minimum size for capture of the wedge sole in European waters is 17 cm (6.7 in)."
+    }
   },
   {
     "id": "FL-07",
@@ -19085,7 +23454,36 @@ export const FISH_DATABASE = [
       "fr": "Harmless; masterful camouflage",
       "ar": "Harmless; masterful camouflage"
     },
-    "spots": []
+    "spots": [],
+    "slug": "wide-eyed-flounder",
+    "family": null,
+    "genus": "Bothus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Bothus_podas",
+    "appCard": {
+      "quick_summary": "Bothus podas, also known as the wide-eyed flounder, is a flounder in the genus Bothus, native to the Mediterranean Sea and the Atlantic Coast of Africa.",
+      "how_to_spot": "",
+      "where_it_lives": "",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "During the reproductive season, males court and mate successively with females in their territories, and females seem to show mating fidelity to their dominant male.",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "DR-03",
@@ -19275,7 +23673,48 @@ export const FISH_DATABASE = [
       "fr": "Observe size limit; strong fighter",
       "ar": "Observe size limit; strong fighter"
     },
-    "spots": []
+    "spots": [],
+    "slug": "canary-drum",
+    "family": "Sciaenidae",
+    "genus": "Umbrina",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 80,
+    "maxWeightKg": null,
+    "depthMinM": 50,
+    "depthMaxM": 300,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Surf Zone",
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Umbrina_canariensis",
+    "appCard": {
+      "quick_summary": "Umbrina canariensis, the Canary drum, is a warm-water marine fish of the family Sciaenidae which is found in the western Mediterranean, eastern Atlantic Ocean and western Indian Ocean.",
+      "how_to_spot": "Umbrina canariensis has a rather short, deeply compressed body with a small downward facing mouth and a short rigid barbell on the chin. The caudal fin is straight edges or sometimes shows a slight s-shape.",
+      "where_it_lives": "Umbrina canariensis is found in the waters of the continental shelf and upper slope waters, ranging from 50m to 300m in depth, over mud and sand substrates; the juvenile fish are found nearer the shore.",
+      "depth_range": "50–300 m",
+      "max_size": "Up to 80 cm",
+      "how_it_lives": "Umbrina canariensis feeds on small shrimps, worms and other benthic invertebrates. Spawning is from late spring into the early autumn in Europe.",
+      "what_it_eats": "Carnivore: Marine worms",
+      "how_it_eats_bait": "Most of its scales are ctenoid, except for those on the snout and around the eye, which are cycloid. Umbrina canariensis feeds on small shrimps, worms and other benthic invertebrates.",
+      "tag_pills": [
+        "Carnivore",
+        "Surf Zone",
+        "Reef / Rocky",
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Umbrina canariensis is caught with bottom trawls, fixed bottom nets and line gear."
+    }
   },
   {
     "id": "SD-03",
@@ -19461,7 +23900,54 @@ export const FISH_DATABASE = [
       "fr": "Sharp gill spines; handle carefully; makes grunting sound",
       "ar": "Sharp gill spines; handle carefully; makes grunting sound"
     },
-    "spots": []
+    "spots": [],
+    "slug": "tub-gurnard",
+    "family": "Triglidae",
+    "genus": "Chelidonichthys",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 75.1,
+    "maxWeightKg": 6,
+    "depthMinM": 20,
+    "depthMaxM": 300,
+    "dietType": "Piscivore / Predator",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crabs",
+      "crustaceans",
+      "molluscs",
+      "squid & octopus",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Tub_gurnard",
+    "appCard": {
+      "quick_summary": "The tub gurnard (Chelidonichthys lucerna), also known as the sapphirine gurnard, tube-fish, tubfish or yellow gurnard, is a species of marine ray-finned fish belonging to the family Triglidae, the gurnards and sea robins.",
+      "how_to_spot": "This species reaches a maximum total length of 75.1 cm (29.6 in), the largest species in the family Triglidae, although 30 cm (12 in) is more typical. The heaviest published specimen weighed 6 kg (13 lb).",
+      "where_it_lives": "The tub gurnard is found in the Eastern Atlantic Ocean where it occurs from Norway south along the European and African coasts as far south as Ghana.",
+      "depth_range": "20–300 m",
+      "max_size": "Up to 75.1 cm · 6 kg max",
+      "how_it_lives": "The tub gurnard spawns between May and July in the northern parts of its range, while it runs from November to February off Egypt.",
+      "what_it_eats": "Piscivore / Predator: Small fish, crabs, crustaceans, molluscs, squid & octopus, marine worms",
+      "how_it_eats_bait": "There are two spiny lobes on the tip of the snout and the eyes are relatively small. The large mouth is set low on the head and the jaws and vomer are covered by densely set rows of teeth.",
+      "tag_pills": [
+        "Piscivore / Predator",
+        "Schooling",
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The tub gurnard is targeted by commercial fisheries but the amount caught is relatively low, average declared global landings in 2011 to 2015 were 4429 tonnes."
+    }
   },
   {
     "id": "SD-04",
@@ -19638,7 +24124,47 @@ export const FISH_DATABASE = [
       "fr": "Sharp bony head plates",
       "ar": "Sharp bony head plates"
     },
-    "spots": []
+    "spots": [],
+    "slug": "streaked-gurnard",
+    "family": "Triglidae",
+    "genus": "Chelidonichthys",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Streaked_gurnard",
+    "appCard": {
+      "quick_summary": "The streaked gurnard (Chelidonichthys lastoviza), also known as the African gurnard or rock gurnard, is a species of ray-finned fish belonging to the family Triglidae, the gurnards and sea robins.",
+      "how_to_spot": "The streaked gurnard has a large triangular, bony head which bears many ridges and spines and with a deep occipital groove.",
+      "where_it_lives": "The streaked gurnard is found in the eastern Atlantic Ocean from southern Norway and Scotland to the Cape of Good Hope and round coast of South Africa into the southwestern Indian Ocean as far north as...",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "Streaked gurnards may form schools when they are near the surface. Their diet is made up of small crustaceans.",
+      "what_it_eats": "Crustaceans",
+      "how_it_eats_bait": "The head has an almost vertical profile on the snout.",
+      "tag_pills": [
+        "Schooling",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The streaked gurnard is frequently caught in trawls but only the largest specimens are retained."
+    }
   },
   {
     "id": "SD-05",
@@ -19816,7 +24342,52 @@ export const FISH_DATABASE = [
       "fr": "VENOMOUS shoulder spines & mild electric organ; handle with pliers!",
       "ar": "VENOMOUS shoulder spines & mild electric organ; handle with pliers!"
     },
-    "spots": []
+    "spots": [],
+    "slug": "atlantic-stargazer",
+    "family": "Uranoscopidae",
+    "genus": "Uranoscopus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": 14,
+    "depthMaxM": 400,
+    "dietType": "Piscivore / Predator",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "molluscs",
+      "marine worms",
+      "starfish & brittle stars",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Atlantic_stargazer",
+    "appCard": {
+      "quick_summary": "The Atlantic stargazer (Uranoscopus scaber) is a marine ray-finned fish in the stargazer family Uranoscopidae. It is one of few fish capable of bioelectrogenesis.",
+      "how_to_spot": "Typical of its family, the body of the Atlantic stargazer is somewhat dorsoventrally flattened, the head and jaws are oriented upwards, and the mouth is large.",
+      "where_it_lives": "The Atlantic stargazer is widespread along the Atlantic coast of Europe and Africa (however, it is somewhat rare in the Bay of Biscay), and is also common in the Mediterranean Sea and the Black Sea.",
+      "depth_range": "14–400 m",
+      "max_size": null,
+      "how_it_lives": "The Atlantic stargazer spawns between April and September, depending on the region, and produce pelagic eggs about 2 mm in diameter. After hatching, the larvae, post-larvae, and juveniles remain pelagic.",
+      "what_it_eats": "Piscivore / Predator: Small fish, crustaceans, molluscs, marine worms, starfish & brittle stars, algae & seaweed",
+      "how_it_eats_bait": "Like other stargazers, the Atlantic stargazer is an ambush predator which lies buried with only its eyes exposed.",
+      "tag_pills": [
+        "Piscivore / Predator",
+        "Sandy / Soft",
+        "Pelagic / Open",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "SD-06",
@@ -19985,7 +24556,45 @@ export const FISH_DATABASE = [
       "fr": "HIGHLY VENOMOUS dorsal & gill spines; hot water first aid immediately!",
       "ar": "HIGHLY VENOMOUS dorsal & gill spines; hot water first aid immediately!"
     },
-    "spots": []
+    "spots": [],
+    "slug": "spotted-starry-weever",
+    "family": "Trachinidae",
+    "genus": "Trachinus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 45,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "crustaceans"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Spotted_weever",
+    "appCard": {
+      "quick_summary": "The spotted weever (Trachinus araneus) is a fish of the family Trachinidae, order Perciformes, and class Actinopterygii. It is up to 45 cm long, brown and yellow on the head and back, paler below with darker spots along the sides.",
+      "how_to_spot": "The body is long and laterally flattened, the mouth almost vertical in the head.",
+      "where_it_lives": "It inhabits the shallow waters to about 100m depth near rocks and sea grass nearby, burrowing in the bottom.",
+      "depth_range": null,
+      "max_size": "Up to 45 cm",
+      "how_it_lives": "It inhabits the shallow waters to about 100m depth near rocks and sea grass nearby, burrowing in the bottom.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans",
+      "how_it_eats_bait": "Just as other weevers, it feeds on small fish and crustaceans.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Caution / Hazard"
+      ],
+      "safety_note": "The front half of the first dorsal fin is black and consists of three spines, which are highly poisonous, as are the backward-facing spines on the extremities of the gill covers.",
+      "fishing_food_value": "It is of minor commercial importance."
+    }
   },
   {
     "id": "SD-07",
@@ -20183,7 +24792,48 @@ export const FISH_DATABASE = [
       "fr": "Strong fighter; prized table fish",
       "ar": "Strong fighter; prized table fish"
     },
-    "spots": []
+    "spots": [],
+    "slug": "rubberlip-grunt",
+    "family": "Haemulidae",
+    "genus": "Plectorhinchus",
+    "iucnCode": "DD",
+    "iucnLabel": "Data Deficient",
+    "maxLengthCm": 80,
+    "maxWeightKg": 7.9,
+    "depthMinM": 1,
+    "depthMaxM": 180,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Rubberlip_grunt",
+    "appCard": {
+      "quick_summary": "The rubberlip grunt (Plectorhinchus mediterraneus) is a species of marine ray-finned fish, a sweetlips belonging to the subfamily Plectorhinchinae, one of two subfamilies in the family Haemulidae, the grunts.",
+      "how_to_spot": "The rubberlip grunt has an oblong compressed body and has a standard length which is around two and a half times its depth.",
+      "where_it_lives": "The rubberlip grunt is a demersal species which is found at depths between 1 and 180 m (3 ft 3 in and 590 ft 7 in) over substrates consisting of sand or mud, although in the northern Adriatic Sea it is...",
+      "depth_range": "1–180 m",
+      "max_size": "Up to 80 cm · 7.9 kg max",
+      "how_it_lives": "The rubberlip grunt is a demersal species which is found at depths between 1 and 180 m (3 ft 3 in and 590 ft 7 in) over substrates consisting of sand or mud, although in the northern Adriatic Sea it is associated with artificial reefs.",
+      "what_it_eats": "Carnivore: Plankton",
+      "how_it_eats_bait": "The head is relatively small with a long snout and a relatively small, slightly oblique mouth which has moderately thick lips. It feeds on both zooplankton and benthic animals.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The rubberlip grunt is an abundant species which can make up 40% of the catch of trawlers in some areas."
+    }
   },
   {
     "id": "SD-08",
@@ -20358,7 +25008,36 @@ export const FISH_DATABASE = [
       "fr": "Harmless; makes loud grunting noise",
       "ar": "Harmless; makes loud grunting noise"
     },
-    "spots": []
+    "spots": [],
+    "slug": "bastard-grunt",
+    "family": "Heamulidae",
+    "genus": "Pomadasys",
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Pomadasys",
+    "appCard": {
+      "quick_summary": "Pomadasys is a genus of grunts native to the waters of the eastern Atlantic Ocean and through the Indian Ocean to the Pacific coast of the Americas.",
+      "how_to_spot": "Thompson, 1908) (Striped grunter) Pomadasys stridens (Forsskål, 1775) (Striped piggy) Pomadasys suillus (Valenciennes, 1833) Pomadasys taeniatus McKay & J.",
+      "where_it_lives": "",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "SD-09",
@@ -20545,7 +25224,47 @@ export const FISH_DATABASE = [
       "fr": "Harmless; spoils quickly so ice immediately",
       "ar": "Harmless; spoils quickly so ice immediately"
     },
-    "spots": []
+    "spots": [],
+    "slug": "pouting-bib",
+    "family": null,
+    "genus": "Trisopterus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Trisopterus_luscus",
+    "appCard": {
+      "quick_summary": "Trisopterus luscus (Latin pronunciation: [ˈtrisopterus ˈluskus]; most commonly known as pouting, but also called bib, pout whiting or pout) is a sea fish belonging to the cod family (Gadidae).",
+      "how_to_spot": "The pouting is found predominantly in European waters, especially around the south and west of the British Isles and in Scandinavian waters, although populations can also be found in the Mediterranean and along the north African coast.",
+      "where_it_lives": "Distribution, size and life cycle The pouting is found predominantly in European waters, especially around the south and west of the British Isles and in Scandinavian waters, although populations can also...",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "",
+      "what_it_eats": "Carnivore: Marine worms",
+      "how_it_eats_bait": "Pouting are scavengers which feed on the seabed.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Pouting were previously ignored as a commercial fish, with pouting that were inadvertently caught by trawlers being either discarded at sea or processed into fishmeal."
+    }
   },
   {
     "id": "SD-10",
@@ -20710,7 +25429,53 @@ export const FISH_DATABASE = [
       "fr": "Sharp preopercular spine; handle carefully",
       "ar": "Sharp preopercular spine; handle carefully"
     },
-    "spots": []
+    "spots": [],
+    "slug": "common-dragonet",
+    "family": null,
+    "genus": "Callionymus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 30,
+    "maxWeightKg": null,
+    "depthMinM": 0,
+    "depthMaxM": 430,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Territorial",
+    "waterZones": [
+      "Surf Zone",
+      "Sandy / Soft",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crabs",
+      "crustaceans",
+      "mussels & clams",
+      "molluscs",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Common_dragonet",
+    "appCard": {
+      "quick_summary": "The common dragonet (Callionymus lyra) is a species of dragonet which is widely distributed in the eastern North Atlantic where it is common near Europe from Norway and Iceland southwards.",
+      "how_to_spot": "The common dragonet has a broad, triangular, flattened head with a long snout and protruding lower jaw, the body is also flattened, although the tail is rounded.",
+      "where_it_lives": "The common dragonet is a demersal species which is occurs from the sublittoral zone to depths of up to 430 metres (1,410 ft), although it is most frequently found between 5 metres (16 ft) and 50 metres (160...",
+      "depth_range": "0–430 m",
+      "max_size": "Up to 30 cm",
+      "how_it_lives": "The common dragonet is a demersal species which is occurs from the sublittoral zone to depths of up to 430 metres (1,410 ft), although it is most frequently found between 5 metres (16 ft) and 50 metres (160 ft).",
+      "what_it_eats": "Carnivore: Crabs, crustaceans, mussels & clams, molluscs, marine worms",
+      "how_it_eats_bait": "The common dragonet has a broad, triangular, flattened head with a long snout and protruding lower jaw, the body is also flattened, although the tail is rounded.",
+      "tag_pills": [
+        "Carnivore",
+        "Territorial",
+        "Surf Zone",
+        "Sandy / Soft",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "This species is of minor importance to local commercial fisheries and can be found displayed in public aquariums."
+    }
   },
   {
     "id": "RS-04",
@@ -20897,7 +25662,45 @@ export const FISH_DATABASE = [
       "fr": "Thorny spines along back & tail; wear gloves",
       "ar": "Thorny spines along back & tail; wear gloves"
     },
-    "spots": []
+    "spots": [],
+    "slug": "thornback-ray",
+    "family": "Rajidae",
+    "genus": "Raja",
+    "iucnCode": "NT",
+    "iucnLabel": "Near Threatened",
+    "maxLengthCm": 105,
+    "maxWeightKg": 18,
+    "depthMinM": 10,
+    "depthMaxM": 60,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Thornback_ray",
+    "appCard": {
+      "quick_summary": "The thornback ray (Raja clavata), or thornback skate, is a species of ray fish in the family Rajidae.",
+      "how_to_spot": "Like all rays, the thornback ray has a flattened body with broad, wing-like pectoral fins. The body is kite-shaped with a long, thorny tail.",
+      "where_it_lives": "The thornback ray is usually found on sedimentary seabeds such as mud, sand or gravel at depths between 10 and 60 m.",
+      "depth_range": "10–60 m",
+      "max_size": "Up to 105 cm · 18 kg max",
+      "how_it_lives": "",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "RS-05",
@@ -21085,7 +25888,44 @@ export const FISH_DATABASE = [
       "fr": "Near-threatened/protected in many areas; C&R strongly advised",
       "ar": "Near-threatened/protected in many areas; C&R strongly advised"
     },
-    "spots": []
+    "spots": [],
+    "slug": "undulate-ray",
+    "family": null,
+    "genus": "Raja",
+    "iucnCode": "NT",
+    "iucnLabel": "Near Threatened",
+    "maxLengthCm": null,
+    "maxWeightKg": 4.5,
+    "depthMinM": 50,
+    "depthMaxM": 200,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "molluscs"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Undulate_ray",
+    "appCard": {
+      "quick_summary": "The undulate ray (Raja undulata) is a species of skate and cartilaginous fish found in the Mediterranean and East Atlantic from southern Ireland and England to the Gulf of Guinea.",
+      "how_to_spot": "The undulate ray features a disc-shaped body, triangular in the front and near-circular in the rear, and dermal denticles developed as spines for protection. Median spines are scattered in adults, regular on young.",
+      "where_it_lives": "This species has a patchy and discontinuous distribution in northeastern Atlantic. It is found from southern Ireland and England to Senegal, and in the western Mediterranean.",
+      "depth_range": "50–200 m",
+      "max_size": "4.5 kg max",
+      "how_it_lives": "There are few data about biology of this species. Using vertebrae as growth markers, maximum lifespan was supposed to be 21–23 years.",
+      "what_it_eats": "Small fish, crustaceans, molluscs",
+      "how_it_eats_bait": "Snout and margins are frequently clearer with dark spots.",
+      "tag_pills": [
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Like other benthonic species of similar size this ray is caught incidentally or intentionally by commercial fisheries using trawls, gillnets, and line gears."
+    }
   },
   {
     "id": "RS-06",
@@ -21240,7 +26080,57 @@ export const FISH_DATABASE = [
       "fr": "DANGEROUS ELECTRIC SHOCK (up to 200V); NEVER touch barehanded! Cut line & release",
       "ar": "DANGEROUS ELECTRIC SHOCK (up to 200V); NEVER touch barehanded! Cut line & release"
     },
-    "spots": []
+    "spots": [],
+    "slug": "marbled-electric-ray",
+    "family": "Torpedinidae",
+    "genus": "Torpedo",
+    "iucnCode": "VU",
+    "iucnLabel": "Vulnerable",
+    "maxLengthCm": 100,
+    "maxWeightKg": 3,
+    "depthMinM": 10,
+    "depthMaxM": 30,
+    "dietType": "Piscivore / Predator",
+    "activityCycle": "Nocturnal",
+    "socialBehavior": "Solitary",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Seagrass",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "mackerel & horse mackerel",
+      "crabs",
+      "shrimp & prawns",
+      "squid & octopus",
+      "algae & seaweed",
+      "detritus & organic matter"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Marbled_electric_ray",
+    "appCard": {
+      "quick_summary": "The marbled electric ray (Torpedo marmorata) is a species of electric ray in the family Torpedinidae found in the coastal waters of the eastern Atlantic Ocean from the North Sea to South Africa.",
+      "how_to_spot": "The body of the marbled electric ray is soft and flabby, and entirely lacks dermal denticles.",
+      "where_it_lives": "Widely distributed in the eastern Atlantic Ocean, the marbled electric ray is found from Scotland and the southern North Sea southward to the Cape of Good Hope, and north at least as far as Durban, likely...",
+      "depth_range": "10–30 m",
+      "max_size": "Up to 100 cm (typ. 38 cm) · 3 kg max",
+      "how_it_lives": "Solitary and slow-moving, the marbled electric ray may remain motionless for several days at a time. It is more active at night and spends much of the day buried in sediment with only the eyes and spiracles showing.",
+      "what_it_eats": "Piscivore / Predator: Small fish, mackerel & horse mackerel, crabs, shrimp & prawns, squid & octopus, algae & seaweed",
+      "how_it_eats_bait": "The teeth are small with a single pointed cusp, and are arranged with a quincunx pattern into a pavement-like band in either jaw. The marbled electric ray is an ambush predator that employs electricity to capture prey.",
+      "tag_pills": [
+        "Piscivore / Predator",
+        "Nocturnal",
+        "Solitary",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Seagrass",
+        "Caution / Hazard"
+      ],
+      "safety_note": "Like other members of its family, the marbled electric ray can produce a strong electric shock for attack and defense, produced by a pair of electric organs derived from muscle...",
+      "fishing_food_value": "The shock delivered by the marbled electric ray can be painful but is seldom life-threatening, although there is a danger of a shocked diver becoming disoriented underwater."
+    }
   },
   {
     "id": "RS-07",
@@ -21425,7 +26315,55 @@ export const FISH_DATABASE = [
       "fr": "VENOMOUS tail spine; handle with extreme care / C&R",
       "ar": "VENOMOUS tail spine; handle with extreme care / C&R"
     },
-    "spots": []
+    "spots": [],
+    "slug": "common-eagle-ray",
+    "family": "Myliobatidae",
+    "genus": "Myliobatis",
+    "iucnCode": "CR",
+    "iucnLabel": "Critically Endangered",
+    "maxLengthCm": 183,
+    "maxWeightKg": null,
+    "depthMinM": 20,
+    "depthMaxM": 40,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Estuary / Lagoon",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "mussels & clams",
+      "gastropods & snails",
+      "molluscs",
+      "marine worms"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Common_eagle_ray",
+    "appCard": {
+      "quick_summary": "The common eagle ray or bullray (Myliobatis aquila) is a species of fish in the family Myliobatidae. It inhabits the eastern Atlantic Ocean (North Sea to South Africa), the Mediterranean Sea and the south-western Indian Ocean.",
+      "how_to_spot": "The common eagle ray reaches up to 183 cm (6.0 ft) in total length with a disc width up to 80 cm (2.6 ft), though most specimens are smaller. Females grow to be larger than males.",
+      "where_it_lives": "This species occurs in the eastern Atlantic Ocean, including the North Sea, from the British Isles to South Africa, extending to the Indian Ocean. It is also found in the Mediterranean Sea.",
+      "depth_range": "20–40 m",
+      "max_size": "Up to 1.8 m",
+      "how_it_lives": "This species is known to gather in groups of dozens of individuals during the reproductive period. Reproduction is oviviviparous.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, mussels & clams, gastropods & snails, molluscs, marine worms",
+      "how_it_eats_bait": "The blunt snout is rounded and the tail is long and slender, with a large spine at its base but no tail fin. The species largely feeds on crustaceans and bivalve molluscs that it excavates from the seabed.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Estuary / Lagoon",
+        "Caution / Hazard"
+      ],
+      "safety_note": "The mid dorsal groove, which contains the glandular tissue necessary for venom injection, extends along 10–40% the tail.",
+      "fishing_food_value": "While it does contain venom, this species is not considered to pose a risk to humans as stings typically don't have any strong effects."
+    }
   },
   {
     "id": "RS-08",
@@ -21609,7 +26547,48 @@ export const FISH_DATABASE = [
       "fr": "CRITICALLY ENDANGERED (IUCN); strictly catch & release!",
       "ar": "CRITICALLY ENDANGERED (IUCN); strictly catch & release!"
     },
-    "spots": []
+    "spots": [],
+    "slug": "blackchin-guitarfish",
+    "family": "Rhinobatidae",
+    "genus": "Glaucostegus",
+    "iucnCode": "CR",
+    "iucnLabel": "Critically Endangered",
+    "maxLengthCm": 180,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crabs",
+      "crustaceans",
+      "molluscs",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Blackchin_guitarfish",
+    "appCard": {
+      "quick_summary": "The blackchin guitarfish (Glaucostegus cemiculus, formerly Rhinobatos cemiculus) is a species of cartilaginous fish in the family Rhinobatidae. It is native to the eastern Atlantic Ocean and the Mediterranean Sea.",
+      "how_to_spot": "The blackchin guitarfish is plain brown above and white below, and has a black blotch on its snout, more noticeable in juveniles than adult fish.",
+      "where_it_lives": "Distribution The blackchin guitarfish is found in eastern Atlantic Ocean between about 42°N and 17°S, 19°W and 36°E.",
+      "depth_range": null,
+      "max_size": "Up to 1.8 m",
+      "how_it_lives": "The blackchin guitarfish swims slowly over sandy and muddy stretches of seabed, foraging for shrimps, crabs, other crustaceans, squid and molluscs.",
+      "what_it_eats": "Carnivore: Crabs, crustaceans, molluscs, squid & octopus",
+      "how_it_eats_bait": "The blackchin guitarfish is plain brown above and white below, and has a black blotch on its snout, more noticeable in juveniles than adult fish.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "RS-09",
@@ -21781,7 +26760,50 @@ export const FISH_DATABASE = [
       "fr": "CRITICALLY ENDANGERED (IUCN); sharp teeth; C&R only",
       "ar": "CRITICALLY ENDANGERED (IUCN); sharp teeth; C&R only"
     },
-    "spots": []
+    "spots": [],
+    "slug": "tope-shark",
+    "family": "Triakidae",
+    "genus": "Galeorhinus",
+    "iucnCode": "CR",
+    "iucnLabel": "Critically Endangered",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Estuary / Lagoon",
+      "Pelagic / Open",
+      "Benthic / Bottom",
+      "Deep Sea"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/School_shark",
+    "appCard": {
+      "quick_summary": "The school shark (Galeorhinus galeus) is a houndshark of the family Triakidae, and the only living member of the genus Galeorhinus. Common names also include tope, tope shark, snapper shark, and soupfin shark.",
+      "how_to_spot": "The school shark is a small, shallow-bodied shark with an elongated snout. The large mouth is crescent-shaped and the teeth are of a similar size and shape in both jaws.",
+      "where_it_lives": "Feeding is done both in open water and near the seabed as sardines and squid are pelagic animals, while the remainder are benthic species.",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "The school shark is a migratory species. Animals tagged in the United Kingdom have been recovered in the Azores, the Canary Islands, and Iceland.",
+      "what_it_eats": "Carnivore: Squid & octopus",
+      "how_it_eats_bait": "The school shark is a small, shallow-bodied shark with an elongated snout. The large mouth is crescent-shaped and the teeth are of a similar size and shape in both jaws.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Reef / Rocky",
+        "Estuary / Lagoon",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "School sharks are a traditional Māori resource in New Zealand, where they are known by the Māori language name kapetā."
+    }
   },
   {
     "id": "RS-10",
@@ -21965,7 +26987,60 @@ export const FISH_DATABASE = [
       "fr": "Sandpaper skin; handle carefully",
       "ar": "Sandpaper skin; handle carefully"
     },
-    "spots": []
+    "spots": [],
+    "slug": "nursehound",
+    "family": "Scyliorhinidae",
+    "genus": "Scyliorhinus",
+    "iucnCode": "VU",
+    "iucnLabel": "Vulnerable",
+    "maxLengthCm": 160,
+    "maxWeightKg": null,
+    "depthMinM": 20,
+    "depthMaxM": 60,
+    "dietType": "Carnivore",
+    "activityCycle": "Nocturnal",
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Surf Zone",
+      "Reef / Rocky",
+      "Estuary / Lagoon",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "sardines & anchovies",
+      "mackerel & horse mackerel",
+      "crabs",
+      "shrimp & prawns",
+      "crustaceans",
+      "amphipods & isopods",
+      "gastropods & snails",
+      "squid & octopus",
+      "algae & seaweed"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Nursehound",
+    "appCard": {
+      "quick_summary": "The nursehound (Scyliorhinus stellaris), also known as the large-spotted dogfish, greater spotted dogfish or bull huss, is a species of catshark, belonging to the family Scyliorhinidae, found in the northeastern Atlantic Ocean.",
+      "how_to_spot": "The nursehound attains a length of 1.6 m (5.2 ft), though most measure less than 1.3 m (4.3 ft). This shark has a broad, rounded head and a stout body that tapers towards the tail.",
+      "where_it_lives": "The nursehound is found in the northeastern Atlantic from southern Norway and Sweden to Senegal, including off the British Isles, throughout the Mediterranean Sea, and the Canary Islands.",
+      "depth_range": "20–60 m",
+      "max_size": "Up to 1.6 m",
+      "how_it_lives": "Primarily nocturnal, nursehounds spend the day inside small holes in rocks and swim into deeper water at night to hunt.",
+      "what_it_eats": "Carnivore: Small fish, sardines & anchovies, mackerel & horse mackerel, crabs, shrimp & prawns, crustaceans",
+      "how_it_eats_bait": "In the upper jaw, there are 22–27 tooth rows on either side and 0–2 teeth at the symphysis (center); in the lower jaw, there are 18–21 tooth rows on either side and 2–4 teeth at the symphysis.",
+      "tag_pills": [
+        "Carnivore",
+        "Nocturnal",
+        "Schooling",
+        "Surf Zone",
+        "Reef / Rocky",
+        "Estuary / Lagoon"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Nursehounds are generally harmless to humans."
+    }
   },
   {
     "id": "RS-11",
@@ -22154,7 +27229,45 @@ export const FISH_DATABASE = [
       "fr": "Harmless crushing teeth; C&R advised",
       "ar": "Harmless crushing teeth; C&R advised"
     },
-    "spots": []
+    "spots": [],
+    "slug": "starry-smooth-hound",
+    "family": "Triakidae",
+    "genus": "Mustelus",
+    "iucnCode": "NT",
+    "iucnLabel": "Near Threatened",
+    "maxLengthCm": 140,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crabs",
+      "crustaceans",
+      "molluscs"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Starry_smooth-hound",
+    "appCard": {
+      "quick_summary": "The starry smooth-hound (Mustelus asterias) is a houndshark of the family Triakidae. It is found on the continental shelves of the northeast Atlantic, between latitudes 61 and 16° N, from the surface to a depth of 200 m (660 ft).",
+      "how_to_spot": "The starry smooth-hound grows to a length of about 140 cm (55 in). It is grey or greyish-brown with a scattering of small white spots on its dorsal (upper) surface and white on its ventral (under) surface.",
+      "where_it_lives": "This species of houndshark is found in the eastern Atlantic Ocean and the Mediterranean Sea.",
+      "depth_range": null,
+      "max_size": "Up to 140 cm",
+      "how_it_lives": "The starry smooth-hound mostly feeds on crustaceans, such as crabs, lobsters, and slipper lobsters, and molluscs. It matures at a length around 80 to 85 cm (31 to 33 in).",
+      "what_it_eats": "Carnivore: Crabs, crustaceans, molluscs",
+      "how_it_eats_bait": "It is a long, lean fish with a somewhat rounded snout and rows of shallowly projecting teeth. The starry smooth-hound mostly feeds on crustaceans, such as crabs, lobsters, and slipper lobsters, and molluscs.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   }
 ];
 export const OFFSHORE_SPECIES = [
@@ -22191,7 +27304,50 @@ export const OFFSHORE_SPECIES = [
       "Thunnus thynnus",
       "OFF-01",
       "Offshore Pelagic"
-    ]
+    ],
+    "slug": "atlantic-bluefin-tuna",
+    "family": "Scombridae",
+    "genus": "Thunnus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 255,
+    "maxWeightKg": 910,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "sardines & anchovies",
+      "mackerel & horse mackerel",
+      "crustaceans",
+      "squid & octopus",
+      "plankton",
+      "jellyfish & tunicates"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Atlantic_bluefin_tuna",
+    "appCard": {
+      "quick_summary": "The Atlantic bluefin tuna (Thunnus thynnus) is a species of tuna in the family Scombridae.",
+      "how_to_spot": "The body of the Atlantic bluefin tuna is rhomboidal in profile and robust. The head is conical and the mouth rather large.",
+      "where_it_lives": "Subsequent research indicates that comparable concentrations of bluefin larvae are found in the Slope Sea and in the Gulf of Mexico.",
+      "depth_range": null,
+      "max_size": "Up to 2.5 m (typ. 250 cm) · 910 kg max",
+      "how_it_lives": "Bluefins dive to depths of 1,006 m (3,301 ft). The Atlantic bluefin tuna typically hunts small fish such as sardines, herring, mackerel, and eels, and invertebrates such as squid and crustaceans.",
+      "what_it_eats": "Carnivore: Small fish, sardines & anchovies, mackerel & horse mackerel, crustaceans, squid & octopus, plankton",
+      "how_it_eats_bait": "As the tapeworm's definite host is the blue shark, which does not generally seem to feed on tuna, the Atlantic bluefin tuna likely is a dead-end host for P. speciosum.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Archaeological evidence shows human consumption of Atlantic bluefin as far back as the European Middle Paleolithic, where tuna remains have been in found in Mousterian strata of Gibraltar's..."
+    }
   },
   {
     "id": "OFF-02",
@@ -22227,7 +27383,52 @@ export const OFFSHORE_SPECIES = [
       "Xiphias gladius",
       "OFF-02",
       "Offshore Pelagic"
-    ]
+    ],
+    "slug": "swordfish",
+    "family": "Xiphiidae",
+    "genus": "Xiphias",
+    "iucnCode": "NT",
+    "iucnLabel": "Near Threatened",
+    "maxLengthCm": 455,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Sandy / Soft",
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "sardines & anchovies",
+      "mackerel & horse mackerel",
+      "crustaceans",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Swordfish",
+    "appCard": {
+      "quick_summary": "The swordfish (Xiphias gladius), also known as the broadbill in some countries, are large, highly migratory predatory fish characterized by a long, flat, sword-like, pointed bill. They are the sole member of the family Xiphiidae.",
+      "how_to_spot": "They commonly reach 3 m (10 ft) in length, and the maximum reported is 4.55 m (14 ft 11 in) in length and 682 kg (1,500 lb) in weight.",
+      "where_it_lives": "The oldest swordfish found in a recent study were a 16-year-old female and 12-year-old male.",
+      "depth_range": null,
+      "max_size": "Up to 4.5 m (typ. 300 cm)",
+      "how_it_lives": "The swordfish (Xiphias gladius), also known as the broadbill in some countries, are large, highly migratory predatory fish characterized by a long, flat, sword-like, pointed bill. Swordfish are not schooling fish.",
+      "what_it_eats": "Carnivore: Small fish, sardines & anchovies, mackerel & horse mackerel, crustaceans, squid & octopus",
+      "how_it_eats_bait": "This highly migratory species typically moves towards colder regions to feed during the summer. Swordfish feed daily, most often at night, when they rise to surface and near-surface waters in search of smaller fish.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Sandy / Soft",
+        "Pelagic / Open",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Swordfish were harvested by a variety of methods at a small scale (notably harpoon fishing) until the global expansion of long-line fishing."
+    }
   },
   {
     "id": "OFF-03",
@@ -22261,7 +27462,53 @@ export const OFFSHORE_SPECIES = [
       "Merluccius merluccius",
       "OFF-03",
       "Deep Shelf / Industrial"
-    ]
+    ],
+    "slug": "european-hake",
+    "family": null,
+    "genus": "Merluccius",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 16,
+    "maxWeightKg": null,
+    "depthMinM": 100,
+    "depthMaxM": 300,
+    "dietType": "Piscivore / Predator",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Benthic / Bottom",
+      "Deep Sea"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "sardines & anchovies",
+      "mackerel & horse mackerel",
+      "crustaceans",
+      "amphipods & isopods",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Merluccius_merluccius",
+    "appCard": {
+      "quick_summary": "Merluccius merluccius or the European hake is a merluccid hake of the genus Merluccius. Other vernacular names include Cornish salmon and herring hake.",
+      "how_to_spot": "Merluccius merluccius is a slim-bodied fish with a large head and large jaws in which are set a number of large curved teeth, the lower jaw having two rows of teeth and the upper jaw one row.",
+      "where_it_lives": "The European hake is normally found at depths of between 70 m (230 ft) and 370 m (1,210 ft), although it may also occur within a wider range of depths, being found from inshore waters as shallow as 30 m (98...",
+      "depth_range": "100–300 m",
+      "max_size": "Up to 16 cm",
+      "how_it_lives": "The European hake is normally found at depths of between 70 m (230 ft) and 370 m (1,210 ft), although it may also occur within a wider range of depths, being found from inshore waters as shallow as 30 m (98 ft) down to 1,000 m (3,300 ft).",
+      "what_it_eats": "Piscivore / Predator: Sardines & anchovies, mackerel & horse mackerel, crustaceans, amphipods & isopods, squid & octopus",
+      "how_it_eats_bait": "Merluccius merluccius is a slim-bodied fish with a large head and large jaws in which are set a number of large curved teeth, the lower jaw having two rows of teeth and the upper jaw one row.",
+      "tag_pills": [
+        "Piscivore / Predator",
+        "Schooling",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Merluccius merluccius is one of the most important demersal quarry species for fisheries over the western European continental shelf and this means that it is extensively studied."
+    }
   },
   {
     "id": "OFF-04",
@@ -22295,7 +27542,52 @@ export const OFFSHORE_SPECIES = [
       "Aphanopus carbo",
       "OFF-04",
       "Deep Sea"
-    ]
+    ],
+    "slug": "black-scabbardfish",
+    "family": "Trichiuridae",
+    "genus": "Aphanopus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 110,
+    "maxWeightKg": null,
+    "depthMinM": 100,
+    "depthMaxM": 500,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Pelagic / Open",
+      "Benthic / Bottom",
+      "Deep Sea"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "shrimp & prawns",
+      "crustaceans",
+      "squid & octopus",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Black_scabbardfish",
+    "appCard": {
+      "quick_summary": "The black scabbardfish (Aphanopus carbo) is a bathypelagic cutlassfish of the family Trichiuridae found in the Atlantic Ocean between latitudes 69°N and 27°N at depths between 180 and 1,700 m (600 and 5,600 ft).",
+      "how_to_spot": "The black scabbardfish has an extremely elongated body; its body height is about one-eighth of the standard length, which is up to 1.1 m (3.6 ft). The snout is large with strong, fang-like teeth.",
+      "where_it_lives": "The black scabbardfish can be found throughout the Northeast Atlantic in differing stages of growth through its life.",
+      "depth_range": "100–500 m",
+      "max_size": "Up to 110 cm",
+      "how_it_lives": "The black scabbardfish is bathypelagic by day, but moves upwards in the water column at night to feed at middle depths on crustaceans, cephalopods, and other fishes, mostly grenadiers, codlings (family Moridae) and naked heads (family...",
+      "what_it_eats": "Carnivore: Small fish, shrimp & prawns, crustaceans, squid & octopus, plankton",
+      "how_it_eats_bait": "The snout is large with strong, fang-like teeth. When black scabbardfish are not feeding on these, they may chase after baitfish, feeding on Sardina pilchardus, Scomber colias, or squid.",
+      "tag_pills": [
+        "Carnivore",
+        "Pelagic / Open",
+        "Benthic / Bottom",
+        "Deep Sea",
+        "Caution / Hazard"
+      ],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "OFF-05",
@@ -22329,7 +27621,48 @@ export const OFFSHORE_SPECIES = [
       "Lophius piscatorius",
       "OFF-05",
       "Deep Shelf / Industrial"
-    ]
+    ],
+    "slug": "monkfish-anglerfish",
+    "family": "Lophiidae",
+    "genus": "Lophius",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 40,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "sardines & anchovies",
+      "sand eels",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Lophius_piscatorius",
+    "appCard": {
+      "quick_summary": "Lophius piscatorius, commonly known as the angler, toadfish, sea frog, fishing frog, frogfish, or sea devil, is a species of Lophius in the family Lophiidae.",
+      "how_to_spot": "The average size of European anglers is 40–60 centimetres (16–24 in), with larger specimens exceeding this range. Precise ranges in body size tend to vary between different localities and populations.",
+      "where_it_lives": "The European angler inhabits muddy and sandy bottoms up to depths of 1,000 metres (3,300 ft). It is occasionally found on rocky bottoms as well.",
+      "depth_range": null,
+      "max_size": "Up to 40 cm",
+      "how_it_lives": "Breeding and lifecycle The spawn of the angler consists of a thin sheet of transparent gelatinous material 60 to 90 cm (2 to 3 ft) wide and 7.5–9 m (25–30 ft) long drifting freely in the water.",
+      "what_it_eats": "Carnivore: Small fish, sardines & anchovies, sand eels, squid & octopus",
+      "how_it_eats_bait": "The wide mouth extends all the way around the anterior circumference of the head, and both jaws are armed with bands of long, pointed teeth.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Lophius piscatorius has historically been considered valuable bycatch in Atlantic fisheries."
+    }
   },
   {
     "id": "OFF-06",
@@ -22363,7 +27696,48 @@ export const OFFSHORE_SPECIES = [
       "Engraulis encrasicolus",
       "OFF-06",
       "Industrial Pelagic"
-    ]
+    ],
+    "slug": "european-anchovy",
+    "family": "Engraulidae",
+    "genus": "Engraulis",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 21,
+    "maxWeightKg": 0.05,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Estuary / Lagoon",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "sardines & anchovies",
+      "amphipods & isopods",
+      "molluscs",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/European_anchovy",
+    "appCard": {
+      "quick_summary": "The European anchovy (Engraulis encrasicolus) is a forage fish somewhat related to the herring. It is a type of anchovy; anchovies are placed in the family Engraulidae.",
+      "how_to_spot": "It is easily distinguished by its deeply cleft mouth, the angle of the gape being behind the eyes. The pointed snout extends beyond the lower jaw.",
+      "where_it_lives": "The European anchovy is a coastal pelagic species; in summer, it usually lives in water less than 50 m deep (although, in the Mediterranean, it goes to depths of 200 m in winter), and it may go as deep as...",
+      "depth_range": null,
+      "max_size": "Up to 21 cm · 50 g max",
+      "how_it_lives": "The European anchovy is a coastal pelagic species; in summer, it usually lives in water less than 50 m deep (although, in the Mediterranean, it goes to depths of 200 m in winter), and it may go as deep as 400 m.",
+      "what_it_eats": "Sardines & anchovies, amphipods & isopods, molluscs, plankton",
+      "how_it_eats_bait": "The pointed snout extends beyond the lower jaw.",
+      "tag_pills": [
+        "Schooling",
+        "Estuary / Lagoon",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The IUCN considers the fisheries to be abundant and fully exploited, and in need of careful monitoring."
+    }
   },
   {
     "id": "OFF-07",
@@ -22397,7 +27771,46 @@ export const OFFSHORE_SPECIES = [
       "Scomber scombrus",
       "OFF-07",
       "Offshore Pelagic"
-    ]
+    ],
+    "slug": "atlantic-mackerel",
+    "family": null,
+    "genus": "Scomber",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 60,
+    "maxWeightKg": 3.4,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "mackerel & horse mackerel",
+      "amphipods & isopods",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Atlantic_mackerel",
+    "appCard": {
+      "quick_summary": "The Atlantic mackerel (Scomber scombrus), also known as Boston mackerel, Norwegian mackerel, Scottish mackerel or just mackerel, is a species of mackerel found in the temperate waters of the Mediterranean Sea, the Black Sea, and the...",
+      "how_to_spot": "The Atlantic mackerel has an elongate, fusiform body with a long, pointed snout. The eyes are large and covered by an adipose eyelid, while the teeth are small, sharp, and conical.",
+      "where_it_lives": "The Atlantic mackerel's native range in the western Atlantic extends from Labrador, Canada to Cape Lookout, North Carolina.",
+      "depth_range": null,
+      "max_size": "Up to 60 cm · 3.4 kg max",
+      "how_it_lives": "The Atlantic mackerel is an active, fast-moving fish that must keep in constant motion to bring in enough oxygen to survive. It swims using short movements of the rear of its body and the caudal fin.",
+      "what_it_eats": "Carnivore: Mackerel & horse mackerel, amphipods & isopods, plankton",
+      "how_it_eats_bait": "The Atlantic mackerel has an elongate, fusiform body with a long, pointed snout. The eyes are large and covered by an adipose eyelid, while the teeth are small, sharp, and conical.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The Atlantic mackerel is of commercial importance to many Atlantic fisheries, which catch it with purse seines, trawls, gill and trammel nets, and trolling lines."
+    }
   },
   {
     "id": "OFF-08",
@@ -22431,7 +27844,47 @@ export const OFFSHORE_SPECIES = [
       "Zeus faber",
       "OFF-08",
       "Deep Shelf / Boat"
-    ]
+    ],
+    "slug": "john-dory",
+    "family": null,
+    "genus": "Zeus (fish)",
+    "iucnCode": "DD",
+    "iucnLabel": "Data Deficient",
+    "maxLengthCm": 90,
+    "maxWeightKg": 8,
+    "depthMinM": 5,
+    "depthMaxM": 360,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Pelagic / Open",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/John_Dory",
+    "appCard": {
+      "quick_summary": "John Dory, St Pierre, and Peter's fish are names that refer to fish of the genus Zeus, especially Zeus faber, which is a demersal coastal marine fish.",
+      "how_to_spot": "The John Dory grows to a maximum size of 90 cm (35 in) and a maximum weight of 8 kg (18 lb), though more typically 65 cm (26 in) for females, and 45 cm (18 in) for males.",
+      "where_it_lives": "John Dory are benthopelagic coastal fish, found in the Mediterranean Sea and the northeast Atlantic Ocean off the coasts of northern Africa and southern and western Europe north to Norway, though scarce...",
+      "depth_range": "5–360 m",
+      "max_size": "Up to 90 cm (typ. 65 cm) · 8 kg max",
+      "how_it_lives": "The John Dory catches prey by stalking it, then extending its jaw forward in a tube-like structure to suck prey items in.",
+      "what_it_eats": "Carnivore: Crustaceans, squid & octopus",
+      "how_it_eats_bait": "The John Dory catches prey by stalking it, then extending its jaw forward in a tube-like structure to suck prey items in. It primarily eats small schooling fish, though may also feed on cephalopods and crustaceans.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Pelagic / Open",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "In New Zealand, Māori know it as kuparu, and on the East Coast of the North Island, they gave some to Captain James Cook on his first voyage to New Zealand in 1769."
+    }
   },
   {
     "id": "OFF-09",
@@ -22465,7 +27918,48 @@ export const OFFSHORE_SPECIES = [
       "Polyprion americanus",
       "OFF-09",
       "Deep Sea"
-    ]
+    ],
+    "slug": "wreckfish",
+    "family": "Polyprionidae",
+    "genus": "Polyprion",
+    "iucnCode": "DD",
+    "iucnLabel": "Data Deficient",
+    "maxLengthCm": 210,
+    "maxWeightKg": 100,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Reef / Rocky",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Atlantic_wreckfish",
+    "appCard": {
+      "quick_summary": "The Atlantic wreckfish (Polyprion americanus), also known as the stone bass or bass groper (among other names), is a marine, bathydemersal, and oceanodromous ray-finned fish in the family Polyprionidae.",
+      "how_to_spot": "The Atlantic wreckfish is a large fish with a deep, robust body and a large head with a protruding lower jaw.",
+      "where_it_lives": "Adult Atlantic wreckfish occur in and around caves, over rocky substrates and areas with densely scattered boulders, natural reefs and shipwrecks, a habitat which has led to species' common name.",
+      "depth_range": null,
+      "max_size": "Up to 2.1 m · 100 kg max",
+      "how_it_lives": "Adult Atlantic wreckfish occur in and around caves, over rocky substrates and areas with densely scattered boulders, natural reefs and shipwrecks, a habitat which has led to species' common name.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, squid & octopus",
+      "how_it_eats_bait": "The Atlantic wreckfish is a large fish with a deep, robust body and a large head with a protruding lower jaw. The juveniles form shoals for protection from predators which swim and hunt small fish in mid-water.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Reef / Rocky",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The Atlantic wreckfish is a commercially valuable species and is valued as a food fish in some parts of its range."
+    }
   },
   {
     "id": "OFF-10",
@@ -22499,7 +27993,54 @@ export const OFFSHORE_SPECIES = [
       "Prionace glauca",
       "OFF-10",
       "Offshore Pelagic"
-    ]
+    ],
+    "slug": "blue-shark",
+    "family": "Carcharhinidae",
+    "genus": "Prionace",
+    "iucnCode": "NT",
+    "iucnLabel": "Near Threatened",
+    "maxLengthCm": 100,
+    "maxWeightKg": 391,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": "Nocturnal",
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Pelagic / Open",
+      "Deep Sea"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "mackerel & horse mackerel",
+      "crabs",
+      "shrimp & prawns",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Blue_shark",
+    "appCard": {
+      "quick_summary": "The blue shark (Prionace glauca), also known as the great blue shark, is a species of requiem shark in the family Carcharhinidae which inhabits deep waters in the world's temperate and tropical oceans.",
+      "how_to_spot": "Blue sharks are light-bodied with long pectoral fins. Like many other sharks, blue sharks are countershaded: the top of the body is deep blue, lighter on the sides, and the underside is white.",
+      "where_it_lives": "The blue shark is an oceanic and epipelagic shark found worldwide in deep temperate and tropical waters from the surface to about 350 m (1,150 ft).",
+      "depth_range": null,
+      "max_size": "Up to 100 cm · 391 kg max",
+      "how_it_lives": "Male blue sharks primarily court non-pregnant mature females since mating marks on females are common, appearing as several tiny incisions arranged in a semicircle on their Dorsal fins.",
+      "what_it_eats": "Carnivore: Small fish, mackerel & horse mackerel, crabs, shrimp & prawns, squid & octopus",
+      "how_it_eats_bait": "Sharks have been observed and documented working together as a \"pack\" to herd prey into a concentrated group from which they can easily feed.",
+      "tag_pills": [
+        "Carnivore",
+        "Nocturnal",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Pelagic / Open",
+        "Caution / Hazard"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Blue shark meat is edible, but not widely sought after; it is consumed fresh, dried, smoked and salted and diverted for fishmeal."
+    }
   },
   {
     "id": "OFF-11",
@@ -22533,7 +28074,50 @@ export const OFFSHORE_SPECIES = [
       "Isurus oxyrinchus",
       "OFF-11",
       "Offshore Pelagic"
-    ]
+    ],
+    "slug": "shortfin-mako",
+    "family": null,
+    "genus": "Isurus",
+    "iucnCode": "EN",
+    "iucnLabel": "Endangered",
+    "maxLengthCm": 335,
+    "maxWeightKg": 1000,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Reef / Rocky",
+      "Sandy / Soft",
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "sardines & anchovies",
+      "mackerel & horse mackerel",
+      "crustaceans",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Shortfin_mako_shark",
+    "appCard": {
+      "quick_summary": "The shortfin mako shark (; Māori: [ˈmakɔ]; Isurus oxyrinchus), also known as the shortfin mako, blue pointer, or bonito shark, is a species of large mackerel shark.",
+      "how_to_spot": "The shortfin mako is a fairly large species of shark. Growth rates appear to be somewhat accelerated in comparison to other species in the lamnid family.",
+      "where_it_lives": "The shortfin mako shark is a cosmopolitan species, inhabiting offshore temperate and tropical seas worldwide.",
+      "depth_range": null,
+      "max_size": "Up to 3.4 m · 1000 kg max",
+      "how_it_lives": "The shortfin mako is a fast, athletic species and is highly sought after as a game fish, particularly notable for its tendency to leap high into the air when hooked.",
+      "what_it_eats": "Carnivore: Sardines & anchovies, mackerel & horse mackerel, crustaceans, squid & octopus",
+      "how_it_eats_bait": "The underside of the snout and the area around the mouth are typically white, though larger specimens tend to possess darker coloration that extends onto parts of the body that would be white in smaller individuals.",
+      "tag_pills": [
+        "Carnivore",
+        "Reef / Rocky",
+        "Sandy / Soft",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Mako fishing is a prominent activity around the world."
+    }
   },
   {
     "id": "OFF-12",
@@ -22567,7 +28151,47 @@ export const OFFSHORE_SPECIES = [
       "Parapenaeus longirostris",
       "OFF-12",
       "Deep Industrial"
-    ]
+    ],
+    "slug": "deep-water-rose-shrimp",
+    "family": null,
+    "genus": "Parapenaeus",
+    "iucnCode": null,
+    "iucnLabel": null,
+    "maxLengthCm": 4.2,
+    "maxWeightKg": null,
+    "depthMinM": 20,
+    "depthMaxM": 700,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "shrimp & prawns",
+      "crustaceans",
+      "mussels & clams",
+      "marine worms",
+      "starfish & brittle stars"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Parapenaeus_longirostris",
+    "appCard": {
+      "quick_summary": "Parapenaeus longirostris, the deep-water rose shrimp or deep-water pink shrimp, is a species of large decapod crustacean found in the Mediterranean Sea and the Atlantic Ocean.",
+      "how_to_spot": "There is a large furrow along the full length of the pink-orange carapace of the shrimp. Female gonads vary in colour, white to dark green, depending on the stage of maturity.",
+      "where_it_lives": "Parapenaeus longirostris, the deep-water rose shrimp or deep-water pink shrimp, is a species of large decapod crustacean found in the Mediterranean Sea and the Atlantic Ocean.",
+      "depth_range": "20–700 m",
+      "max_size": "Up to 4.2 cm",
+      "how_it_lives": "",
+      "what_it_eats": "Carnivore: Shrimp & prawns, crustaceans, mussels & clams, marine worms, starfish & brittle stars",
+      "how_it_eats_bait": "P. longirostris feeds on a variety of prey including fish, crustaceans, polychaetes, bivalves, echinoderms and foraminifers.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "The shrimp is an interest to fisheries, making it an important commercial species for trawlers in the Mediterranean."
+    }
   },
   {
     "id": "OFF-13",
@@ -22601,7 +28225,47 @@ export const OFFSHORE_SPECIES = [
       "Nephrops norvegicus",
       "OFF-13",
       "Deep Industrial"
-    ]
+    ],
+    "slug": "norway-lobster",
+    "family": null,
+    "genus": "Nephrops",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 25,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Benthic / Bottom"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "shrimp & prawns",
+      "marine worms",
+      "jellyfish & tunicates"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Nephrops_norvegicus",
+    "appCard": {
+      "quick_summary": "Nephrops norvegicus, known variously as the Norway lobster, Dublin Bay prawn, langoustine (compare langostino) or scampi, is a slim, coral-colored lobster that grows up to 25 cm (10 in) long.",
+      "how_to_spot": "Nephrops norvegicus has the typical body shape of a lobster, albeit narrower than the larger-bodied genus Homarus.",
+      "where_it_lives": "Distribution Nephrops norvegicus is found in the north-eastern Atlantic Ocean and North Sea as far north as Iceland and northern Norway, and south to Portugal.",
+      "depth_range": null,
+      "max_size": "Up to 25 cm",
+      "how_it_lives": "Nephrops norvegicus adults prefer to inhabit muddy seabed sediments, with more than 40 percent silt and clay. Their burrows are semi-permanent, and vary in structure and size.",
+      "what_it_eats": "Carnivore: Shrimp & prawns, marine worms, jellyfish & tunicates",
+      "how_it_eats_bait": "They feed on active prey, including worms and fish, which they capture with their chelipeds and walking legs, and food is conveyed to the mouth using the anterior walking legs, assisted by the maxillipeds.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft",
+        "Benthic / Bottom"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Commercial fishing for N. norvegicus has developed rapidly starting in the 1960s and is now one of the \"most economically important fisheries in Europe\", about 58% in the UK, 12% in Ireland, and..."
+    }
   },
   {
     "id": "OFF-14",
@@ -22635,7 +28299,45 @@ export const OFFSHORE_SPECIES = [
       "Sardinella aurita",
       "OFF-14",
       "Industrial Pelagic"
-    ]
+    ],
+    "slug": "round-sardinella",
+    "family": null,
+    "genus": "Sardinella",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "sardines & anchovies",
+      "plankton"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Round_sardinella",
+    "appCard": {
+      "quick_summary": "The round sardinella (Sardinella aurita), sometimes known as Spanish sardine, is a species of ray-finned fish in the genus Sardinella found in both sides of the Atlantic Ocean and the Mediterranean Sea.",
+      "how_to_spot": "Diagnostic features Sardinella aurita has a particularly elongated body, a relatively rounded belly, and a large number of fine gill rakers (up to 160). It has eight pelvic fin rays.",
+      "where_it_lives": "The fish prefer shallower waters around 24 °C (75 °F). It reaches depths of 350 m (1,150 ft).",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "Plankton in spawning regions are full of eggs and larvae from the end of June into September. It is a schooling fish that feeds on phytoplankton and zooplankton such as copepods.",
+      "what_it_eats": "Carnivore: Sardines & anchovies, plankton",
+      "how_it_eats_bait": "Typically a carnivore feeder targeting sardines & anchovies, plankton.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Fisheries for this species exist off the West African coast, in the Mediterranean Sea, and along the coasts of Venezuela and Brazil."
+    }
   },
   {
     "id": "OFF-15",
@@ -22669,7 +28371,47 @@ export const OFFSHORE_SPECIES = [
       "Thunnus alalunga",
       "OFF-15",
       "Offshore Pelagic"
-    ]
+    ],
+    "slug": "albacore-tuna",
+    "family": null,
+    "genus": "Thunnus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 140,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Pelagic / Open",
+      "Deep Sea"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "crustaceans",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Albacore",
+    "appCard": {
+      "quick_summary": "The albacore (Thunnus alalunga), known also as the albicore or longfin tuna, is a species of tuna of the order Scombriformes. It lives in temperate and tropical waters across the globe in the epipelagic and mesopelagic zones.",
+      "how_to_spot": "The albacore has a streamlined, fusiform body with a conical snout, large mouth, and big eyes. Its body is dark blue dorsally, shades of silvery white ventrally, and covered by small scales.",
+      "where_it_lives": "The albacore has a cosmopolitan distribution in tropical and temperate waters across the globe and in every ocean as well as the Mediterranean Sea. Its latitudinal range extends from 59°N to 46°S.",
+      "depth_range": null,
+      "max_size": "Up to 140 cm",
+      "how_it_lives": "The albacore is a powerful, hard-hitting predator that forms mixed schools with skipjack tuna, yellowfin tuna, and bluefin tuna, sometimes around floating objects like sargassum weeds.",
+      "what_it_eats": "Carnivore: Crustaceans, squid & octopus",
+      "how_it_eats_bait": "The albacore has a streamlined, fusiform body with a conical snout, large mouth, and big eyes.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Pelagic / Open",
+        "Deep Sea"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Albacore is a prized food, and the albacore fishery is economically significant."
+    }
   },
   {
     "id": "OFF-16",
@@ -22703,7 +28445,45 @@ export const OFFSHORE_SPECIES = [
       "Thunnus obesus",
       "OFF-16",
       "Offshore Pelagic"
-    ]
+    ],
+    "slug": "bigeye-tuna",
+    "family": "Scombridae",
+    "genus": "Thunnus",
+    "iucnCode": "VU",
+    "iucnLabel": "Vulnerable",
+    "maxLengthCm": 250,
+    "maxWeightKg": 180,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Deep Sea"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "mackerel & horse mackerel",
+      "crustaceans",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Bigeye_tuna",
+    "appCard": {
+      "quick_summary": "The bigeye tuna (Thunnus obesus) is a species of true tuna of the genus Thunnus, belonging to the wider mackerel family Scombridae.",
+      "how_to_spot": "Bigeye tuna can grow up to 2.5 m (98 in; 8.2 ft) in length. Maximum weight of individuals probably exceeds 180 kg (400 lb), with the all-tackle angling record standing at 178 kg (392 lb 7 oz).",
+      "where_it_lives": "Bigeye tuna are found in the open waters of all tropical and temperate oceans, but not in the Mediterranean Sea.",
+      "depth_range": null,
+      "max_size": "Up to 2.5 m · 180 kg max",
+      "how_it_lives": "Conventional tagging data and counts of growth increments in otoliths (ear bones) of bigeye tuna have recorded a maximum age of 16 years.",
+      "what_it_eats": "Carnivore: Mackerel & horse mackerel, crustaceans, squid & octopus",
+      "how_it_eats_bait": "Bigeye tuna primarily feed on epipelagic and mesopelagic fish, crustaceans and cephalopods.",
+      "tag_pills": [
+        "Carnivore",
+        "Deep Sea"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Globally, approximately 450,500 metric tonnes of bigeye tuna were caught by commercial vessels in 2012."
+    }
   },
   {
     "id": "OFF-17",
@@ -22737,7 +28517,43 @@ export const OFFSHORE_SPECIES = [
       "Katsuwonus pelamis",
       "OFF-17",
       "Offshore Pelagic"
-    ]
+    ],
+    "slug": "skipjack-tuna",
+    "family": null,
+    "genus": "Katsuwonus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 110,
+    "maxWeightKg": 34.5,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Skipjack_tuna",
+    "appCard": {
+      "quick_summary": "The skipjack tuna (Katsuwonus pelamis) is a perciform fish in the tuna family, Scombridae, and is the only member of the genus Katsuwonus. It is a cosmopolitan pelagic fish found in tropical and warm-temperate waters.",
+      "how_to_spot": "It is a streamlined, fast-swimming pelagic fish common in tropical waters throughout the world, where it inhabits surface waters in large shoals (up to 50,000 fish, often in combination with other scombridaes), feeding on fish...",
+      "where_it_lives": "It is a cosmopolitan pelagic fish found in tropical and warm-temperate waters.",
+      "depth_range": null,
+      "max_size": "Up to 110 cm (typ. 80 cm) · 34.5 kg max",
+      "how_it_lives": "Skipjack tuna are batch spawners. Spawning occurs year-round in equatorial waters, but it gets more seasonal further away from the equator.",
+      "what_it_eats": "",
+      "how_it_eats_bait": "It is a streamlined, fast-swimming pelagic fish common in tropical waters throughout the world, where it inhabits surface waters in large shoals (up to 50,000 fish, often in combination with other scombridaes), feeding on...",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Pelagic / Open",
+        "Caution / Hazard"
+      ],
+      "safety_note": "TBT is an organotin compound introduced into marine ecosystems through antifouling paint used on ship hulls and has been determined to be very toxic.",
+      "fishing_food_value": "It is an important commercial and game fish, usually caught using purse seine nets, and is sold fresh, frozen, canned, dried, salted, and smoked."
+    }
   },
   {
     "id": "OFF-18",
@@ -22771,7 +28587,47 @@ export const OFFSHORE_SPECIES = [
       "Thunnus albacares",
       "OFF-18",
       "Offshore Pelagic"
-    ]
+    ],
+    "slug": "yellowfin-tuna",
+    "family": null,
+    "genus": "Thunnus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": 180,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Pelagic / Open"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "small fish",
+      "mackerel & horse mackerel",
+      "crustaceans",
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Yellowfin_tuna",
+    "appCard": {
+      "quick_summary": "The yellowfin tuna (Thunnus albacares) is a species of tuna found in pelagic waters of tropical and subtropical oceans worldwide.",
+      "how_to_spot": "The yellowfin tuna is among the larger tuna species, reaching weights over 180 kg (400 lb), but is significantly smaller than the Atlantic and Pacific bluefin tunas, which can reach over 450 kg (990 lb), and slightly smaller than the...",
+      "where_it_lives": "Yellowfin tuna are epipelagic fish that inhabit the mixed surface layer of the ocean above the thermocline.",
+      "depth_range": null,
+      "max_size": "180 kg max",
+      "how_it_lives": "Although mainly found in deep offshore waters, yellowfin tuna may approach shore when suitable conditions exist.",
+      "what_it_eats": "Carnivore: Small fish, mackerel & horse mackerel, crustaceans, squid & octopus",
+      "how_it_eats_bait": "Typically a carnivore feeder targeting small fish, mackerel & horse mackerel, crustaceans, squid & octopus.",
+      "tag_pills": [
+        "Carnivore",
+        "Schooling",
+        "Pelagic / Open"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Modern commercial fisheries catch yellowfin tuna with encircling nets (purse seines), and by industrial longlines."
+    }
   },
   {
     "id": "OFF-19",
@@ -22805,7 +28661,38 @@ export const OFFSHORE_SPECIES = [
       "Lepidopus caudatus",
       "OFF-19",
       "Deep Sea"
-    ]
+    ],
+    "slug": "silver-scabbardfish",
+    "family": "Trichiuridae",
+    "genus": "Lepidopus",
+    "iucnCode": "DD",
+    "iucnLabel": "Data Deficient",
+    "maxLengthCm": 200,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Silver_scabbardfish",
+    "appCard": {
+      "quick_summary": "The silver scabbardfish (Lepidopus caudatus), also known as the frostfish or beltfish, is a benthopelagic cutlassfish of the family Trichiuridae found throughout the temperate seas of the world.",
+      "how_to_spot": "",
+      "where_it_lives": "",
+      "depth_range": null,
+      "max_size": "Up to 2.0 m",
+      "how_it_lives": "Lepidopus caudatus is known to strand itself in winter months, likely due to being caught in currents when the fish migrate closer to shore for spawning.",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [
+        "Schooling"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Lepidopus caudatus is a traditional food for the Māori people of New Zealand, known by the name pāra."
+    }
   },
   {
     "id": "OFF-20",
@@ -22839,7 +28726,53 @@ export const OFFSHORE_SPECIES = [
       "Helicolenus dactylopterus",
       "OFF-20",
       "Deep Sea"
-    ]
+    ],
+    "slug": "blackbelly-rosefish",
+    "family": "Scorpaenidae",
+    "genus": "Helicolenus",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": 47,
+    "maxWeightKg": 1.55,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Carnivore",
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [
+      "Sandy / Soft",
+      "Pelagic / Open",
+      "Benthic / Bottom",
+      "Deep Sea"
+    ],
+    "hasHazardNote": true,
+    "preyItems": [
+      "small fish",
+      "crustaceans",
+      "squid & octopus",
+      "marine worms",
+      "starfish & brittle stars"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Helicolenus_dactylopterus",
+    "appCard": {
+      "quick_summary": "Helicolenus dactylopterus, blackbelly rosefish, bluemouth rockfish, and bluemouth seaperch, is a species of marine ray-finned fish belonging to the subfamily Sebastinae which is classified within the family Scorpaenidae.",
+      "how_to_spot": "Males reach a greater length and weight than females with the same age.",
+      "where_it_lives": "Biology The blackbelly rosefish is a bathydemersal scorpionfish, found in soft bottom areas of the continental shelf and upper slope.",
+      "depth_range": null,
+      "max_size": "Up to 47 cm · 1.55 kg max",
+      "how_it_lives": "The blackbelly rosefish is a bathydemersal scorpionfish, found in soft bottom areas of the continental shelf and upper slope.",
+      "what_it_eats": "Carnivore: Small fish, crustaceans, squid & octopus, marine worms, starfish & brittle stars",
+      "how_it_eats_bait": "It has villiform teeth on both jaws and its large mouth is dark colored inside.",
+      "tag_pills": [
+        "Carnivore",
+        "Sandy / Soft",
+        "Pelagic / Open",
+        "Benthic / Bottom",
+        "Caution / Hazard"
+      ],
+      "safety_note": "As with other species of scorpionfish, the spines of the blackbelly rosefish contain toxic venom and have reportedly caused injuries to humans.",
+      "fishing_food_value": "The blackbelly rosefish is the most commercial scorpionfish species in the Mediterranean."
+    }
   },
   {
     "id": "OFF-21",
@@ -22873,7 +28806,36 @@ export const OFFSHORE_SPECIES = [
       "Brama brama",
       "OFF-21",
       "Offshore Pelagic"
-    ]
+    ],
+    "slug": "atlantic-pomfret",
+    "family": "Bramidae",
+    "genus": "Brama",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": null,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": null,
+    "activityCycle": null,
+    "socialBehavior": null,
+    "waterZones": [],
+    "hasHazardNote": false,
+    "preyItems": [],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Atlantic_pomfret",
+    "appCard": {
+      "quick_summary": "The Atlantic pomfret (Brama brama), also known as Ray's bream, is a species of marine ray-finned fish, a pomfret of the family Bramidae. It is found in the Atlantic, Indian, and South Pacific Oceans, at depths down to 1,000 m (3,300 ft).",
+      "how_to_spot": "",
+      "where_it_lives": "It is found in the Atlantic, Indian, and South Pacific Oceans, at depths down to 1,000 m (3,300 ft).",
+      "depth_range": null,
+      "max_size": null,
+      "how_it_lives": "The Atlantic pomfret has very significant migration patterns which greatly depend on the temperature of intermediate waters, but are also affected by secondary reactions from density dependence and the climatic conditions of...",
+      "what_it_eats": "",
+      "how_it_eats_bait": "",
+      "tag_pills": [],
+      "safety_note": null,
+      "fishing_food_value": null
+    }
   },
   {
     "id": "OFF-22",
@@ -22907,7 +28869,44 @@ export const OFFSHORE_SPECIES = [
       "Kajikia albida",
       "OFF-22",
       "Offshore Pelagic"
-    ]
+    ],
+    "slug": "white-marlin",
+    "family": null,
+    "genus": "Kajikia",
+    "iucnCode": "LC",
+    "iucnLabel": "Least Concern",
+    "maxLengthCm": null,
+    "maxWeightKg": 82,
+    "depthMinM": null,
+    "depthMaxM": null,
+    "dietType": "Piscivore / Predator",
+    "activityCycle": null,
+    "socialBehavior": "Schooling",
+    "waterZones": [
+      "Deep Sea"
+    ],
+    "hasHazardNote": false,
+    "preyItems": [
+      "squid & octopus"
+    ],
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/White_marlin",
+    "appCard": {
+      "quick_summary": "The white marlin (Kajikia albida), also known as Atlantic white marlin, marlin, skilligalee, is a species of billfish that lives in the epipelagic zone of the tropical and subtropical Atlantic Ocean.",
+      "how_to_spot": "White marlin are commonly misidentified as roundscale spearfish (Tetrapturus georgii). This likely caused a miscount of the population size of white marlin and roundscale spearfish before they were determined genetically different in 2001.",
+      "where_it_lives": "Even though white marlin are found in bodies of water that are deeper than 100 m they tend to stay near the surface.",
+      "depth_range": null,
+      "max_size": "82 kg max",
+      "how_it_lives": "White marlin have been found near banks, shoals, and canyons, but they are not limited to those locations. Schooling flyingfish, small tuna, mahi-mahi (dolphinfish, dorado), and squid are the preferred prey of white marlin.",
+      "what_it_eats": "Piscivore / Predator: Squid & octopus",
+      "how_it_eats_bait": "The length of K. albida is measured from the lower jaw to the fork of the tail (lower-jaw fork length; LJFL). Unlike other marine fish, white marlin do not have gill rakers which are involved in suspension feeding.",
+      "tag_pills": [
+        "Piscivore / Predator",
+        "Schooling",
+        "Deep Sea"
+      ],
+      "safety_note": null,
+      "fishing_food_value": "Prior to 2001, roundscale spearfish and white marlin were identified as the same species."
+    }
   }
 ];
 export const SHORE_METHODS = [

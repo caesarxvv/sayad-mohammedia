@@ -123,7 +123,7 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
           <span className="dot amber" /> <span>45–74</span>
           <span className="dot red" /> <span>&lt;45</span>
         </div>
-        <span className="attrib">Map © Esri · Data © Open-Meteo</span>
+        <span className="attrib">Satellite © Google · Data © Open-Meteo</span>
         {onInstall && (
           <button type="button" className="install-side-btn" onClick={onInstall}>
             <span aria-hidden="true">⬇</span> {t('install.app')}

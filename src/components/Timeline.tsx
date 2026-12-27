@@ -104,7 +104,7 @@ export default function Timeline({ lang, t, times, offset, onChange, layerMode }
 
       <div className="timeline-foot">
         <span className="timeline-now-time">{fmtTime(iso, lang)} · {iso.slice(0, 10)}</span>
-        <span className="timeline-attrib">Satellite © Esri World Imagery · Forecast © Open-Meteo</span>
+        <span className="timeline-attrib">Satellite © Google · Forecast © Open-Meteo</span>
       </div>
     </section>
   );

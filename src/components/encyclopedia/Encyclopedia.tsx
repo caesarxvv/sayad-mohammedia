@@ -450,10 +450,69 @@ export default function Encyclopedia({
                       </button>
                     </div>
                   )}
+                  <div className="enc-cat-strip" role="navigation" aria-label={copy.allCategories}>
+                    <button
+                      type="button"
+                      className={`enc-cat-pill${category === 'all' ? ' active' : ''}`}
+                      onClick={() => setCategory('all')}
+                    >
+                      {copy.allCategories} <b>{filtered.length}</b>
+                    </button>
+                    {categories.map((c) => {
+                      const cnt = filtered.filter((sp) => sp.category === c).length;
+                      if (cnt === 0 && category !== c) return null;
+                      return (
+                        <button
+                          key={c}
+                          type="button"
+                          className={`enc-cat-pill${category === c ? ' active' : ''}`}
+                          onClick={() => setCategory(category === c ? 'all' : c)}
+                        >
+                          {trCategory(c, lang)} <b>{cnt}</b>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 {filtered.length === 0 ? (
                   <p style={{ color: 'var(--enc-muted)', padding: '32px 0' }}>{copy.empty}</p>
+                ) : category === 'all' && sortMode === 'default' ? (
+                  <div className="enc-tiers">
+                    {categories.map((c) => {
+                      const group = filtered.filter((sp) => sp.category === c);
+                      if (group.length === 0) return null;
+                      return (
+                        <section className="enc-cat-tier" key={c} aria-label={trCategory(c, lang)}>
+                          <header className="enc-cat-head">
+                            <h2>{trCategory(c, lang)}</h2>
+                            <button
+                              type="button"
+                              className="enc-cat-count"
+                              onClick={() => setCategory(c)}
+                            >
+                              {group.length} {copy.countLabel} →
+                            </button>
+                          </header>
+                          <div className="enc-grid">
+                            {group.map((sp) => (
+                              <SpeciesCard
+                                key={sp.id}
+                                sp={sp}
+                                lang={lang}
+                                currentMonth={currentMonth}
+                                isFav={favs.includes(sp.id)}
+                                inCmp={cmpIds.includes(sp.id)}
+                                onToggleFav={(e) => { e.stopPropagation(); toggleFav(sp.id); }}
+                                onToggleCmp={(e) => { e.stopPropagation(); toggleCmp(sp.id); }}
+                                onSelect={(id) => onNavigate(`/fish/${encodeURIComponent(id)}`)}
+                              />
+                            ))}
+                          </div>
+                        </section>
+                      );
+                    })}
+                  </div>
                 ) : (
                   <div className="enc-grid">
                     {filtered.map((sp) => (

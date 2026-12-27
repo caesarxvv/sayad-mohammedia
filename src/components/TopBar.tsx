@@ -102,7 +102,7 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
           <img src="/logo.png" alt="Masyad logo" className="logo-mark" width={46} height={46} />
           <div className="brand-text">
             <h1>
-              {t('app.title')} {lang !== 'ar' && <span className="brand-ar">مصيد</span>}
+              {t('app.title')} <span className="brand-ar">مصيد</span>
             </h1>
             <p>{t('app.subtitle')}</p>
           </div>
@@ -156,6 +156,21 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
         </div>
 
         <div className="top-actions">
+          <div className="seg layer-seg" role="group" aria-label={t('layer.label')}>
+            {layers.map((l) => (
+              <button
+                key={l.id}
+                type="button"
+                className={layerMode === l.id ? 'active' : ''}
+                aria-pressed={layerMode === l.id}
+                onClick={() => onLayerMode(l.id)}
+                title={`${t('layer.label')}: ${l.label}`}
+              >
+                {l.label}
+              </button>
+            ))}
+          </div>
+
           <div className="seg lang-seg" role="group" aria-label="Language">
             {langs.map((l) => (
               <button
@@ -177,47 +192,34 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
           </button>
 
           <button type="button" className="icon-btn fish-btn" onClick={onOpenFish} aria-label={t('btn.fish')} title={t('btn.fish')}>
+            <span aria-hidden="true">🐟</span>
             <span>{t('btn.fish')}</span>
           </button>
+
         </div>
       </div>
 
       <div className="topbar-foot">
-        <div className="seg layer-seg glass" role="group" aria-label={t('layer.label')}>
-          {layers.map((l) => (
-            <button
-              key={l.id}
-              type="button"
-              className={layerMode === l.id ? 'active' : ''}
-              aria-pressed={layerMode === l.id}
-              onClick={() => onLayerMode(l.id)}
-              title={`${t('layer.label')}: ${l.label}`}
-            >
-              {l.label}
-            </button>
-          ))}
-        </div>
-        <div className="topbar-foot-pills">
-          <button
-            type="button"
-            className={`status-pill ${statusClass}`}
-            onClick={onRefresh}
-            title={errorText || t('status.refresh')}
-            aria-label={`${statusText}. ${t('status.refresh')}`}
-          >
-            <span className="status-dot" aria-hidden="true" />
-            <span className="status-text">{statusText}</span>
-            <RefreshIcon size={13} className={loading ? 'spin' : ''} />
+        <button
+          type="button"
+          className={`status-pill ${statusClass}`}
+          onClick={onRefresh}
+          title={errorText || t('status.refresh')}
+          aria-label={`${statusText}. ${t('status.refresh')}`}
+        >
+          <span className="status-dot" aria-hidden="true" />
+          <span className="status-text">{statusText}</span>
+          <RefreshIcon size={13} className={loading ? 'spin' : ''} />
+        </button>
+        {onImportTide ? (
+          <button type="button" className="status-pill tide-import-btn" onClick={onImportTide} title={t('btn.tide')}>
+            {t('btn.tide')}
           </button>
-          {onImportTide ? (
-            <button type="button" className="status-pill tide-import-btn" onClick={onImportTide} title={t('btn.tide')}>
-              {t('btn.tide')}
-            </button>
-          ) : null}
-          <button type="button" className="status-pill account-pill" onClick={onAccount} title={t('auth.title')} aria-label={t('auth.title')}>
-            <span className="status-text">{userEmail ? userEmail.split('@')[0] : t('auth.signIn')}</span>
-          </button>
-        </div>
+        ) : null}
+        <button type="button" className="status-pill account-pill" onClick={onAccount} title={t('auth.title')} aria-label={t('auth.title')}>
+          <span aria-hidden="true">👤</span>
+          <span className="status-text">{userEmail ? userEmail.split('@')[0] : t('auth.signIn')}</span>
+        </button>
       </div>
     </header>
   );

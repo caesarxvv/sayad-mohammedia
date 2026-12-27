@@ -843,59 +843,6 @@
   }
 }
 
-/* Full-page Spots (SpotDetail) view replacing the old overlapping list drawer */
-.app-shell-spots {
-  position: fixed;
-  inset: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
-  touch-action: pan-y;
-  background: linear-gradient(180deg, #eef6f7 0%, #f4f8fa 45%, #f8fafc 100%);
-  color: #162432;
-  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-}
-
-.spots-full-detail {
-  max-width: 720px;
-  margin: 0 auto;
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.spots-full-detail .card.detail-card {
-  border-radius: 0;
-  border: 0;
-  box-shadow: none;
-  background: transparent;
-  max-height: none;
-  overflow: visible;
-}
-
-.spots-full-detail .detail-scroll {
-  overflow: visible;
-  max-height: none;
-  padding-bottom: 24px;
-}
-
-@media (min-width: 901px) {
-  .app-shell-spots {
-    padding-bottom: 40px;
-    padding-inline-start: 84px;
-  }
-  .spots-full-detail {
-    padding: 20px 16px 32px;
-  }
-  .spots-full-detail .card.detail-card {
-    border-radius: 24px;
-    border: 1px solid rgba(11, 135, 120, 0.14);
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 20px 50px -24px rgba(15, 28, 46, 0.22);
-  }
-}
-
 /* Compact inline Live status pill inside TopBar */
 .topbar-live-pill {
   flex: none;

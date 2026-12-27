@@ -527,7 +527,7 @@ export default function App() {
     window.history.replaceState(null, '', url.pathname + url.search + url.hash);
   }, [selectedId, legalPage, isAdminRoute, isFishRoute]);
 
-  const activeNavTab: NavTab = isFishRoute ? 'fish' : isTidesRoute ? 'tides' : authOpen ? 'account' : isSpotsRoute ? 'spots' : 'map';
+  const activeNavTab: NavTab = isFishRoute ? 'fish' : isTidesRoute ? 'tides' : authOpen ? 'account' : (isSpotsRoute || !!selectedSpotObj) ? 'spots' : 'map';
   const handleNavTab = useCallback((tab: NavTab) => {
     if (tab === 'fish') {
       navigate('/fish');
@@ -543,14 +543,22 @@ export default function App() {
     }
     if (tab === 'spots') {
       const target = selectedId || ranked[0]?.spot.id || allSpots[0]?.id;
-      if (target && !selectedId) setSelectedId(target);
+      if (target) setSelectedId(target);
       setSheetSnap('full');
-      navigate('/spots');
+      if (isFishRoute || isTidesRoute || isSpotsRoute) navigate('/');
       return;
     }
     setSelectedId(null);
     if (isFishRoute || isTidesRoute || isSpotsRoute) navigate('/');
   }, [isFishRoute, isTidesRoute, isSpotsRoute, navigate, selectedId, ranked, allSpots]);
+
+  useEffect(() => {
+    if (!isSpotsRoute) return;
+    const target = selectedId || ranked[0]?.spot.id || allSpots[0]?.id;
+    if (target && !selectedId) setSelectedId(target);
+    setSheetSnap('full');
+    navigate('/');
+  }, [isSpotsRoute, selectedId, ranked, allSpots, navigate]);
 
   if (legalPage) {
     return <LegalPage page={legalPage} lang={lang} onLang={setLang} />;
@@ -596,47 +604,6 @@ export default function App() {
           />
         </Suspense>
         <AppNav lang={lang} activeTab="fish" isAdmin={isAdmin} onSelectTab={handleNavTab} onNavigate={navigate} />
-        <AuthModal open={authOpen} lang={lang} t={t} email={user?.email ?? null} onClose={() => setAuthOpen(false)} />
-      </div>
-    );
-  }
-
-  const effectiveSpotEntry = selectedEntry ?? (isSpotsRoute ? (ranked[0] ?? null) : null);
-  const effectiveSpotObj = selectedSpotObj ?? (isSpotsRoute ? (effectiveSpotEntry?.spot ?? allSpots[0] ?? null) : null);
-
-  if (isSpotsRoute && effectiveSpotObj) {
-    return (
-      <div className="app-shell-spots" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-        <Suspense fallback={<div className="map-loading glass" role="status">{t('status.loading')}</div>}>
-          <div className="spots-full-detail">
-            <SpotDetail
-              lang={lang}
-              t={t}
-              fishList={fishList}
-              community={community}
-              spot={effectiveSpotObj}
-              forecast={forecasts.find((f) => f.spot.id === effectiveSpotObj.id) ?? null}
-              entry={effectiveSpotEntry}
-              offset={offset}
-              pendingPin={pendingPin}
-              pinError={pinError}
-              onRetryPin={() => { if (effectiveSpotEntry?.spot.custom) void ensureCustomForecast(effectiveSpotEntry.spot).catch(() => setPinError('load')); }}
-              onClose={() => { setSelectedId(null); navigate('/'); }}
-              onOffset={setOffset}
-              customName={customName}
-              onCustomName={setCustomName}
-              customNotes={customNotes}
-              onCustomNotes={setCustomNotes}
-              onSavePin={savePin}
-              onDeletePin={deletePin}
-              isSavedPin={isSavedPin}
-              customDirty={customDirty}
-              onOpenSpecies={(id) => navigate(`/fish/${encodeURIComponent(id)}`)}
-              onOpenTides={() => navigate('/tides')}
-            />
-          </div>
-        </Suspense>
-        <AppNav lang={lang} activeTab="spots" isAdmin={isAdmin} onSelectTab={handleNavTab} onNavigate={navigate} />
         <AuthModal open={authOpen} lang={lang} t={t} email={user?.email ?? null} onClose={() => setAuthOpen(false)} />
       </div>
     );

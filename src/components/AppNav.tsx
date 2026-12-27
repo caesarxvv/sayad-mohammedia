@@ -1,11 +1,75 @@
+import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '../types';
 
 export type NavTab = 'map' | 'spots' | 'tides' | 'fish' | 'account';
 
-const LABELS: Record<Lang, { map: string; spots: string; tides: string; fish: string; account: string; admin: string }> = {
-  en: { map: 'Map', spots: 'Spots', tides: 'Tides', fish: 'Fish', account: 'Account', admin: 'Admin' },
-  fr: { map: 'Carte', spots: 'Spots', tides: 'Marées', fish: 'Poissons', account: 'Compte', admin: 'Admin' },
-  ar: { map: 'الخريطة', spots: 'المصايد', tides: 'المد', fish: 'الأسماك', account: 'الحساب', admin: 'الإدارة' },
+const LABELS: Record<
+  Lang,
+  {
+    map: string;
+    spots: string;
+    tides: string;
+    fish: string;
+    account: string;
+    more: string;
+    admin: string;
+    faq: string;
+    regulations: string;
+    about: string;
+    privacy: string;
+    terms: string;
+    aboutBody: string;
+    faqBody: string;
+  }
+> = {
+  en: {
+    map: 'Map',
+    spots: 'Spots',
+    tides: 'Tides',
+    fish: 'Fish',
+    account: 'Account',
+    more: 'More',
+    admin: 'Admin Panel',
+    faq: 'FAQ & Scoring',
+    regulations: 'Regulations & Safety',
+    about: 'About Masyad',
+    privacy: 'Privacy Policy',
+    terms: 'Terms of Service',
+    aboutBody: 'Masyad (مصيد) is an Atlantic & Mediterranean shore-fishing guide for Morocco, combining Open-Meteo marine forecasts, harmonic tides, HD seabed relief, and community catch logs.',
+    faqBody: 'Spot scores (0–100) separate Sea Safety from Fish Bite Activity. If swell, period, or gusts exceed a spot’s safe limit, status becomes Hazardous regardless of bite score.',
+  },
+  fr: {
+    map: 'Carte',
+    spots: 'Spots',
+    tides: 'Marées',
+    fish: 'Poissons',
+    account: 'Compte',
+    more: 'Plus',
+    admin: 'Panneau Admin',
+    faq: 'FAQ & Score',
+    regulations: 'Règlements & Sécurité',
+    about: 'À propos de Masyad',
+    privacy: 'Confidentialité',
+    terms: 'Conditions d’utilisation',
+    aboutBody: 'Masyad (مصيد) est un guide de pêche côtière au Maroc combinant prévisions marines Open-Meteo, marées harmoniques, relief sous-marin HD et carnet de prises.',
+    faqBody: 'Le score (0–100) sépare la sécurité en mer de l’activité des poissons. Si la houle, la période ou les rafales dépassent la limite du spot, le statut devient Dangereux.',
+  },
+  ar: {
+    map: 'الخريطة',
+    spots: 'المصايد',
+    tides: 'المد',
+    fish: 'الأسماك',
+    account: 'الحساب',
+    more: 'المزيد',
+    admin: 'لوحة الإدارة',
+    faq: 'الأسئلة الشائعة',
+    regulations: 'القوانين والسلامة',
+    about: 'عن مصيد',
+    privacy: 'سياسة الخصوصية',
+    terms: 'شروط الاستخدام',
+    aboutBody: 'مصيد هو دليل الصيد الساحلي في المغرب، يجمع بين توقعات البحر والطقس، حركة المد والجزر، خريطة الأعماق HD، وسجلات الصيد.',
+    faqBody: 'التقييم (0–100) يفصل بين أمان البحر ونشاط الأسماك. إذا تجاوز الموج أو الرياح حد الأمان للمكان يصبح الوضع خطيراً بغض النظر عن نشاط السمك.',
+  },
 };
 
 export default function AppNav({
@@ -22,88 +86,193 @@ export default function AppNav({
   onNavigate: (path: string) => void;
 }) {
   const l = LABELS[lang];
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [infoPanel, setInfoPanel] = useState<'faq' | 'about' | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMoreOpen(false);
+    };
+    document.addEventListener('pointerdown', onDown);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [moreOpen]);
 
   return (
-    <nav className="sayad-nav" aria-label="Primary navigation">
-      <button
-        type="button"
-        className={`sayad-nav-item${activeTab === 'map' ? ' active' : ''}`}
-        aria-current={activeTab === 'map' ? 'page' : undefined}
-        onClick={() => onSelectTab('map')}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z" />
-          <path d="M9 4v13.5M15 6.5V20" />
-        </svg>
-        <span>{l.map}</span>
-      </button>
-
-      <button
-        type="button"
-        className={`sayad-nav-item${activeTab === 'spots' ? ' active' : ''}`}
-        aria-current={activeTab === 'spots' ? 'page' : undefined}
-        onClick={() => onSelectTab('spots')}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" />
-          <circle cx="12" cy="11" r="2.2" />
-        </svg>
-        <span>{l.spots}</span>
-      </button>
-
-      <button
-        type="button"
-        className={`sayad-nav-item${activeTab === 'tides' ? ' active' : ''}`}
-        aria-current={activeTab === 'tides' ? 'page' : undefined}
-        onClick={() => onSelectTab('tides')}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M2 12c2-2.2 4-2.2 6 0s4 2.2 6 0 4-2.2 6 0" />
-          <path d="M2 17c2-2.2 4-2.2 6 0s4 2.2 6 0 4-2.2 6 0" />
-          <circle cx="12" cy="6" r="2.5" />
-        </svg>
-        <span>{l.tides}</span>
-      </button>
-
-      <button
-        type="button"
-        className={`sayad-nav-item${activeTab === 'fish' ? ' active' : ''}`}
-        aria-current={activeTab === 'fish' ? 'page' : undefined}
-        onClick={() => onSelectTab('fish')}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M19 12c-2.5 3.5-6 5-9.5 5-2.5 0-4.5-1-6.5-3.5C5 11 7 7 9.5 7c3.5 0 7 1.5 9.5 5Z" />
-          <path d="M19 12l3-2.5v5L19 12Z" />
-          <circle cx="8.5" cy="11" r="0.8" fill="currentColor" />
-        </svg>
-        <span>{l.fish}</span>
-      </button>
-
-      <button
-        type="button"
-        className={`sayad-nav-item${activeTab === 'account' ? ' active' : ''}`}
-        aria-current={activeTab === 'account' ? 'page' : undefined}
-        onClick={() => onSelectTab('account')}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="8" r="3.5" />
-          <path d="M5 20a7 7 0 0 1 14 0" />
-        </svg>
-        <span>{l.account}</span>
-      </button>
-
-      {isAdmin && (
+    <>
+      <nav className="sayad-nav" aria-label="Primary navigation">
         <button
           type="button"
-          className="sayad-nav-item sayad-nav-admin"
-          onClick={() => onNavigate('/admin')}
+          className={`sayad-nav-item${activeTab === 'map' ? ' active' : ''}`}
+          aria-current={activeTab === 'map' ? 'page' : undefined}
+          onClick={() => { setMoreOpen(false); onSelectTab('map'); }}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8L12 3z" />
+            <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z" />
+            <path d="M9 4v13.5M15 6.5V20" />
           </svg>
-          <span>{l.admin}</span>
+          <span>{l.map}</span>
         </button>
+
+        <button
+          type="button"
+          className={`sayad-nav-item${activeTab === 'spots' ? ' active' : ''}`}
+          aria-current={activeTab === 'spots' ? 'page' : undefined}
+          onClick={() => { setMoreOpen(false); onSelectTab('spots'); }}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          <span>{l.spots}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`sayad-nav-item${activeTab === 'tides' ? ' active' : ''}`}
+          aria-current={activeTab === 'tides' ? 'page' : undefined}
+          onClick={() => { setMoreOpen(false); onSelectTab('tides'); }}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2 12c2-2.2 4-2.2 6 0s4 2.2 6 0 4-2.2 6 0" />
+            <path d="M2 17c2-2.2 4-2.2 6 0s4 2.2 6 0 4-2.2 6 0" />
+            <circle cx="12" cy="6" r="2.5" />
+          </svg>
+          <span>{l.tides}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`sayad-nav-item${activeTab === 'fish' ? ' active' : ''}`}
+          aria-current={activeTab === 'fish' ? 'page' : undefined}
+          onClick={() => { setMoreOpen(false); onSelectTab('fish'); }}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M19 12c-2.5 3.5-6 5-9.5 5-2.5 0-4.5-1-6.5-3.5C5 11 7 7 9.5 7c3.5 0 7 1.5 9.5 5Z" />
+            <path d="M19 12l3-2.5v5L19 12Z" />
+            <circle cx="8.5" cy="11" r="0.8" fill="currentColor" />
+          </svg>
+          <span>{l.fish}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`sayad-nav-item${activeTab === 'account' ? ' active' : ''}`}
+          aria-current={activeTab === 'account' ? 'page' : undefined}
+          onClick={() => { setMoreOpen(false); onSelectTab('account'); }}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+          <span>{l.account}</span>
+        </button>
+
+        <div className="sayad-more-wrap" ref={menuRef}>
+          <button
+            type="button"
+            className={`sayad-nav-item${moreOpen ? ' active' : ''}`}
+            aria-expanded={moreOpen}
+            aria-haspopup="menu"
+            onClick={() => setMoreOpen((v) => !v)}
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="6" cy="12" r="1.8" />
+              <circle cx="12" cy="12" r="1.8" />
+              <circle cx="18" cy="12" r="1.8" />
+            </svg>
+            <span>{l.more}</span>
+          </button>
+
+          {moreOpen && (
+            <div className="sayad-more-menu" role="menu" aria-label={l.more}>
+              {isAdmin && (
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="sayad-more-item admin"
+                  onClick={() => { setMoreOpen(false); onNavigate('/admin'); }}
+                >
+                  <span>★</span>
+                  <span>{l.admin}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                role="menuitem"
+                className="sayad-more-item"
+                onClick={() => { setMoreOpen(false); setInfoPanel('faq'); }}
+              >
+                <span>?</span>
+                <span>{l.faq}</span>
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className="sayad-more-item"
+                onClick={() => { setMoreOpen(false); onNavigate('/safety'); }}
+              >
+                <span>⚖</span>
+                <span>{l.regulations}</span>
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className="sayad-more-item"
+                onClick={() => { setMoreOpen(false); setInfoPanel('about'); }}
+              >
+                <span>ℹ</span>
+                <span>{l.about}</span>
+              </button>
+              <div className="sayad-more-sep" />
+              <button
+                type="button"
+                role="menuitem"
+                className="sayad-more-item subtle"
+                onClick={() => { setMoreOpen(false); onNavigate('/privacy'); }}
+              >
+                <span>{l.privacy}</span>
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className="sayad-more-item subtle"
+                onClick={() => { setMoreOpen(false); onNavigate('/terms'); }}
+              >
+                <span>{l.terms}</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </nav>
+
+      {infoPanel && (
+        <div className="modal-backdrop" role="presentation" onClick={() => setInfoPanel(null)}>
+          <div
+            className="modal-card sayad-info-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={infoPanel === 'faq' ? l.faq : l.about}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button type="button" className="icon-btn small modal-close" onClick={() => setInfoPanel(null)} aria-label="Close">
+              ✕
+            </button>
+            <h2>{infoPanel === 'faq' ? l.faq : l.about}</h2>
+            <p className="sayad-info-body">{infoPanel === 'faq' ? l.faqBody : l.aboutBody}</p>
+          </div>
+        </div>
       )}
-    </nav>
+    </>
   );
 }

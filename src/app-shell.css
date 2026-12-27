@@ -2831,3 +2831,138 @@
   overflow: visible;
   text-overflow: unset;
 }
+
+/* ==========================================================================
+   Carousel Indicators, Mobile Overflow Guard, Desktop Timer Clearance & More Menu
+   ========================================================================== */
+.rank-showcase {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.rank-nav-bar {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.rank-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.rank-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(15, 28, 46, 0.2);
+  cursor: pointer;
+  transition: width 180ms ease, background-color 180ms ease;
+}
+
+.rank-dot.active {
+  width: 22px;
+  background: #0b8778;
+}
+
+@media (min-width: 1024px) {
+  .app .detail-panel {
+    width: min(492px, calc(100vw - 116px)) !important;
+    top: calc(var(--hud-top, 92px) + 12px) !important;
+    bottom: 148px !important;
+    max-height: calc(100dvh - var(--hud-top, 92px) - 160px) !important;
+    border-radius: 22px !important;
+    border: 1px solid rgba(15, 28, 46, 0.14) !important;
+    overflow: hidden !important;
+  }
+
+  .app .detail-panel[data-expanded='true'] {
+    width: min(880px, calc(100vw - 116px)) !important;
+  }
+}
+
+/* 3-dots More Menu */
+.sayad-more-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.sayad-more-menu {
+  position: fixed;
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  inset-inline-end: 12px;
+  z-index: 60;
+  min-width: 210px;
+  padding: 6px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(15, 28, 46, 0.12);
+  box-shadow: 0 20px 44px -16px rgba(15, 28, 46, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+@media (min-width: 1024px) {
+  .sayad-more-menu {
+    bottom: 18px;
+    inset-inline-start: 80px;
+    inset-inline-end: auto;
+  }
+}
+
+.sayad-more-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #162432;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sayad-more-item:hover {
+  background: rgba(11, 135, 120, 0.1);
+  color: #0b8778;
+}
+
+.sayad-more-item.admin {
+  color: #0b8778;
+  background: rgba(11, 135, 120, 0.08);
+}
+
+.sayad-more-item.subtle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #607080;
+}
+
+.sayad-more-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: rgba(15, 28, 46, 0.08);
+}
+
+.sayad-info-modal {
+  width: min(440px, 100%);
+}
+
+.sayad-info-body {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #334155;
+}

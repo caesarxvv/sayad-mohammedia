@@ -287,6 +287,22 @@ export default function FishRankShowcase({
           );
         })}
       </div>
+
+      {top6.length > 1 && (
+        <div className="rank-dots" role="tablist" aria-label={c.swipeHint}>
+          {top6.map((item, idx) => (
+            <button
+              key={item.speciesId}
+              type="button"
+              role="tab"
+              aria-selected={idx === safeIdx}
+              aria-label={`#${idx + 1}`}
+              className={`rank-dot${idx === safeIdx ? ' active' : ''}`}
+              onClick={() => scrollToIdx(idx)}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

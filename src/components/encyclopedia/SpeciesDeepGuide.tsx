@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Lang } from '../../types';
 import { matchMoroccanBaits } from '../../utils/livingSystem';
-import { trBioTag } from './i18n';
+import { trBioTag, trPrey } from './i18n';
 
 interface DeepSpeciesData {
   id: string;
@@ -225,10 +225,20 @@ export default function SpeciesDeepGuide({
         {dietType && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🍽 {trBioTag(dietType, lang)}</span>}
         {activityCycle && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🕒 {trBioTag(activityCycle, lang)}</span>}
         {socialBehavior && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🐟 {trBioTag(socialBehavior, lang)}</span>}
-        {maxLengthCm != null && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>📏 {maxLengthCm} cm max</span>}
-        {maxWeightKg != null && <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>⚖ {maxWeightKg} kg max</span>}
+        {maxLengthCm != null && (
+          <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>
+            📏 {lang === 'ar' ? `حتى ${maxLengthCm} سم` : lang === 'fr' ? `${maxLengthCm} cm max` : `${maxLengthCm} cm max`}
+          </span>
+        )}
+        {maxWeightKg != null && (
+          <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>
+            ⚖ {lang === 'ar' ? `حتى ${maxWeightKg} كلغ` : lang === 'fr' ? `${maxWeightKg} kg max` : `${maxWeightKg} kg max`}
+          </span>
+        )}
         {depthMinM != null && depthMaxM != null && (
-          <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>🌊 {depthMinM}–{depthMaxM} m</span>
+          <span className="enc-nav-btn" style={{ padding: '4px 10px', fontSize: '0.78rem', cursor: 'default' }}>
+            🌊 {depthMinM}–{depthMaxM} {lang === 'ar' ? 'م' : 'm'}
+          </span>
         )}
       </div>
 
@@ -260,7 +270,7 @@ export default function SpeciesDeepGuide({
       {preyItems.length > 0 && (
         <div style={{ fontSize: '0.86rem', color: '#1e293b', lineHeight: 1.45 }}>
           <strong>{c.prey}: </strong>
-          {preyItems.join(' · ')}
+          {preyItems.map((p) => trPrey(p, lang)).join(' · ')}
         </div>
       )}
 
@@ -334,7 +344,13 @@ export default function SpeciesDeepGuide({
         <div style={{ display: 'grid', gap: 6, marginTop: 2 }}>
           <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#334155' }}>
             {c.deepTitle}
-            {deep?.metrics?.word_count ? ` (${deep.metrics.word_count} words)` : ''}
+            {deep?.metrics?.word_count
+              ? lang === 'ar'
+                ? ` (${deep.metrics.word_count} كلمة — نص مرجعي بالإنجليزية)`
+                : lang === 'fr'
+                  ? ` (${deep.metrics.word_count} mots — source anglaise)`
+                  : ` (${deep.metrics.word_count} words)`
+              : ''}
           </div>
           {sections.map(([key, text]) => (
             <details
@@ -349,7 +365,7 @@ export default function SpeciesDeepGuide({
               <summary style={{ cursor: 'pointer', fontSize: '0.83rem', fontWeight: 600, color: '#14212e' }}>
                 {SECTION_LABELS[key]?.[lang] || key.replace(/_/g, ' ')}
               </summary>
-              <p style={{ margin: '8px 0 2px', fontSize: '0.83rem', color: '#334155', lineHeight: 1.55, whiteSpace: 'pre-line' }}>
+              <p dir="ltr" style={{ margin: '8px 0 2px', fontSize: '0.83rem', color: '#334155', lineHeight: 1.55, whiteSpace: 'pre-line', textAlign: 'start' }}>
                 {text}
               </p>
             </details>

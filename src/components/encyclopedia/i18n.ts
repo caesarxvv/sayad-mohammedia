@@ -378,3 +378,150 @@ export function trBioTag(label: string | null | undefined, lang: Lang): string {
   return lang === 'fr' ? hit.fr : hit.ar;
 }
 
+const PREY_MAP: Record<string, { fr: string; ar: string }> = {
+  crustaceans: { fr: 'Crustacés', ar: 'القشريات' },
+  'small fish': { fr: 'Petits poissons', ar: 'أسماك صغيرة' },
+  'squid & octopus': { fr: 'Calamars & poulpes', ar: 'الكلامار والأخطبوط' },
+  molluscs: { fr: 'Mollusques', ar: 'الرخويات' },
+  'marine worms': { fr: 'Vers marins', ar: 'ديدان البحر' },
+  'algae & seaweed': { fr: 'Algues marines', ar: 'الطحالب والأعشاب البحرية' },
+  crabs: { fr: 'Crabes', ar: 'السلطعون (عقريش)' },
+  'mackerel & horse mackerel': { fr: 'Maquereaux & chinchards', ar: 'الماكريل والشاخور' },
+  plankton: { fr: 'Plancton', ar: 'العوالق البحرية' },
+  'amphipods & isopods': { fr: 'Amphipodes & isopodes', ar: 'مفصليات وقشريات دقيقة' },
+  'shrimp & prawns': { fr: 'Crevettes', ar: 'الروبيان (كروفيت)' },
+  'mussels & clams': { fr: 'Moules & palourdes', ar: 'بوزروك والمحار' },
+  'sardines & anchovies': { fr: 'Sardines & anchois', ar: 'السردين والأنشوجة' },
+  'gastropods & snails': { fr: 'Gastéropodes & escargots', ar: 'الحلزون البحري' },
+  'detritus & organic matter': { fr: 'Détritus & matière organique', ar: 'المواد العضوية في القاع' },
+  'jellyfish & tunicates': { fr: 'Méduses & tuniciers', ar: 'قناديل البحر' },
+  'starfish & brittle stars': { fr: 'Étoiles de mer', ar: 'نجوم البحر' },
+  'sea urchins': { fr: 'Oursins', ar: 'قنافذ البحر' },
+  'sand eels': { fr: 'Lançons', ar: 'أسماك الرمل الدقيقة' },
+  barnacles: { fr: 'Balanes', ar: 'القشريات الملتصقة بالصخور' },
+};
+
+export function trPrey(item: string, lang: Lang): string {
+  if (!item || lang === 'en') return item;
+  const hit = PREY_MAP[item.trim().toLowerCase()];
+  if (!hit) return item;
+  return lang === 'fr' ? hit.fr : hit.ar;
+}
+
+const MONTH_NAME_MAP: Record<string, { fr: string; ar: string }> = {
+  jan: { fr: 'Janv', ar: 'يناير' },
+  feb: { fr: 'Févr', ar: 'فبراير' },
+  mar: { fr: 'Mars', ar: 'مارس' },
+  apr: { fr: 'Avr', ar: 'أبريل' },
+  may: { fr: 'Mai', ar: 'ماي' },
+  jun: { fr: 'Juin', ar: 'يونيو' },
+  jul: { fr: 'Juil', ar: 'يوليوز' },
+  aug: { fr: 'Août', ar: 'غشت' },
+  sep: { fr: 'Sept', ar: 'شتنبر' },
+  oct: { fr: 'Oct', ar: 'أكتوبر' },
+  nov: { fr: 'Nov', ar: 'نونبر' },
+  dec: { fr: 'Déc', ar: 'دجنبر' },
+};
+
+export function trPeak(peak: string | null | undefined, lang: Lang): string {
+  if (!peak || lang === 'en') return peak || '';
+  let out = String(peak);
+  if (lang === 'ar') {
+    out = out
+      .replace(/year-round/gi, 'طوال السنة')
+      .replace(/year round/gi, 'طوال السنة')
+      .replace(/\bpeak\b/gi, 'الذروة')
+      .replace(/\bspring\b/gi, 'الربيع')
+      .replace(/\bsummer\b/gi, 'الصيف')
+      .replace(/\bautumn\b|\bfall\b/gi, 'الخريف')
+      .replace(/\bwinter\b/gi, 'الشتاء');
+  } else if (lang === 'fr') {
+    out = out
+      .replace(/year-round/gi, 'Toute l’année')
+      .replace(/year round/gi, 'Toute l’année')
+      .replace(/\bpeak\b/gi, 'pic')
+      .replace(/\bspring\b/gi, 'printemps')
+      .replace(/\bsummer\b/gi, 'été')
+      .replace(/\bautumn\b|\bfall\b/gi, 'automne')
+      .replace(/\bwinter\b/gi, 'hiver');
+  }
+  out = out.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b/gi, (m) => {
+    const key = m.slice(0, 3).toLowerCase();
+    const hit = MONTH_NAME_MAP[key];
+    if (!hit) return m;
+    return lang === 'fr' ? hit.fr : hit.ar;
+  });
+  return out;
+}
+
+export function trMinSize(size: string | null | undefined, lang: Lang): string {
+  if (!size || lang === 'en') return size || '—';
+  let out = String(size);
+  if (lang === 'ar') {
+    return out
+      .replace(/\(regional\)/gi, '(حسب الجهة)')
+      .replace(/\(recommended\)/gi, '(موصى به)')
+      .replace(/no official limit/gi, 'لا يوجد حد رسمي')
+      .replace(/\bcm\b/gi, 'سم')
+      .replace(/\bmm\b/gi, 'مم')
+      .replace(/\bkg\b/gi, 'كلغ');
+  }
+  if (lang === 'fr') {
+    return out
+      .replace(/\(regional\)/gi, '(régional)')
+      .replace(/\(recommended\)/gi, '(recommandé)')
+      .replace(/no official limit/gi, 'Aucune taille officielle');
+  }
+  return out;
+}
+
+export function trSafety(text: string | null | undefined, lang: Lang): string {
+  if (!text || lang === 'en') return text || '—';
+  let out = String(text);
+  if (lang === 'ar') {
+    out = out
+      .replace(/observe legal size/gi, 'احترم الحجم القانوني الأدنى')
+      .replace(/beware sneaker waves/gi, 'احذر من الموجات المفاجئة')
+      .replace(/venomous spines/gi, 'أشواك سامة — لا تلمسها بيدك')
+      .replace(/sharp teeth/gi, 'أسنان حادة — استعمل ملقطاً')
+      .replace(/slippery rocks/gi, 'صخور زلقة — انتبه لموضع قدميك')
+      .replace(/release juveniles/gi, 'أعد الصغار إلى البحر')
+      .replace(/use gloves/gi, 'استعمل قفازات واقية')
+      .replace(/protected species/gi, 'نوع محمي — يُنصح بالإطلاق');
+  } else if (lang === 'fr') {
+    out = out
+      .replace(/observe legal size/gi, 'Respectez la taille légale')
+      .replace(/beware sneaker waves/gi, 'Méfiez-vous des vagues scélérates')
+      .replace(/venomous spines/gi, 'Épines venimeuses — ne pas saisir à main nue')
+      .replace(/sharp teeth/gi, 'Dents tranchantes — utilisez une pince')
+      .replace(/slippery rocks/gi, 'Rochers glissants')
+      .replace(/release juveniles/gi, 'Relâchez les juvéniles')
+      .replace(/use gloves/gi, 'Portez des gants')
+      .replace(/protected species/gi, 'Espèce protégée');
+  }
+  return out;
+}
+
+export function trHabitatPhrase(text: string | null | undefined, lang: Lang): string {
+  if (!text || lang === 'en') return text || '';
+  let out = String(text);
+  if (lang === 'ar') {
+    out = out
+      .replace(/rocky reefs/gi, 'شعاب صخرية')
+      .replace(/surf foam/gi, 'رغوة الأمواج')
+      .replace(/sandy beaches/gi, 'شواطئ رملية')
+      .replace(/sandy bottoms?/gi, 'قاع رملي')
+      .replace(/rocky shores?/gi, 'شواطئ صخرية')
+      .replace(/estuaries/gi, 'مصبات الأودية')
+      .replace(/lagoons/gi, 'البحيرات الساحلية')
+      .replace(/harbors?|ports?/gi, 'الموانئ')
+      .replace(/jetties|breakwaters/gi, 'الحواجز الصخرية')
+      .replace(/deep water/gi, 'المياه العميقة')
+      .replace(/seagrass/gi, 'الأعشاب البحرية')
+      .replace(/open water/gi, 'المياه المفتوحة')
+      .replace(/platins/gi, 'المسطحات الصخرية');
+  }
+  return out;
+}
+
+

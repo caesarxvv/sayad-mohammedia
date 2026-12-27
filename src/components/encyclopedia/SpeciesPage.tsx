@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Lang } from '../../types';
-import { ENC_I18N, MONTHS_SHORT, trBait, trCategory, trTech, trTides, trTimes } from './i18n';
+import { ENC_I18N, MONTHS_SHORT, trBait, trCategory, trHabitatPhrase, trMinSize, trPeak, trSafety, trTech, trTides, trTimes } from './i18n';
 import MoroccoMap from './MoroccoMap';
 import SpeciesDeepGuide from './SpeciesDeepGuide';
 
@@ -71,13 +71,13 @@ export default function SpeciesPage({
   const [imgFailed, setImgFailed] = useState(false);
 
   const rawDesc = locText(species.description, lang) || locText(species.behaviorLoc, lang);
-  const desc = cleanCopy(rawDesc);
+  const desc = trHabitatPhrase(cleanCopy(rawDesc), lang);
   const rigText = isOffshore ? species.method || '—' : locText(species.rigLoc || species.rig, lang) || '—';
   const baitsList = isOffshore ? [] : locList(species.baitsLoc || species.baits, lang).map((b) => trBait(b, lang));
   const techList = Array.isArray(species.techniques) ? species.techniques.map((t: string) => trTech(t, lang)) : [];
   const safetyText = isOffshore
     ? species.legalNotes || copy.offshoreBadge
-    : species.safety || locText(species.tipLoc, lang) || '—';
+    : trSafety(species.safety || locText(species.tipLoc, lang) || '—', lang);
 
   const hotspots: string[] = Array.isArray(species.hotspots)
     ? species.hotspots
@@ -90,14 +90,14 @@ export default function SpeciesPage({
   const factPairs: Array<[string, string, string, string]> = isOffshore
     ? [
         [copy.depth, species.depth || '—', copy.method, species.method || '—'],
-        [copy.coast, hotspots.slice(0, 2).join(', ') || '—', copy.safetyHeading, species.legalNotes || '—'],
+        [copy.coast, hotspots.slice(0, 2).join(', ') || '—', copy.safetyHeading, trSafety(species.legalNotes || '—', lang)],
       ]
     : [
         [
           copy.depth,
           species.depth || '—',
           copy.minSize,
-          species.minLegalSize || '—',
+          trMinSize(species.minLegalSize || '—', lang),
         ],
         [
           copy.waterTemp,
@@ -214,7 +214,7 @@ export default function SpeciesPage({
 
       {!isOffshore && (
         <div className="enc-season-box">
-          <div className="enc-season-label">{copy.seasonTitle} {species.peak ? `· ${species.peak}` : ''}</div>
+          <div className="enc-season-label">{copy.seasonTitle} {species.peak ? `· ${trPeak(species.peak, lang)}` : ''}</div>
           <div className="enc-months">
             {months.map((m, idx) => {
               const monthNum = idx + 1;

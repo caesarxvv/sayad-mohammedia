@@ -562,7 +562,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       if (map.getLayer('seamark')) map.setPaintProperty('seamark', 'raster-opacity', isDepth ? (z >= 11 ? 0.95 : 0.55) : 0.85);
       if (map.getLayer('seascape-shading')) {
         map.setLayoutProperty('seascape-shading', 'visibility', isDepth ? 'visible' : 'none');
-        map.setPaintProperty('seascape-shading', 'color-relief-opacity', isDepth ? (z >= 12 ? 0.28 : 0.5) : 0);
+        map.setPaintProperty('seascape-shading', 'color-relief-opacity', isDepth ? (z >= 12 ? 0.45 : 0.62) : 0);
       }
       if (map.getLayer('seascape-contours')) {
         map.setLayoutProperty('seascape-contours', 'visibility', isDepth ? 'visible' : 'none');

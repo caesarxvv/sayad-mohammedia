@@ -182,6 +182,27 @@ export function scoreSpeciesForSpot(spot, fish, marine, weather, tideState) {
   let windSpeciesFit = 100;
   if (wSpeed > (fish.windMax || 28)) windSpeciesFit = clamp(100 - (wSpeed - (fish.windMax||28)) * 4, 0, 60);
 
+  // Micro-habitat substrate matching (rocky/reef/breakwater vs sandy/estuary)
+  const d = spotSafetyDefaults(spot);
+  const fid = String(fish.id || "");
+  const isRockySpecies = /^(sargue|vieille|congre|dorade|sar_tambour|poulpe|RK-|SP-01|SP-04|SP-06)/.test(fid);
+  const isSandySpecies = /^(marbre|sole|FL-|DR-|SD-|SP-07)/.test(fid);
+  let substrateBonus = 0;
+  if (d.bottom === "FLAT_ROCK" || d.bottom === "REEF" || d.bottom === "BREAKWATER") {
+    if (isRockySpecies) substrateBonus += 6;
+    if (isSandySpecies && d.bottom === "REEF") substrateBonus -= 6;
+  } else if (d.bottom === "SAND" || d.bottom === "ESTUARY_MOUTH") {
+    if (isSandySpecies) substrateBonus += 6;
+    if (isRockySpecies && d.bottom === "SAND") substrateBonus -= 7;
+  }
+
+  // 3h pressure trend & post-rain turbidity boost for ambush/surf predators
+  const pTrend = num(weather?.pressureTrendHpa, 0);
+  const rain3h = num(weather?.recentRainMm, 0);
+  const isPredator = /^(loubine|courbine|tassergal|liche|PR-|DR-)/.test(fid);
+  let weatherBonus = 0;
+  if (isPredator && (pTrend <= -0.8 || rain3h >= 0.4)) weatherBonus += 5;
+
   // Weights follow the evidence review: light (diel) and water temperature are the
   // strongest signals, season is strong, swell fits the species' usable window,
   // moon phase and pressure are small adjustments (pressure <= 4%, moon <= 3%).
@@ -195,7 +216,7 @@ export function scoreSpeciesForSpot(spot, fish, marine, weather, tideState) {
     windSpeciesFit * 0.04 +
     moonFit * 0.03 +
     pressureFit * 0.04
-  );
+  ) + substrateBonus + weatherBonus;
 
   // harsh: if several core factors fail, penalise further
   let score = raw;
@@ -512,7 +533,7 @@ export function calculateSpotScore(spot, currentMarine, currentWeather, tideStat
     .map((fish) => communitySignal(scoreSpeciesForSpot(spot, fish, currentMarine, currentWeather, tideState), stats ? stats[`${spot.id}|${fish.id}`] : null))
     .sort((a, b) => b.score - a.score || String(a.speciesId).localeCompare(String(b.speciesId)));
   const activeSpecies = rankedSpecies.slice(0, 3);
-  const species_match = rankedSpecies.slice(0, 5);
+  const species_match = rankedSpecies.slice(0, 6);
 
   const biteScore = bite.bite_score;
   const hazard = safety.safety_band === "HAZARDOUS";

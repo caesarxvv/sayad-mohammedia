@@ -130,7 +130,7 @@ test('bite layer is a weighted sum of five independent factors', () => {
 
 test('species match list has bilingual names, scientific name and bait/rig tags', () => {
   const r = calculateSpotScore(spot('port_jetty'), marine(), weather(), tide);
-  assert.ok(r.species_match.length >= 1 && r.species_match.length <= 5);
+  assert.ok(r.species_match.length >= 1 && r.species_match.length <= 6);
   const s = r.species_match[0];
   assert.ok(s.nameAr && s.nameAr.length > 0);
   assert.ok(s.scientific && s.scientific.length > 0);

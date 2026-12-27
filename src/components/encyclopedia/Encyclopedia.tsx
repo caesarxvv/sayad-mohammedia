@@ -346,13 +346,13 @@ export default function Encyclopedia({
             <div className="enc-view-tabs" role="tablist" aria-label={copy.views}>
               {(
                 [
-                  ['browse', copy.viewBrowse],
-                  ['match', copy.viewMatch],
-                  ['tech', copy.viewTech],
-                  ['baits', copy.viewBaits],
-                  ['cal', copy.viewCal],
-                ] as Array<[EncView, string]>
-              ).map(([id, label]) => (
+                  ['browse', '🐟', copy.viewBrowse],
+                  ['cal', '📅', copy.viewCal],
+                  ['match', '🎯', copy.viewMatch],
+                  ['tech', '🎣', copy.viewTech],
+                  ['baits', '🪱', copy.viewBaits],
+                ] as Array<[EncView, string, string]>
+              ).map(([id, icon, label]) => (
                 <button
                   key={id}
                   type="button"
@@ -361,9 +361,46 @@ export default function Encyclopedia({
                   className={`enc-view-tab${view === id ? ' active' : ''}`}
                   onClick={() => setView(id)}
                 >
-                  {label}
+                  <span className="enc-tab-ico" aria-hidden="true">{icon}</span>
+                  <span>{label}</span>
                 </button>
               ))}
+            </div>
+
+            {/* Clear Page Marker Banner so every section is immediately identifiable */}
+            <div className="enc-page-marker" role="status" aria-live="polite">
+              <span className="enc-page-marker-ico" aria-hidden="true">
+                {view === 'browse' ? '🐟' : view === 'cal' ? '📅' : view === 'match' ? '🎯' : view === 'tech' ? '🎣' : '🪱'}
+              </span>
+              <div className="enc-page-marker-text">
+                <strong>
+                  {view === 'browse'
+                    ? copy.viewBrowse
+                    : view === 'cal'
+                      ? copy.viewCal
+                      : view === 'match'
+                        ? copy.viewMatch
+                        : view === 'tech'
+                          ? copy.viewTech
+                          : copy.viewBaits}
+                </strong>
+                <span>
+                  {view === 'browse'
+                    ? `${filtered.length} ${copy.countLabel}`
+                    : view === 'cal'
+                      ? `${monthsShort[calMonth - 1]} · ${copy.calHint}`
+                      : view === 'match'
+                        ? copy.matchSub
+                        : view === 'tech'
+                          ? `${METHODS_LIST.length} ${copy.viewTech}`
+                          : `${baitsIndex.length} ${copy.viewBaits}`}
+                </span>
+              </div>
+              {view === 'cal' && calMonth !== currentMonth && (
+                <button type="button" className="enc-marker-action" onClick={() => setCalMonth(currentMonth)}>
+                  {monthsShort[currentMonth - 1]}
+                </button>
+              )}
             </div>
 
             {view === 'browse' && (
@@ -385,24 +422,30 @@ export default function Encyclopedia({
                       onClick={() => setFiltersOpen((v) => !v)}
                     >
                       ⚙ {copy.filtersToggle}
+                      {(category !== 'all' || monthFilter !== 0 || timeFilter !== 'all' || tideFilter !== 'all' || techFilter !== 'all' || seasonOnly) && (
+                        <span className="enc-filter-dot" aria-hidden="true" />
+                      )}
                     </button>
                   </div>
 
-                  <div className="enc-chips">
-                    <button type="button" className={`enc-chip${availFilter === 'all' ? ' active' : ''}`} onClick={() => setAvailFilter('all')}>
-                      {copy.allFilter}
-                    </button>
-                    <button type="button" className={`enc-chip${availFilter === 'shore' ? ' active' : ''}`} onClick={() => setAvailFilter('shore')}>
-                      {copy.shoreOnly}
-                    </button>
-                    <button type="button" className={`enc-chip${availFilter === 'offshore' ? ' active' : ''}`} onClick={() => setAvailFilter('offshore')}>
-                      {copy.offshoreOnly}
-                    </button>
+                  <div className="enc-chips enc-chips-compact">
+                    <div className="enc-seg-inline" role="group" aria-label={copy.allFilter}>
+                      {(['all', 'shore', 'offshore'] as const).map((mode) => (
+                        <button
+                          key={mode}
+                          type="button"
+                          className={`enc-seg-btn${availFilter === mode ? ' active' : ''}`}
+                          onClick={() => setAvailFilter(mode)}
+                        >
+                          {mode === 'all' ? copy.allFilter : mode === 'shore' ? copy.shoreOnly : copy.offshoreOnly}
+                        </button>
+                      ))}
+                    </div>
                     <button type="button" className={`enc-chip${seasonOnly ? ' active' : ''}`} onClick={() => setSeasonOnly((v) => !v)}>
                       {copy.inSeason}
                     </button>
                     <button type="button" className={`enc-chip${favOnly ? ' active' : ''}`} onClick={() => setFavOnly((v) => !v)}>
-                      ★ {copy.favoritesOnly} ({favs.length})
+                      ★ {favs.length}
                     </button>
                     <span className="enc-count">{filtered.length} {copy.countLabel}</span>
                   </div>

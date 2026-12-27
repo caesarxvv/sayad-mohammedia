@@ -2740,3 +2740,94 @@
     top: calc(var(--hud-top, 92px) + 12px) !important;
   }
 }
+
+/* ==========================================================================
+   FishRankShowcase Horizontal Swipe Carousel & Unclipped Text
+   ========================================================================== */
+.rank-nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rank-nav-bar .rank-pills {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 2px;
+}
+
+.rank-arrows {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.rank-arrow-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 28, 46, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  color: #142230;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+.rank-arrow-btn:hover:not(:disabled) {
+  background: #0b8778;
+  border-color: #0b8778;
+  color: #ffffff;
+}
+
+.rank-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.rank-carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 12px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rank-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.rank-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+}
+
+.rank-hero-title-wrap {
+  min-width: 0;
+}
+
+.rank-stat {
+  min-width: 0;
+}
+
+.rank-stat strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.app .dx-hero-match-main strong {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}

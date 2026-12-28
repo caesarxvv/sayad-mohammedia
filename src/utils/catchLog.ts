@@ -10,6 +10,9 @@ export type CatchEntry = {
   time: string; // HH:MM
   speciesId: string;
   count: number;
+  weightKg?: number | null;
+  lengthCm?: number | null;
+  bait?: string | null;
   predictedScore: number;
   result?: 'good' | 'fair' | 'poor';
   notes: string;
@@ -40,6 +43,9 @@ type DbRow = {
   spot_name: string | null;
   species_id: string | null;
   count: number | null;
+  weight_kg?: number | null;
+  length_cm?: number | null;
+  bait?: string | null;
   predicted_score: number | null;
   result: string | null;
   notes: string | null;
@@ -56,6 +62,9 @@ function rowToEntry(row: DbRow): CatchEntry {
     time: row.caught_time ?? '00:00',
     speciesId: row.species_id ?? '',
     count: row.count ?? 1,
+    weightKg: row.weight_kg != null ? Number(row.weight_kg) : null,
+    lengthCm: row.length_cm != null ? Number(row.length_cm) : null,
+    bait: row.bait ?? null,
     predictedScore: row.predicted_score ?? 0,
     result: (row.result as CatchEntry['result']) ?? undefined,
     notes: row.notes ?? '',
@@ -103,6 +112,9 @@ export async function saveCatch(entry: CatchEntry): Promise<{ list: CatchEntry[]
         spot_name: entry.spotName,
         species_id: entry.speciesId,
         count: entry.count,
+        weight_kg: entry.weightKg ?? null,
+        length_cm: entry.lengthCm ?? null,
+        bait: entry.bait ?? null,
         predicted_score: entry.predictedScore,
         result: entry.result ?? null,
         notes: entry.notes,

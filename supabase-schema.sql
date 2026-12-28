@@ -345,17 +345,20 @@ on conflict (key) do nothing;
 --   select id, email from auth.users order by created_at;
 
 -- ------------------------------------------------------------
--- 6. Community: Spot Ratings & Catch Posts
+-- 6. Community: Spot Ratings, Spot Reviews, Catch Posts & Likes
 -- ------------------------------------------------------------
 
 create table if not exists public.spot_ratings (
   id uuid primary key default gen_random_uuid(),
   spot_id text not null,
-  user_id uuid references auth.users(id) on delete cascade,
-  rating int not null check (rating between 1 and 5),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  rating smallint not null check (rating between 1 and 5),
   created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
   unique (spot_id, user_id)
 );
+
+create index if not exists spot_ratings_spot_id_idx on public.spot_ratings (spot_id);
 
 alter table public.spot_ratings enable row level security;
 
@@ -365,27 +368,71 @@ create policy "spot_ratings_select" on public.spot_ratings
 
 drop policy if exists "spot_ratings_insert" on public.spot_ratings;
 create policy "spot_ratings_insert" on public.spot_ratings
-  for insert to authenticated with check (user_id = auth.uid());
+  for insert to authenticated with check (user_id = (select auth.uid()));
 
 drop policy if exists "spot_ratings_update" on public.spot_ratings;
 create policy "spot_ratings_update" on public.spot_ratings
-  for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+  for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+
+drop policy if exists "spot_ratings_delete" on public.spot_ratings;
+create policy "spot_ratings_delete" on public.spot_ratings
+  for delete to authenticated using (user_id = (select auth.uid()) or public.is_admin());
+
+create table if not exists public.spot_reviews (
+  id uuid primary key default gen_random_uuid(),
+  spot_id text not null,
+  spot_name text not null,
+  rating smallint not null check (rating between 1 and 5),
+  tags text[] not null default '{}',
+  comment text not null default '',
+  user_id uuid not null references auth.users(id) on delete cascade,
+  author_name text not null default 'Angler',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (spot_id, user_id)
+);
+
+create index if not exists spot_reviews_spot_id_idx on public.spot_reviews (spot_id);
+create index if not exists spot_reviews_created_at_idx on public.spot_reviews (created_at desc);
+
+alter table public.spot_reviews enable row level security;
+
+drop policy if exists "spot_reviews_select" on public.spot_reviews;
+create policy "spot_reviews_select" on public.spot_reviews
+  for select to anon, authenticated using (true);
+
+drop policy if exists "spot_reviews_insert" on public.spot_reviews;
+create policy "spot_reviews_insert" on public.spot_reviews
+  for insert to authenticated with check (user_id = (select auth.uid()));
+
+drop policy if exists "spot_reviews_update" on public.spot_reviews;
+create policy "spot_reviews_update" on public.spot_reviews
+  for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+
+drop policy if exists "spot_reviews_delete" on public.spot_reviews;
+create policy "spot_reviews_delete" on public.spot_reviews
+  for delete to authenticated using (user_id = (select auth.uid()) or public.is_admin());
 
 create table if not exists public.catch_posts (
   id uuid primary key default gen_random_uuid(),
   spot_id text not null,
   spot_name text not null,
   species_id text not null,
+  bait_group text,
+  weight_kg numeric,
+  length_cm numeric,
   image_data text,
   notes text,
-  rating int check (rating between 1 and 5),
-  user_id uuid references auth.users(id) on delete cascade,
-  author_name text,
+  rating smallint check (rating between 1 and 5),
+  likes_count int not null default 0,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  author_name text not null default 'Angler',
   created_at timestamptz not null default now()
 );
 
 create index if not exists catch_posts_created_at_idx on public.catch_posts (created_at desc);
 create index if not exists catch_posts_spot_id_idx on public.catch_posts (spot_id);
+create index if not exists catch_posts_species_id_idx on public.catch_posts (species_id);
 
 alter table public.catch_posts enable row level security;
 
@@ -395,9 +442,69 @@ create policy "catch_posts_select" on public.catch_posts
 
 drop policy if exists "catch_posts_insert" on public.catch_posts;
 create policy "catch_posts_insert" on public.catch_posts
-  for insert to authenticated with check (user_id = auth.uid());
+  for insert to authenticated with check (user_id = (select auth.uid()));
+
+drop policy if exists "catch_posts_update" on public.catch_posts;
+create policy "catch_posts_update" on public.catch_posts
+  for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 
 drop policy if exists "catch_posts_delete" on public.catch_posts;
 create policy "catch_posts_delete" on public.catch_posts
-  for delete to authenticated using (user_id = auth.uid() or public.is_admin());
+  for delete to authenticated using (user_id = (select auth.uid()) or public.is_admin());
+
+create table if not exists public.catch_post_likes (
+  post_id uuid not null references public.catch_posts(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (post_id, user_id)
+);
+
+create index if not exists catch_post_likes_user_id_idx on public.catch_post_likes (user_id);
+
+alter table public.catch_post_likes enable row level security;
+
+drop policy if exists "catch_post_likes_select" on public.catch_post_likes;
+create policy "catch_post_likes_select" on public.catch_post_likes
+  for select to anon, authenticated using (true);
+
+drop policy if exists "catch_post_likes_insert" on public.catch_post_likes;
+create policy "catch_post_likes_insert" on public.catch_post_likes
+  for insert to authenticated with check (user_id = (select auth.uid()));
+
+drop policy if exists "catch_post_likes_delete" on public.catch_post_likes;
+create policy "catch_post_likes_delete" on public.catch_post_likes
+  for delete to authenticated using (user_id = (select auth.uid()));
+
+create or replace function public.sync_catch_post_likes_count()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if (tg_op = 'INSERT') then
+    update public.catch_posts
+       set likes_count = (select count(*)::int from public.catch_post_likes where post_id = new.post_id)
+     where id = new.post_id;
+    return new;
+  elsif (tg_op = 'DELETE') then
+    update public.catch_posts
+       set likes_count = (select count(*)::int from public.catch_post_likes where post_id = old.post_id)
+     where id = old.post_id;
+    return old;
+  end if;
+  return null;
+end;
+$$;
+
+revoke all on function public.sync_catch_post_likes_count() from public, anon, authenticated;
+
+drop trigger if exists trg_sync_catch_post_likes_count on public.catch_post_likes;
+create trigger trg_sync_catch_post_likes_count
+  after insert or delete on public.catch_post_likes
+  for each row execute function public.sync_catch_post_likes_count();
+
+grant select on public.spot_ratings, public.spot_reviews, public.catch_posts, public.catch_post_likes to anon;
+grant select, insert, update, delete on public.spot_ratings, public.spot_reviews, public.catch_posts, public.catch_post_likes to authenticated;
+
 

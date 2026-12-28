@@ -552,7 +552,7 @@ export default function App() {
     else setSelectedId(id);
   }, [scoredById, spotById, selectSpot]);
 
-  const activeNavTab: NavTab = isFishRoute ? 'fish' : isTidesRoute ? 'tides' : authOpen ? 'account' : (isSpotsRoute || !!selectedSpotObj) ? 'spots' : 'map';
+  const activeNavTab: NavTab = isFishRoute ? 'fish' : isTidesRoute ? 'tides' : isCommunityRoute ? 'community' : authOpen ? 'account' : (isSpotsRoute || !!selectedSpotObj) ? 'spots' : 'map';
   const handleNavTab = useCallback((tab: NavTab) => {
     if (tab === 'fish') {
       navigate('/fish');
@@ -560,6 +560,10 @@ export default function App() {
     }
     if (tab === 'tides') {
       navigate('/tides');
+      return;
+    }
+    if (tab === 'community') {
+      navigate('/community');
       return;
     }
     if (tab === 'account') {
@@ -570,12 +574,12 @@ export default function App() {
       const target = selectedId || ranked[0]?.spot.id || allSpots[0]?.id;
       if (target) setSelectedId(target);
       setSheetSnap('full');
-      if (isFishRoute || isTidesRoute || isSpotsRoute) navigate('/');
+      if (isFishRoute || isTidesRoute || isSpotsRoute || isCommunityRoute) navigate('/');
       return;
     }
     setSelectedId(null);
-    if (isFishRoute || isTidesRoute || isSpotsRoute) navigate('/');
-  }, [isFishRoute, isTidesRoute, isSpotsRoute, navigate, selectedId, ranked, allSpots]);
+    if (isFishRoute || isTidesRoute || isSpotsRoute || isCommunityRoute) navigate('/');
+  }, [isFishRoute, isTidesRoute, isSpotsRoute, isCommunityRoute, navigate, selectedId, ranked, allSpots]);
 
   useEffect(() => {
     if (!isSpotsRoute) return;
@@ -632,6 +636,7 @@ export default function App() {
             lang={lang}
             userId={user?.id ?? null}
             userName={user?.email?.split('@')[0] ?? null}
+            onRequireAuth={() => setAuthOpen(true)}
             onOpenSpot={(sid) => {
               setSelectedId(sid);
               setSheetSnap('full');

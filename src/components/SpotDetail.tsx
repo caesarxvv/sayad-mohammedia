@@ -7,14 +7,19 @@ import { compass, calculateSpotScore, formatSpeciesReason } from '../utils/spotS
 import { getConditionsAt, applyImportedTide } from '../utils/conditions';
 import { moonPhase } from '../utils/astro.js';
 import { supabase } from '../services/supabase';
-import { spotTotals, type CommunityMap } from '../services/community';
+import {
+  fetchSpotRatingStats,
+  getLocalSpotRatingStats,
+  rateSpot,
+  spotTotals,
+  type CommunityMap,
+} from '../services/community';
 import Sparkline from './Sparkline';
 import WhyScore from './WhyScore';
 import WeatherScene from './WeatherScene';
 import FishRankShowcase from './FishRankShowcase';
 import LivingEcosystemCard from './LivingEcosystemCard';
 import { CheckIcon, CloseIcon, PinIcon, TrashIcon } from './Icons';
-import { getLocalSpotRatingStats, saveLocalSpotRating } from './CommunityView';
 
 const MareesPecheView = lazy(() => import('./MareesPecheView'));
 
@@ -398,7 +403,14 @@ export default function SpotDetail({
   const [tab, setTab] = useState<TabId>('fish');
   const [ratingStats, setRatingStats] = useState(() => getLocalSpotRatingStats(spot.id));
   useEffect(() => {
+    let active = true;
     setRatingStats(getLocalSpotRatingStats(spot.id));
+    void fetchSpotRatingStats(spot.id).then((fresh) => {
+      if (active) setRatingStats(fresh);
+    });
+    return () => {
+      active = false;
+    };
   }, [spot.id]);
   const [openFish, setOpenFish] = useState<string | null>(null);
   const [heroWhy, setHeroWhy] = useState(false);
@@ -645,17 +657,8 @@ export default function SpotDetail({
                 key={star}
                 type="button"
                 onClick={async () => {
-                  saveLocalSpotRating(displaySpot.id, star);
-                  setRatingStats(getLocalSpotRatingStats(displaySpot.id));
-                  if (supabase) {
-                    const { data: u } = await supabase.auth.getUser();
-                    if (u?.user?.id) {
-                      await supabase.from('spot_ratings').upsert(
-                        { spot_id: displaySpot.id, user_id: u.user.id, rating: star },
-                        { onConflict: 'spot_id,user_id' }
-                      );
-                    }
-                  }
+                  const res = await rateSpot(displaySpot.id, star);
+                  setRatingStats(res.stats);
                 }}
                 style={{
                   background: 'transparent',

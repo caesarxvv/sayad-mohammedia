@@ -1,46 +1,35 @@
-import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
 import { FISH_SPECIES } from '../data/fishSpecies';
 import type { Lang, Spot } from '../types';
-import { supabase } from '../services/supabase';
+import { hasSupabase } from '../services/supabase';
+import {
+  createCatchPost,
+  deleteCatchPost,
+  deleteSpotReview,
+  fetchAllSpotRatings,
+  fetchCatchPosts,
+  fetchSpotReviews,
+  fetchUserLikes,
+  getLocalSpotRatingStats,
+  loadCachedLikes,
+  loadCachedPosts,
+  loadCachedReviews,
+  rateSpot,
+  toggleCatchPostLike,
+  upsertSpotReview,
+  type CatchPost,
+  type SpotRatingStats,
+  type SpotReview,
+} from '../services/community';
 import { MOROCCAN_BAIT_GROUPS } from '../utils/livingSystem';
 import { deleteCatch, loadCatches, saveCatch, type CatchEntry } from '../utils/catchLog';
 
+export type { CatchPost, SpotReview, SpotRatingStats };
+export { getLocalSpotRatingStats, saveLocalSpotRating } from '../services/community';
+
 const FISH = FISH_SPECIES;
 
-export interface CatchPost {
-  id: string;
-  spot_id: string;
-  spot_name: string;
-  species_id: string;
-  bait_group?: string | null;
-  weight_kg?: number | null;
-  length_cm?: number | null;
-  image_data?: string | null;
-  notes?: string | null;
-  rating?: number | null;
-  likes?: number;
-  user_id?: string | null;
-  author_name?: string | null;
-  created_at: string;
-}
-
-export interface SpotReview {
-  id: string;
-  spot_id: string;
-  spot_name: string;
-  rating: number;
-  tags: string[];
-  comment: string;
-  author_name: string;
-  created_at: string;
-}
-
 type CommunityTab = 'feed' | 'reviews' | 'log';
-
-const POSTS_KEY = 'masyad_catch_posts_v1';
-const RATINGS_KEY = 'masyad_spot_ratings_v1';
-const REVIEWS_KEY = 'masyad_spot_reviews_v1';
-const LIKES_KEY = 'masyad_liked_posts_v1';
 
 const REVIEW_TAGS: Array<{ id: string; label: Record<Lang, string> }> = [
   { id: 'easy_access', label: { en: 'Easy access', fr: 'Accès facile', ar: 'وصول سهل' } },
@@ -72,13 +61,15 @@ const COPY: Record<Lang, Record<string, string>> = {
     sharePublic: 'Also publish to Community Feed',
     submitCatch: 'Save & Log Catch',
     saving: 'Saving...',
-    savedOk: 'Catch logged successfully!',
+    savedCloud: 'Saved & synced to the cloud!',
+    savedLocal: 'Saved on this device. Sign in to publish publicly & sync across devices.',
+    reviewSavedCloud: 'Review saved & published to the community!',
+    reviewSavedLocal: 'Review saved on this device. Sign in to publish publicly.',
     allSpots: 'All Spots',
     allFish: 'All Species',
     emptyFeed: 'No community catches yet. Switch to "Log Catch" to share the first one!',
     angler: 'Angler',
     deleteBtn: 'Delete',
-    helpful: 'Helpful',
     reviewTitle: 'Write a Spot Review',
     reviewPh: 'Share access tips, bottom structure, best tide, or safety notes...',
     reviewSubmit: 'Publish Review',
@@ -90,6 +81,14 @@ const COPY: Record<Lang, Record<string, string>> = {
     totalFish: 'Fish',
     spotsFished: 'Spots',
     openOnMap: 'View on map',
+    cloudSyncActive: 'Cloud sync active',
+    guestBannerTitle: 'Sign in to store & publish your catches, reviews, and ratings in the cloud',
+    guestBannerSub: 'As a guest, entries are saved only on this device. Sign in to share with Moroccan anglers everywhere.',
+    signInBtn: 'Sign in',
+    syncErrorPrefix: 'Could not sync to cloud:',
+    localOnlyBadge: 'This device only',
+    refreshBtn: 'Refresh',
+    loadingFeed: 'Loading community data...',
   },
   fr: {
     title: 'Communauté & Carnet',
@@ -111,13 +110,15 @@ const COPY: Record<Lang, Record<string, string>> = {
     sharePublic: 'Publier aussi dans le fil Communauté',
     submitCatch: 'Enregistrer la prise',
     saving: 'Enregistrement...',
-    savedOk: 'Prise enregistrée avec succès !',
+    savedCloud: 'Prise enregistrée et synchronisée dans le cloud !',
+    savedLocal: 'Enregistrée sur cet appareil. Connectez-vous pour publier et synchroniser.',
+    reviewSavedCloud: 'Avis enregistré et publié dans la communauté !',
+    reviewSavedLocal: 'Avis enregistré sur cet appareil. Connectez-vous pour le publier.',
     allSpots: 'Tous les spots',
     allFish: 'Toutes espèces',
     emptyFeed: 'Aucune prise partagée pour le moment. Utilisez "Noter une prise" pour commencer !',
     angler: 'Pêcheur',
     deleteBtn: 'Supprimer',
-    helpful: 'Utile',
     reviewTitle: 'Donner un avis sur un spot',
     reviewPh: 'Partagez accès, type de fond, meilleure marée ou sécurité...',
     reviewSubmit: 'Publier l’avis',
@@ -129,6 +130,14 @@ const COPY: Record<Lang, Record<string, string>> = {
     totalFish: 'Poissons',
     spotsFished: 'Spots',
     openOnMap: 'Voir sur la carte',
+    cloudSyncActive: 'Synchronisation cloud active',
+    guestBannerTitle: 'Connectez-vous pour sauvegarder et publier vos prises, avis et notes',
+    guestBannerSub: 'En invité, vos entrées restent uniquement sur cet appareil. Connectez-vous pour partager avec la communauté.',
+    signInBtn: 'Se connecter',
+    syncErrorPrefix: 'Erreur de synchronisation cloud :',
+    localOnlyBadge: 'Appareil uniquement',
+    refreshBtn: 'Actualiser',
+    loadingFeed: 'Chargement de la communauté...',
   },
   ar: {
     title: 'المجتمع وسجل الصيد',
@@ -150,13 +159,15 @@ const COPY: Record<Lang, Record<string, string>> = {
     sharePublic: 'نشر الصيد أيضاً في صفحة المجتمع',
     submitCatch: 'حفظ وتسجيل الصيد',
     saving: 'جاري الحفظ...',
-    savedOk: 'تم تسجيل الصيد بنجاح!',
+    savedCloud: 'تم الحفظ والمزامنة في السحابة بنجاح!',
+    savedLocal: 'تم الحفظ على هذا الجهاز فقط. سجّل الدخول للنشر والمزامنة بين الأجهزة.',
+    reviewSavedCloud: 'تم حفظ ونشر تقييمك في المجتمع!',
+    reviewSavedLocal: 'تم حفظ التقييم على هذا الجهاز. سجّل الدخول لنشره للجميع.',
     allSpots: 'كل المواقع',
     allFish: 'كل الأسماك',
     emptyFeed: 'لا توجد مشاركات بعد. انتقل إلى "تسجيل صيد" لتكون أول من يشارك!',
     angler: 'صياد',
     deleteBtn: 'حذف',
-    helpful: 'مفيد',
     reviewTitle: 'أضف تقييماً لموقع صيد',
     reviewPh: 'شارك تجربتك حول الوصول، نوع القاع، أفضل مد، أو السلامة...',
     reviewSubmit: 'نشر التقييم',
@@ -168,40 +179,16 @@ const COPY: Record<Lang, Record<string, string>> = {
     totalFish: 'أسماك',
     spotsFished: 'مواقع',
     openOnMap: 'عرض في الخريطة',
+    cloudSyncActive: 'المزامنة السحابية مفعّلة',
+    guestBannerTitle: 'سجّل الدخول لحفظ ونشر صيدك وتقييماتك في السحابة',
+    guestBannerSub: 'كزائر تُحفظ البيانات على هذا الجهاز فقط. سجّل الدخول لمشاركتها مع الصيادين وحفظها دائماً.',
+    signInBtn: 'تسجيل الدخول',
+    syncErrorPrefix: 'تعذّر الحفظ في السحابة:',
+    localOnlyBadge: 'على هذا الجهاز فقط',
+    refreshBtn: 'تحديث',
+    loadingFeed: 'جاري تحميل بيانات المجتمع...',
   },
 };
-
-function readLocal<T>(key: string, fallback: T): T {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeLocal(key: string, val: unknown) {
-  try {
-    localStorage.setItem(key, JSON.stringify(val));
-  } catch {
-    /* ignore */
-  }
-}
-
-export function saveLocalSpotRating(spotId: string, rating: number) {
-  const map = readLocal<Record<string, number[]>>(RATINGS_KEY, {});
-  const arr = map[spotId] ?? [];
-  map[spotId] = [...arr.slice(-49), rating];
-  writeLocal(RATINGS_KEY, map);
-}
-
-export function getLocalSpotRatingStats(spotId: string): { avg: number; count: number } {
-  const map = readLocal<Record<string, number[]>>(RATINGS_KEY, {});
-  const arr = map[spotId] ?? [];
-  if (!arr.length) return { avg: 0, count: 0 };
-  const sum = arr.reduce((a, b) => a + b, 0);
-  return { avg: sum / arr.length, count: arr.length };
-}
 
 async function compressImage(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -258,28 +245,35 @@ export default function CommunityView({
   userId,
   userName,
   onOpenSpot,
+  onRequireAuth,
 }: {
   spots: Spot[];
   lang: Lang;
   userId?: string | null;
   userName?: string | null;
   onOpenSpot?: (spotId: string) => void;
+  onRequireAuth?: () => void;
 }) {
   const c = COPY[lang] ?? COPY.en;
   const [activeTab, setActiveTab] = useState<CommunityTab>('feed');
 
-  // Community feed state
-  const [posts, setPosts] = useState<CatchPost[]>(() => readLocal<CatchPost[]>(POSTS_KEY, []));
-  const [likedIds, setLikedIds] = useState<string[]>(() => readLocal<string[]>(LIKES_KEY, []));
+  // Community feed state (hydrated from cache immediately, refreshed from Supabase)
+  const [posts, setPosts] = useState<CatchPost[]>(() => loadCachedPosts());
+  const [likedIds, setLikedIds] = useState<string[]>(() => loadCachedLikes());
   const [filterSpot, setFilterSpot] = useState<string>('all');
   const [filterSpecies, setFilterSpecies] = useState<string>('all');
+  const [loadingCloud, setLoadingCloud] = useState<boolean>(false);
+  const [syncError, setSyncError] = useState<string | null>(null);
 
-  // Reviews state
-  const [reviews, setReviews] = useState<SpotReview[]>(() => readLocal<SpotReview[]>(REVIEWS_KEY, []));
+  // Reviews + Live Ratings state
+  const [reviews, setReviews] = useState<SpotReview[]>(() => loadCachedReviews());
+  const [ratingMap, setRatingMap] = useState<Record<string, SpotRatingStats>>({});
   const [reviewSpotId, setReviewSpotId] = useState<string>(() => spots[0]?.id ?? '');
   const [reviewRating, setReviewRating] = useState<number>(5);
   const [reviewTags, setReviewTags] = useState<string[]>([]);
   const [reviewText, setReviewText] = useState<string>('');
+  const [savingReview, setSavingReview] = useState<boolean>(false);
+  const [reviewToast, setReviewToast] = useState<string | null>(null);
 
   // Catch logger + personal logbook state
   const [personalLog, setPersonalLog] = useState<CatchEntry[]>([]);
@@ -294,35 +288,41 @@ export default function CommunityView({
   const [logImage, setLogImage] = useState<string | null>(null);
   const [sharePublic, setSharePublic] = useState<boolean>(true);
   const [saving, setSaving] = useState<boolean>(false);
-  const [savedToast, setSavedToast] = useState<boolean>(false);
+  const [savedToast, setSavedToast] = useState<string | null>(null);
 
   useEffect(() => {
     if (!logSpotId && spots.length > 0) setLogSpotId(spots[0].id);
     if (!reviewSpotId && spots.length > 0) setReviewSpotId(spots[0].id);
   }, [spots, logSpotId, reviewSpotId]);
 
+  const refreshAll = useCallback(async () => {
+    setLoadingCloud(true);
+    setSyncError(null);
+    try {
+      const [catchesList, postsRes, reviewsRes, ratingsRes, likesList] = await Promise.all([
+        loadCatches(),
+        fetchCatchPosts(60),
+        fetchSpotReviews(100),
+        fetchAllSpotRatings(),
+        fetchUserLikes(userId),
+      ]);
+      setPersonalLog(catchesList);
+      setPosts(postsRes.posts);
+      setReviews(reviewsRes.reviews);
+      setRatingMap(ratingsRes.stats);
+      setLikedIds(likesList);
+      const firstErr = postsRes.error || reviewsRes.error || ratingsRes.error;
+      if (firstErr) setSyncError(firstErr);
+    } catch (err) {
+      setSyncError(err instanceof Error ? err.message : 'Network error');
+    } finally {
+      setLoadingCloud(false);
+    }
+  }, [userId]);
+
   useEffect(() => {
-    let active = true;
-    loadCatches().then((list) => {
-      if (active) setPersonalLog(list);
-    });
-    (async () => {
-      if (!supabase) return;
-      const { data, error } = await supabase
-        .from('catch_posts')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(60);
-      if (!active || error || !data) return;
-      if (data.length > 0) {
-        setPosts(data as CatchPost[]);
-        writeLocal(POSTS_KEY, data.slice(0, 60));
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
+    void refreshAll();
+  }, [refreshAll]);
 
   const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -339,14 +339,18 @@ export default function CommunityView({
     e.preventDefault();
     if (!logSpotId || !logSpeciesId) return;
     setSaving(true);
+    setSyncError(null);
 
     const spotObj = spots.find((s) => s.id === logSpotId);
     const sName = spotLabel(spotObj, lang, logSpotId);
     const now = new Date();
     const wNum = logWeight ? Number(logWeight) : null;
     const lNum = logLength ? Number(logLength) : null;
+    const cleanW = wNum != null && Number.isFinite(wNum) ? wNum : null;
+    const cleanL = lNum != null && Number.isFinite(lNum) ? lNum : null;
+    const baitObj = MOROCCAN_BAIT_GROUPS.find((b) => b.id === logBaitGroup);
 
-    // 1. Always save to personal catch logbook (Supabase catches + localStorage)
+    // 1. Save to personal catch logbook (Supabase public.catches + localStorage)
     const entry: CatchEntry = {
       id: `c-${Date.now()}`,
       spotId: logSpotId,
@@ -355,68 +359,47 @@ export default function CommunityView({
       time: now.toTimeString().slice(0, 5),
       speciesId: logSpeciesId,
       count: Math.max(1, logCount),
+      weightKg: cleanW,
+      lengthCm: cleanL,
+      bait: baitObj ? baitObj.name.en : logBaitGroup,
       predictedScore: 0,
       result: logRating >= 4 ? 'good' : logRating >= 3 ? 'fair' : 'poor',
-      notes: [
-        wNum ? `${wNum}kg` : '',
-        lNum ? `${lNum}cm` : '',
-        logNotes.trim(),
-      ]
-        .filter(Boolean)
-        .join(' · '),
+      notes: logNotes.trim(),
     };
     const nextLog = await saveCatch(entry);
     setPersonalLog(nextLog.list);
 
+    let cloudError: string | null = nextLog.error;
+    let storedInCloud = !!(hasSupabase && userId && !nextLog.error);
+
+    // 2. Save spot rating (Supabase public.spot_ratings + localStorage)
     if (logRating >= 1 && logRating <= 5) {
-      saveLocalSpotRating(logSpotId, logRating);
+      const rateRes = await rateSpot(logSpotId, logRating, userId);
+      setRatingMap((prev) => ({ ...prev, [logSpotId]: rateRes.stats }));
+      if (rateRes.error) cloudError = cloudError || rateRes.error;
     }
 
-    // 2. Optionally publish publicly to Community Feed
+    // 3. Optionally publish publicly to Community Feed (Supabase public.catch_posts)
     if (sharePublic) {
-      const newPost: CatchPost = {
-        id: `local-${Date.now()}`,
+      const postRes = await createCatchPost({
         spot_id: logSpotId,
         spot_name: sName,
         species_id: logSpeciesId,
         bait_group: logBaitGroup,
-        weight_kg: Number.isFinite(wNum) ? wNum : null,
-        length_cm: Number.isFinite(lNum) ? lNum : null,
+        weight_kg: cleanW,
+        length_cm: cleanL,
         image_data: logImage,
         notes: logNotes.trim() || null,
         rating: logRating,
-        likes: 0,
         user_id: userId ?? null,
         author_name: userName || c.angler,
-        created_at: now.toISOString(),
-      };
-
-      if (supabase && userId) {
-        const { data, error } = await supabase
-          .from('catch_posts')
-          .insert({
-            spot_id: logSpotId,
-            spot_name: sName,
-            species_id: logSpeciesId,
-            image_data: logImage,
-            notes: newPost.notes,
-            rating: logRating,
-            user_id: userId,
-            author_name: userName || c.angler,
-          })
-          .select()
-          .single();
-        if (!error && data) newPost.id = data.id;
-        await supabase.from('spot_ratings').upsert(
-          { spot_id: logSpotId, user_id: userId, rating: logRating },
-          { onConflict: 'spot_id,user_id' }
-        );
-      }
-
-      const updated = [newPost, ...posts];
-      setPosts(updated);
-      writeLocal(POSTS_KEY, updated.slice(0, 60));
+      });
+      setPosts((prev) => [postRes.post, ...prev.filter((p) => p.id !== postRes.post.id)]);
+      if (postRes.error) cloudError = cloudError || postRes.error;
+      storedInCloud = storedInCloud && postRes.storedInCloud;
     }
+
+    if (cloudError) setSyncError(cloudError);
 
     setLogNotes('');
     setLogWeight('');
@@ -424,67 +407,84 @@ export default function CommunityView({
     setLogCount(1);
     setLogImage(null);
     setSaving(false);
-    setSavedToast(true);
-    window.setTimeout(() => setSavedToast(false), 3200);
+    setSavedToast(storedInCloud ? c.savedCloud : c.savedLocal);
+    window.setTimeout(() => setSavedToast(null), 4000);
   };
 
   const handleReviewSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!reviewSpotId) return;
+    setSavingReview(true);
+    setSyncError(null);
+
     const spotObj = spots.find((s) => s.id === reviewSpotId);
     const sName = spotLabel(spotObj, lang, reviewSpotId);
 
-    saveLocalSpotRating(reviewSpotId, reviewRating);
-    if (supabase && userId) {
-      await supabase.from('spot_ratings').upsert(
-        { spot_id: reviewSpotId, user_id: userId, rating: reviewRating },
-        { onConflict: 'spot_id,user_id' }
-      );
-    }
-
-    const rev: SpotReview = {
-      id: `rev-${Date.now()}`,
+    const res = await upsertSpotReview({
       spot_id: reviewSpotId,
       spot_name: sName,
       rating: reviewRating,
       tags: reviewTags,
-      comment: reviewText.trim(),
+      comment: reviewText,
+      user_id: userId ?? null,
       author_name: userName || c.angler,
-      created_at: new Date().toISOString(),
-    };
-    const next = [rev, ...reviews];
-    setReviews(next);
-    writeLocal(REVIEWS_KEY, next.slice(0, 100));
+    });
+
+    setReviews((prev) => [
+      res.review,
+      ...prev.filter(
+        (r) => !(r.id === res.review.id || (userId && r.spot_id === res.review.spot_id && r.user_id === userId))
+      ),
+    ]);
+
+    const ratingsFresh = await fetchAllSpotRatings();
+    setRatingMap(ratingsFresh.stats);
+
+    if (res.error) setSyncError(res.error);
     setReviewText('');
     setReviewTags([]);
+    setSavingReview(false);
+    setReviewToast(res.storedInCloud ? c.reviewSavedCloud : c.reviewSavedLocal);
+    window.setTimeout(() => setReviewToast(null), 4000);
   };
 
-  const toggleLike = (postId: string) => {
+  const handleDeleteReview = async (id: string) => {
+    setReviews((prev) => prev.filter((r) => r.id !== id));
+    const { error } = await deleteSpotReview(id, userId);
+    if (error) setSyncError(error);
+  };
+
+  const toggleLike = async (postId: string) => {
     const already = likedIds.includes(postId);
-    const nextLikes = already ? likedIds.filter((x) => x !== postId) : [...likedIds, postId];
-    setLikedIds(nextLikes);
-    writeLocal(LIKES_KEY, nextLikes);
-    setPosts((prev) => {
-      const next = prev.map((p) =>
-        p.id === postId ? { ...p, likes: Math.max(0, (p.likes || 0) + (already ? -1 : 1)) } : p
+    const delta = already ? -1 : 1;
+
+    // Optimistic UI update
+    setLikedIds((prev) => (already ? prev.filter((x) => x !== postId) : [...prev, postId]));
+    setPosts((prev) =>
+      prev.map((p) => (p.id === postId ? { ...p, likes_count: Math.max(0, (p.likes_count || 0) + delta) } : p))
+    );
+
+    const { error } = await toggleCatchPostLike(postId, already, userId);
+    if (error) {
+      // Revert on failure
+      setLikedIds((prev) => (already ? [...prev, postId] : prev.filter((x) => x !== postId)));
+      setPosts((prev) =>
+        prev.map((p) => (p.id === postId ? { ...p, likes_count: Math.max(0, (p.likes_count || 0) - delta) } : p))
       );
-      writeLocal(POSTS_KEY, next.slice(0, 60));
-      return next;
-    });
+      setSyncError(error);
+    }
   };
 
   const handleDeletePost = async (id: string) => {
-    const updated = posts.filter((p) => p.id !== id);
-    setPosts(updated);
-    writeLocal(POSTS_KEY, updated);
-    if (supabase && userId && !id.startsWith('local-')) {
-      await supabase.from('catch_posts').delete().eq('id', id);
-    }
+    setPosts((prev) => prev.filter((p) => p.id !== id));
+    const { error } = await deleteCatchPost(id, userId);
+    if (error) setSyncError(error);
   };
 
   const handleDeletePersonalCatch = async (id: string) => {
     const next = await deleteCatch(id);
     setPersonalLog(next.list);
+    if (next.error) setSyncError(next.error);
   };
 
   const visiblePosts = useMemo(() => {
@@ -495,7 +495,14 @@ export default function CommunityView({
     });
   }, [posts, filterSpot, filterSpecies]);
 
-  const spotReviewStats = useMemo(() => getLocalSpotRatingStats(reviewSpotId), [reviewSpotId, reviews]);
+  const spotReviewStats = useMemo<SpotRatingStats>(() => {
+    if (!reviewSpotId) return { avg: 0, count: 0 };
+    if (ratingMap[reviewSpotId] && ratingMap[reviewSpotId].count > 0) {
+      return ratingMap[reviewSpotId];
+    }
+    return getLocalSpotRatingStats(reviewSpotId);
+  }, [reviewSpotId, ratingMap, reviews]);
+
   const filteredReviews = useMemo(
     () => (reviewSpotId ? reviews.filter((r) => r.spot_id === reviewSpotId) : reviews),
     [reviews, reviewSpotId]
@@ -511,17 +518,57 @@ export default function CommunityView({
     <div className="comm-shell">
       <header className="comm-header">
         <div>
-          <h1 className="comm-title">{c.title}</h1>
+          <div className="comm-title-row">
+            <h1 className="comm-title">{c.title}</h1>
+            {hasSupabase && userId && (
+              <span className="comm-cloud-pill">● {c.cloudSyncActive}</span>
+            )}
+          </div>
           <p className="comm-sub">{c.subtitle}</p>
         </div>
-        <button
-          type="button"
-          className="comm-primary-btn"
-          onClick={() => setActiveTab('log')}
-        >
-          + {c.tabLog}
-        </button>
+        <div className="comm-header-actions">
+          <button
+            type="button"
+            className="comm-ghost-btn"
+            onClick={() => void refreshAll()}
+            disabled={loadingCloud}
+          >
+            {loadingCloud ? '…' : `↻ ${c.refreshBtn}`}
+          </button>
+          <button
+            type="button"
+            className="comm-primary-btn"
+            onClick={() => setActiveTab('log')}
+          >
+            + {c.tabLog}
+          </button>
+        </div>
       </header>
+
+      {/* Guest Cloud-Sync Callout */}
+      {hasSupabase && !userId && (
+        <div className="comm-auth-banner" role="region" aria-label={c.signInBtn}>
+          <div>
+            <strong>☁ {c.guestBannerTitle}</strong>
+            <p>{c.guestBannerSub}</p>
+          </div>
+          {onRequireAuth && (
+            <button type="button" className="comm-primary-btn" onClick={onRequireAuth}>
+              {c.signInBtn}
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Explicit Cloud Sync Error Alert */}
+      {syncError && (
+        <div className="comm-error-banner" role="alert">
+          <span>⚠ {c.syncErrorPrefix} {syncError}</span>
+          <button type="button" className="comm-del-btn" onClick={() => setSyncError(null)}>
+            ✕
+          </button>
+        </div>
+      )}
 
       {/* 3-Tab Switcher: Community Feed | Spot Reviews | Log Catch */}
       <nav className="comm-tabs" role="tablist" aria-label={c.title}>
@@ -577,7 +624,9 @@ export default function CommunityView({
             </select>
           </div>
 
-          {visiblePosts.length === 0 ? (
+          {loadingCloud && visiblePosts.length === 0 ? (
+            <div className="comm-empty">{c.loadingFeed}</div>
+          ) : visiblePosts.length === 0 ? (
             <div className="comm-empty">
               <p>{c.emptyFeed}</p>
               <button type="button" className="comm-primary-btn" onClick={() => setActiveTab('log')}>
@@ -590,6 +639,7 @@ export default function CommunityView({
                 const fish = FISH.find((f) => f.id === post.species_id);
                 const baitObj = post.bait_group ? MOROCCAN_BAIT_GROUPS.find((b) => b.id === post.bait_group) : null;
                 const liked = likedIds.includes(post.id);
+                const isLocalOnly = post.id.startsWith('local-');
                 return (
                   <article key={post.id} className="comm-card">
                     {post.image_data && (
@@ -615,8 +665,13 @@ export default function CommunityView({
                           📍 {post.spot_name}
                         </button>
                         {baitObj && <span className="comm-meta-pill">🪱 {baitObj.name[lang]}</span>}
-                        {post.weight_kg != null && <span className="comm-meta-pill">⚖ {post.weight_kg} {lang === 'ar' ? 'كلغ' : 'kg'}</span>}
-                        {post.length_cm != null && <span className="comm-meta-pill">📏 {post.length_cm} {lang === 'ar' ? 'سم' : 'cm'}</span>}
+                        {post.weight_kg != null && (
+                          <span className="comm-meta-pill">⚖ {post.weight_kg} {lang === 'ar' ? 'كلغ' : 'kg'}</span>
+                        )}
+                        {post.length_cm != null && (
+                          <span className="comm-meta-pill">📏 {post.length_cm} {lang === 'ar' ? 'سم' : 'cm'}</span>
+                        )}
+                        {isLocalOnly && <span className="comm-local-pill">{c.localOnlyBadge}</span>}
                       </div>
 
                       {post.notes && <p className="comm-notes">{post.notes}</p>}
@@ -627,15 +682,15 @@ export default function CommunityView({
                           <button
                             type="button"
                             className={`comm-like-btn${liked ? ' active' : ''}`}
-                            onClick={() => toggleLike(post.id)}
+                            onClick={() => void toggleLike(post.id)}
                           >
-                            👍 {post.likes || 0}
+                            👍 {post.likes_count || 0}
                           </button>
-                          {(post.id.startsWith('local-') || (userId && post.user_id === userId)) && (
+                          {(isLocalOnly || (userId && post.user_id === userId)) && (
                             <button
                               type="button"
                               className="comm-del-btn"
-                              onClick={() => handleDeletePost(post.id)}
+                              onClick={() => void handleDeletePost(post.id)}
                             >
                               {c.deleteBtn}
                             </button>
@@ -656,6 +711,8 @@ export default function CommunityView({
         <section className="comm-section comm-two-col">
           <form onSubmit={handleReviewSubmit} className="comm-form-card">
             <h2 className="comm-card-heading">{c.reviewTitle}</h2>
+
+            {reviewToast && <div className="comm-toast">✓ {reviewToast}</div>}
 
             <label className="comm-field">
               <span>{c.spotLabel}</span>
@@ -724,8 +781,8 @@ export default function CommunityView({
               />
             </label>
 
-            <button type="submit" className="comm-primary-btn">
-              {c.reviewSubmit}
+            <button type="submit" disabled={savingReview} className="comm-primary-btn">
+              {savingReview ? c.saving : c.reviewSubmit}
             </button>
           </form>
 
@@ -758,28 +815,44 @@ export default function CommunityView({
             {filteredReviews.length === 0 ? (
               <div className="comm-empty">{c.noReviews}</div>
             ) : (
-              filteredReviews.map((rev) => (
-                <article key={rev.id} className="comm-review-item">
-                  <div className="comm-card-top">
-                    <strong>{rev.author_name}</strong>
-                    <span className="comm-stars">{'★'.repeat(rev.rating)}</span>
-                  </div>
-                  {rev.tags.length > 0 && (
-                    <div className="comm-chip-row">
-                      {rev.tags.map((tid) => {
-                        const found = REVIEW_TAGS.find((t) => t.id === tid);
-                        return (
-                          <span key={tid} className="comm-meta-pill">
-                            {found ? found.label[lang] : tid}
-                          </span>
-                        );
-                      })}
+              filteredReviews.map((rev) => {
+                const isLocalOnly = rev.id.startsWith('rev-');
+                const canDelete = isLocalOnly || (userId && rev.user_id === userId);
+                return (
+                  <article key={rev.id} className="comm-review-item">
+                    <div className="comm-card-top">
+                      <strong>{rev.author_name}</strong>
+                      <div className="comm-foot-actions">
+                        <span className="comm-stars">{'★'.repeat(rev.rating)}</span>
+                        {canDelete && (
+                          <button
+                            type="button"
+                            className="comm-del-btn"
+                            onClick={() => void handleDeleteReview(rev.id)}
+                          >
+                            {c.deleteBtn}
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  )}
-                  {rev.comment && <p className="comm-notes">{rev.comment}</p>}
-                  <small className="comm-date">{new Date(rev.created_at).toLocaleDateString()}</small>
-                </article>
-              ))
+                    {(rev.tags.length > 0 || isLocalOnly) && (
+                      <div className="comm-chip-row">
+                        {rev.tags.map((tid) => {
+                          const found = REVIEW_TAGS.find((t) => t.id === tid);
+                          return (
+                            <span key={tid} className="comm-meta-pill">
+                              {found ? found.label[lang] : tid}
+                            </span>
+                          );
+                        })}
+                        {isLocalOnly && <span className="comm-local-pill">{c.localOnlyBadge}</span>}
+                      </div>
+                    )}
+                    {rev.comment && <p className="comm-notes">{rev.comment}</p>}
+                    <small className="comm-date">{new Date(rev.updated_at || rev.created_at).toLocaleDateString()}</small>
+                  </article>
+                );
+              })
             )}
           </div>
         </section>
@@ -791,7 +864,7 @@ export default function CommunityView({
           <form onSubmit={handleLogSubmit} className="comm-form-card">
             <h2 className="comm-card-heading">🎣 {c.tabLog}</h2>
 
-            {savedToast && <div className="comm-toast">✓ {c.savedOk}</div>}
+            {savedToast && <div className="comm-toast">✓ {savedToast}</div>}
 
             <div className="comm-form-row">
               <label className="comm-field">
@@ -945,7 +1018,7 @@ export default function CommunityView({
                       <button
                         type="button"
                         className="comm-del-btn"
-                        onClick={() => handleDeletePersonalCatch(item.id)}
+                        onClick={() => void handleDeletePersonalCatch(item.id)}
                       >
                         {c.deleteBtn}
                       </button>
@@ -959,6 +1032,12 @@ export default function CommunityView({
                         📍 {item.spotName}
                       </button>
                       <span className="comm-meta-pill">📅 {item.date} · {item.time}</span>
+                      {item.weightKg != null && (
+                        <span className="comm-meta-pill">⚖ {item.weightKg} {lang === 'ar' ? 'كلغ' : 'kg'}</span>
+                      )}
+                      {item.lengthCm != null && (
+                        <span className="comm-meta-pill">📏 {item.lengthCm} {lang === 'ar' ? 'سم' : 'cm'}</span>
+                      )}
                     </div>
                     {item.notes && <p className="comm-notes">{item.notes}</p>}
                   </article>

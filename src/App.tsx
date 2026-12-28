@@ -632,6 +632,11 @@ export default function App() {
             lang={lang}
             userId={user?.id ?? null}
             userName={user?.email?.split('@')[0] ?? null}
+            onOpenSpot={(sid) => {
+              setSelectedId(sid);
+              setSheetSnap('full');
+              navigate('/');
+            }}
           />
         </Suspense>
         <AppNav lang={lang} activeTab="community" isAdmin={isAdmin} onSelectTab={handleNavTab} onNavigate={navigate} />

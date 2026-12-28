@@ -613,6 +613,17 @@ export default function SpotDetail({
           >
             ↗
           </button>
+          <button
+            type="button"
+            className="dx-back-map-btn"
+            onClick={onClose}
+            aria-label={t('btn.close')}
+            title="Esc"
+          >
+            <span>{lang === 'ar' ? '→' : '←'}</span>
+            <span>{lang === 'ar' ? 'العودة للخريطة' : lang === 'fr' ? 'Retour carte' : 'Back to Map'}</span>
+            <kbd>Esc</kbd>
+          </button>
           <button type="button" className="icon-btn small" onClick={onClose} aria-label={t('btn.close')} title="Esc">
             <CloseIcon size={16} />
           </button>
@@ -1119,26 +1130,32 @@ export default function SpotDetail({
               </p>
             )}
 
-            {fishRanked.length > 0 && (
-              <FishRankShowcase
-                candidates={fishRanked}
-                fishList={fishList}
-                lang={lang}
-                onOpenSpecies={onOpenSpecies}
-              />
-            )}
+            <div className="dx-fish-desktop-split">
+              {fishRanked.length > 0 && (
+                <div className="dx-fish-split-main">
+                  <FishRankShowcase
+                    candidates={fishRanked}
+                    fishList={fishList}
+                    lang={lang}
+                    onOpenSpecies={onOpenSpecies}
+                  />
+                </div>
+              )}
 
-            <LivingEcosystemCard
-              spot={displaySpot}
-              topSpecies={fishRanked[0] ? (fishById(fishList, fishRanked[0].speciesId) as any) : null}
-              swellM={m.swellWaveHeight}
-              periodS={m.swellWavePeriod}
-              windKmh={w.windSpeed}
-              tideState={String(conditions.tide?.state || 'rising')}
-              depthM={typeof (displaySpot as any).depthM === 'number' ? (displaySpot as any).depthM : null}
-              catchReports={totals.reports}
-              lang={lang}
-            />
+              <div className="dx-fish-split-side">
+                <LivingEcosystemCard
+                  spot={displaySpot}
+                  topSpecies={fishRanked[0] ? (fishById(fishList, fishRanked[0].speciesId) as any) : null}
+                  swellM={m.swellWaveHeight}
+                  periodS={m.swellWavePeriod}
+                  windKmh={w.windSpeed}
+                  tideState={String(conditions.tide?.state || 'rising')}
+                  depthM={typeof (displaySpot as any).depthM === 'number' ? (displaySpot as any).depthM : null}
+                  catchReports={totals.reports}
+                  lang={lang}
+                />
+              </div>
+            </div>
 
             {fishTop.map((cand, i) => {
               const fish = fishById(fishList, cand.speciesId);

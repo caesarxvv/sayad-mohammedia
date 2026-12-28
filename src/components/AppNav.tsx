@@ -184,23 +184,10 @@ export default function AppNav({
           <span>{l.community}</span>
         </button>
 
-        <button
-          type="button"
-          className={`sayad-nav-item sayad-nav-desktop-only${activeTab === 'account' ? ' active' : ''}`}
-          aria-current={activeTab === 'account' ? 'page' : undefined}
-          onClick={() => { setMoreOpen(false); onSelectTab('account'); }}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="3.5" />
-            <path d="M5 20a7 7 0 0 1 14 0" />
-          </svg>
-          <span>{l.account}</span>
-        </button>
-
         <div className="sayad-more-wrap" ref={menuRef}>
           <button
             type="button"
-            className={`sayad-nav-item${moreOpen ? ' active' : ''}`}
+            className={`sayad-nav-item${moreOpen || activeTab === 'account' ? ' active' : ''}`}
             aria-expanded={moreOpen}
             aria-haspopup="menu"
             onClick={() => setMoreOpen((v) => !v)}
@@ -218,10 +205,13 @@ export default function AppNav({
               <button
                 type="button"
                 role="menuitem"
-                className="sayad-more-item"
+                className={`sayad-more-item${activeTab === 'account' ? ' active' : ''}`}
                 onClick={() => { setMoreOpen(false); onSelectTab('account'); }}
               >
-                <span>👤</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="3.5" />
+                  <path d="M5 20a7 7 0 0 1 14 0" />
+                </svg>
                 <span>{l.account}</span>
               </button>
               {isAdmin && (

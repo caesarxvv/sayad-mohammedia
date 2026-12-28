@@ -2,6 +2,7 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { FISH_SPECIES } from '../data/fishSpecies';
 import type { Lang, Spot } from '../types';
 import { supabase } from '../services/supabase';
+import { MOROCCAN_BAIT_GROUPS } from '../utils/livingSystem';
 
 const FISH = FISH_SPECIES;
 
@@ -10,6 +11,7 @@ export interface CatchPost {
   spot_id: string;
   spot_name: string;
   species_id: string;
+  bait_group?: string | null;
   image_data?: string | null;
   notes?: string | null;
   rating?: number | null;
@@ -188,11 +190,13 @@ export default function CommunityView({
   lang,
   userId,
   userName,
+  onOpenSpot,
 }: {
   spots: Spot[];
   lang: Lang;
   userId?: string | null;
   userName?: string | null;
+  onOpenSpot?: (spotId: string) => void;
 }) {
   const c = COPY[lang] ?? COPY.en;
   const [posts, setPosts] = useState<CatchPost[]>(() => readLocalPosts());
@@ -201,6 +205,7 @@ export default function CommunityView({
 
   const [spotId, setSpotId] = useState<string>(() => spots[0]?.id ?? '');
   const [speciesId, setSpeciesId] = useState<string>(() => FISH[0]?.id ?? 'loup');
+  const [baitGroup, setBaitGroup] = useState<string>(MOROCCAN_BAIT_GROUPS[0].id);
   const [rating, setRating] = useState<number>(5);
   const [notes, setNotes] = useState<string>('');
   const [imageData, setImageData] = useState<string | null>(null);
@@ -253,6 +258,7 @@ export default function CommunityView({
       spot_id: spotId,
       spot_name: spotName,
       species_id: speciesId,
+      bait_group: baitGroup,
       image_data: imageData,
       notes: notes.trim() || null,
       rating,
@@ -428,6 +434,21 @@ export default function CommunityView({
             />
           </label>
 
+          <label style={{ display: 'grid', gap: 6, fontSize: '0.86rem', fontWeight: 600 }}>
+            {lang === 'ar' ? 'الطعم المستعمل' : lang === 'fr' ? 'Appât utilisé' : 'Bait Used'}
+            <select
+              value={baitGroup}
+              onChange={(e) => setBaitGroup(e.target.value)}
+              style={{ padding: '9px 10px', borderRadius: 10, border: '1px solid var(--border, #d8e1ec)', background: 'var(--bg, #eef1f7)' }}
+            >
+              {MOROCCAN_BAIT_GROUPS.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.name[lang]} ({b.codes})
+                </option>
+              ))}
+            </select>
+          </label>
+
           <button
             type="submit"
             disabled={submitting}
@@ -479,6 +500,7 @@ export default function CommunityView({
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
           {visiblePosts.map((post) => {
             const fish = FISH.find((f) => f.id === post.species_id);
+            const baitObj = post.bait_group ? MOROCCAN_BAIT_GROUPS.find((b) => b.id === post.bait_group) : null;
             return (
               <article
                 key={post.id}
@@ -509,8 +531,37 @@ export default function CommunityView({
                       </span>
                     ) : null}
                   </div>
-                  <div style={{ fontSize: '0.84rem', color: 'var(--accent, #0f9d8a)', fontWeight: 600 }}>
-                    📍 {post.spot_name}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+                    <button
+                      type="button"
+                      onClick={() => onOpenSpot?.(post.spot_id)}
+                      style={{
+                        background: '#ecfdf5',
+                        border: '1px solid rgba(15, 157, 138, 0.25)',
+                        borderRadius: 999,
+                        padding: '3px 10px',
+                        fontSize: '0.8rem',
+                        color: 'var(--accent, #0f9d8a)',
+                        fontWeight: 700,
+                        cursor: onOpenSpot ? 'pointer' : 'default',
+                      }}
+                    >
+                      📍 {post.spot_name}
+                    </button>
+                    {baitObj && (
+                      <span
+                        style={{
+                          background: '#f1f5f9',
+                          borderRadius: 999,
+                          padding: '3px 9px',
+                          fontSize: '0.75rem',
+                          color: '#334155',
+                          fontWeight: 600,
+                        }}
+                      >
+                        🪱 {baitObj.name[lang]}
+                      </span>
+                    )}
                   </div>
                   {post.notes && (
                     <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink, #14212e)', lineHeight: 1.4 }}>

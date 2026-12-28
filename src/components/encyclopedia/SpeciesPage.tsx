@@ -38,6 +38,7 @@ export default function SpeciesPage({
   species,
   lang,
   onNavigate,
+  onReturn,
   prevId,
   nextId,
   isFav,
@@ -48,6 +49,7 @@ export default function SpeciesPage({
   species: SpeciesLike;
   lang: Lang;
   onNavigate: (path: string) => void;
+  onReturn?: () => void;
   prevId: string | null;
   nextId: string | null;
   isFav: boolean;
@@ -121,8 +123,72 @@ export default function SpeciesPage({
         ],
       ];
 
+  const goBack = () => {
+    if (onReturn) onReturn();
+    else onNavigate('/fish');
+  };
+
   return (
     <article className="enc-sheet">
+      <div
+        style={{
+          position: 'sticky',
+          top: 58,
+          zIndex: 12,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 10,
+          marginBottom: 14,
+          padding: '8px 12px',
+          borderRadius: 12,
+          background: 'rgba(255, 255, 255, 0.92)',
+          backdropFilter: 'blur(10px)',
+          border: '1px solid rgba(15, 28, 46, 0.08)',
+          boxShadow: '0 4px 16px rgba(15, 28, 46, 0.06)',
+        }}
+      >
+        <button
+          type="button"
+          className="enc-back-btn"
+          onClick={goBack}
+          style={{ margin: 0, fontWeight: 700 }}
+        >
+          <span>{lang === 'ar' ? '→' : '←'}</span>
+          <span>
+            {lang === 'ar'
+              ? 'العودة السريعة حيث توقفت'
+              : lang === 'fr'
+                ? 'Retour rapide à la liste'
+                : 'Quick return to where you left off'}
+          </span>
+        </button>
+        <div style={{ display: 'flex', gap: 6 }}>
+          {prevId && (
+            <button
+              type="button"
+              className="enc-nav-btn"
+              style={{ padding: '5px 10px', fontSize: '0.8rem' }}
+              onClick={() => onNavigate(`/fish/${encodeURIComponent(prevId)}`)}
+              title={copy.prev}
+            >
+              {lang === 'ar' ? '→' : '←'}
+            </button>
+          )}
+          {nextId && (
+            <button
+              type="button"
+              className="enc-nav-btn"
+              style={{ padding: '5px 10px', fontSize: '0.8rem' }}
+              onClick={() => onNavigate(`/fish/${encodeURIComponent(nextId)}`)}
+              title={copy.next}
+            >
+              {lang === 'ar' ? '←' : '→'}
+            </button>
+          )}
+        </div>
+      </div>
+
       <div className="enc-hero-grid">
         <div className="enc-info-col">
           <div className="enc-badge-row">

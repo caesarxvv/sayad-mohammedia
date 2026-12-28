@@ -3242,6 +3242,95 @@
     align-items: center;
     min-height: 150px;
   }
+
+  .app .detail-panel .dx-expand-btn {
+    display: none;
+  }
+
+  .app .detail-panel .dx-head {
+    padding: 14px 24px 12px;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(15, 28, 46, 0.08);
+    box-shadow: 0 2px 12px rgba(15, 28, 46, 0.04);
+  }
+
+  .app .detail-panel .dx-head-title h2 {
+    font-size: 1.35rem;
+    letter-spacing: -0.015em;
+  }
+
+  .app .detail-panel .dx-body {
+    grid-template-columns: 400px minmax(0, 1fr);
+    background: #f1f5f9;
+  }
+
+  .app .detail-panel .dx-overview {
+    padding: 18px 20px 24px;
+    gap: 12px;
+    background: linear-gradient(180deg, #e8f3f6 0%, #f3f7fa 100%);
+  }
+
+  .app .detail-panel .dx-workspace .dx-dock {
+    padding: 12px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(15, 28, 46, 0.07);
+  }
+
+  .app .detail-panel .dx-workspace .dx-scroll {
+    padding: 20px 28px 36px;
+  }
+
+  .app .detail-panel .dx-back-map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(15, 28, 46, 0.14);
+    background: #f8fafc;
+    color: #14212e;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .app .detail-panel .dx-back-map-btn:hover {
+    background: #eef6f7;
+    border-color: #0b8778;
+    color: #0b8778;
+  }
+
+  .app .detail-panel .dx-back-map-btn kbd {
+    font-size: 0.68rem;
+    font-family: inherit;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: rgba(15, 28, 46, 0.07);
+    color: #5c6f82;
+  }
+}
+
+.dx-back-map-btn {
+  display: none;
+}
+
+.dx-fish-desktop-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 1320px) {
+  .app .detail-panel .dx-fish-desktop-split {
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+    gap: 20px;
+  }
+
+  .app .detail-panel .dx-fish-split-side > section {
+    margin-top: 0 !important;
+  }
 }
 
 /* Keep mobile bottom bar clean with 5 spacious tabs */

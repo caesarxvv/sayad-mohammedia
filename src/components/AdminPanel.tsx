@@ -1003,6 +1003,11 @@ on conflict (user_id) do nothing;`}
             <AdminSpotMap
               lat={33.7}
               lon={-7.38}
+              spots={spots.map((s) => ({ id: s.id, name: s.name, lat: Number(s.lat), lon: Number(s.lon) }))}
+              onSelectSpot={(id) => {
+                const found = spots.find((s) => s.id === id);
+                if (found) openSpot(found);
+              }}
               onPick={(la, lo) => {
                 openSpot({
                   ...emptySpot,

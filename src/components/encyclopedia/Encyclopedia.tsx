@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Lang } from '../../types';
 import * as db from '../../data/fishDatabase.js';
 import { ENC_I18N, MONTHS_SHORT, trBait, trCategory, trTech, trTides, trTimes } from './i18n';
@@ -164,13 +164,45 @@ export default function Encyclopedia({
     [speciesId],
   );
   const selected = selectedIdx >= 0 ? ALL_LIST[selectedIdx] : null;
+  const savedScrollRef = useRef<number>(0);
+  const wasSelectedRef = useRef<boolean>(false);
+
+  const openSpecies = (id: string) => {
+    if (!selected) {
+      savedScrollRef.current = window.scrollY;
+      try { sessionStorage.setItem('masyad.enc.scroll', String(window.scrollY)); } catch { /* ignore */ }
+    }
+    onNavigate(`/fish/${encodeURIComponent(id)}`);
+  };
 
   useEffect(() => {
     if (selected) {
+      wasSelectedRef.current = true;
       document.getElementById('enc-detail-heading')?.focus();
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    } else if (wasSelectedRef.current) {
+      wasSelectedRef.current = false;
+      const targetY =
+        savedScrollRef.current ||
+        (() => {
+          try { return Number(sessionStorage.getItem('masyad.enc.scroll') || 0); } catch { return 0; }
+        })();
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+      });
     }
   }, [selected?.id]);
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onNavigate('/fish');
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selected, onNavigate]);
 
   const categories = useMemo(() => {
     const s = new Set<string>();
@@ -328,6 +360,7 @@ export default function Encyclopedia({
             species={selected}
             lang={lang}
             onNavigate={onNavigate}
+            onReturn={handleBack}
             prevId={selectedIdx > 0 ? ALL_LIST[selectedIdx - 1].id : null}
             nextId={selectedIdx < ALL_LIST.length - 1 ? ALL_LIST[selectedIdx + 1].id : null}
             isFav={favs.includes(selected.id)}
@@ -548,7 +581,7 @@ export default function Encyclopedia({
                                 inCmp={cmpIds.includes(sp.id)}
                                 onToggleFav={(e) => { e.stopPropagation(); toggleFav(sp.id); }}
                                 onToggleCmp={(e) => { e.stopPropagation(); toggleCmp(sp.id); }}
-                                onSelect={(id) => onNavigate(`/fish/${encodeURIComponent(id)}`)}
+                                onSelect={(id) => openSpecies(id)}
                               />
                             ))}
                           </div>
@@ -568,7 +601,7 @@ export default function Encyclopedia({
                         inCmp={cmpIds.includes(sp.id)}
                         onToggleFav={(e) => { e.stopPropagation(); toggleFav(sp.id); }}
                         onToggleCmp={(e) => { e.stopPropagation(); toggleCmp(sp.id); }}
-                        onSelect={(id) => onNavigate(`/fish/${encodeURIComponent(id)}`)}
+                        onSelect={(id) => openSpecies(id)}
                       />
                     ))}
                   </div>
@@ -601,7 +634,7 @@ export default function Encyclopedia({
                 <div className="enc-grid" style={{ marginTop: 18 }}>
                   {wizardMatches.map(({ sp, score }) => (
                     <div key={sp.id} className="enc-card-wrap">
-                      <button type="button" className="enc-card" onClick={() => onNavigate(`/fish/${encodeURIComponent(sp.id)}`)}>
+                      <button type="button" className="enc-card" onClick={() => openSpecies(sp.id)}>
                         <div className="enc-card-media">
                           <img src={sp.image || `/img/fish/${sp.id}.webp`} alt={speciesTitle(sp, lang)} loading="lazy" className="enc-card-img" />
                           <span className="enc-match-badge">{score}%</span>
@@ -697,7 +730,7 @@ export default function Encyclopedia({
                         key={sp.id}
                         type="button"
                         className="enc-cal-pick-card"
-                        onClick={() => onNavigate(`/fish/${encodeURIComponent(sp.id)}`)}
+                        onClick={() => openSpecies(sp.id)}
                       >
                         <img src={sp.image || `/img/fish/${sp.id}.webp`} alt={speciesTitle(sp, lang)} loading="lazy" />
                         <div>
@@ -725,7 +758,7 @@ export default function Encyclopedia({
                         {shoreSpecies.map((sp) => {
                           const peaks: number[] = Array.isArray(sp.peakMonths) ? sp.peakMonths : [];
                           return (
-                            <tr key={sp.id} onClick={() => onNavigate(`/fish/${encodeURIComponent(sp.id)}`)}>
+                            <tr key={sp.id} onClick={() => openSpecies(sp.id)}>
                               <td>
                                 <span className="enc-cal-row-sp">
                                   <img src={sp.image || `/img/fish/${sp.id}.webp`} alt="" loading="lazy" />

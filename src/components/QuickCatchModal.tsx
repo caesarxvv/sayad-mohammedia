@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
 import { FISH_SPECIES } from '../data/fishSpecies';
 import type { Lang, Spot } from '../types';
-import { hasSupabase } from '../services/supabase';
 import { createCatchPost, rateSpot, type CatchPost } from '../services/community';
 import { MOROCCAN_BAIT_GROUPS } from '../utils/livingSystem';
 import { saveCatch, type CatchEntry } from '../utils/catchLog';
+
+const GUEST_NAME_KEY = 'masyad_guest_name_v1';
 
 const COPY: Record<Lang, Record<string, string>> = {
   en: {
@@ -17,6 +18,8 @@ const COPY: Record<Lang, Record<string, string>> = {
     removePhoto: 'Remove',
     moreDetails: 'More details (optional)',
     hideDetails: 'Hide details',
+    yourName: 'Your name',
+    yourNamePh: 'Angler',
     weight: 'Weight (kg)',
     length: 'Length (cm)',
     bait: 'Bait used',
@@ -24,11 +27,8 @@ const COPY: Record<Lang, Record<string, string>> = {
     rating: 'Rate spot',
     notes: 'Notes',
     notesPh: 'Tide, rig, or quick tip...',
-    sharePublic: 'Show in Community catches',
-    submit: 'Post Catch',
+    submit: 'Post Publicly',
     posting: 'Posting...',
-    guestHint: 'Saved to this device. Sign in to publish publicly:',
-    signIn: 'Sign in',
     angler: 'Angler',
     imgError: 'Could not read that photo. Try a JPG or PNG image.',
   },
@@ -42,6 +42,8 @@ const COPY: Record<Lang, Record<string, string>> = {
     removePhoto: 'Retirer',
     moreDetails: 'Plus de détails (optionnel)',
     hideDetails: 'Masquer les détails',
+    yourName: 'Votre nom',
+    yourNamePh: 'Pêcheur',
     weight: 'Poids (kg)',
     length: 'Taille (cm)',
     bait: 'Appât utilisé',
@@ -49,11 +51,8 @@ const COPY: Record<Lang, Record<string, string>> = {
     rating: 'Noter le spot',
     notes: 'Notes',
     notesPh: 'Marée, montage ou conseil...',
-    sharePublic: 'Publier dans les prises Communauté',
-    submit: 'Publier la prise',
+    submit: 'Publier',
     posting: 'Publication...',
-    guestHint: 'Enregistré sur cet appareil. Connectez-vous pour publier :',
-    signIn: 'Se connecter',
     angler: 'Pêcheur',
     imgError: 'Impossible de lire cette photo. Essayez un fichier JPG ou PNG.',
   },
@@ -67,6 +66,8 @@ const COPY: Record<Lang, Record<string, string>> = {
     removePhoto: 'حذف',
     moreDetails: 'تفاصيل إضافية (اختياري)',
     hideDetails: 'إخفاء التفاصيل',
+    yourName: 'اسمك',
+    yourNamePh: 'صياد',
     weight: 'الوزن (كلغ)',
     length: 'الطول (سم)',
     bait: 'الطعم المستعمل',
@@ -74,11 +75,8 @@ const COPY: Record<Lang, Record<string, string>> = {
     rating: 'تقييم الموقع',
     notes: 'ملاحظات',
     notesPh: 'المد، العدة، أو نصيحة سريعة...',
-    sharePublic: 'عرض الصيد في صفحة المجتمع',
-    submit: 'نشر الصيد',
+    submit: 'نشر للجميع',
     posting: 'جاري النشر...',
-    guestHint: 'يُحفظ على جهازك فقط. سجّل الدخول للنشر للجميع:',
-    signIn: 'تسجيل الدخول',
     angler: 'صياد',
     imgError: 'تعذرت قراءة الصورة. جرّب صورة JPG أو PNG.',
   },
@@ -133,6 +131,14 @@ function spotLabel(spot: Spot | undefined, lang: Lang, fallback: string) {
   return spot.name;
 }
 
+function loadGuestName(): string {
+  try {
+    return localStorage.getItem(GUEST_NAME_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
 export default function QuickCatchModal({
   open,
   spots,
@@ -141,7 +147,6 @@ export default function QuickCatchModal({
   suggestedSpeciesIds,
   userId,
   userName,
-  onRequireAuth,
   onClose,
   onSaved,
 }: {
@@ -164,12 +169,12 @@ export default function QuickCatchModal({
   );
   const [imageData, setImageData] = useState<string | null>(null);
   const [showMore, setShowMore] = useState<boolean>(false);
+  const [guestName, setGuestName] = useState<string>(() => loadGuestName());
   const [baitGroup, setBaitGroup] = useState<string>('');
   const [weight, setWeight] = useState<string>('');
   const [length, setLength] = useState<string>('');
   const [rating, setRating] = useState<number>(0);
   const [notes, setNotes] = useState<string>('');
-  const [sharePublic, setSharePublic] = useState<boolean>(true);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -230,6 +235,12 @@ export default function QuickCatchModal({
     setSubmitting(true);
     setErrorMsg(null);
 
+    const trimmedGuest = guestName.trim();
+    if (!userId && trimmedGuest) {
+      try { localStorage.setItem(GUEST_NAME_KEY, trimmedGuest); } catch { /* ignore */ }
+    }
+    const authorDisplay = userName || trimmedGuest || c.angler;
+
     const now = new Date();
     const wNum = weight ? Number(weight) : null;
     const lNum = length ? Number(length) : null;
@@ -238,7 +249,7 @@ export default function QuickCatchModal({
     const baitObj = baitGroup ? MOROCCAN_BAIT_GROUPS.find((b) => b.id === baitGroup) : null;
     const cleanRating = rating >= 1 && rating <= 5 ? rating : null;
 
-    // 1. Save to personal catch logbook (Supabase public.catches + localStorage)
+    // 1. Save to personal catch logbook
     const entry: CatchEntry = {
       id: `c-${Date.now()}`,
       spotId,
@@ -254,38 +265,32 @@ export default function QuickCatchModal({
       result: cleanRating ? (cleanRating >= 4 ? 'good' : cleanRating >= 3 ? 'fair' : 'poor') : 'good',
       notes: notes.trim(),
     };
-    const logRes = await saveCatch(entry);
+    await saveCatch(entry);
 
-    // 2. Save optional spot rating
+    // 2. Save optional spot rating publicly
     if (cleanRating) {
       await rateSpot(spotId, cleanRating, userId);
     }
 
-    // 3. Publish to Community feed (Supabase public.catch_posts + local cache)
-    let savedPost: CatchPost | null = null;
-    let storedInCloud = !!(hasSupabase && userId && !logRes.error);
+    // 3. Publish publicly to Supabase catch_posts so everyone sees it
+    const postRes = await createCatchPost({
+      spot_id: spotId,
+      spot_name: selectedSpotName,
+      species_id: speciesId,
+      bait_group: baitGroup || null,
+      weight_kg: cleanW,
+      length_cm: cleanL,
+      image_data: imageData,
+      notes: notes.trim() || null,
+      rating: cleanRating,
+      user_id: userId ?? null,
+      author_name: authorDisplay,
+    });
 
-    if (sharePublic) {
-      const postRes = await createCatchPost({
-        spot_id: spotId,
-        spot_name: selectedSpotName,
-        species_id: speciesId,
-        bait_group: baitGroup || null,
-        weight_kg: cleanW,
-        length_cm: cleanL,
-        image_data: imageData,
-        notes: notes.trim() || null,
-        rating: cleanRating,
-        user_id: userId ?? null,
-        author_name: userName || c.angler,
-      });
-      savedPost = postRes.post;
-      storedInCloud = storedInCloud && postRes.storedInCloud;
-      if (postRes.error) {
-        setErrorMsg(postRes.error);
-        setSubmitting(false);
-        return;
-      }
+    if (postRes.error) {
+      setErrorMsg(postRes.error);
+      setSubmitting(false);
+      return;
     }
 
     // Reset transient fields
@@ -297,7 +302,7 @@ export default function QuickCatchModal({
     setNotes('');
     setShowMore(false);
     setSubmitting(false);
-    onSaved?.(savedPost, storedInCloud);
+    onSaved?.(postRes.post, postRes.storedInCloud);
     onClose();
   };
 
@@ -431,6 +436,20 @@ export default function QuickCatchModal({
 
           {showMore && (
             <div className="qc-optional-box">
+              {!userId && (
+                <label className="qc-field">
+                  <span className="qc-label">{c.yourName}</span>
+                  <input
+                    type="text"
+                    maxLength={40}
+                    className="qc-input"
+                    placeholder={c.yourNamePh}
+                    value={guestName}
+                    onChange={(e) => setGuestName(e.target.value)}
+                  />
+                </label>
+              )}
+
               <div className="qc-row-2">
                 <label className="qc-field">
                   <span className="qc-label">{c.weight}</span>
@@ -500,39 +519,12 @@ export default function QuickCatchModal({
                   onChange={(e) => setNotes(e.target.value)}
                 />
               </label>
-
-              <label className="qc-check">
-                <input
-                  type="checkbox"
-                  checked={sharePublic}
-                  onChange={(e) => setSharePublic(e.target.checked)}
-                />
-                <span>{c.sharePublic}</span>
-              </label>
             </div>
           )}
 
           <button type="submit" disabled={submitting} className="qc-submit">
             {submitting ? c.posting : c.submit}
           </button>
-
-          {hasSupabase && !userId && (
-            <div className="qc-guest-note">
-              <span>{c.guestHint}</span>{' '}
-              {onRequireAuth && (
-                <button
-                  type="button"
-                  className="qc-link-btn"
-                  onClick={() => {
-                    onClose();
-                    onRequireAuth();
-                  }}
-                >
-                  {c.signIn}
-                </button>
-              )}
-            </div>
-          )}
         </form>
       </div>
     </div>

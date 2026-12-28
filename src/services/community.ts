@@ -262,18 +262,21 @@ export async function rateSpot(
     }
   }
 
-  if (supabase && uid) {
-    const { error } = await supabase.from('spot_ratings').upsert(
-      {
-        spot_id: spotId,
-        user_id: uid,
-        rating: clamped,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'spot_id,user_id' }
-    );
-    if (error) {
-      return { stats: getLocalSpotRatingStats(spotId), storedInCloud: false, error: error.message };
+  if (supabase) {
+    const nowIso = new Date().toISOString();
+    const res = uid
+      ? await supabase.from('spot_ratings').upsert(
+          { spot_id: spotId, user_id: uid, rating: clamped, updated_at: nowIso },
+          { onConflict: 'spot_id,user_id' }
+        )
+      : await supabase.from('spot_ratings').insert({
+          spot_id: spotId,
+          user_id: null,
+          rating: clamped,
+          updated_at: nowIso,
+        });
+    if (res.error) {
+      return { stats: getLocalSpotRatingStats(spotId), storedInCloud: false, error: res.error.message };
     }
     const fresh = await fetchSpotRatingStats(spotId);
     return { stats: fresh, storedInCloud: true, error: null };
@@ -303,7 +306,7 @@ export async function fetchCatchPosts(limit = 60): Promise<{
     return { posts: loadCachedPosts(), fromCloud: false, error: error?.message ?? null };
   }
   const cloudPosts = (data as Array<Record<string, unknown>>).map(normalizePost);
-  // Keep any local-only guest posts created on this device so guests don't lose drafts when signed out
+  // Keep any offline-only posts created while disconnected
   const localOnly = loadCachedPosts().filter((p) => p.id.startsWith('local-'));
   const merged = [...localOnly, ...cloudPosts].slice(0, limit);
   writeLocal(POSTS_KEY, merged);
@@ -347,7 +350,7 @@ export async function createCatchPost(input: CreateCatchPostInput): Promise<{
     created_at: nowIso,
   };
 
-  if (supabase && input.user_id) {
+  if (supabase) {
     const { data, error } = await supabase
       .from('catch_posts')
       .insert({
@@ -360,7 +363,7 @@ export async function createCatchPost(input: CreateCatchPostInput): Promise<{
         image_data: input.image_data ?? null,
         notes: input.notes ?? null,
         rating: input.rating ?? null,
-        user_id: input.user_id,
+        user_id: input.user_id ?? null,
         author_name: input.author_name,
       })
       .select('*')
@@ -488,7 +491,7 @@ export async function upsertSpotReview(input: UpsertSpotReviewInput): Promise<{
   const nowIso = new Date().toISOString();
   const clamped = Math.min(5, Math.max(1, Math.round(input.rating)));
 
-  // Always update spot_ratings in parallel (cloud if signed in, local cache always)
+  // Always update spot_ratings in parallel (public cloud + local cache)
   await rateSpot(input.spot_id, clamped, input.user_id);
 
   const fallbackReview: SpotReview = {
@@ -504,29 +507,34 @@ export async function upsertSpotReview(input: UpsertSpotReviewInput): Promise<{
     updated_at: nowIso,
   };
 
-  if (supabase && input.user_id) {
-    const { data, error } = await supabase
-      .from('spot_reviews')
-      .upsert(
-        {
-          spot_id: input.spot_id,
-          spot_name: input.spot_name,
-          rating: clamped,
-          tags: input.tags,
-          comment: input.comment.trim(),
-          user_id: input.user_id,
-          author_name: input.author_name,
-          updated_at: nowIso,
-        },
-        { onConflict: 'spot_id,user_id' }
-      )
-      .select('*')
-      .single();
+  if (supabase) {
+    const payload = {
+      spot_id: input.spot_id,
+      spot_name: input.spot_name,
+      rating: clamped,
+      tags: input.tags,
+      comment: input.comment.trim(),
+      user_id: input.user_id ?? null,
+      author_name: input.author_name,
+      updated_at: nowIso,
+    };
+
+    const { data, error } = input.user_id
+      ? await supabase
+          .from('spot_reviews')
+          .upsert(payload, { onConflict: 'spot_id,user_id' })
+          .select('*')
+          .single()
+      : await supabase
+          .from('spot_reviews')
+          .insert(payload)
+          .select('*')
+          .single();
 
     if (!error && data) {
       const saved = normalizeReview(data as Record<string, unknown>);
       const existing = loadCachedReviews().filter(
-        (r) => !(r.id === saved.id || (r.spot_id === saved.spot_id && r.user_id === saved.user_id))
+        (r) => !(r.id === saved.id || (saved.user_id && r.spot_id === saved.spot_id && r.user_id === saved.user_id))
       );
       const next = [saved, ...existing].slice(0, 100);
       writeLocal(REVIEWS_KEY, next);

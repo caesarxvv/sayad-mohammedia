@@ -351,7 +351,7 @@ on conflict (key) do nothing;
 create table if not exists public.spot_ratings (
   id uuid primary key default gen_random_uuid(),
   spot_id text not null,
-  user_id uuid not null references auth.users(id) on delete cascade,
+  user_id uuid references auth.users(id) on delete cascade,
   rating smallint not null check (rating between 1 and 5),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -368,7 +368,15 @@ create policy "spot_ratings_select" on public.spot_ratings
 
 drop policy if exists "spot_ratings_insert" on public.spot_ratings;
 create policy "spot_ratings_insert" on public.spot_ratings
-  for insert to authenticated with check (user_id = (select auth.uid()));
+  for insert to anon, authenticated
+  with check (
+    length(trim(spot_id)) > 0
+    and rating between 1 and 5
+    and (
+      ((select auth.uid()) is not null and user_id = (select auth.uid()))
+      or ((select auth.uid()) is null and user_id is null)
+    )
+  );
 
 drop policy if exists "spot_ratings_update" on public.spot_ratings;
 create policy "spot_ratings_update" on public.spot_ratings
@@ -385,7 +393,7 @@ create table if not exists public.spot_reviews (
   rating smallint not null check (rating between 1 and 5),
   tags text[] not null default '{}',
   comment text not null default '',
-  user_id uuid not null references auth.users(id) on delete cascade,
+  user_id uuid references auth.users(id) on delete cascade,
   author_name text not null default 'Angler',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -403,7 +411,15 @@ create policy "spot_reviews_select" on public.spot_reviews
 
 drop policy if exists "spot_reviews_insert" on public.spot_reviews;
 create policy "spot_reviews_insert" on public.spot_reviews
-  for insert to authenticated with check (user_id = (select auth.uid()));
+  for insert to anon, authenticated
+  with check (
+    length(trim(spot_id)) > 0
+    and rating between 1 and 5
+    and (
+      ((select auth.uid()) is not null and user_id = (select auth.uid()))
+      or ((select auth.uid()) is null and user_id is null)
+    )
+  );
 
 drop policy if exists "spot_reviews_update" on public.spot_reviews;
 create policy "spot_reviews_update" on public.spot_reviews
@@ -425,7 +441,7 @@ create table if not exists public.catch_posts (
   notes text,
   rating smallint check (rating between 1 and 5),
   likes_count int not null default 0,
-  user_id uuid not null references auth.users(id) on delete cascade,
+  user_id uuid references auth.users(id) on delete cascade,
   author_name text not null default 'Angler',
   created_at timestamptz not null default now()
 );
@@ -442,7 +458,15 @@ create policy "catch_posts_select" on public.catch_posts
 
 drop policy if exists "catch_posts_insert" on public.catch_posts;
 create policy "catch_posts_insert" on public.catch_posts
-  for insert to authenticated with check (user_id = (select auth.uid()));
+  for insert to anon, authenticated
+  with check (
+    length(trim(spot_id)) > 0
+    and length(trim(species_id)) > 0
+    and (
+      ((select auth.uid()) is not null and user_id = (select auth.uid()))
+      or ((select auth.uid()) is null and user_id is null)
+    )
+  );
 
 drop policy if exists "catch_posts_update" on public.catch_posts;
 create policy "catch_posts_update" on public.catch_posts
@@ -504,7 +528,8 @@ create trigger trg_sync_catch_post_likes_count
   after insert or delete on public.catch_post_likes
   for each row execute function public.sync_catch_post_likes_count();
 
-grant select on public.spot_ratings, public.spot_reviews, public.catch_posts, public.catch_post_likes to anon;
+grant select, insert on public.spot_ratings, public.spot_reviews, public.catch_posts to anon;
+grant select on public.catch_post_likes to anon;
 grant select, insert, update, delete on public.spot_ratings, public.spot_reviews, public.catch_posts, public.catch_post_likes to authenticated;
 
 

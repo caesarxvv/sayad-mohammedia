@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { FISH_SPECIES } from '../data/fishSpecies';
 import type { Lang, Spot } from '../types';
-import { hasSupabase } from '../services/supabase';
 import {
   deleteCatchPost,
   deleteSpotReview,
@@ -362,18 +361,6 @@ export default function CommunityView({
           </button>
         </div>
       </header>
-
-      {/* Quiet 1-line guest sign-in strip */}
-      {hasSupabase && !userId && (
-        <div className="comm-guest-strip">
-          <span>{c.guestLine}</span>
-          {onRequireAuth && (
-            <button type="button" className="comm-guest-btn" onClick={onRequireAuth}>
-              {c.signIn}
-            </button>
-          )}
-        </div>
-      )}
 
       {toast && <div className="comm-toast" role="status">✓ {toast}</div>}
 

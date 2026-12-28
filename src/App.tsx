@@ -95,8 +95,15 @@ export default function App() {
       setRouteSearch(url.search);
     };
     const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
-    if (doc.startViewTransition) doc.startViewTransition(apply);
-    else apply();
+    if (typeof doc.startViewTransition === 'function') {
+      try {
+        doc.startViewTransition(apply);
+      } catch {
+        apply();
+      }
+    } else {
+      apply();
+    }
   }, []);
 
   useEffect(() => {
@@ -519,7 +526,7 @@ export default function App() {
 
   // Desktop OS keyboard shortcuts: Esc closes inspector, ArrowUp/ArrowDown cycles spots.
   useEffect(() => {
-    if (legalPage || isAdminRoute || isFishRoute) return;
+    if (legalPage || isAdminRoute || isFishRoute || isCommunityRoute || isTidesRoute) return;
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -537,14 +544,14 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [legalPage, isAdminRoute, isFishRoute, authOpen, selectedId, ranked, selectSpot]);
+  }, [legalPage, isAdminRoute, isFishRoute, isCommunityRoute, isTidesRoute, authOpen, selectedId, ranked, selectSpot]);
 
   useEffect(() => {
-    if (legalPage || isAdminRoute || isFishRoute) return;
+    if (legalPage || isAdminRoute || isFishRoute || isCommunityRoute || isTidesRoute) return;
     const url = new URL(window.location.href);
     if (selectedId) url.searchParams.set('spot', selectedId); else url.searchParams.delete('spot');
     window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-  }, [selectedId, legalPage, isAdminRoute, isFishRoute]);
+  }, [selectedId, legalPage, isAdminRoute, isFishRoute, isCommunityRoute, isTidesRoute]);
 
   const handleMapSelect = useCallback((id: string) => {
     const s = scoredById.get(id)?.spot ?? spotById.get(id);
@@ -554,6 +561,11 @@ export default function App() {
 
   const activeNavTab: NavTab = isFishRoute ? 'fish' : isTidesRoute ? 'tides' : isCommunityRoute ? 'community' : authOpen ? 'account' : (isSpotsRoute || !!selectedSpotObj) ? 'spots' : 'map';
   const handleNavTab = useCallback((tab: NavTab) => {
+    if (tab === 'account') {
+      setAuthOpen(true);
+      return;
+    }
+    setAuthOpen(false);
     if (tab === 'fish') {
       navigate('/fish');
       return;
@@ -564,10 +576,6 @@ export default function App() {
     }
     if (tab === 'community') {
       navigate('/community');
-      return;
-    }
-    if (tab === 'account') {
-      setAuthOpen(true);
       return;
     }
     if (tab === 'spots') {

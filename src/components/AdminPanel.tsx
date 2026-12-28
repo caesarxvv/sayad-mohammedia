@@ -232,6 +232,7 @@ export default function AdminPanel() {
   const [fish, setFish] = useState<FishRow[]>([]);
   const [pins, setPins] = useState<PinRow[]>([]);
   const [catches, setCatches] = useState<CatchRow[]>([]);
+  const [communityPosts, setCommunityPosts] = useState<CatchRow[]>([]);
   const [admins, setAdmins] = useState<AdminRow[]>([]);
   const [content, setContent] = useState<{ en: string; fr: string; ar: string }>({ en: '', fr: '', ar: '' });
   const [contentDirty, setContentDirty] = useState(false);
@@ -271,11 +272,12 @@ export default function AdminPanel() {
     if (!supabase) return;
     setLoading(true);
     const errs: string[] = [];
-    const [s, f, p, c, ad, ct] = await Promise.all([
+    const [s, f, p, c, cp, ad, ct] = await Promise.all([
       supabase.from('spots').select('*').order('ord', { ascending: true }),
       supabase.from('fish_species').select('*').order('id'),
       supabase.from('custom_spots').select('*').order('created_at', { ascending: false }),
       supabase.from('catches').select('*').order('caught_at', { ascending: false }),
+      supabase.from('catch_posts').select('*').order('created_at', { ascending: false }).limit(100),
       supabase.rpc('admin_list'),
       supabase.from('app_content').select('value').eq('key', 'local_rules').maybeSingle(),
     ]);
@@ -283,6 +285,7 @@ export default function AdminPanel() {
     if (f.error) errs.push('fish_species: ' + f.error.message); else setFish((f.data as FishRow[]) ?? []);
     if (p.error) errs.push('custom_spots: ' + p.error.message); else setPins((p.data as PinRow[]) ?? []);
     if (c.error) errs.push('catches: ' + c.error.message); else setCatches((c.data as CatchRow[]) ?? []);
+    if (!cp.error) setCommunityPosts((cp.data as CatchRow[]) ?? []);
     if (ad.error) errs.push('admins: ' + ad.error.message); else setAdmins((ad.data as AdminRow[]) ?? []);
     if (ct.data?.value) {
       try { const v = JSON.parse(ct.data.value); setContent({ en: v.en ?? '', fr: v.fr ?? '', ar: v.ar ?? '' }); setContentDirty(false); } catch { /* keep */ }
@@ -290,6 +293,14 @@ export default function AdminPanel() {
     setErrors(errs);
     setLoading(false);
   }, []);
+
+  const deleteCommunityPost = useCallback(async (row: CatchRow) => {
+    if (!supabase) return;
+    const { error } = await supabase.from('catch_posts').delete().eq('id', row.id);
+    if (error) { notify('Delete failed: ' + error.message, 'err'); return; }
+    setCommunityPosts((prev) => prev.filter((x) => x.id !== row.id));
+    notify('Public catch post deleted.');
+  }, [notify]);
 
   // Auth: track the Supabase user.
   useEffect(() => {
@@ -1072,6 +1083,37 @@ on conflict (user_id) do nothing;`}
 
         {view === 'catches' && (
           <>
+            <section className="adm-card flush" style={{ marginBottom: 16 }}>
+              <div style={{ padding: '12px 16px', borderBottom: '1px solid rgba(15,28,46,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <strong style={{ fontSize: '0.92rem' }}>Public Community Posts ({communityPosts.length})</strong>
+                <small style={{ opacity: 0.7 }}>Moderation · 1-click delete</small>
+              </div>
+              <div className="adm-table-wrap">
+                <table className="adm-table">
+                  <thead>
+                    <tr><th>Photo</th><th>Date</th><th>Author</th><th>Spot</th><th>Species</th><th>Notes</th><th /></tr>
+                  </thead>
+                  <tbody>
+                    {communityPosts.map((cp) => (
+                      <tr key={cp.id}>
+                        <td>
+                          {cp.image_data ? (
+                            <img src={cp.image_data} alt="" style={{ width: 44, height: 34, objectFit: 'cover', borderRadius: 6 }} />
+                          ) : '—'}
+                        </td>
+                        <td>{String(cp.created_at || '').slice(0, 10)}</td>
+                        <td>{cp.author_name || 'Angler'}</td>
+                        <td>{cp.spot_name || spotNameById.get(cp.spot_id) || cp.spot_id}</td>
+                        <td>{fishNameById.get(cp.species_id) ?? cp.species_id}</td>
+                        <td className="adm-notes">{cp.notes || '—'}</td>
+                        <td><button type="button" className="adm-btn tiny danger" onClick={() => void deleteCommunityPost(cp)}>Delete</button></td>
+                      </tr>
+                    ))}
+                    {communityPosts.length === 0 && <tr><td colSpan={7} className="adm-empty">No public community posts yet.</td></tr>}
+                  </tbody>
+                </table>
+              </div>
+            </section>
             <div className="adm-filters">
               <label>Spot
                 <select value={catchSpot} onChange={(e) => setCatchSpot(e.target.value)}>

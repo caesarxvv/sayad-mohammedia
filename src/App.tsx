@@ -21,7 +21,15 @@ import { MOHAMMEDIA_SPOTS } from './data/mohammediaSpots';
 import { FISH_SPECIES } from './data/fishSpecies';
 import { fetchFlowGrid, fetchMarineBundle, fetchSpotsForecast, loadCache, saveCache } from './services/openMeteo';
 import { supabase } from './services/supabase';
-import { fetchCommunityStats, loadCommunityCache, type CommunityMap } from './services/community';
+import {
+  fetchCommunityStats,
+  fetchRecentCatchCounts,
+  flushOfflineCatchQueue,
+  loadCommunityCache,
+  loadFavoriteSpots,
+  toggleFavoriteSpot,
+  type CommunityMap,
+} from './services/community';
 import { mergeFishRows, type FishRow } from './utils/fishOverrides';
 import { getConditionsAt } from './utils/conditions';
 import { calculateSpotScore } from './utils/spotScorer.js';
@@ -67,6 +75,10 @@ export default function App() {
   const [baseSpots, setBaseSpots] = useState<Spot[]>(DEFAULT_BASE_SPOTS);
   const [fishRows, setFishRows] = useState<FishRow[]>([]);
   const [community, setCommunity] = useState<CommunityMap>(() => loadCommunityCache());
+  const [recentCatchCounts, setRecentCatchCounts] = useState<Record<string, number>>({});
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(() => loadFavoriteSpots());
+  const [favOnly, setFavOnly] = useState(false);
+  const [locatingGps, setLocatingGps] = useState(false);
   const fishList = useMemo(() => mergeFishRows(FISH, fishRows), [fishRows]);
   const [depthBySpot, setDepthBySpot] = useState<Record<string, number>>(() => loadJSON('sayad.depthBySpot.v2', {}));
   const [customName, setCustomName] = useState('');
@@ -85,6 +97,25 @@ export default function App() {
   );
   const initialSpotRef = useRef<string | null>(pathSpotId || new URLSearchParams(routeSearch).get('spot'));
   const prevUserRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    const syncCommunity = () => {
+      void flushOfflineCatchQueue().then(() => fetchRecentCatchCounts(48)).then((counts) => {
+        if (alive) setRecentCatchCounts(counts);
+      });
+    };
+    syncCommunity();
+    window.addEventListener('online', syncCommunity);
+    return () => {
+      alive = false;
+      window.removeEventListener('online', syncCommunity);
+    };
+  }, []);
+
+  const handleToggleFavorite = useCallback((spotId: string) => {
+    setFavoriteIds(toggleFavoriteSpot(spotId));
+  }, []);
   const legalPage = legalPageFromPath();
 
   const navigate = useCallback((to: string) => {
@@ -497,8 +528,56 @@ export default function App() {
     setSelectedId(baseSpots[0]?.id ?? '');
   }, [selectedId, baseSpots, user]);
 
-  const markers = useMemo(() => scored.map((e) => ({ id: e.spot.id, label: spotShort(e.spot, lang), lat: e.spot.lat, lon: e.spot.lon, score: e.score.bite_score ?? e.score.overallScore, tier: e.score.tier, safetyLevel: e.score.safetyLevel, selected: e.spot.id === selectedId, custom: !!e.spot.custom, depthBand: bandForDepth(depthBySpot[e.spot.id]) })), [scored, lang, selectedId, depthBySpot]);
-  const markersKey = useMemo(() => markers.map((m) => `${m.id}:${m.score}:${m.tier}:${m.selected ? 1 : 0}:${m.depthBand ?? 'x'}`).join('|') + `|${lang}`, [markers, lang]);
+  const favSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
+  const markers = useMemo(() => {
+    const src = favOnly && favSet.size > 0 ? scored.filter((e) => favSet.has(e.spot.id)) : scored;
+    return src.map((e) => ({
+      id: e.spot.id,
+      label: spotShort(e.spot, lang),
+      lat: e.spot.lat,
+      lon: e.spot.lon,
+      score: e.score.bite_score ?? e.score.overallScore,
+      tier: e.score.tier,
+      safetyLevel: e.score.safetyLevel,
+      selected: e.spot.id === selectedId,
+      custom: !!e.spot.custom,
+      depthBand: bandForDepth(depthBySpot[e.spot.id]),
+      hot: (recentCatchCounts[e.spot.id] ?? 0) > 0,
+      favorite: favSet.has(e.spot.id),
+    }));
+  }, [scored, lang, selectedId, depthBySpot, recentCatchCounts, favSet, favOnly]);
+  const markersKey = useMemo(
+    () =>
+      markers
+        .map((m) => `${m.id}:${m.score}:${m.tier}:${m.selected ? 1 : 0}:${m.depthBand ?? 'x'}:${m.hot ? 1 : 0}:${m.favorite ? 1 : 0}`)
+        .join('|') + `|${lang}|${favOnly ? 1 : 0}`,
+    [markers, lang, favOnly],
+  );
+
+  const handleNearMe = useCallback(() => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) return;
+    setLocatingGps(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setLocatingGps(false);
+        const { latitude, longitude } = pos.coords;
+        const candidates = scored.length > 0 ? scored : allSpots.map((sp) => ({ spot: sp, score: null as any }));
+        if (!candidates.length) return;
+        const dist2 = (lat: number, lon: number) => {
+          const dLat = lat - latitude;
+          const dLon = (lon - longitude) * Math.cos((latitude * Math.PI) / 180);
+          return dLat * dLat + dLon * dLon;
+        };
+        const safe = candidates.filter((c) => !c.score || ((c.score.fishability_status ?? c.score.safetyLevel) !== 'HAZARDOUS' && c.score.safetyLevel !== 'DANGEROUS'));
+        const pool = safe.length > 0 ? safe : candidates;
+        pool.sort((a, b) => dist2(a.spot.lat, a.spot.lon) - dist2(b.spot.lat, b.spot.lon));
+        const best = pool[0]?.spot;
+        if (best) selectSpot(best, true);
+      },
+      () => setLocatingGps(false),
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 },
+    );
+  }, [scored, allSpots, selectSpot]);
   const savedSel = savedPins.find((p) => p.id === selectedId);
   const isSavedPin = !!savedSel;
   const customDirty = !!selectedEntry?.spot.custom && (!savedSel || savedSel.name !== customName.trim() || (savedSel.notes ?? '') !== customNotes.trim());
@@ -690,6 +769,30 @@ export default function App() {
         <MapView ref={mapRef} lang={lang} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={handleMapSelect} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} layerMode={layerMode} hourOffset={offset} hudTop={hudTop} t={t} />
       </Suspense>
       <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onRefresh={() => void load(true)} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} />
+      {!selectedSpotObj && (
+        <div className="map-quick-pills" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+          <button
+            type="button"
+            className="map-qpill glass"
+            onClick={handleNearMe}
+            disabled={locatingGps}
+          >
+            <span>{locatingGps ? '…' : '◎'}</span>
+            <span>{lang === 'ar' ? 'الأقرب لي' : lang === 'fr' ? 'Près de moi' : 'Near me'}</span>
+          </button>
+          {favoriteIds.length > 0 && (
+            <button
+              type="button"
+              className={`map-qpill glass${favOnly ? ' active' : ''}`}
+              aria-pressed={favOnly}
+              onClick={() => setFavOnly((v) => !v)}
+            >
+              <span>★</span>
+              <span>{lang === 'ar' ? `المفضلة (${favoriteIds.length})` : lang === 'fr' ? `Favoris (${favoriteIds.length})` : `Favorites (${favoriteIds.length})`}</span>
+            </button>
+          )}
+        </div>
+      )}
       {!online && <div className="offline-banner glass" role="status">{t('status.offlineBanner')}</div>}
       {selectedSpotObj && (
         <Suspense fallback={<aside className="detail-panel"><div className="card detail-card"><span className="spinner" aria-hidden="true" /></div></aside>}>
@@ -751,6 +854,8 @@ export default function App() {
               userName={user?.email?.split('@')[0] ?? null}
               onRequireAuth={() => setAuthOpen(true)}
               onOpenCommunity={(sid) => navigate(sid ? `/community?spot=${encodeURIComponent(sid)}` : '/community')}
+              isFavorite={favSet.has(selectedSpotObj.id)}
+              onToggleFavorite={handleToggleFavorite}
             />
           </aside>
         </Suspense>

@@ -313,6 +313,8 @@ export interface MarkerDatum {
   selected: boolean;
   custom: boolean;
   depthBand?: DepthBand;
+  hot?: boolean;
+  favorite?: boolean;
 }
 
 export interface AiSettings {

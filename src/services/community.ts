@@ -289,6 +289,61 @@ export async function rateSpot(
 // Live Supabase Catch Posts
 // ---------------------------------------------------------------------------
 
+const OFFLINE_QUEUE_KEY = 'masyad_offline_catch_queue_v1';
+const FAV_SPOTS_KEY = 'masyad_fav_spots_v1';
+
+export function loadFavoriteSpots(): string[] {
+  return readLocal<string[]>(FAV_SPOTS_KEY, []);
+}
+
+export function toggleFavoriteSpot(spotId: string): string[] {
+  const prev = loadFavoriteSpots();
+  const next = prev.includes(spotId) ? prev.filter((id) => id !== spotId) : [...prev, spotId];
+  writeLocal(FAV_SPOTS_KEY, next);
+  return next;
+}
+
+function dataUrlToBlob(dataUrl: string): { blob: Blob; ext: string; mime: string } | null {
+  try {
+    const match = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/.exec(dataUrl);
+    if (!match) return null;
+    const mime = match[1];
+    const b64 = match[2];
+    const binary = atob(b64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const ext = mime.includes('png') ? 'png' : mime.includes('webp') ? 'webp' : 'jpg';
+    return { blob: new Blob([bytes], { type: mime }), ext, mime };
+  } catch {
+    return null;
+  }
+}
+
+/** Uploads a catch photo data URL to Supabase Storage `catch-photos` bucket and returns its public URL. */
+export async function uploadCatchPhoto(imageData: string | null | undefined): Promise<string | null> {
+  if (!imageData) return null;
+  if (!imageData.startsWith('data:image/')) return imageData;
+  if (!supabase) return imageData;
+
+  const parsed = dataUrlToBlob(imageData);
+  if (!parsed) return imageData;
+
+  try {
+    const now = new Date();
+    const folder = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+    const rand = Math.random().toString(36).slice(2, 9);
+    const path = `${folder}/${Date.now()}-${rand}.${parsed.ext}`;
+    const { error } = await supabase.storage
+      .from('catch-photos')
+      .upload(path, parsed.blob, { contentType: parsed.mime, upsert: false, cacheControl: '31536000' });
+    if (error) return imageData;
+    const { data } = supabase.storage.from('catch-photos').getPublicUrl(path);
+    return data?.publicUrl || imageData;
+  } catch {
+    return imageData;
+  }
+}
+
 export async function fetchCatchPosts(limit = 60): Promise<{
   posts: CatchPost[];
   fromCloud: boolean;
@@ -313,6 +368,47 @@ export async function fetchCatchPosts(limit = 60): Promise<{
   return { posts: merged, fromCloud: true, error: null };
 }
 
+/** Fetches the latest public catches posted for a single spot (for SpotDetail). */
+export async function fetchSpotCatches(spotId: string, limit = 6): Promise<CatchPost[]> {
+  if (!spotId) return [];
+  const cached = loadCachedPosts().filter((p) => p.spot_id === spotId).slice(0, limit);
+  if (!supabase) return cached;
+  try {
+    const { data, error } = await supabase
+      .from('catch_posts')
+      .select('*')
+      .eq('spot_id', spotId)
+      .order('created_at', { ascending: false })
+      .limit(limit);
+    if (error || !data) return cached;
+    return (data as Array<Record<string, unknown>>).map(normalizePost);
+  } catch {
+    return cached;
+  }
+}
+
+/** Fetches per-spot catch counts posted in the last N hours (powers Hot-Spot pulse on map pins). */
+export async function fetchRecentCatchCounts(hours = 48): Promise<Record<string, number>> {
+  if (!supabase) return {};
+  try {
+    const sinceIso = new Date(Date.now() - hours * 3600 * 1000).toISOString();
+    const { data, error } = await supabase
+      .from('catch_posts')
+      .select('spot_id')
+      .gte('created_at', sinceIso)
+      .limit(200);
+    if (error || !data) return {};
+    const counts: Record<string, number> = {};
+    for (const row of data as Array<{ spot_id: string }>) {
+      if (!row?.spot_id) continue;
+      counts[row.spot_id] = (counts[row.spot_id] || 0) + 1;
+    }
+    return counts;
+  } catch {
+    return {};
+  }
+}
+
 export interface CreateCatchPostInput {
   spot_id: string;
   spot_name: string;
@@ -327,14 +423,67 @@ export interface CreateCatchPostInput {
   author_name: string;
 }
 
+type QueuedCatch = { localId: string; input: CreateCatchPostInput; createdAt: string };
+
+function enqueueOfflineCatch(localId: string, input: CreateCatchPostInput): void {
+  const q = readLocal<QueuedCatch[]>(OFFLINE_QUEUE_KEY, []);
+  q.push({ localId, input, createdAt: new Date().toISOString() });
+  writeLocal(OFFLINE_QUEUE_KEY, q.slice(-20));
+}
+
+/** Retries any catches saved while offline on the beach as soon as connectivity returns. */
+export async function flushOfflineCatchQueue(): Promise<number> {
+  if (!supabase || (typeof navigator !== 'undefined' && !navigator.onLine)) return 0;
+  const queue = readLocal<QueuedCatch[]>(OFFLINE_QUEUE_KEY, []);
+  if (queue.length === 0) return 0;
+
+  const remaining: QueuedCatch[] = [];
+  let flushed = 0;
+
+  for (const item of queue) {
+    const photoUrl = await uploadCatchPhoto(item.input.image_data);
+    const { data, error } = await supabase
+      .from('catch_posts')
+      .insert({
+        spot_id: item.input.spot_id,
+        spot_name: item.input.spot_name,
+        species_id: item.input.species_id,
+        bait_group: item.input.bait_group ?? null,
+        weight_kg: item.input.weight_kg ?? null,
+        length_cm: item.input.length_cm ?? null,
+        image_data: photoUrl,
+        notes: item.input.notes ?? null,
+        rating: item.input.rating ?? null,
+        user_id: item.input.user_id ?? null,
+        author_name: item.input.author_name,
+      })
+      .select('*')
+      .single();
+
+    if (!error && data) {
+      flushed += 1;
+      const saved = normalizePost(data as Record<string, unknown>);
+      const next = [saved, ...loadCachedPosts().filter((p) => p.id !== item.localId && p.id !== saved.id)].slice(0, 60);
+      writeLocal(POSTS_KEY, next);
+    } else {
+      remaining.push(item);
+    }
+  }
+
+  writeLocal(OFFLINE_QUEUE_KEY, remaining);
+  return flushed;
+}
+
 export async function createCatchPost(input: CreateCatchPostInput): Promise<{
   post: CatchPost;
   storedInCloud: boolean;
+  queuedOffline?: boolean;
   error: string | null;
 }> {
   const nowIso = new Date().toISOString();
+  const localId = `local-${Date.now()}`;
   const fallbackPost: CatchPost = {
-    id: `local-${Date.now()}`,
+    id: localId,
     spot_id: input.spot_id,
     spot_name: input.spot_name,
     species_id: input.species_id,
@@ -350,35 +499,57 @@ export async function createCatchPost(input: CreateCatchPostInput): Promise<{
     created_at: nowIso,
   };
 
-  if (supabase) {
-    const { data, error } = await supabase
-      .from('catch_posts')
-      .insert({
-        spot_id: input.spot_id,
-        spot_name: input.spot_name,
-        species_id: input.species_id,
-        bait_group: input.bait_group ?? null,
-        weight_kg: input.weight_kg ?? null,
-        length_cm: input.length_cm ?? null,
-        image_data: input.image_data ?? null,
-        notes: input.notes ?? null,
-        rating: input.rating ?? null,
-        user_id: input.user_id ?? null,
-        author_name: input.author_name,
-      })
-      .select('*')
-      .single();
-
-    if (!error && data) {
-      const saved = normalizePost(data as Record<string, unknown>);
-      const next = [saved, ...loadCachedPosts().filter((p) => p.id !== saved.id)].slice(0, 60);
-      writeLocal(POSTS_KEY, next);
-      return { post: saved, storedInCloud: true, error: null };
-    }
-
+  const isOffline = typeof navigator !== 'undefined' && !navigator.onLine;
+  if (supabase && isOffline) {
+    enqueueOfflineCatch(localId, input);
     const next = [fallbackPost, ...loadCachedPosts()].slice(0, 60);
     writeLocal(POSTS_KEY, next);
-    return { post: fallbackPost, storedInCloud: false, error: error?.message ?? 'Upload failed' };
+    return { post: fallbackPost, storedInCloud: false, queuedOffline: true, error: null };
+  }
+
+  if (supabase) {
+    try {
+      const photoUrl = await uploadCatchPhoto(input.image_data);
+      const { data, error } = await supabase
+        .from('catch_posts')
+        .insert({
+          spot_id: input.spot_id,
+          spot_name: input.spot_name,
+          species_id: input.species_id,
+          bait_group: input.bait_group ?? null,
+          weight_kg: input.weight_kg ?? null,
+          length_cm: input.length_cm ?? null,
+          image_data: photoUrl,
+          notes: input.notes ?? null,
+          rating: input.rating ?? null,
+          user_id: input.user_id ?? null,
+          author_name: input.author_name,
+        })
+        .select('*')
+        .single();
+
+      if (!error && data) {
+        const saved = normalizePost(data as Record<string, unknown>);
+        const next = [saved, ...loadCachedPosts().filter((p) => p.id !== saved.id)].slice(0, 60);
+        writeLocal(POSTS_KEY, next);
+        return { post: saved, storedInCloud: true, error: null };
+      }
+
+      enqueueOfflineCatch(localId, input);
+      const next = [fallbackPost, ...loadCachedPosts()].slice(0, 60);
+      writeLocal(POSTS_KEY, next);
+      return { post: fallbackPost, storedInCloud: false, queuedOffline: true, error: error?.message ?? 'Upload failed' };
+    } catch (err) {
+      enqueueOfflineCatch(localId, input);
+      const next = [fallbackPost, ...loadCachedPosts()].slice(0, 60);
+      writeLocal(POSTS_KEY, next);
+      return {
+        post: fallbackPost,
+        storedInCloud: false,
+        queuedOffline: true,
+        error: err instanceof Error ? err.message : 'Network error',
+      };
+    }
   }
 
   const next = [fallbackPost, ...loadCachedPosts()].slice(0, 60);

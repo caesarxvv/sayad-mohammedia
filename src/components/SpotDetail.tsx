@@ -8,10 +8,12 @@ import { getConditionsAt, applyImportedTide } from '../utils/conditions';
 import { moonPhase } from '../utils/astro.js';
 import { supabase } from '../services/supabase';
 import {
+  fetchSpotCatches,
   fetchSpotRatingStats,
   getLocalSpotRatingStats,
   rateSpot,
   spotTotals,
+  type CatchPost,
   type CommunityMap,
 } from '../services/community';
 import Sparkline from './Sparkline';
@@ -59,6 +61,8 @@ type Props = {
   userName?: string | null;
   onRequireAuth?: () => void;
   onOpenCommunity?: (spotId?: string) => void;
+  isFavorite?: boolean;
+  onToggleFavorite?: (spotId: string) => void;
 };
 
 type TabId = 'fish' | 'tides' | 'conditions' | 'rig';
@@ -409,17 +413,24 @@ export default function SpotDetail({
   userName,
   onRequireAuth,
   onOpenCommunity,
+  isFavorite = false,
+  onToggleFavorite,
 }: Props) {
   const c = D[lang] ?? D.en;
   const [tab, setTab] = useState<TabId>('fish');
   const [quickCatchOpen, setQuickCatchOpen] = useState(false);
   const [quickCatchToast, setQuickCatchToast] = useState<string | null>(null);
+  const [spotCatches, setSpotCatches] = useState<CatchPost[]>([]);
+  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const [ratingStats, setRatingStats] = useState(() => getLocalSpotRatingStats(spot.id));
   useEffect(() => {
     let active = true;
     setRatingStats(getLocalSpotRatingStats(spot.id));
     void fetchSpotRatingStats(spot.id).then((fresh) => {
       if (active) setRatingStats(fresh);
+    });
+    void fetchSpotCatches(spot.id, 6).then((list) => {
+      if (active) setSpotCatches(list);
     });
     return () => {
       active = false;
@@ -507,17 +518,25 @@ export default function SpotDetail({
   const custom = Boolean(displaySpot.custom);
   const totals = useMemo(() => spotTotals(community ?? {}, displaySpot.id), [community, displaySpot.id]);
 
-  // Hourly bite scores for the next 24 h, used by the live hour strip.
+  // Hourly bite scores for the next 24h (strip) + top 3 safe Golden Windows across 48h.
   const dayPlan = useMemo(() => {
     if (!forecast) return null;
-    const total = Math.min(24, forecast.weatherSeries.time.length);
-    const hours: { i: number; iso: string; bite: number; hazard: boolean }[] = [];
-    for (let i = 0; i < total; i++) {
+    const total48 = Math.min(48, forecast.weatherSeries.time.length);
+    const hours48: { i: number; iso: string; bite: number; hazard: boolean; tide: string; swell: number }[] = [];
+    for (let i = 0; i < total48; i++) {
       const cond = getConditionsAt(forecast, i);
       const s = calculateSpotScore(forecast.spot, cond.marine, cond.weather, cond.tide, community ?? null) as any;
-      hours.push({ i, iso: cond.iso, bite: s.bite_score, hazard: s.fishability_status === 'HAZARDOUS' });
+      hours48.push({
+        i,
+        iso: cond.iso,
+        bite: s.bite_score,
+        hazard: s.fishability_status === 'HAZARDOUS' || s.safetyLevel === 'DANGEROUS',
+        tide: String(cond.tide?.state || 'rising'),
+        swell: Number(cond.marine?.swellWaveHeight ?? 0),
+      });
     }
-    // Best block of 3 consecutive safe hours.
+    const hours = hours48.slice(0, 24);
+    // Best block of 3 consecutive safe hours in next 24h.
     let best: { start: number; end: number; avg: number } | null = null;
     for (let i = 0; i + 3 <= hours.length; i++) {
       const block = hours.slice(i, i + 3);
@@ -525,8 +544,41 @@ export default function SpotDetail({
       const avg = Math.round(block.reduce((a, h) => a + h.bite, 0) / 3);
       if (!best || avg > best.avg) best = { start: i, end: i + 3, avg };
     }
-    return { hours, best };
+    // Top 3 distinct safe golden windows across 48h (at least 5 hours apart)
+    const safeSorted = hours48.filter((h) => !h.hazard).sort((a, b) => b.bite - a.bite);
+    const goldenWindows: typeof hours48 = [];
+    for (const h of safeSorted) {
+      if (goldenWindows.length >= 3) break;
+      if (goldenWindows.every((g) => Math.abs(g.i - h.i) >= 5)) {
+        goldenWindows.push(h);
+      }
+    }
+    goldenWindows.sort((a, b) => a.i - b.i);
+    return { hours, best, goldenWindows };
   }, [forecast, community]);
+
+  // Barometric pressure 6h trend + coastal water clarity proxy
+  const coastalIntel = useMemo(() => {
+    if (!forecast || !entry) return null;
+    const idx = Math.max(0, Math.min(entry.offset ?? 0, forecast.weatherSeries.time.length - 1));
+    const pSeries = (forecast.weatherSeries as any).pressureMsl as number[] | undefined;
+    const pNow = Array.isArray(pSeries) ? pSeries[idx] : undefined;
+    const pPrev = Array.isArray(pSeries) ? pSeries[Math.max(0, idx - 6)] : undefined;
+    const pDelta = typeof pNow === 'number' && typeof pPrev === 'number' ? pNow - pPrev : 0;
+
+    let pressureKind: 'drop' | 'rise' | 'steady' = 'steady';
+    if (pDelta <= -1.8) pressureKind = 'drop';
+    else if (pDelta >= 1.8) pressureKind = 'rise';
+
+    const swell = entry.conditions?.marine?.swellWaveHeight ?? 0;
+    const wind = entry.conditions?.weather?.windSpeed ?? 0;
+    const turbidityIndex = swell + wind * 0.025;
+    let clarity: 'clear' | 'milky' | 'turbid' = 'milky';
+    if (turbidityIndex < 1.05) clarity = 'clear';
+    else if (turbidityIndex > 2.25) clarity = 'turbid';
+
+    return { pDelta, pNow, pressureKind, clarity };
+  }, [forecast, entry]);
 
   const switchTab = (id: TabId) => {
     setTab(id);
@@ -612,6 +664,18 @@ export default function SpotDetail({
       <div className="dx-head-title">
         <h2>{title}</h2>
         <div className="dx-head-actions">
+          {onToggleFavorite && (
+            <button
+              type="button"
+              className={`icon-btn small dx-fav-btn${isFavorite ? ' active' : ''}`}
+              onClick={() => onToggleFavorite(displaySpot.id)}
+              aria-pressed={isFavorite}
+              title={lang === 'ar' ? 'المفضلة' : lang === 'fr' ? 'Favori' : 'Favorite spot'}
+              aria-label={lang === 'ar' ? 'إضافة للمفضلة' : lang === 'fr' ? 'Ajouter aux favoris' : 'Toggle favorite'}
+            >
+              {isFavorite ? '★' : '☆'}
+            </button>
+          )}
           <button
             type="button"
             className="dx-catch-btn"
@@ -1151,6 +1215,105 @@ export default function SpotDetail({
         )}
         {tab === 'fish' && (
           <>
+            {/* Coastal Intel: Pressure Trend & Water Clarity */}
+            {coastalIntel && (
+              <div className="dx-intel-strip">
+                <span className={`dx-intel-pill ${coastalIntel.pressureKind === 'drop' ? 'hot' : ''}`}>
+                  {coastalIntel.pressureKind === 'drop'
+                    ? (lang === 'ar' ? '↘ ضغط منخفض · نشاط قوي' : lang === 'fr' ? '↘ Pression en baisse · Pic' : '↘ Pressure falling · Bite trigger')
+                    : coastalIntel.pressureKind === 'rise'
+                      ? (lang === 'ar' ? '↗ ضغط مرتفع' : lang === 'fr' ? '↗ Pression en hausse' : '↗ Pressure rising')
+                      : (lang === 'ar' ? '→ ضغط مستقر' : lang === 'fr' ? '→ Pression stable' : '→ Pressure steady')}
+                  {typeof coastalIntel.pNow === 'number' ? ` · ${Math.round(coastalIntel.pNow)} hPa` : ''}
+                </span>
+                <span className={`dx-intel-pill clarity-${coastalIntel.clarity}`}>
+                  {coastalIntel.clarity === 'clear'
+                    ? (lang === 'ar' ? '💧 مياه صافية (طعوم دقيقة)' : lang === 'fr' ? '💧 Eau claire (finesse)' : '💧 Clear water · Finesse')
+                    : coastalIntel.clarity === 'milky'
+                      ? (lang === 'ar' ? '🌊 مياه رغوية (ممتازة للدرعي)' : lang === 'fr' ? '🌊 Eau teintée (top loup)' : '🌊 Milky/foamy · Prime bass')
+                      : (lang === 'ar' ? '🌪 مياه عكرة (طعوم ذات رائحة)' : lang === 'fr' ? '🌪 Eau chargée (appâts odorants)' : '🌪 Churned · Scented bait')}
+                </span>
+              </div>
+            )}
+
+            {/* Best 48h Safe Fishing Windows (1-tap timeline jump) */}
+            {dayPlan && dayPlan.goldenWindows.length > 0 && (
+              <div className="dx-golden-box">
+                <div className="dx-golden-head">
+                  <strong>
+                    {lang === 'ar' ? 'أفضل أوقات الصيد (48 ساعة)' : lang === 'fr' ? 'Meilleurs créneaux (48h)' : 'Best fishing windows (48h)'}
+                  </strong>
+                  <span>{lang === 'ar' ? 'اضغط للانتقال' : lang === 'fr' ? 'Appuyer pour voir' : 'Tap to jump'}</span>
+                </div>
+                <div className="dx-golden-row">
+                  {dayPlan.goldenWindows.map((win) => {
+                    const active = win.i === (entry?.offset ?? -1);
+                    const d = new Date(win.iso);
+                    const dayStr = d.toLocaleDateString(localeOf(lang), { weekday: 'short' });
+                    const timeStr = fmtTime(win.iso, lang);
+                    return (
+                      <button
+                        key={win.i}
+                        type="button"
+                        className={`dx-golden-btn${active ? ' active' : ''}`}
+                        onClick={() => onOffset(win.i)}
+                      >
+                        <span className="dx-golden-when">{dayStr} · {timeStr}</span>
+                        <span className="dx-golden-meta">
+                          <b>{win.bite}/100</b>
+                          <span>{win.tide === 'rising' ? '↗' : '↘'} {win.swell.toFixed(1)}m</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Live Recent Public Catches Here */}
+            {spotCatches.length > 0 && (
+              <div className="dx-spot-catches">
+                <div className="dx-golden-head">
+                  <strong>
+                    {lang === 'ar' ? 'آخر الصيد في هذا الموقع' : lang === 'fr' ? 'Dernières prises ici' : 'Recent catches here'}
+                  </strong>
+                  {onOpenCommunity && (
+                    <button
+                      type="button"
+                      className="qc-link-btn"
+                      onClick={() => onOpenCommunity(displaySpot.id)}
+                    >
+                      {lang === 'ar' ? 'عرض الكل ←' : lang === 'fr' ? 'Tout voir →' : 'See all →'}
+                    </button>
+                  )}
+                </div>
+                <div className="dx-catches-strip">
+                  {spotCatches.map((post) => {
+                    const f = fishById(fishList, post.species_id);
+                    const fLabel = f ? fishName(f, lang) : post.species_id;
+                    return (
+                      <div key={post.id} className="dx-catch-mini">
+                        {post.image_data && (
+                          <button
+                            type="button"
+                            className="dx-catch-thumb-btn"
+                            onClick={() => setLightboxImg(post.image_data || null)}
+                            aria-label={fLabel}
+                          >
+                            <img src={post.image_data} alt={fLabel} loading="lazy" />
+                          </button>
+                        )}
+                        <div className="dx-catch-mini-body">
+                          <strong>{f?.emoji ?? '🐟'} {fLabel}</strong>
+                          <span>{post.author_name} · {new Date(post.created_at).toLocaleDateString()}</span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             <div className="dx-section-head">
               <h3>{c.fishTitle}</h3>
               <span>{c.fishSub}</span>
@@ -1646,16 +1809,37 @@ export default function SpotDetail({
         userName={userName}
         onRequireAuth={onRequireAuth}
         onClose={() => setQuickCatchOpen(false)}
-        onSaved={(_post, storedInCloud) => {
+        onSaved={(newPost, storedInCloud) => {
           void loadCatches().then(setCatches);
           void fetchSpotRatingStats(displaySpot.id).then(setRatingStats);
+          if (newPost && newPost.spot_id === displaySpot.id) {
+            setSpotCatches((prev) => [newPost, ...prev.filter((p) => p.id !== newPost.id)].slice(0, 6));
+          }
           const msg = storedInCloud
-            ? (lang === 'ar' ? 'تم نشر الصيد!' : lang === 'fr' ? 'Prise publiée !' : 'Catch posted!')
-            : (lang === 'ar' ? 'حُفظ على جهازك' : lang === 'fr' ? 'Enregistrée sur cet appareil' : 'Saved on this device');
+            ? (lang === 'ar' ? 'تم نشر الصيد للجميع!' : lang === 'fr' ? 'Prise publiée !' : 'Catch posted publicly!')
+            : (lang === 'ar' ? 'حُفظ وسيُرفع عند عودة الإنترنت' : lang === 'fr' ? 'Enregistrée (envoi auto en ligne)' : 'Saved · will upload when online');
           setQuickCatchToast(msg);
           window.setTimeout(() => setQuickCatchToast(null), 5000);
         }}
       />
+      {lightboxImg && (
+        <div
+          className="comm-lightbox"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightboxImg(null)}
+        >
+          <button
+            type="button"
+            className="comm-lightbox-close"
+            onClick={() => setLightboxImg(null)}
+            aria-label="Close"
+          >
+            ✕
+          </button>
+          <img src={lightboxImg} alt="" onClick={(e) => e.stopPropagation()} />
+        </div>
+      )}
     </section>
   );
 }

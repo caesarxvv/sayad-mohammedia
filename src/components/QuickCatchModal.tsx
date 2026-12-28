@@ -167,6 +167,7 @@ export default function QuickCatchModal({
   const [speciesId, setSpeciesId] = useState<string>(
     () => suggestedSpeciesIds?.[0] || FISH_SPECIES[0]?.id || 'SP-01'
   );
+  const [fishQuery, setFishQuery] = useState<string>('');
   const [imageData, setImageData] = useState<string | null>(null);
   const [showMore, setShowMore] = useState<boolean>(false);
   const [guestName, setGuestName] = useState<string>(() => loadGuestName());
@@ -190,6 +191,7 @@ export default function QuickCatchModal({
     if (suggestedSpeciesIds && suggestedSpeciesIds.length > 0) {
       setSpeciesId(suggestedSpeciesIds[0]);
     }
+    setFishQuery('');
     setErrorMsg(null);
   }, [open, initialSpotId, suggestedSpeciesIds, spots]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -202,7 +204,20 @@ export default function QuickCatchModal({
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
+  const filteredFish = useMemo(() => {
+    const q = fishQuery.trim().toLowerCase();
+    if (!q) return FISH_SPECIES;
+    return FISH_SPECIES.filter((f) => {
+      const hay = [f.nameEn, f.nameFr, f.nameAr, (f as any).nameDarija, f.scientific]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return hay.includes(q);
+    });
+  }, [fishQuery]);
+
   const quickFish = useMemo(() => {
+    if (fishQuery.trim()) return filteredFish.slice(0, 6);
     const ids = (suggestedSpeciesIds && suggestedSpeciesIds.length > 0)
       ? suggestedSpeciesIds
       : ['SP-01', 'SP-02', 'SP-03', 'SP-04', 'SP-05'];
@@ -210,7 +225,7 @@ export default function QuickCatchModal({
       .map((id) => FISH_SPECIES.find((f) => f.id === id))
       .filter((f): f is (typeof FISH_SPECIES)[number] => Boolean(f));
     return found.length > 0 ? found.slice(0, 5) : FISH_SPECIES.slice(0, 5);
-  }, [suggestedSpeciesIds]);
+  }, [suggestedSpeciesIds, fishQuery, filteredFish]);
 
   if (!open) return null;
 
@@ -364,9 +379,29 @@ export default function QuickCatchModal({
             )}
           </div>
 
-          {/* 2. Fish Type (1-tap chips + full list) */}
+          {/* 2. Fish Type (instant search + 1-tap chips + full list) */}
           <div className="qc-field">
             <span className="qc-label">{c.fish}</span>
+            <input
+              type="search"
+              className="qc-input qc-search"
+              placeholder={lang === 'ar' ? 'ابحث بالدارجة أو العربية (درعي، شرغو...)' : lang === 'fr' ? 'Rechercher (loup, sar, dorade...)' : 'Search fish (bass, sargus, derai...)'}
+              value={fishQuery}
+              onChange={(e) => {
+                setFishQuery(e.target.value);
+                const q = e.target.value.trim().toLowerCase();
+                if (q) {
+                  const first = FISH_SPECIES.find((f) =>
+                    [f.nameEn, f.nameFr, f.nameAr, (f as any).nameDarija, f.scientific]
+                      .filter(Boolean)
+                      .join(' ')
+                      .toLowerCase()
+                      .includes(q)
+                  );
+                  if (first) setSpeciesId(first.id);
+                }
+              }}
+            />
             <div className="qc-chips">
               {quickFish.map((f) => (
                 <button
@@ -385,7 +420,7 @@ export default function QuickCatchModal({
               onChange={(e) => setSpeciesId(e.target.value)}
               required
             >
-              {FISH_SPECIES.map((f) => (
+              {(filteredFish.length > 0 ? filteredFish : FISH_SPECIES).map((f) => (
                 <option key={f.id} value={f.id}>
                   {f.emoji} {fishLabel(f, lang)}
                 </option>

@@ -8,6 +8,7 @@ import {
   fetchCatchPosts,
   fetchSpotReviews,
   fetchUserLikes,
+  flushOfflineCatchQueue,
   getLocalSpotRatingStats,
   loadCachedLikes,
   loadCachedPosts,
@@ -51,19 +52,21 @@ const COPY: Record<Lang, Record<string, string>> = {
     emptySub: 'Be the first to share a catch from Morocco’s coast.',
     angler: 'Angler',
     deleteBtn: 'Delete',
+    shareBtn: 'Share',
+    copied: 'Link copied!',
     guestLine: 'Sign in to publish your catches & reviews to everyone',
     signIn: 'Sign in',
     postedCloud: 'Catch posted!',
-    postedLocal: 'Saved on this device. Sign in to publish publicly.',
+    postedLocal: 'Saved offline · will upload when online.',
     reviewSaved: 'Review published!',
-    reviewLocal: 'Saved on this device. Sign in to publish publicly.',
+    reviewLocal: 'Saved on this device.',
     reviewHeading: 'Rate a Spot',
     reviewPh: 'Quick note on access, bottom, or best tide (optional)...',
     reviewSubmit: 'Publish Review',
     saving: 'Saving...',
     noReviews: 'No reviews for this spot yet.',
     openOnMap: 'Map',
-    localOnly: 'This device',
+    localOnly: 'Queued offline',
     loading: 'Loading...',
   },
   fr: {
@@ -79,19 +82,21 @@ const COPY: Record<Lang, Record<string, string>> = {
     emptySub: 'Soyez le premier à partager une prise sur la côte marocaine.',
     angler: 'Pêcheur',
     deleteBtn: 'Supprimer',
+    shareBtn: 'Partager',
+    copied: 'Lien copié !',
     guestLine: 'Connectez-vous pour publier vos prises et avis pour tous',
     signIn: 'Connexion',
     postedCloud: 'Prise publiée !',
-    postedLocal: 'Enregistrée sur cet appareil. Connectez-vous pour publier.',
+    postedLocal: 'Enregistrée hors-ligne · envoi auto en ligne.',
     reviewSaved: 'Avis publié !',
-    reviewLocal: 'Enregistré sur cet appareil. Connectez-vous pour publier.',
+    reviewLocal: 'Enregistré sur cet appareil.',
     reviewHeading: 'Noter un spot',
     reviewPh: 'Accès, fond ou meilleure marée (optionnel)...',
     reviewSubmit: 'Publier',
     saving: 'Envoi...',
     noReviews: 'Aucun avis pour ce spot.',
     openOnMap: 'Carte',
-    localOnly: 'Appareil',
+    localOnly: 'En attente',
     loading: 'Chargement...',
   },
   ar: {
@@ -107,19 +112,21 @@ const COPY: Record<Lang, Record<string, string>> = {
     emptySub: 'كن أول من يشارك صيده من الساحل المغربي.',
     angler: 'صياد',
     deleteBtn: 'حذف',
+    shareBtn: 'مشاركة',
+    copied: 'تم نسخ الرابط!',
     guestLine: 'سجّل الدخول لنشر صيدك وتقييماتك للجميع',
     signIn: 'تسجيل الدخول',
     postedCloud: 'تم نشر الصيد بنجاح!',
-    postedLocal: 'حُفظ على جهازك فقط. سجّل الدخول للنشر للجميع.',
+    postedLocal: 'حُفظ بدون إنترنت وسيُرفع تلقائياً عند الاتصال.',
     reviewSaved: 'تم نشر التقييم!',
-    reviewLocal: 'حُفظ على جهازك. سجّل الدخول للنشر للجميع.',
+    reviewLocal: 'حُفظ على جهازك.',
     reviewHeading: 'قيّم موقع صيد',
     reviewPh: 'ملاحظة سريعة عن الوصول أو القاع أو المد (اختياري)...',
     reviewSubmit: 'نشر التقييم',
     saving: 'جاري الحفظ...',
     noReviews: 'لا توجد تقييمات لهذا الموقع بعد.',
     openOnMap: 'الخريطة',
-    localOnly: 'جهازك فقط',
+    localOnly: 'في الانتظار',
     loading: 'جاري التحميل...',
   },
 };
@@ -157,6 +164,7 @@ export default function CommunityView({
   const [composerOpen, setComposerOpen] = useState<boolean>(false);
   const [composerSpotId, setComposerSpotId] = useState<string | undefined>(undefined);
   const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
+  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
 
   // Feed state
   const [posts, setPosts] = useState<CatchPost[]>(() => loadCachedPosts());
@@ -205,6 +213,7 @@ export default function CommunityView({
     setLoadingCloud(true);
     setSyncError(null);
     try {
+      await flushOfflineCatchQueue();
       const [postsRes, reviewsRes, ratingsRes, likesList] = await Promise.all([
         fetchCatchPosts(60),
         fetchSpotReviews(100),
@@ -226,7 +235,20 @@ export default function CommunityView({
 
   useEffect(() => {
     void refreshAll();
+    const onOnline = () => { void refreshAll(); };
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
   }, [refreshAll]);
+
+  const shareCatch = useCallback((post: CatchPost, fishText: string, spotText: string) => {
+    const url = `${window.location.origin}/community?spot=${encodeURIComponent(post.spot_id)}`;
+    const text = `${fishText} @ ${spotText} — Masyad`;
+    if (navigator.share) {
+      navigator.share({ title: fishText, text, url }).catch(() => {});
+    } else {
+      navigator.clipboard?.writeText(`${text}\n${url}`).then(() => showToast(c.copied)).catch(() => {});
+    }
+  }, [c.copied, showToast]);
 
   const toggleLike = async (postId: string) => {
     const already = likedIds.includes(postId);
@@ -446,12 +468,19 @@ export default function CommunityView({
                 return (
                   <article key={post.id} className="comm-card comm-min-card">
                     {post.image_data && (
-                      <img
-                        src={post.image_data}
-                        alt={fish ? fishLabel(fish, lang) : post.species_id}
-                        className="comm-card-img comm-min-img"
-                        loading="lazy"
-                      />
+                      <button
+                        type="button"
+                        className="comm-img-btn"
+                        onClick={() => setLightboxImg(post.image_data || null)}
+                        aria-label={fish ? fishLabel(fish, lang) : post.species_id}
+                      >
+                        <img
+                          src={post.image_data}
+                          alt={fish ? fishLabel(fish, lang) : post.species_id}
+                          className="comm-card-img comm-min-img"
+                          loading="lazy"
+                        />
+                      </button>
                     )}
                     <div className="comm-card-body">
                       <div className="comm-card-top">
@@ -490,6 +519,21 @@ export default function CommunityView({
                             onClick={() => void toggleLike(post.id)}
                           >
                             {liked ? '♥' : '♡'} {post.likes_count || 0}
+                          </button>
+                          <button
+                            type="button"
+                            className="comm-like-btn"
+                            title={c.shareBtn}
+                            aria-label={c.shareBtn}
+                            onClick={() =>
+                              shareCatch(
+                                post,
+                                fish ? `${fish.emoji} ${fishLabel(fish, lang)}` : post.species_id,
+                                displaySpotName
+                              )
+                            }
+                          >
+                            ↗
                           </button>
                           {(isLocalOnly || (userId && post.user_id === userId)) && (
                             <button
@@ -666,6 +710,25 @@ export default function CommunityView({
           showToast(storedInCloud ? c.postedCloud : c.postedLocal);
         }}
       />
+
+      {lightboxImg && (
+        <div
+          className="comm-lightbox"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightboxImg(null)}
+        >
+          <button
+            type="button"
+            className="comm-lightbox-close"
+            onClick={() => setLightboxImg(null)}
+            aria-label="Close"
+          >
+            ✕
+          </button>
+          <img src={lightboxImg} alt="" onClick={(e) => e.stopPropagation()} />
+        </div>
+      )}
     </div>
   );
 }

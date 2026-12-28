@@ -4415,4 +4415,292 @@
   font-weight: 700;
 }
 
+/* Favorite star in SpotDetail header */
+.dx-fav-btn {
+  font-size: 1rem;
+  color: #64748b;
+}
+
+.dx-fav-btn.active {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+/* Coastal Intel (Pressure Trend & Water Clarity) */
+.dx-intel-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.dx-intel-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.dx-intel-pill.hot {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid rgba(15, 157, 138, 0.25);
+}
+
+.dx-intel-pill.clarity-milky {
+  background: #f0f9ff;
+  color: #0369a1;
+}
+
+.dx-intel-pill.clarity-turbid {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* 48h Golden Fishing Windows 1-Tap Planner */
+.dx-golden-box {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 28, 46, 0.08);
+}
+
+.dx-golden-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.dx-golden-head strong {
+  color: #0f1c2e;
+  font-size: 0.82rem;
+}
+
+.dx-golden-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dx-golden-btn {
+  display: grid;
+  gap: 3px;
+  text-align: start;
+  padding: 8px 9px;
+  border-radius: 11px;
+  border: 1px solid #dbe4ee;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dx-golden-btn:hover,
+.dx-golden-btn.active {
+  border-color: #0f9d8a;
+  background: #ecfdf5;
+}
+
+.dx-golden-when {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dx-golden-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.dx-golden-meta b {
+  color: #0b8778;
+  font-weight: 800;
+}
+
+/* Live Recent Catches Here Strip inside SpotDetail */
+.dx-spot-catches {
+  margin-bottom: 14px;
+}
+
+.dx-catches-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.dx-catch-mini {
+  flex: 0 0 156px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 28, 46, 0.08);
+  border-radius: 13px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dx-catch-thumb-btn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+  display: block;
+}
+
+.dx-catch-thumb-btn img {
+  display: block;
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+}
+
+.dx-catch-mini-body {
+  padding: 7px 9px;
+  display: grid;
+  gap: 2px;
+}
+
+.dx-catch-mini-body strong {
+  font-size: 0.78rem;
+  color: #0f1c2e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dx-catch-mini-body span {
+  font-size: 0.7rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Clickable image & Full-screen Photo Lightbox */
+.comm-img-btn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+  display: block;
+  width: 100%;
+}
+
+.comm-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(8, 15, 26, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.comm-lightbox img {
+  max-width: 94vw;
+  max-height: 88dvh;
+  border-radius: 14px;
+  object-fit: contain;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.comm-lightbox-close {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top, 16px));
+  inset-inline-end: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Floating Map Quick Pills (Near Me + Favorites) */
+.map-quick-pills {
+  position: fixed;
+  top: calc(var(--hud-top, 76px) + 10px);
+  inset-inline-start: 12px;
+  z-index: 22;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .map-quick-pills {
+    inset-inline-start: 84px;
+  }
+}
+
+.map-qpill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 28, 46, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f1c2e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 28, 46, 0.1);
+}
+
+.map-qpill:hover {
+  background: #ffffff;
+}
+
+.map-qpill.active {
+  background: #0f9d8a;
+  border-color: #0f9d8a;
+  color: #ffffff;
+}
+
+/* Hot-Spot 48h Pulse & Favorite Spot Ring on Map Pins */
+@keyframes hotSpotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(15, 157, 138, 0.55); }
+  70% { box-shadow: 0 0 0 10px rgba(15, 157, 138, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(15, 157, 138, 0); }
+}
+
+.spot-marker.hot-spot .marker-pin {
+  animation: hotSpotPulse 2.2s infinite;
+}
+
+.spot-marker.fav-spot .marker-pin {
+  outline: 2px solid #f59e0b;
+  outline-offset: 1px;
+}
+
+.qc-search {
+  font-size: 0.82rem;
+  padding: 7px 11px;
+  background: #f8fafc;
+}
+
+
 

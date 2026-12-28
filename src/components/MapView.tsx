@@ -732,7 +732,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
         entry = { marker, el, label, score };
         pool.set(m.id, entry);
       }
-      entry.el.className = `maplibregl-marker maplibregl-marker-anchor-bottom spot-marker tier-${m.tier}${m.selected ? ' selected' : ''}${m.custom ? ' custom' : ''}${isDanger(m.safetyLevel) ? ' danger' : ''} depth-${m.depthBand ?? 'unknown'}`;
+      entry.el.className = `maplibregl-marker maplibregl-marker-anchor-bottom spot-marker tier-${m.tier}${m.selected ? ' selected' : ''}${m.custom ? ' custom' : ''}${m.hot ? ' hot-spot' : ''}${m.favorite ? ' fav-spot' : ''}${isDanger(m.safetyLevel) ? ' danger' : ''} depth-${m.depthBand ?? 'unknown'}`;
       entry.el.title = `${m.label} · ${m.score}/100 · ${m.safetyLevel}`;
       entry.el.setAttribute('aria-label', `${m.label}: ${m.score} out of 100, ${m.safetyLevel}`);
       if (entry.label.textContent !== m.label) entry.label.textContent = m.label;

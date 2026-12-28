@@ -621,7 +621,7 @@ export default function SpotDetail({
             title="Esc"
           >
             <span>{lang === 'ar' ? '→' : '←'}</span>
-            <span>{lang === 'ar' ? 'العودة للخريطة' : lang === 'fr' ? 'Retour carte' : 'Back to Map'}</span>
+            <span>{lang === 'ar' ? 'رجوع' : lang === 'fr' ? 'Retour' : 'Back'}</span>
             <kbd>Esc</kbd>
           </button>
           <button type="button" className="icon-btn small" onClick={onClose} aria-label={t('btn.close')} title="Esc">

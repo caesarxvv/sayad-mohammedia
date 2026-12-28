@@ -92,9 +92,11 @@ export default function FishRankShowcase({
     const el = trackRef.current;
     if (!el) return;
     const child = el.children[clamped] as HTMLElement | undefined;
-    if (child) {
-      child.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-    }
+    if (!child) return;
+    const elRect = el.getBoundingClientRect();
+    const chRect = child.getBoundingClientRect();
+    const delta = chRect.left - elRect.left;
+    el.scrollTo({ left: el.scrollLeft + delta, behavior: 'smooth' });
   };
 
   const handleTrackScroll = () => {
@@ -102,14 +104,15 @@ export default function FishRankShowcase({
     scrollRafRef.current = requestAnimationFrame(() => {
       const el = trackRef.current;
       if (!el || !el.clientWidth) return;
+      const elRect = el.getBoundingClientRect();
+      const centerX = elRect.left + elRect.width / 2;
       const children = Array.from(el.children) as HTMLElement[];
-      const center = el.scrollLeft + el.clientWidth / 2;
       let bestIdx = 0;
       let bestDist = Infinity;
       for (let i = 0; i < children.length; i++) {
-        const ch = children[i];
-        const chCenter = ch.offsetLeft + ch.offsetWidth / 2;
-        const d = Math.abs(chCenter - center);
+        const chRect = children[i].getBoundingClientRect();
+        const chCenter = chRect.left + chRect.width / 2;
+        const d = Math.abs(chCenter - centerX);
         if (d < bestDist) {
           bestDist = d;
           bestIdx = i;
@@ -125,6 +128,7 @@ export default function FishRankShowcase({
       <div
         ref={trackRef}
         className="rank-carousel"
+        dir="ltr"
         onScroll={handleTrackScroll}
         role="region"
         aria-roledescription="carousel"
@@ -141,7 +145,7 @@ export default function FishRankShowcase({
           const whyOpen = whyOpenId === cand.speciesId;
 
           return (
-            <div key={cand.speciesId} className="rank-hero rank-slide">
+            <div key={cand.speciesId} className="rank-hero rank-slide" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
               <div className="rank-hero-top">
                 <div className="rank-hero-title-wrap">
                   <h4 className="rank-fish-title">{name}</h4>

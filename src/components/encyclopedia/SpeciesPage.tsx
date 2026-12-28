@@ -156,11 +156,7 @@ export default function SpeciesPage({
         >
           <span>{lang === 'ar' ? '→' : '←'}</span>
           <span>
-            {lang === 'ar'
-              ? 'العودة السريعة حيث توقفت'
-              : lang === 'fr'
-                ? 'Retour rapide à la liste'
-                : 'Quick return to where you left off'}
+            {lang === 'ar' ? 'رجوع' : lang === 'fr' ? 'Retour' : 'Back'}
           </span>
         </button>
         <div style={{ display: 'flex', gap: 6 }}>

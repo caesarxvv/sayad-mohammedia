@@ -724,6 +724,7 @@ export default function App() {
               fishList={fishList}
               community={community}
               spot={selectedSpotObj}
+              allSpots={allSpots}
               rankedSpots={ranked}
               onSelectSpot={(s) => selectSpot(s, true)}
               expanded={detailExpanded}
@@ -746,6 +747,10 @@ export default function App() {
               customDirty={customDirty}
               onOpenSpecies={(id) => navigate(`/fish/${encodeURIComponent(id)}`)}
               onOpenTides={() => navigate('/tides')}
+              userId={user?.id ?? null}
+              userName={user?.email?.split('@')[0] ?? null}
+              onRequireAuth={() => setAuthOpen(true)}
+              onOpenCommunity={(sid) => navigate(sid ? `/community?spot=${encodeURIComponent(sid)}` : '/community')}
             />
           </aside>
         </Suspense>

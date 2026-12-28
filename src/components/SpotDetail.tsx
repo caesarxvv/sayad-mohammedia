@@ -19,6 +19,7 @@ import WhyScore from './WhyScore';
 import WeatherScene from './WeatherScene';
 import FishRankShowcase from './FishRankShowcase';
 import LivingEcosystemCard from './LivingEcosystemCard';
+import QuickCatchModal from './QuickCatchModal';
 import { CheckIcon, CloseIcon, PinIcon, TrashIcon } from './Icons';
 
 const MareesPecheView = lazy(() => import('./MareesPecheView'));
@@ -31,6 +32,7 @@ type Props = {
   fishList: FishSpecies[];
   community?: CommunityMap | null;
   spot: Spot;
+  allSpots?: Spot[];
   rankedSpots?: ScoredSpot[];
   onSelectSpot?: (spot: Spot) => void;
   expanded?: boolean;
@@ -53,6 +55,10 @@ type Props = {
   customDirty: boolean;
   onOpenSpecies?: (id: string) => void;
   onOpenTides?: () => void;
+  userId?: string | null;
+  userName?: string | null;
+  onRequireAuth?: () => void;
+  onOpenCommunity?: (spotId?: string) => void;
 };
 
 type TabId = 'fish' | 'tides' | 'conditions' | 'rig';
@@ -377,6 +383,7 @@ export default function SpotDetail({
   fishList,
   community,
   spot,
+  allSpots,
   rankedSpots,
   onSelectSpot,
   expanded = false,
@@ -398,9 +405,15 @@ export default function SpotDetail({
   customDirty,
   onOpenSpecies,
   onOpenTides,
+  userId,
+  userName,
+  onRequireAuth,
+  onOpenCommunity,
 }: Props) {
   const c = D[lang] ?? D.en;
   const [tab, setTab] = useState<TabId>('fish');
+  const [quickCatchOpen, setQuickCatchOpen] = useState(false);
+  const [quickCatchToast, setQuickCatchToast] = useState<string | null>(null);
   const [ratingStats, setRatingStats] = useState(() => getLocalSpotRatingStats(spot.id));
   useEffect(() => {
     let active = true;
@@ -599,6 +612,13 @@ export default function SpotDetail({
       <div className="dx-head-title">
         <h2>{title}</h2>
         <div className="dx-head-actions">
+          <button
+            type="button"
+            className="dx-catch-btn"
+            onClick={() => setQuickCatchOpen(true)}
+          >
+            + {lang === 'ar' ? 'صيد' : lang === 'fr' ? 'Prise' : 'Catch'}
+          </button>
           {onToggleExpand && (
             <button
               type="button"
@@ -682,6 +702,20 @@ export default function SpotDetail({
           )}
         </span>
       </div>
+      {quickCatchToast && (
+        <div className="dx-catch-toast" role="status">
+          <span>✓ {quickCatchToast}</span>
+          {onOpenCommunity && (
+            <button
+              type="button"
+              className="qc-link-btn"
+              onClick={() => onOpenCommunity(displaySpot.id)}
+            >
+              {lang === 'ar' ? 'عرض في المجتمع ←' : lang === 'fr' ? 'Voir Communauté →' : 'View in Community →'}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 
@@ -1602,6 +1636,26 @@ export default function SpotDetail({
       </div>
       </div>
       </div>
+      <QuickCatchModal
+        open={quickCatchOpen}
+        spots={allSpots && allSpots.length > 0 ? allSpots : [displaySpot]}
+        lang={lang}
+        initialSpotId={displaySpot.id}
+        suggestedSpeciesIds={fishRanked.slice(0, 5).map((r) => r.speciesId)}
+        userId={userId}
+        userName={userName}
+        onRequireAuth={onRequireAuth}
+        onClose={() => setQuickCatchOpen(false)}
+        onSaved={(_post, storedInCloud) => {
+          void loadCatches().then(setCatches);
+          void fetchSpotRatingStats(displaySpot.id).then(setRatingStats);
+          const msg = storedInCloud
+            ? (lang === 'ar' ? 'تم نشر الصيد!' : lang === 'fr' ? 'Prise publiée !' : 'Catch posted!')
+            : (lang === 'ar' ? 'حُفظ على جهازك' : lang === 'fr' ? 'Enregistrée sur cet appareil' : 'Saved on this device');
+          setQuickCatchToast(msg);
+          window.setTimeout(() => setQuickCatchToast(null), 5000);
+        }}
+      />
     </section>
   );
 }

@@ -1,5 +1,5 @@
-const CACHE = 'sayad-mohammedia-v31';
-const CORE = ['/', '/index.html', '/manifest.webmanifest', '/logo.png', '/icon.svg', '/icon-192.png', '/icon-512.png'];
+const CACHE = 'sayad-mohammedia-v32';
+const CORE = ['/', '/index.html', '/manifest.webmanifest', '/logo.png', '/favicon.ico', '/favicon-32x32.png', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

@@ -29,6 +29,13 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
   const filteredRanked = ranked.filter(filterFn);
   const filteredSaved = saved.filter(filterFn);
 
+  const tierWord = (bite: number, hazard: boolean) => {
+    if (hazard) return lang === 'ar' ? 'خطر' : lang === 'fr' ? 'Danger' : 'Unsafe';
+    if (bite >= 75) return lang === 'ar' ? 'ممتاز' : lang === 'fr' ? 'Top' : 'Great';
+    if (bite >= 45) return lang === 'ar' ? 'متوسط' : lang === 'fr' ? 'Moyen' : 'Fair';
+    return lang === 'ar' ? 'ضعيف' : lang === 'fr' ? 'Faible' : 'Low';
+  };
+
   const renderRow = (entry: ScoredSpot, rank: number | null) => {
     const { spot, score, conditions } = entry;
     const bite = score.bite_score ?? score.overallScore;
@@ -37,16 +44,16 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
     const fish = top ? fishById(fishList, top.speciesId) : null;
     const band = bandOf(spot);
     const depth = depthBySpot[spot.id];
+    const badgeTier = hazard ? 'red' : score.tier;
     return (
       <button
         key={spot.id}
         type="button"
-        className={`spot-row tier-${score.tier}${selectedId === spot.id ? ' active' : ''}`}
+        className={`spot-row tier-${badgeTier}${selectedId === spot.id ? ' active' : ''}`}
         onClick={() => onSelect(spot)}
       >
-        <span className={`spot-rank${rank == null ? ' pin' : ''}`}>
-          <span className="spot-rank-emoji" aria-hidden="true">{fish ? fish.emoji : '🐟'}</span>
-          <em className="spot-rank-no">{rank == null ? <PinIcon size={10} /> : rank}</em>
+        <span className={`spot-rank-num${rank == null ? ' pin' : ''}`} aria-hidden="true">
+          {rank == null ? <PinIcon size={12} /> : rank}
         </span>
         <span className="spot-row-main">
           <span className="spot-row-name">{spotShort(spot, lang)}</span>
@@ -64,9 +71,12 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
             )}
           </span>
         </span>
-        <span className={`score-badge tier-${score.tier}`} title={`${t('score.bite')} ${bite}/100 · ${t('score.safety')} ${score.safety_score ?? '–'}/100`}>
-          {bite}
-          {hazard && <em>!</em>}
+        <span
+          className={`spot-score-pill tier-${badgeTier}`}
+          title={`${t('score.bite')} ${bite}/100 · ${t('score.safety')} ${score.safety_score ?? '–'}/100`}
+        >
+          <strong dir="ltr">{hazard ? '!' : bite}</strong>
+          <small>{tierWord(bite, hazard)}</small>
         </span>
       </button>
     );
@@ -86,6 +96,12 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
             <CloseIcon size={16} />
           </button>
         )}
+      </div>
+
+      <div className="list-legend-top" aria-label="Rating scale">
+        <span className="list-key green"><i>●</i> 75+ {lang === 'ar' ? 'ممتاز' : lang === 'fr' ? 'Top' : 'Great'}</span>
+        <span className="list-key amber"><i>●</i> 45–74 {lang === 'ar' ? 'متوسط' : lang === 'fr' ? 'Moyen' : 'Fair'}</span>
+        <span className="list-key red"><i>●</i> &lt;45 / ! {lang === 'ar' ? 'خطر' : lang === 'fr' ? 'À éviter' : 'Rough'}</span>
       </div>
 
       <div className="depth-filter" role="group" aria-label={t('depth.filter')}>
@@ -111,18 +127,13 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
             <div className="list-subhead">
               <PinIcon size={13} />
               <span>{t('list.pins')}</span>
-          </div>
+            </div>
             {filteredSaved.map((entry) => renderRow(entry, null))}
           </>
         )}
       </div>
 
       <div className="list-foot">
-        <div className="legend-row">
-          <span className="dot green" /> <span>75+</span>
-          <span className="dot amber" /> <span>45–74</span>
-          <span className="dot red" /> <span>&lt;45</span>
-        </div>
         <span className="attrib">Map © Esri · Data © Open-Meteo</span>
         {onInstall && (
           <button type="button" className="install-side-btn" onClick={onInstall}>

@@ -423,8 +423,10 @@ export default function SpotDetail({
   const [spotCatches, setSpotCatches] = useState<CatchPost[]>([]);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const [ratingStats, setRatingStats] = useState(() => getLocalSpotRatingStats(spot.id));
+  const [rateOpen, setRateOpen] = useState(false);
   useEffect(() => {
     let active = true;
+    setRateOpen(false);
     setRatingStats(getLocalSpotRatingStats(spot.id));
     void fetchSpotRatingStats(spot.id).then((fresh) => {
       if (active) setRatingStats(fresh);
@@ -733,36 +735,50 @@ export default function SpotDetail({
         </span>
         <span>{coordText(displaySpot.lat, displaySpot.lon)}</span>
         <span>{c.updated.replace('{when}', fmtTime(entry?.forecast?.weatherSeries.time[entry.offset] ?? entry?.conditions?.iso ?? '', lang))}</span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }} title={lang === 'ar' ? 'تقييم الموقع' : lang === 'fr' ? 'Noter ce spot' : 'Rate this spot'}>
-          {[1, 2, 3, 4, 5].map((star) => {
-            const active = star <= Math.round(ratingStats.avg);
-            return (
+        <span className="dx-rate-wrap">
+          {rateOpen ? (
+            <span className="dx-rate-picker" role="group" aria-label={lang === 'ar' ? 'تقييم الموقع' : lang === 'fr' ? 'Noter ce spot' : 'Rate this spot'}>
+              {[1, 2, 3, 4, 5].map((star) => {
+                const active = star <= Math.round(ratingStats.avg);
+                return (
+                  <button
+                    key={star}
+                    type="button"
+                    className={`dx-rate-star${active ? ' on' : ''}`}
+                    onClick={async () => {
+                      const res = await rateSpot(displaySpot.id, star);
+                      setRatingStats(res.stats);
+                      setRateOpen(false);
+                    }}
+                    aria-label={`${star} / 5`}
+                  >
+                    ★
+                  </button>
+                );
+              })}
               <button
-                key={star}
                 type="button"
-                onClick={async () => {
-                  const res = await rateSpot(displaySpot.id, star);
-                  setRatingStats(res.stats);
-                }}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  padding: 0,
-                  cursor: 'pointer',
-                  fontSize: '0.95rem',
-                  color: active ? '#f59e0b' : '#cbd5e1',
-                  lineHeight: 1,
-                }}
-                aria-label={`Rate ${star} stars`}
+                className="dx-rate-close"
+                aria-label={c.cancel}
+                onClick={() => setRateOpen(false)}
               >
-                ★
+                ✕
               </button>
-            );
-          })}
-          {ratingStats.count > 0 && (
-            <small style={{ marginInlineStart: 4, opacity: 0.75 }}>
-              {ratingStats.avg.toFixed(1)} ({ratingStats.count})
-            </small>
+            </span>
+          ) : (
+            <button
+              type="button"
+              className="dx-rate-pill"
+              onClick={() => setRateOpen(true)}
+              title={lang === 'ar' ? 'قيّم هذا المصيد' : lang === 'fr' ? 'Noter ce spot' : 'Rate this spot'}
+            >
+              <span className="dx-rate-ico">{ratingStats.count > 0 ? '★' : '☆'}</span>
+              <span>
+                {ratingStats.count > 0
+                  ? `${ratingStats.avg.toFixed(1)} (${ratingStats.count})`
+                  : lang === 'ar' ? 'قيّم' : lang === 'fr' ? 'Noter' : 'Rate'}
+              </span>
+            </button>
           )}
         </span>
       </div>
@@ -842,8 +858,18 @@ export default function SpotDetail({
   const ws = forecast.weatherSeries;
   const ms = applyImportedTide(forecast.marineSeries);
   const moon = moonPhase(iso);
-  const ringR = 22;
-  const ringC = 2 * Math.PI * ringR;
+  const fishingStatus =
+    biteScore >= 75
+      ? (lang === 'ar' ? 'ممتاز' : lang === 'fr' ? 'Excellent' : 'Great')
+      : biteScore >= 45
+        ? (lang === 'ar' ? 'متوسط' : lang === 'fr' ? 'Moyen' : 'Fair')
+        : (lang === 'ar' ? 'ضعيف' : lang === 'fr' ? 'Faible' : 'Slow');
+  const safetyStatus =
+    safetyBand === 'HAZARDOUS'
+      ? (lang === 'ar' ? 'خطر' : lang === 'fr' ? 'Dangereux' : 'Unsafe')
+      : safetyBand === 'CAUTION'
+        ? (lang === 'ar' ? 'حذر' : lang === 'fr' ? 'Prudence' : 'Caution')
+        : (lang === 'ar' ? 'آمن' : lang === 'fr' ? 'Sûr' : 'Safe');
   const tideValues = ms.seaLevelHeightMsl.slice(0, Math.min(24, ms.seaLevelHeightMsl.length));
   const bestFrom = dayPlan?.best ? fmtTime(dayPlan.hours[dayPlan.best.start].iso, lang) : '';
   const bestTo = dayPlan?.best ? fmtTime(dayPlan.hours[dayPlan.best.end - 1].iso, lang) : '';
@@ -919,7 +945,7 @@ export default function SpotDetail({
 
       <div className="dx-body" ref={scrollRef}>
       <div className="dx-overview">
-      {/* Ocean hero: coastal photo + animated weather backdrop, verdict, interactive safety ring & top pick. */}
+      {/* Clean Spot Rating Hero: one clear score, plain-language Fishing & Safety pills, and top fish link. */}
       <div className={`dx-hero tier-${biteTier}${hazard ? ' hazard' : ''}`}>
         <WeatherScene
           windSpeed={w.windSpeed}
@@ -935,44 +961,63 @@ export default function SpotDetail({
           <span className="dx-hero-chip">{verdictLabel}</span>
           <span className="dx-hero-place">{displaySpot.zoneName || typeText}</span>
         </div>
-        <div className="dx-hero-main">
-          <div className="dx-hero-value">
-            <span>{c.bite}</span>
-            <strong>
-              {biteScore}
-              <small>/100</small>
-            </strong>
+
+        <div className="dx-hero-rating-row">
+          <div className="dx-hero-score-block">
+            <div className="dx-hero-score-num" dir="ltr">
+              <strong>{hazard ? '!' : biteScore}</strong>
+              {!hazard && <small>/100</small>}
+            </div>
+            <div className="dx-hero-meter" aria-hidden="true">
+              <i style={{ width: `${hazard ? 100 : Math.max(6, Math.min(100, biteScore))}%` }} />
+            </div>
           </div>
-          <div className="dx-hero-side">
+
+          <div className="dx-hero-pillars">
             <button
               type="button"
-              className={`dx-donut dx-donut-btn${heroWhy ? ' open' : ''}`}
-              title={`${c.safety} ${safetyScore}/100`}
-              aria-expanded={heroWhy}
+              className={`dx-pillar-btn bite-${biteScore >= 75 ? 'good' : biteScore >= 45 ? 'fair' : 'low'}`}
               onClick={() => setHeroWhy((v) => !v)}
+              aria-expanded={heroWhy}
             >
-              <svg viewBox="0 0 56 56" aria-hidden="true">
-                <circle cx="28" cy="28" r={ringR} className="dx-donut-bg" />
-                <circle
-                  cx="28"
-                  cy="28"
-                  r={ringR}
-                  className="dx-donut-fill"
-                  strokeDasharray={`${(Math.max(0, Math.min(100, safetyScore)) / 100) * ringC} ${ringC}`}
-                  transform="rotate(-90 28 28)"
-                />
-              </svg>
-              <div className="dx-donut-text">
-                <strong>{safetyScore}</strong>
-                <span>{c.safetyShort}</span>
-              </div>
+              <span className="dx-pillar-lbl">{c.bite}</span>
+              <span className="dx-pillar-val">
+                <b>{fishingStatus}</b>
+                <small dir="ltr">{biteScore}</small>
+              </span>
+            </button>
+            <button
+              type="button"
+              className={`dx-pillar-btn safe-${safetyBand === 'HAZARDOUS' ? 'bad' : safetyBand === 'CAUTION' ? 'fair' : 'good'}`}
+              onClick={() => setHeroWhy((v) => !v)}
+              aria-expanded={heroWhy}
+            >
+              <span className="dx-pillar-lbl">{c.safetyShort}</span>
+              <span className="dx-pillar-val">
+                <b>{safetyStatus}</b>
+                <small dir="ltr">{safetyScore}</small>
+              </span>
             </button>
           </div>
         </div>
-        <p>{verdictText}</p>
+
+        <div className="dx-hero-verdict-row">
+          <p>{verdictText}</p>
+          <button
+            type="button"
+            className="dx-hero-why-btn"
+            aria-expanded={heroWhy}
+            onClick={() => setHeroWhy((v) => !v)}
+          >
+            {heroWhy
+              ? (lang === 'ar' ? 'إخفاء ▲' : lang === 'fr' ? 'Masquer ▲' : 'Hide ▲')
+              : (lang === 'ar' ? 'لماذا؟ ▾' : lang === 'fr' ? 'Détails ▾' : 'Why? ▾')}
+          </button>
+        </div>
+
         {heroWhy && (
           <div className="dx-hero-why">
-            <WhyScore lang={lang} t={t} entry={entry} />
+            <WhyScore lang={lang} t={t} entry={entry} defaultOpen />
           </div>
         )}
         {fishRanked.length > 0 && (() => {
@@ -996,10 +1041,7 @@ export default function SpotDetail({
                 <small>{c.topPick}</small>
                 <strong>{fishName(topFish, lang)}</strong>
               </span>
-              <span className="dx-hero-match-score" dir="ltr">
-                <b>{top.score}<small>/100</small></b>
-                <i aria-hidden="true">↗</i>
-              </span>
+              <span className="dx-hero-match-arrow" aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
             </button>
           );
         })()}

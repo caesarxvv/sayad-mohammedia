@@ -4739,8 +4739,7 @@
 }
 
 .spot-marker.fav-spot .marker-pin {
-  outline: 2px solid #f59e0b;
-  outline-offset: 1px;
+  box-shadow: 0 0 0 2.5px #f59e0b, 0 6px 14px rgba(15, 28, 46, 0.28);
 }
 
 .qc-search {
@@ -4748,6 +4747,464 @@
   padding: 7px 11px;
   background: #f8fafc;
 }
+
+/* ==========================================================================
+   Unified Area & Spot Rating Design System (Clean, Scannable, Consistent)
+   ========================================================================== */
+
+/* 1. Map Area Pills (City coastal zones — sleek horizontal glass pills with 0–100 score) */
+.spot-marker.city-spot {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(15, 28, 46, 0.14);
+  box-shadow: 0 6px 18px rgba(15, 28, 46, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.spot-marker.city-spot:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 10px 24px rgba(15, 28, 46, 0.28);
+}
+.city-score-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.spot-marker.city-spot.tier-green .city-score-pill { background: #0f9d8a; }
+.spot-marker.city-spot.tier-amber .city-score-pill { background: #d97706; }
+.spot-marker.city-spot.tier-red .city-score-pill { background: #dc2626; }
+.spot-marker.city-spot.danger .city-score-pill { animation: pulseDanger 1.5s ease-in-out infinite; }
+.city-name-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0f1c2e;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+/* Unified Spot Pin palette matching area pills */
+.spot-marker.tier-green .marker-pin { background: #0f9d8a; }
+.spot-marker.tier-amber .marker-pin { background: #d97706; }
+.spot-marker.tier-red .marker-pin { background: #dc2626; }
+
+/* 2. Spot Header Clean Community Star Rating Pill */
+.dx-rate-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+.dx-rate-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 28, 46, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  color: #334155;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.dx-rate-pill:hover {
+  border-color: #f59e0b;
+  color: #0f1c2e;
+}
+.dx-rate-ico {
+  color: #f59e0b;
+  font-size: 0.82rem;
+}
+.dx-rate-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  box-shadow: 0 4px 12px rgba(15, 28, 46, 0.1);
+}
+.dx-rate-star {
+  background: transparent;
+  border: 0;
+  padding: 0 2px;
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  cursor: pointer;
+  line-height: 1;
+}
+.dx-rate-star.on,
+.dx-rate-star:hover {
+  color: #f59e0b;
+}
+.dx-rate-close {
+  background: transparent;
+  border: 0;
+  padding: 0 3px;
+  margin-inline-start: 2px;
+  font-size: 0.7rem;
+  color: #64748b;
+  cursor: pointer;
+}
+
+/* 3. Redesigned Spot Rating Hero (Clear single score + Fishing & Safety pills) */
+.app .dx-hero-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 10px 0 8px;
+}
+.app .dx-hero-score-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 96px;
+}
+.app .dx-hero-score-num {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  line-height: 1;
+}
+.app .dx-hero-score-num strong {
+  font-size: 2.55rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.app .dx-hero-score-num small {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+}
+.app .dx-hero-meter {
+  width: 96px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+.app .dx-hero-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #5eead4;
+}
+.app .dx-hero.tier-amber .dx-hero-meter i { background: #fcd34d; }
+.app .dx-hero.tier-red .dx-hero-meter i,
+.app .dx-hero.hazard .dx-hero-meter i { background: #fca5a5; }
+
+.app .dx-hero-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1;
+  max-width: 240px;
+}
+.app .dx-pillar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  cursor: pointer;
+  text-align: start;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+.app .dx-pillar-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.app .dx-pillar-btn:active {
+  transform: scale(0.97);
+}
+.app .dx-pillar-lbl {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.78);
+}
+.app .dx-pillar-val {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  gap: 4px;
+}
+.app .dx-pillar-val b {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+.app .dx-pillar-val small {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.24);
+  color: rgba(255, 255, 255, 0.92);
+  font-variant-numeric: tabular-nums;
+}
+.app .dx-pillar-btn.safe-bad {
+  background: rgba(220, 38, 38, 0.42);
+  border-color: rgba(254, 202, 202, 0.45);
+}
+.app .dx-pillar-btn.safe-fair {
+  background: rgba(217, 119, 6, 0.34);
+  border-color: rgba(253, 230, 138, 0.4);
+}
+
+.app .dx-hero-verdict-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.app .dx-hero-verdict-row p {
+  margin: 0;
+  flex: 1;
+}
+.app .dx-hero-why-btn {
+  flex: none;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.app .dx-hero-why-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.app .dx-hero-match-arrow {
+  margin-inline-start: auto;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 4. Human-Friendly WhyScore Visual Breakdown */
+.why-clean-body {
+  display: grid;
+  gap: 12px;
+  padding-top: 6px;
+}
+.why-clean-alert {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.14);
+  border: 1px solid rgba(220, 38, 38, 0.32);
+  color: #b91c1c;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.dx-hero-why .why-clean-alert {
+  background: rgba(220, 38, 38, 0.34);
+  color: #fee2e2;
+  border-color: rgba(254, 202, 202, 0.4);
+}
+.why-clean-group {
+  display: grid;
+  gap: 7px;
+}
+.why-clean-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.why-clean-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.why-clean-pill.safe { background: rgba(15, 157, 138, 0.16); color: #0f766e; }
+.why-clean-pill.caution { background: rgba(217, 119, 6, 0.16); color: #b45309; }
+.why-clean-pill.hazardous { background: rgba(220, 38, 38, 0.16); color: #b91c1c; }
+.dx-hero-why .why-clean-pill.safe { background: rgba(94, 234, 212, 0.22); color: #ccfbf1; }
+.dx-hero-why .why-clean-pill.caution { background: rgba(251, 191, 36, 0.24); color: #fef3c7; }
+.dx-hero-why .why-clean-pill.hazardous { background: rgba(248, 113, 113, 0.28); color: #fee2e2; }
+
+.why-clean-checks {
+  display: grid;
+  gap: 5px;
+}
+.why-clean-check {
+  display: grid;
+  grid-template-columns: 8px 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.77rem;
+  padding: 5px 8px;
+  border-radius: 9px;
+  background: rgba(15, 28, 46, 0.04);
+}
+.dx-hero-why .why-clean-check {
+  background: rgba(255, 255, 255, 0.08);
+}
+.why-clean-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+}
+.why-clean-check.warn .why-clean-dot { background: #f59e0b; }
+.why-clean-check.bad .why-clean-dot { background: #ef4444; }
+.why-clean-name { font-weight: 600; }
+.why-clean-val { opacity: 0.78; font-size: 0.73rem; }
+.why-clean-impact {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #0f766e;
+}
+.dx-hero-why .why-clean-impact { color: #5eead4; }
+.why-clean-check.warn .why-clean-impact { color: #d97706; }
+.dx-hero-why .why-clean-check.warn .why-clean-impact { color: #fcd34d; }
+.why-clean-check.bad .why-clean-impact { color: #dc2626; }
+.dx-hero-why .why-clean-check.bad .why-clean-impact { color: #fca5a5; }
+
+.why-clean-bars {
+  display: grid;
+  gap: 7px;
+}
+.why-clean-bar-row {
+  display: grid;
+  gap: 3px;
+}
+.why-clean-bar-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.why-clean-bar-top small {
+  font-size: 0.71rem;
+  opacity: 0.76;
+}
+.why-clean-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(15, 28, 46, 0.1);
+  overflow: hidden;
+}
+.dx-hero-why .why-clean-track {
+  background: rgba(255, 255, 255, 0.16);
+}
+.why-clean-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #0f9d8a;
+}
+.dx-hero-why .why-clean-track i.ok { background: #5eead4; }
+.why-clean-track i.warn { background: #f59e0b; }
+.why-clean-track i.bad { background: #ef4444; }
+
+.why-clean-note {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  opacity: 0.74;
+}
+
+/* 5. SpotList Clear Rating Legend & Score Pills */
+.list-legend-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px 8px;
+}
+.list-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+}
+.list-key i { font-style: normal; font-size: 0.65rem; }
+.list-key.green i { color: #0f9d8a; }
+.list-key.amber i { color: #d97706; }
+.list-key.red i { color: #dc2626; }
+
+.spot-rank-num {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.spot-rank-num.pin {
+  background: rgba(15, 157, 138, 0.12);
+  color: #0f9d8a;
+}
+.spot-score-pill {
+  flex: none;
+  min-width: 56px;
+  padding: 5px 8px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.05;
+  gap: 2px;
+}
+.spot-score-pill strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.spot-score-pill small {
+  font-size: 0.62rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+.spot-score-pill.tier-green { background: rgba(15, 157, 138, 0.14); color: #0f766e; }
+.spot-score-pill.tier-amber { background: rgba(217, 119, 6, 0.15); color: #b45309; }
+.spot-score-pill.tier-red { background: rgba(220, 38, 38, 0.14); color: #b91c1c; }
+
 
 
 

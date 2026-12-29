@@ -631,38 +631,38 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     particlesRef.current?.kick();
   }, [layerMode, windGrid, swellGrid, hourOffset, loaded]);
 
-  // City pins: created once, then updated in place.
+  // City area pills: created once, then updated in place.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !loaded || cityMarkersRef.current.size) return;
     const created = new Map<string, MarkerEntry>();
     for (const city of COAST_CITIES) {
-      const el = document.createElement('div');
+      const el = document.createElement('button');
+      el.type = 'button';
       el.className = 'spot-marker city-spot tier-amber';
-      el.style.cursor = 'pointer';
-      const label = document.createElement('span');
-      label.className = 'marker-label';
-      label.textContent = city.name;
       const pin = document.createElement('span');
-      pin.className = 'marker-pin';
+      pin.className = 'city-score-pill';
       const score = document.createElement('span');
       score.className = 'marker-score';
       score.textContent = '–';
       pin.appendChild(score);
-      el.appendChild(label);
+      const label = document.createElement('span');
+      label.className = 'city-name-label';
+      label.textContent = city.name;
       el.appendChild(pin);
+      el.appendChild(label);
       el.addEventListener('click', (ev) => {
         ev.stopPropagation();
         zoomToCityRef.current(city.name);
       });
-      const marker = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([city.lon, city.lat]).addTo(map);
+      const marker = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([city.lon, city.lat]).addTo(map);
       created.set(city.name, { marker, el, label, score });
     }
     cityMarkersRef.current = created;
     applyZoomVisibilityRef.current(map.getZoom(), true);
   }, [loaded]);
 
-  // Update city pins when spot scores update.
+  // Update city area pills with real 0–100 area ratings (no confusing rank numbers).
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !loaded) return;
@@ -670,24 +670,24 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     for (const c of COAST_CITIES) byCity.set(c.name, []);
     for (const m of markers) byCity.get(nearestCityName(m.lat, m.lon))?.push(m);
 
-    const ratings = COAST_CITIES.map((city) => {
-      const nearest = (byCity.get(city.name) || [])
-        .slice()
-        .sort((a, b) => ((a.lat - city.lat) ** 2 + (a.lon - city.lon) ** 2) - ((b.lat - city.lat) ** 2 + (b.lon - city.lon) ** 2))[0];
-      return { city, avg: nearest ? nearest.score : 0, danger: nearest ? isDanger(nearest.safetyLevel) : false };
-    });
-    const ranked = [...ratings].sort((a, b) => b.avg - a.avg);
-    const rankOf = new Map(ranked.map((r, i) => [r.city.name, i + 1]));
-
-    for (const { city, avg, danger } of ratings) {
+    for (const city of COAST_CITIES) {
       const entry = cityMarkersRef.current.get(city.name);
       if (!entry) continue;
-      const rank = rankOf.get(city.name) || 0;
-      const tier = danger || avg === 0 || avg < 45 ? 'red' : avg >= 75 ? 'green' : 'amber';
-      entry.el.className = `maplibregl-marker maplibregl-marker-anchor-bottom spot-marker city-spot tier-${tier}${danger ? ' danger' : ''}`;
-      entry.el.title = `${city.name} · ${avg}/100 (rank ${rank})`;
-      entry.el.setAttribute('aria-label', `${city.name}: rank ${rank}, ${avg} out of 100`);
-      entry.score.textContent = String(rank);
+      const list = byCity.get(city.name) || [];
+      const safeList = list.filter((s) => !isDanger(s.safetyLevel));
+      const danger = list.length > 0 && safeList.length === 0;
+      const pool = (safeList.length > 0 ? safeList : list).slice().sort((a, b) => b.score - a.score);
+      const topSlice = pool.slice(0, Math.min(3, pool.length));
+      const areaScore = topSlice.length > 0
+        ? Math.round(topSlice.reduce((sum, s) => sum + s.score, 0) / topSlice.length)
+        : 0;
+      const tier = danger || areaScore === 0 || areaScore < 45 ? 'red' : areaScore >= 75 ? 'green' : 'amber';
+      entry.el.className = `maplibregl-marker maplibregl-marker-anchor-center spot-marker city-spot tier-${tier}${danger ? ' danger' : ''}`;
+      entry.el.title = danger
+        ? `${city.name} · ${areaScore}/100 (Rough sea)`
+        : `${city.name} · ${areaScore}/100 (${list.length} spots)`;
+      entry.el.setAttribute('aria-label', `${city.name}: ${areaScore} out of 100${danger ? ', rough sea' : ''}`);
+      entry.score.textContent = danger ? '!' : areaScore > 0 ? String(areaScore) : '–';
     }
     applyZoomVisibilityRef.current(map.getZoom(), true);
   }, [loaded, markersKey, markers]);
@@ -732,11 +732,12 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
         entry = { marker, el, label, score };
         pool.set(m.id, entry);
       }
-      entry.el.className = `maplibregl-marker maplibregl-marker-anchor-bottom spot-marker tier-${m.tier}${m.selected ? ' selected' : ''}${m.custom ? ' custom' : ''}${m.hot ? ' hot-spot' : ''}${m.favorite ? ' fav-spot' : ''}${isDanger(m.safetyLevel) ? ' danger' : ''} depth-${m.depthBand ?? 'unknown'}`;
+      const danger = isDanger(m.safetyLevel);
+      entry.el.className = `maplibregl-marker maplibregl-marker-anchor-bottom spot-marker tier-${m.tier}${m.selected ? ' selected' : ''}${m.custom ? ' custom' : ''}${m.hot ? ' hot-spot' : ''}${m.favorite ? ' fav-spot' : ''}${danger ? ' danger' : ''} depth-${m.depthBand ?? 'unknown'}`;
       entry.el.title = `${m.label} · ${m.score}/100 · ${m.safetyLevel}`;
       entry.el.setAttribute('aria-label', `${m.label}: ${m.score} out of 100, ${m.safetyLevel}`);
       if (entry.label.textContent !== m.label) entry.label.textContent = m.label;
-      entry.score.textContent = String(m.score);
+      entry.score.textContent = danger ? '!' : String(m.score);
       const pos = entry.marker.getLngLat();
       if (Math.abs(pos.lng - m.lon) > 1e-6 || Math.abs(pos.lat - m.lat) > 1e-6) {
         entry.marker.setLngLat([m.lon, m.lat]);

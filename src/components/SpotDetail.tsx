@@ -561,7 +561,7 @@ export default function SpotDetail({
   const coastalIntel = useMemo(() => {
     if (!forecast || !entry) return null;
     const idx = Math.max(0, Math.min(entry.offset ?? 0, forecast.weatherSeries.time.length - 1));
-    const pSeries = (forecast.weatherSeries as any).pressureMsl as number[] | undefined;
+    const pSeries = forecast.weatherSeries.pressure;
     const pNow = Array.isArray(pSeries) ? pSeries[idx] : undefined;
     const pPrev = Array.isArray(pSeries) ? pSeries[Math.max(0, idx - 6)] : undefined;
     const pDelta = typeof pNow === 'number' && typeof pPrev === 'number' ? pNow - pPrev : 0;

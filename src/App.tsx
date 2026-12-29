@@ -79,6 +79,13 @@ export default function App() {
   const [favoriteIds, setFavoriteIds] = useState<string[]>(() => loadFavoriteSpots());
   const [favOnly, setFavOnly] = useState(false);
   const [locatingGps, setLocatingGps] = useState(false);
+  const [gpsPromptDismissed, setGpsPromptDismissed] = useState<boolean>(() => {
+    try { return localStorage.getItem('masyad_gps_prompt_dismissed_v1') === '1'; } catch { return true; }
+  });
+  const dismissGpsPrompt = useCallback(() => {
+    setGpsPromptDismissed(true);
+    try { localStorage.setItem('masyad_gps_prompt_dismissed_v1', '1'); } catch { /* ignore */ }
+  }, []);
   const fishList = useMemo(() => mergeFishRows(FISH, fishRows), [fishRows]);
   const [depthBySpot, setDepthBySpot] = useState<Record<string, number>>(() => loadJSON('sayad.depthBySpot.v2', {}));
   const [customName, setCustomName] = useState('');
@@ -769,28 +776,41 @@ export default function App() {
         <MapView ref={mapRef} lang={lang} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={handleMapSelect} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} layerMode={layerMode} hourOffset={offset} hudTop={hudTop} t={t} />
       </Suspense>
       <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onRefresh={() => void load(true)} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} />
-      {!selectedSpotObj && (
+      {!selectedSpotObj && favoriteIds.length > 0 && (
         <div className="map-quick-pills" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
           <button
             type="button"
-            className="map-qpill glass"
-            onClick={handleNearMe}
-            disabled={locatingGps}
+            className={`map-qpill glass${favOnly ? ' active' : ''}`}
+            aria-pressed={favOnly}
+            onClick={() => setFavOnly((v) => !v)}
           >
-            <span>{locatingGps ? '…' : '◎'}</span>
-            <span>{lang === 'ar' ? 'الأقرب لي' : lang === 'fr' ? 'Près de moi' : 'Near me'}</span>
+            <span>★</span>
+            <span>{lang === 'ar' ? `المفضلة (${favoriteIds.length})` : lang === 'fr' ? `Favoris (${favoriteIds.length})` : `Favorites (${favoriteIds.length})`}</span>
           </button>
-          {favoriteIds.length > 0 && (
-            <button
-              type="button"
-              className={`map-qpill glass${favOnly ? ' active' : ''}`}
-              aria-pressed={favOnly}
-              onClick={() => setFavOnly((v) => !v)}
-            >
-              <span>★</span>
-              <span>{lang === 'ar' ? `المفضلة (${favoriteIds.length})` : lang === 'fr' ? `Favoris (${favoriteIds.length})` : `Favorites (${favoriteIds.length})`}</span>
-            </button>
-          )}
+        </div>
+      )}
+      {!selectedSpotObj && !gpsPromptDismissed && typeof navigator !== 'undefined' && 'geolocation' in navigator && (
+        <div className="gps-prompt-toast glass" role="status" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+          <span>{lang === 'ar' ? 'العثور على أقرب مصيد لك؟' : lang === 'fr' ? 'Trouver le spot le plus proche ?' : 'Find nearest fishing spot?'}</span>
+          <button
+            type="button"
+            className="gps-prompt-btn"
+            disabled={locatingGps}
+            onClick={() => {
+              dismissGpsPrompt();
+              handleNearMe();
+            }}
+          >
+            {locatingGps ? '…' : lang === 'ar' ? 'تحديد' : lang === 'fr' ? 'Localiser' : 'Locate'}
+          </button>
+          <button
+            type="button"
+            className="gps-prompt-close"
+            aria-label={lang === 'ar' ? 'إغلاق' : lang === 'fr' ? 'Fermer' : 'Dismiss'}
+            onClick={dismissGpsPrompt}
+          >
+            ✕
+          </button>
         </div>
       )}
       {!online && <div className="offline-banner glass" role="status">{t('status.offlineBanner')}</div>}
@@ -868,7 +888,7 @@ export default function App() {
         </div>
       )}
       <div className="timeline-wrap"><Timeline lang={lang} t={t} times={times} offset={offset} onChange={setOffset} layerMode={layerMode} /></div>
-      <AppNav lang={lang} activeTab={activeNavTab} isAdmin={isAdmin} onSelectTab={handleNavTab} onNavigate={navigate} />
+      <AppNav lang={lang} activeTab={activeNavTab} isAdmin={isAdmin} onSelectTab={handleNavTab} onNavigate={navigate} onNearMe={handleNearMe} locatingGps={locatingGps} />
       {authOpen && (
         <Suspense fallback={null}>
           <AuthModal open={authOpen} lang={lang} t={t} email={user?.email ?? null} onClose={() => setAuthOpen(false)} />

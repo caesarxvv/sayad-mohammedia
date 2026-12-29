@@ -13,6 +13,7 @@ const LABELS: Record<
     community: string;
     account: string;
     more: string;
+    nearMe: string;
     admin: string;
     faq: string;
     regulations: string;
@@ -31,6 +32,7 @@ const LABELS: Record<
     community: 'Community',
     account: 'Account',
     more: 'More',
+    nearMe: 'Nearest spot (GPS)',
     admin: 'Admin Panel',
     faq: 'FAQ & Scoring',
     regulations: 'Regulations & Safety',
@@ -48,6 +50,7 @@ const LABELS: Record<
     community: 'Communauté',
     account: 'Compte',
     more: 'Plus',
+    nearMe: 'Spot le plus proche (GPS)',
     admin: 'Panneau Admin',
     faq: 'FAQ & Score',
     regulations: 'Règlements & Sécurité',
@@ -65,6 +68,7 @@ const LABELS: Record<
     community: 'المجتمع',
     account: 'الحساب',
     more: 'المزيد',
+    nearMe: 'أقرب مصيد لي (GPS)',
     admin: 'لوحة الإدارة',
     faq: 'الأسئلة الشائعة',
     regulations: 'القوانين والسلامة',
@@ -82,12 +86,16 @@ export default function AppNav({
   isAdmin,
   onSelectTab,
   onNavigate,
+  onNearMe,
+  locatingGps,
 }: {
   lang: Lang;
   activeTab: NavTab;
   isAdmin: boolean;
   onSelectTab: (tab: NavTab) => void;
   onNavigate: (path: string) => void;
+  onNearMe?: () => void;
+  locatingGps?: boolean;
 }) {
   const l = LABELS[lang];
   const [moreOpen, setMoreOpen] = useState(false);
@@ -214,6 +222,18 @@ export default function AppNav({
                 </svg>
                 <span>{l.account}</span>
               </button>
+              {onNearMe && (
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="sayad-more-item"
+                  disabled={locatingGps}
+                  onClick={() => { setMoreOpen(false); onNearMe(); }}
+                >
+                  <span>{locatingGps ? '…' : '◎'}</span>
+                  <span>{l.nearMe}</span>
+                </button>
+              )}
               {isAdmin && (
                 <button
                   type="button"

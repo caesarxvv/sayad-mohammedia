@@ -31,18 +31,14 @@ function SpeciesCard({
   lang,
   currentMonth,
   isFav,
-  inCmp,
   onToggleFav,
-  onToggleCmp,
   onSelect,
 }: {
   sp: SpeciesLike;
   lang: Lang;
   currentMonth: number;
   isFav: boolean;
-  inCmp: boolean;
   onToggleFav: (e: React.MouseEvent) => void;
-  onToggleCmp: (e: React.MouseEvent) => void;
   onSelect: (id: string) => void;
 }) {
   const [src, setSrc] = useState(sp.image || `/img/fish/${sp.id}.webp`);
@@ -86,15 +82,6 @@ function SpeciesCard({
           onClick={onToggleFav}
         >
           {isFav ? '★' : '☆'}
-        </button>
-        <button
-          type="button"
-          className={`enc-mini-btn${inCmp ? ' active' : ''}`}
-          aria-pressed={inCmp}
-          title="Compare"
-          onClick={onToggleCmp}
-        >
-          ⚖
         </button>
       </div>
     </div>
@@ -257,7 +244,11 @@ export default function Encyclopedia({
         s.nameAr,
         s.scientific,
         s.category,
+        s.family,
+        s.habitat,
         ...(s.aliases || []),
+        ...(s.waterZones || []),
+        ...(s.preyItems || []),
         ...(Array.isArray(s.baits?.en) ? s.baits.en : []),
       ]
         .filter(Boolean)
@@ -370,12 +361,14 @@ export default function Encyclopedia({
           />
         ) : (
           <>
-            <div className="enc-index-hero">
-              <h1 className="enc-index-title">{copy.title}</h1>
-              <p className="enc-index-sub">{copy.subtitle}</p>
+            <div className="enc-hero-row">
+              <h1 className="enc-index-title" style={{ margin: 0 }}>{copy.title}</h1>
+              <span className="enc-hero-count">
+                {view === 'browse' ? filtered.length : ALL_LIST.length} {copy.countLabel}
+              </span>
             </div>
 
-            {/* Encyclopedia sub-views: Browse, Find my fish, Techniques, Baits, Calendar */}
+            {/* Clean top-level Encyclopedia section tabs */}
             <div className="enc-view-tabs" role="tablist" aria-label={copy.views}>
               {(
                 [
@@ -400,214 +393,143 @@ export default function Encyclopedia({
               ))}
             </div>
 
-            {/* Clear Page Marker Banner so every section is immediately identifiable */}
-            <div className="enc-page-marker" role="status" aria-live="polite">
-              <span className="enc-page-marker-ico" aria-hidden="true">
-                {view === 'browse' ? '🐟' : view === 'cal' ? '📅' : view === 'match' ? '🎯' : view === 'tech' ? '🎣' : '🪱'}
-              </span>
-              <div className="enc-page-marker-text">
-                <strong>
-                  {view === 'browse'
-                    ? copy.viewBrowse
-                    : view === 'cal'
-                      ? copy.viewCal
-                      : view === 'match'
-                        ? copy.viewMatch
-                        : view === 'tech'
-                          ? copy.viewTech
-                          : copy.viewBaits}
-                </strong>
-                <span>
-                  {view === 'browse'
-                    ? `${filtered.length} ${copy.countLabel}`
-                    : view === 'cal'
-                      ? `${monthsShort[calMonth - 1]} · ${copy.calHint}`
-                      : view === 'match'
-                        ? copy.matchSub
-                        : view === 'tech'
-                          ? `${METHODS_LIST.length} ${copy.viewTech}`
-                          : `${baitsIndex.length} ${copy.viewBaits}`}
-                </span>
-              </div>
-              {view === 'cal' && calMonth !== currentMonth && (
-                <button type="button" className="enc-marker-action" onClick={() => setCalMonth(currentMonth)}>
-                  {monthsShort[currentMonth - 1]}
-                </button>
-              )}
-            </div>
+            {view === 'browse' && (() => {
+              const activeAdvCount =
+                (category !== 'all' ? 1 : 0) +
+                (monthFilter !== 0 ? 1 : 0) +
+                (timeFilter !== 'all' ? 1 : 0) +
+                (tideFilter !== 'all' ? 1 : 0) +
+                (techFilter !== 'all' ? 1 : 0) +
+                (sortMode !== 'default' ? 1 : 0);
+              const hasAnyFilter =
+                activeAdvCount > 0 || availFilter !== 'all' || seasonOnly || favOnly || query.trim().length > 0;
+              return (
+                <>
+                  <div className="enc-controls">
+                    <div className="enc-search-row">
+                      <div className="enc-search-box">
+                        <input
+                          type="search"
+                          className="enc-search"
+                          value={query}
+                          onChange={(e) => setQuery(e.target.value)}
+                          placeholder={copy.searchPlaceholder}
+                          aria-label={copy.searchPlaceholder}
+                        />
+                        {query && (
+                          <button
+                            type="button"
+                            className="enc-search-clear"
+                            aria-label={copy.resetFilters}
+                            onClick={() => setQuery('')}
+                          >
+                            ✕
+                          </button>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        className={`enc-filter-toggle${filtersOpen || activeAdvCount > 0 ? ' active' : ''}`}
+                        aria-expanded={filtersOpen}
+                        onClick={() => setFiltersOpen((v) => !v)}
+                      >
+                        ⚙ {copy.filtersToggle}
+                        {activeAdvCount > 0 && <span className="enc-filter-badge">{activeAdvCount}</span>}
+                      </button>
+                    </div>
 
-            {view === 'browse' && (
-              <>
-                <div className="enc-controls">
-                  <div className="enc-search-row">
-                    <input
-                      type="search"
-                      className="enc-search"
-                      value={query}
-                      onChange={(e) => setQuery(e.target.value)}
-                      placeholder={copy.searchPlaceholder}
-                      aria-label={copy.searchPlaceholder}
-                    />
-                    <button
-                      type="button"
-                      className={`enc-filter-toggle${filtersOpen ? ' active' : ''}`}
-                      aria-expanded={filtersOpen}
-                      onClick={() => setFiltersOpen((v) => !v)}
-                    >
-                      ⚙ {copy.filtersToggle}
-                      {(category !== 'all' || monthFilter !== 0 || timeFilter !== 'all' || tideFilter !== 'all' || techFilter !== 'all' || seasonOnly) && (
-                        <span className="enc-filter-dot" aria-hidden="true" />
-                      )}
-                    </button>
-                  </div>
-
-                  <div className="enc-chips enc-chips-compact">
-                    <div className="enc-seg-inline" role="group" aria-label={copy.allFilter}>
+                    <div className="enc-quick-strip" role="group" aria-label={copy.allFilter}>
                       {(['all', 'shore', 'offshore'] as const).map((mode) => (
                         <button
                           key={mode}
                           type="button"
-                          className={`enc-seg-btn${availFilter === mode ? ' active' : ''}`}
+                          className={`enc-chip${availFilter === mode ? ' active' : ''}`}
                           onClick={() => setAvailFilter(mode)}
                         >
                           {mode === 'all' ? copy.allFilter : mode === 'shore' ? copy.shoreOnly : copy.offshoreOnly}
                         </button>
                       ))}
+                      <button type="button" className={`enc-chip${seasonOnly ? ' active' : ''}`} onClick={() => setSeasonOnly((v) => !v)}>
+                        {copy.inSeason}
+                      </button>
+                      {(favs.length > 0 || favOnly) && (
+                        <button type="button" className={`enc-chip${favOnly ? ' active' : ''}`} onClick={() => setFavOnly((v) => !v)}>
+                          ★ {favs.length}
+                        </button>
+                      )}
+                      {category !== 'all' && (
+                        <button type="button" className="enc-chip active" onClick={() => setCategory('all')}>
+                          {trCategory(category, lang)} ✕
+                        </button>
+                      )}
+                      {hasAnyFilter && (
+                        <button type="button" className="enc-chip enc-reset-chip" onClick={resetAllFilters}>
+                          {copy.resetFilters}
+                        </button>
+                      )}
                     </div>
-                    <button type="button" className={`enc-chip${seasonOnly ? ' active' : ''}`} onClick={() => setSeasonOnly((v) => !v)}>
-                      {copy.inSeason}
-                    </button>
-                    <button type="button" className={`enc-chip${favOnly ? ' active' : ''}`} onClick={() => setFavOnly((v) => !v)}>
-                      ★ {favs.length}
-                    </button>
-                    <span className="enc-count">{filtered.length} {copy.countLabel}</span>
+
+                    {filtersOpen && (
+                      <div className="enc-adv-filters">
+                        <select className="enc-select" value={category} onChange={(e) => setCategory(e.target.value)} aria-label={copy.allCategories}>
+                          <option value="all">{copy.allCategories}</option>
+                          {categories.map((c) => <option key={c} value={c}>{trCategory(c, lang)}</option>)}
+                        </select>
+
+                        <select className="enc-select" value={monthFilter} onChange={(e) => setMonthFilter(Number(e.target.value))} aria-label={copy.allMonths}>
+                          <option value={0}>{copy.allMonths}</option>
+                          {monthsShort.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
+                        </select>
+
+                        <select className="enc-select" value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} aria-label={copy.allTimes}>
+                          <option value="all">{copy.allTimes}</option>
+                          {(['dawn', 'day', 'dusk', 'night'] as const).map((t) => (
+                            <option key={t} value={t}>{trTimes([t], lang)}</option>
+                          ))}
+                        </select>
+
+                        <select className="enc-select" value={tideFilter} onChange={(e) => setTideFilter(e.target.value)} aria-label={copy.allTides}>
+                          <option value="all">{copy.allTides}</option>
+                          {(['rising', 'falling', 'high', 'low'] as const).map((t) => (
+                            <option key={t} value={t}>{trTides([t], lang)}</option>
+                          ))}
+                        </select>
+
+                        <select className="enc-select" value={techFilter} onChange={(e) => setTechFilter(e.target.value)} aria-label={copy.allTechs}>
+                          <option value="all">{copy.allTechs}</option>
+                          {techniques.map((t) => <option key={t} value={t}>{trTech(t, lang)}</option>)}
+                        </select>
+
+                        <select className="enc-select" value={sortMode} onChange={(e) => setSortMode(e.target.value as SortMode)} aria-label={copy.sortLabel}>
+                          <option value="default">{copy.sortDefault}</option>
+                          <option value="suitability">{copy.sortSuitability}</option>
+                          <option value="name">{copy.sortName}</option>
+                          <option value="season">{copy.sortSeason}</option>
+                        </select>
+                      </div>
+                    )}
                   </div>
 
-                  {filtersOpen && (
-                    <div className="enc-adv-filters">
-                      <select className="enc-select" value={category} onChange={(e) => setCategory(e.target.value)} aria-label={copy.allCategories}>
-                        <option value="all">{copy.allCategories}</option>
-                        {categories.map((c) => <option key={c} value={c}>{trCategory(c, lang)}</option>)}
-                      </select>
-
-                      <select className="enc-select" value={monthFilter} onChange={(e) => setMonthFilter(Number(e.target.value))} aria-label={copy.allMonths}>
-                        <option value={0}>{copy.allMonths}</option>
-                        {monthsShort.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
-                      </select>
-
-                      <select className="enc-select" value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} aria-label={copy.allTimes}>
-                        <option value="all">{copy.allTimes}</option>
-                        {(['dawn', 'day', 'dusk', 'night'] as const).map((t) => (
-                          <option key={t} value={t}>{trTimes([t], lang)}</option>
-                        ))}
-                      </select>
-
-                      <select className="enc-select" value={tideFilter} onChange={(e) => setTideFilter(e.target.value)} aria-label={copy.allTides}>
-                        <option value="all">{copy.allTides}</option>
-                        {(['rising', 'falling', 'high', 'low'] as const).map((t) => (
-                          <option key={t} value={t}>{trTides([t], lang)}</option>
-                        ))}
-                      </select>
-
-                      <select className="enc-select" value={techFilter} onChange={(e) => setTechFilter(e.target.value)} aria-label={copy.allTechs}>
-                        <option value="all">{copy.allTechs}</option>
-                        {techniques.map((t) => <option key={t} value={t}>{trTech(t, lang)}</option>)}
-                      </select>
-
-                      <select className="enc-select" value={sortMode} onChange={(e) => setSortMode(e.target.value as SortMode)} aria-label={copy.sortLabel}>
-                        <option value="default">{copy.sortDefault}</option>
-                        <option value="suitability">{copy.sortSuitability}</option>
-                        <option value="name">{copy.sortName}</option>
-                        <option value="season">{copy.sortSeason}</option>
-                      </select>
-
-                      <button type="button" className="enc-chip" onClick={resetAllFilters}>
-                        {copy.resetFilters}
-                      </button>
+                  {filtered.length === 0 ? (
+                    <p style={{ color: 'var(--enc-muted)', padding: '32px 0', textAlign: 'center' }}>{copy.empty}</p>
+                  ) : (
+                    <div className="enc-grid">
+                      {filtered.map((sp) => (
+                        <SpeciesCard
+                          key={sp.id}
+                          sp={sp}
+                          lang={lang}
+                          currentMonth={currentMonth}
+                          isFav={favs.includes(sp.id)}
+                          onToggleFav={(e) => { e.stopPropagation(); toggleFav(sp.id); }}
+                          onSelect={(id) => openSpecies(id)}
+                        />
+                      ))}
                     </div>
                   )}
-                  <div className="enc-cat-strip" role="navigation" aria-label={copy.allCategories}>
-                    <button
-                      type="button"
-                      className={`enc-cat-pill${category === 'all' ? ' active' : ''}`}
-                      onClick={() => setCategory('all')}
-                    >
-                      {copy.allCategories} <b>{filtered.length}</b>
-                    </button>
-                    {categories.map((c) => {
-                      const cnt = filtered.filter((sp) => sp.category === c).length;
-                      if (cnt === 0 && category !== c) return null;
-                      return (
-                        <button
-                          key={c}
-                          type="button"
-                          className={`enc-cat-pill${category === c ? ' active' : ''}`}
-                          onClick={() => setCategory(category === c ? 'all' : c)}
-                        >
-                          {trCategory(c, lang)} <b>{cnt}</b>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {filtered.length === 0 ? (
-                  <p style={{ color: 'var(--enc-muted)', padding: '32px 0' }}>{copy.empty}</p>
-                ) : category === 'all' && sortMode === 'default' ? (
-                  <div className="enc-tiers">
-                    {categories.map((c) => {
-                      const group = filtered.filter((sp) => sp.category === c);
-                      if (group.length === 0) return null;
-                      return (
-                        <section className="enc-cat-tier" key={c} aria-label={trCategory(c, lang)}>
-                          <header className="enc-cat-head">
-                            <h2>{trCategory(c, lang)}</h2>
-                            <button
-                              type="button"
-                              className="enc-cat-count"
-                              onClick={() => setCategory(c)}
-                            >
-                              {group.length} {copy.countLabel} →
-                            </button>
-                          </header>
-                          <div className="enc-grid">
-                            {group.map((sp) => (
-                              <SpeciesCard
-                                key={sp.id}
-                                sp={sp}
-                                lang={lang}
-                                currentMonth={currentMonth}
-                                isFav={favs.includes(sp.id)}
-                                inCmp={cmpIds.includes(sp.id)}
-                                onToggleFav={(e) => { e.stopPropagation(); toggleFav(sp.id); }}
-                                onToggleCmp={(e) => { e.stopPropagation(); toggleCmp(sp.id); }}
-                                onSelect={(id) => openSpecies(id)}
-                              />
-                            ))}
-                          </div>
-                        </section>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="enc-grid">
-                    {filtered.map((sp) => (
-                      <SpeciesCard
-                        key={sp.id}
-                        sp={sp}
-                        lang={lang}
-                        currentMonth={currentMonth}
-                        isFav={favs.includes(sp.id)}
-                        inCmp={cmpIds.includes(sp.id)}
-                        onToggleFav={(e) => { e.stopPropagation(); toggleFav(sp.id); }}
-                        onToggleCmp={(e) => { e.stopPropagation(); toggleCmp(sp.id); }}
-                        onSelect={(id) => openSpecies(id)}
-                      />
-                    ))}
-                  </div>
-                )}
-              </>
-            )}
+                </>
+              );
+            })()}
 
             {view === 'match' && (
               <section className="enc-panel">

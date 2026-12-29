@@ -15,7 +15,7 @@ export const WIND_THRESHOLDS = [0, 6, 12, 20, 28, 38, 50, 65];
 export const SWELL_COLORS = ['#e0f7ff', '#7dd3fc', '#22d3ee', '#2dd4bf', '#fde047', '#fb923c', '#f43f5e', '#c084fc'];
 export const SWELL_THRESHOLDS = [0, 0.4, 0.8, 1.2, 1.6, 2.0, 2.5, 3.5];
 
-const WIND_PX_PER_UNIT = 2.05; // pixels per second per km/h
+const WIND_PX_PER_UNIT = 2.2; // pixels per second per km/h
 const SWELL_PX_PER_UNIT = 62; // pixels per second per m of swell/current energy
 
 // Broad Morocco domain (Atlantic, Strait of Gibraltar, Alboran & Mediterranean + full viewport bleed)
@@ -24,7 +24,7 @@ const MOROCCO_FLOW_EAST = 1.5;
 const MOROCCO_FLOW_SOUTH = 18.5;
 const MOROCCO_FLOW_NORTH = 38.5;
 
-const MAX_PARTICLES = 1800;
+const MAX_PARTICLES = 2600;
 const BUCKET_COUNT = 8;
 const DEG2RAD = Math.PI / 180;
 
@@ -379,7 +379,7 @@ export class FlowParticleLayer {
 
     // Silky exponential trail fade (calibrated for crisp long streamlines with zero muddy ghosting).
     ctx.globalCompositeOperation = 'destination-in';
-    ctx.fillStyle = mode === 'wind' ? 'rgba(0,0,0,0.922)' : 'rgba(0,0,0,0.932)';
+    ctx.fillStyle = mode === 'wind' ? 'rgba(0,0,0,0.934)' : 'rgba(0,0,0,0.932)';
     ctx.fillRect(0, 0, width, height);
     ctx.globalCompositeOperation = 'source-over';
 
@@ -406,10 +406,12 @@ export class FlowParticleLayer {
     const yMercScale = (se.y - nw.y) / spanMerc; // positive downward
     const pxPerLon = Math.max(1, Math.abs(xScale));
     const pxPerLat = Math.max(1, Math.abs((se.y - nw.y) / Math.max(1e-6, north - south)));
+    const mercDegScale = Math.max(1e-6, Math.abs(yMercScale * DEG2RAD));
 
     const isMarine = mode === 'swell';
-    const densityDiv = isMarine ? 760 : 680;
-    const rawTarget = Math.round(clamp((fieldW * fieldH) / densityDiv, 260, MAX_PARTICLES));
+    const densityDiv = isMarine ? 740 : 430;
+    const minParticles = isMarine ? 260 : 400;
+    const rawTarget = Math.round(clamp((fieldW * fieldH) / densityDiv, minParticles, MAX_PARTICLES));
     const target = Math.min(
       MAX_PARTICLES,
       Math.round(rawTarget * this.perfScale * (this.reducedMotion ? 0.45 : 1)),
@@ -459,8 +461,9 @@ export class FlowParticleLayer {
 
       const dxPx = this.sU * factor * dt;
       const dyPx = this.sV * factor * dt;
+      // Conformal Web Mercator advection: preserves true meteorological wind/swell bearings across all latitudes
       const nextLon = lon + dxPx / pxPerLon;
-      const nextLat = lat + dyPx / pxPerLat;
+      const nextLat = lat + (dyPx * Math.cos(lat * DEG2RAD)) / mercDegScale;
 
       const ax = nw.x + (lon - west) * xScale;
       const ay = nw.y + (mercN - mercatorY(lat)) * yMercScale;
@@ -497,8 +500,8 @@ export class FlowParticleLayer {
           arr[pos + 3] = by;
           this.coreLens[bIdx] = pos + 4;
 
-          // Bright highlight crest on higher-energy wind/swell streaks (zero shadowBlur cost!)
-          if (bIdx >= 3 && this.crestLen + 4 <= this.crestSegs.length) {
+          // Bright leading highlight on wind/swell streaks so flow direction & wind fronts read instantly
+          if ((isMarine ? bIdx >= 3 : bIdx >= 2) && this.crestLen + 4 <= this.crestSegs.length) {
             const cp = this.crestLen;
             this.crestSegs[cp] = ax;
             this.crestSegs[cp + 1] = ay;

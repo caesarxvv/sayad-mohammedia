@@ -258,14 +258,19 @@ export function predictHarmonicTideHeight(dateStr: string, hourLocal: number, lo
   const argK1 = T + h + 90;
   const argO1 = T - 2 * s + h - 90;
 
-  let val = 2.18;
-  val += 1.01 * Math.cos((argM2 - 22) * DEG);
-  val += 0.35 * Math.cos((argS2 - 48) * DEG);
-  val += 0.21 * Math.cos((argN2 - 4) * DEG);
-  val += 0.10 * Math.cos((argK2 - 48) * DEG);
-  val += 0.08 * Math.cos((argK1 - 31) * DEG);
-  val += 0.06 * Math.cos((argO1 - 286) * DEG);
-  return Math.max(0.2, val);
+  // Mediterranean ports (east of Ceuta / Strait) have micro-tidal range (~0.45 m vs ~2.8 m Atlantic)
+  const isMed = lon > -5.35;
+  const scale = isMed ? 0.18 : 1.0;
+  const z0 = isMed ? 0.55 : 2.18;
+
+  let val = z0;
+  val += 1.01 * scale * Math.cos((argM2 - 22) * DEG);
+  val += 0.35 * scale * Math.cos((argS2 - 48) * DEG);
+  val += 0.21 * scale * Math.cos((argN2 - 4) * DEG);
+  val += 0.10 * scale * Math.cos((argK2 - 48) * DEG);
+  val += 0.08 * scale * Math.cos((argK1 - 31) * DEG);
+  val += 0.06 * scale * Math.cos((argO1 - 286) * DEG);
+  return Math.max(0.05, val);
 }
 
 /** Predict harmonic tide height for an ISO local timestamp (YYYY-MM-DDTHH:MM). */
@@ -276,12 +281,59 @@ export function predictHarmonicTideAtIso(iso: string, lon = -7.38): number {
   return Number(predictHarmonicTideHeight(dateStr, hh + mm / 60, lon).toFixed(2));
 }
 
+export interface HourlyTidePoint {
+  hour: number;
+  timeStr: string;
+  heightM: number;
+  state: 'rising' | 'falling';
+}
+
+/** Predict all 24 hourly tide heights & flood/ebb direction for any date and longitude. */
+export function predictHourlyTidesForDay(dateStr: string, lon = -7.38): HourlyTidePoint[] {
+  const out: HourlyTidePoint[] = [];
+  for (let h = 0; h < 24; h++) {
+    const cur = predictHarmonicTideHeight(dateStr, h, lon);
+    const next = predictHarmonicTideHeight(dateStr, h + 0.5, lon);
+    out.push({
+      hour: h,
+      timeStr: `${pad2(h)}:00`,
+      heightM: Number(cur.toFixed(2)),
+      state: next >= cur ? 'rising' : 'falling',
+    });
+  }
+  return out;
+}
+
+/** Compute live countdown (hours & minutes) to the next tide extreme relative to `nowMin` (0..1439). */
+export function getNextTideCountdown(
+  extremes: TideExtremeItem[],
+  nowMin: number,
+): { next: TideExtremeItem; minsLeft: number; state: 'rising' | 'falling' } | null {
+  if (!extremes.length) return null;
+  const upcoming = extremes.find((e) => e.minutes > nowMin);
+  if (upcoming) {
+    return {
+      next: upcoming,
+      minsLeft: Math.max(1, Math.round(upcoming.minutes - nowMin)),
+      state: upcoming.kind === 'high' ? 'rising' : 'falling',
+    };
+  }
+  const firstNext = extremes[0];
+  return {
+    next: firstNext,
+    minsLeft: Math.max(1, Math.round(1440 - nowMin + firstNext.minutes)),
+    state: firstNext.kind === 'high' ? 'rising' : 'falling',
+  };
+}
+
 /** French/Moroccan Atlantic tide coefficient (20–120) from harmonic semi-diurnal tidal range. */
 export function computeTideCoefficient(dateStr: string, hourLocal = 12, lon = -7.38): number {
   let minH = 99;
   let maxH = -99;
+  // Always reference Atlantic astronomical range so coefficient (20–120) stays a universal lunar-pull index
+  const refLon = lon > -5.35 ? -7.62 : lon;
   for (let dh = -6.5; dh <= 6.5; dh += 0.25) {
-    const v = predictHarmonicTideHeight(dateStr, hourLocal + dh, lon);
+    const v = predictHarmonicTideHeight(dateStr, hourLocal + dh, refLon);
     if (v < minH) minH = v;
     if (v > maxH) maxH = v;
   }
@@ -335,7 +387,7 @@ export function getTideDay(
         extremes.push({
           timeStr: minToHHMM(min),
           minutes: min,
-          heightM: Number(Math.max(0.2, cur + datumShift).toFixed(1)),
+          heightM: Number(Math.max(0.1, cur + datumShift).toFixed(2)),
           kind: isHigh ? 'high' : 'low',
         });
       }
@@ -356,13 +408,14 @@ export function getTideDay(
       const cur = samples[i];
       const next = samples[i + 1];
       if (cur >= prev && cur > next) {
-        extremes.push({ timeStr: minToHHMM(m), minutes: m, heightM: Number(cur.toFixed(1)), kind: 'high' });
+        extremes.push({ timeStr: minToHHMM(m), minutes: m, heightM: Number(cur.toFixed(lon > -5.35 ? 2 : 1)), kind: 'high' });
       } else if (cur <= prev && cur < next) {
-        extremes.push({ timeStr: minToHHMM(m), minutes: m, heightM: Number(cur.toFixed(1)), kind: 'low' });
+        extremes.push({ timeStr: minToHHMM(m), minutes: m, heightM: Number(cur.toFixed(lon > -5.35 ? 2 : 1)), kind: 'low' });
       }
     }
   }
 
+  const isMed = lon > -5.35;
   return {
     dateStr,
     extremes: extremes.slice(0, 4),
@@ -370,8 +423,8 @@ export function getTideDay(
     coeffMidday,
     coeffEvening,
     coeffTier: coeffTier(coeffMidday),
-    maxHistoricalM: 4.1,
-    minHistoricalM: 0.3,
+    maxHistoricalM: isMed ? 0.9 : 4.1,
+    minHistoricalM: isMed ? 0.1 : 0.3,
     sun,
     solunar,
   };

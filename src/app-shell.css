@@ -5707,6 +5707,302 @@
   letter-spacing: 0;
 }
 
+/* ===== MareesPeche City-First Header, Day Switcher & 24h Hourly Hub ===== */
+.mp-city-controls {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.mp-city-select,
+.mp-subspot-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.mp-city-select select {
+  font-weight: 800;
+}
+
+.mp-city-chips {
+  margin-top: 10px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.mp-city-chips::-webkit-scrollbar { display: none; }
+
+.mp-city-chip {
+  flex: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.mp-city-chip:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+.mp-city-chip.active {
+  background: #facc15;
+  border-color: #facc15;
+  color: #0f1c2e;
+  box-shadow: 0 4px 12px rgba(15, 28, 46, 0.22);
+}
+
+.mp-day-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 28, 46, 0.08);
+  border-radius: 14px;
+  padding: 6px 8px;
+}
+
+.mp-day-step {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 28, 46, 0.1);
+  background: #f8fafc;
+  color: #0f1c2e;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.mp-day-step:hover {
+  background: rgba(15, 157, 138, 0.1);
+  color: #0f766e;
+}
+
+.mp-today-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 28, 46, 0.12);
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mp-today-btn.active {
+  background: #0f9d8a;
+  border-color: #0f9d8a;
+  color: #ffffff;
+}
+
+.mp-date-picker-wrap {
+  position: relative;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 28, 46, 0.12);
+  background: #f8fafc;
+  color: #0f1c2e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  overflow: hidden;
+}
+.mp-date-picker-wrap input[type='date'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.mp-countdown-line {
+  font-weight: 800;
+  color: #0369a1 !important;
+  margin-bottom: 4px !important;
+}
+
+.mp-day-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 768px) {
+  .mp-day-summary-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.mp-sum-tile {
+  background: #ffffff;
+  border: 1px solid rgba(15, 28, 46, 0.08);
+  border-radius: 14px;
+  padding: 9px 11px;
+  display: grid;
+  gap: 2px;
+}
+.mp-sum-tile span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #64748b;
+}
+.mp-sum-tile strong {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f1c2e;
+  font-variant-numeric: tabular-nums;
+}
+.mp-sum-tile small {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+.mp-verdict-banner {
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(217, 119, 6, 0.24);
+  color: #92400e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Rule of Twelfths 6-hour flow speed chart */
+.mp-twelfths-box {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 28, 46, 0.07);
+}
+.mp-twelfths-bars {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+.mp-tw-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.mp-tw-col small {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #64748b;
+}
+.mp-tw-track {
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  background: rgba(15, 28, 46, 0.06);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.mp-tw-track i {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  background: #38bdf8;
+}
+.mp-tw-col.peak .mp-tw-track i {
+  background: linear-gradient(180deg, #0f9d8a 0%, #0284c7 100%);
+}
+.mp-tw-col.peak small,
+.mp-tw-col.peak span {
+  color: #0f766e;
+  font-weight: 800;
+}
+.mp-tw-col span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+/* Whole-Day 24h Hourly Forecast Table */
+.mp-hourly-info {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.74rem;
+}
+
+.mp-hourly-wrap {
+  max-height: 460px;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 28, 46, 0.08);
+}
+
+.mp-hourly-table th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.mp-hr-sticky {
+  position: sticky;
+  inset-inline-start: 0;
+  background: inherit;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.mp-hr-major {
+  background: rgba(250, 204, 21, 0.14) !important;
+}
+.mp-hr-minor {
+  background: rgba(56, 189, 248, 0.09) !important;
+}
+
+.mp-sol-dot {
+  margin-inline-start: 4px;
+  font-size: 0.7rem;
+}
+.mp-sol-dot.major { color: #d97706; }
+.mp-sol-dot.minor { color: #0284c7; }
+
+.mp-hr-tide {
+  font-weight: 800;
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+.mp-hr-tide.rising { color: #0369a1; }
+.mp-hr-tide.falling { color: #b91c1c; }
+
+[dir='rtl'] .mp-city-chip,
+[dir='rtl'] .mp-today-btn,
+[dir='rtl'] .mp-date-picker-lbl,
+[dir='rtl'] .mp-sum-tile span,
+[dir='rtl'] .mp-verdict-banner {
+  letter-spacing: 0;
+}
+
+
 
 
 

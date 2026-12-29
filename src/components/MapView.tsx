@@ -461,15 +461,49 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
   };
   zoomToCityRef.current = zoomToCity;
 
-  // Threshold-gated visibility updater: 0 DOM mutations per zoom frame unless a threshold is actually crossed.
+  // Screen-space collision declutter for coastal region pills: biggest cities first, zero overlap!
+  const declutterCities = (map: MlMap) => {
+    const placed: Array<{ x: number; y: number; hw: number; hh: number }> = [];
+    const ordered = [...COAST_CITIES].sort((a, b) => (a.priority ?? 2) - (b.priority ?? 2));
+    for (const city of ordered) {
+      const entry = cityMarkersRef.current.get(city.name);
+      if (!entry) continue;
+      const pt = map.project([city.lon, city.lat]);
+      // Estimate pill width from city name length + score chip + generous gap
+      const hw = Math.max(54, Math.min(84, 34 + city.name.length * 3.8));
+      const hh = 19;
+      let collides = false;
+      for (const box of placed) {
+        if (Math.abs(pt.x - box.x) < hw + box.hw && Math.abs(pt.y - box.y) < hh + box.hh) {
+          collides = true;
+          break;
+        }
+      }
+      if (collides) {
+        entry.el.style.display = 'none';
+      } else {
+        entry.el.style.display = '';
+        placed.push({ x: pt.x, y: pt.y, hw, hh });
+      }
+    }
+  };
+
+  // Threshold-gated visibility updater: declutters cities cleanly without overlaps.
   const applyZoomVisibility = (zoom: number, force = false) => {
+    const map = mapRef.current;
     const showCities = zoom < CITY_ZOOM_THRESHOLD;
     const labelsOff = zoom < LABELS_ZOOM_THRESHOLD;
     if (force || lastShowCitiesRef.current !== showCities) {
       lastShowCitiesRef.current = showCities;
-      for (const { el } of cityMarkersRef.current.values()) el.style.display = showCities ? '' : 'none';
+      if (showCities && map) {
+        declutterCities(map);
+      } else {
+        for (const { el } of cityMarkersRef.current.values()) el.style.display = 'none';
+      }
       for (const { el } of spotMarkersRef.current.values()) el.style.display = showCities ? 'none' : '';
       setCitiesMode((prev) => (prev === showCities ? prev : showCities));
+    } else if (showCities && map) {
+      declutterCities(map);
     }
     if (force || lastLabelsOffRef.current !== labelsOff) {
       lastLabelsOffRef.current = labelsOff;
@@ -524,6 +558,8 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     mapRef.current = map;
 
     map.on('zoom', () => applyZoomVisibilityRef.current(map.getZoom()));
+    map.on('moveend', () => applyZoomVisibilityRef.current(map.getZoom()));
+    map.on('resize', () => applyZoomVisibilityRef.current(map.getZoom(), true));
 
     const canvas = document.createElement('canvas');
     canvas.className = 'flow-canvas';

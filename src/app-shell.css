@@ -5220,6 +5220,459 @@
   line-height: 1.4;
 }
 
+/* ===== Redesigned Fish Ranking Slider (v2) ===== */
+.app .rank-v2 {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.app .rank-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+.app .rank-strip::-webkit-scrollbar { display: none; }
+
+.app .rank-strip-pill {
+  flex: none;
+  scroll-snap-align: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 28, 46, 0.11);
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.app .rank-strip-pill:hover {
+  border-color: rgba(15, 157, 138, 0.45);
+}
+.app .rank-strip-pill.active {
+  background: #0f1c2e;
+  border-color: #0f1c2e;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(15, 28, 46, 0.18);
+}
+.app .rank-strip-pill.first:not(.active) {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(217, 119, 6, 0.28);
+}
+
+.app .rank-strip-no {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #0f9d8a;
+  font-variant-numeric: tabular-nums;
+}
+.app .rank-strip-pill.first .rank-strip-no {
+  color: #d97706;
+}
+.app .rank-strip-pill.active .rank-strip-no {
+  color: #5eead4;
+}
+
+.app .rank-strip-ico {
+  width: 22px;
+  height: 16px;
+  object-fit: contain;
+  flex: none;
+}
+
+.app .rank-strip-name {
+  max-width: 112px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app .rank-strip-pct {
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(15, 157, 138, 0.11);
+  color: #0f766e;
+  font-variant-numeric: tabular-nums;
+}
+.app .rank-strip-pill.active .rank-strip-pct {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.app .rank-carousel-v2 {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 2px 4px 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.app .rank-carousel-v2::-webkit-scrollbar { display: none; }
+
+.app .rank-slide-v2 {
+  flex: 0 0 90%;
+  min-width: 90%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(15, 28, 46, 0.09);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 6px 20px rgba(15, 28, 46, 0.06);
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 1024px) {
+  .app .rank-slide-v2 {
+    flex: 0 0 100%;
+    min-width: 100%;
+  }
+}
+
+.app .rank-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.app .rank-card-id {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+
+.app .rank-num-pill {
+  flex: none;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: #0f1c2e;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.app .rank-num-pill.gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.28);
+}
+
+.app .rank-card-titles {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.app .rank-slide-v2 .rank-fish-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f1c2e;
+  line-height: 1.2;
+}
+
+.app .rank-fish-alt {
+  font-size: 0.73rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app .rank-prob-badge {
+  flex: none;
+  padding: 5px 10px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+  gap: 2px;
+}
+.app .rank-prob-badge strong {
+  font-size: 0.98rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.app .rank-prob-badge small {
+  font-size: 0.6rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.app .rank-prob-badge.tier-high {
+  background: rgba(15, 157, 138, 0.14);
+  color: #0f766e;
+}
+.app .rank-prob-badge.tier-mid {
+  background: rgba(217, 119, 6, 0.14);
+  color: #b45309;
+}
+.app .rank-prob-badge.tier-low {
+  background: rgba(100, 116, 139, 0.14);
+  color: #475569;
+}
+
+.app .rank-card-alerts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.app .rank-tag-protect,
+.app .rank-tag-hazard {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.app .rank-tag-protect {
+  background: rgba(220, 38, 38, 0.1);
+  color: #b91c1c;
+}
+.app .rank-tag-hazard {
+  background: rgba(217, 119, 6, 0.12);
+  color: #b45309;
+}
+
+.app .rank-fish-stage-v2 {
+  position: relative;
+  height: 112px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 55%, rgba(15, 157, 138, 0.11) 0%, rgba(241, 245, 249, 0.72) 72%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 42px;
+}
+.app .rank-fish-stage-v2 .rank-fish-img {
+  max-height: 92px;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(15, 28, 46, 0.14));
+}
+
+.app .rank-prob-bar {
+  height: 5px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(15, 28, 46, 0.08);
+  overflow: hidden;
+}
+.app .rank-prob-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.app .rank-prob-bar i.tier-high { background: linear-gradient(90deg, #0f9d8a, #14b8a6); }
+.app .rank-prob-bar i.tier-mid { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.app .rank-prob-bar i.tier-low { background: linear-gradient(90deg, #94a3b8, #cbd5e1); }
+
+.app .rank-grid-v2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.app .rank-grid-v2 .rank-stat {
+  background: #ffffff;
+  border: 1px solid rgba(15, 28, 46, 0.07);
+  border-radius: 11px;
+  padding: 7px 9px;
+}
+
+.app .rank-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.app .rank-actions .rank-why-btn {
+  width: auto;
+  margin: 0;
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.app .rank-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(15, 157, 138, 0.1);
+  color: #0f766e;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.app .rank-guide-btn:hover {
+  background: rgba(15, 157, 138, 0.18);
+}
+
+.app .rank-why-v2 {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(15, 28, 46, 0.04);
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: #334155;
+}
+.app .rank-why-v2 p { margin: 0; }
+
+/* ===== Honorable Mentions Section ===== */
+.app .dx-honorable-box {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 28, 46, 0.07);
+  display: grid;
+  gap: 10px;
+}
+
+.app .dx-honorable-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.app .dx-honorable-head h4 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0f1c2e;
+}
+.app .dx-honorable-head span {
+  font-size: 0.73rem;
+  color: #64748b;
+}
+
+.app .dx-honorable-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 420px) {
+  .app .dx-honorable-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.app .dx-honorable-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 28, 46, 0.07);
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+.app .dx-honorable-card:hover {
+  border-color: rgba(15, 157, 138, 0.42);
+  transform: translateY(-1px);
+}
+
+.app .dx-honorable-rank {
+  flex: none;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+  min-width: 20px;
+}
+
+.app .dx-honorable-img {
+  width: 34px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+}
+
+.app .dx-honorable-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.app .dx-honorable-info strong {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f1c2e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app .dx-honorable-info small {
+  font-size: 0.67rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app .dx-honorable-pct {
+  flex: none;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bottom Recent Catches spacing */
+.app .dx-spot-catches-bottom {
+  margin-top: 16px;
+  margin-bottom: 4px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(15, 28, 46, 0.07);
+}
+
+[dir='rtl'] .app .rank-strip-pill,
+[dir='rtl'] .app .rank-fish-title,
+[dir='rtl'] .app .rank-fish-alt,
+[dir='rtl'] .app .dx-honorable-head h4,
+[dir='rtl'] .app .dx-honorable-info strong,
+[dir='rtl'] .app .dx-honorable-info small {
+  letter-spacing: 0;
+}
+
+
 
 
 

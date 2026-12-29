@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FishSpecies, Lang } from '../types';
-import { fishById, fishName, loc, locList } from '../i18n.js';
+import { fishAlt, fishById, fishName, loc, locList } from '../i18n.js';
 import { formatSpeciesReason } from '../utils/spotScorer.js';
 
 type Candidate = {
@@ -12,44 +12,41 @@ type Candidate = {
 
 const COPY: Record<Lang, Record<string, string>> = {
   en: {
-    rank: 'Rank',
     habitat: 'Habitat',
     depth: 'Depth',
     baits: 'Top Baits',
     rig: 'Best Rig',
-    prob: 'Bite Probability',
-    whyOpen: 'View Details',
-    whyHide: 'Hide Details',
-    guide: 'Open Species Guide',
-    swipeHint: 'Swipe or use arrows to browse fish',
+    prob: 'Match chance',
+    whyOpen: 'Why here?',
+    whyHide: 'Hide',
+    guide: 'Fish guide',
+    swipeHint: 'Tap a fish or swipe to browse ranking',
     prev: 'Previous fish',
     next: 'Next fish',
   },
   fr: {
-    rank: 'Rang',
     habitat: 'Habitat',
     depth: 'Profondeur',
     baits: 'Meilleurs appâts',
-    rig: 'Montage conseillé',
-    prob: 'Probabilité de touche',
-    whyOpen: 'Voir les détails',
+    rig: 'Montage',
+    prob: 'Probabilité',
+    whyOpen: 'Pourquoi ?',
     whyHide: 'Masquer',
-    guide: 'Ouvrir la fiche complète',
-    swipeHint: 'Glissez ou utilisez les flèches pour voir les poissons',
+    guide: 'Fiche poisson',
+    swipeHint: 'Touchez un poisson ou glissez pour parcourir',
     prev: 'Poisson précédent',
     next: 'Poisson suivant',
   },
   ar: {
-    rank: 'الترتيب',
     habitat: 'الموئل',
     depth: 'العمق',
     baits: 'أفضل الطعوم',
-    rig: 'العدة المناسبة',
-    prob: 'احتمالية الصيد',
-    whyOpen: 'عرض التفاصيل والأسباب',
-    whyHide: 'إخفاء التفاصيل',
-    guide: 'فتح دليل السمكة الكامل',
-    swipeHint: 'اسحب يميناً أو يساراً لتصفح الأسماك',
+    rig: 'التركيبة',
+    prob: 'الاحتمالية',
+    whyOpen: 'لماذا هنا؟',
+    whyHide: 'إخفاء',
+    guide: 'دليل السمكة',
+    swipeHint: 'اختر سمكة أو اسحب للتصفح',
     prev: 'السمكة السابقة',
     next: 'السمكة التالية',
   },
@@ -70,6 +67,7 @@ export default function FishRankShowcase({
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [whyOpenId, setWhyOpenId] = useState<string | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
   const scrollRafRef = useRef<number>(0);
 
   const leadKey = top6.map((c) => c.speciesId).join('|');
@@ -79,12 +77,23 @@ export default function FishRankShowcase({
     if (trackRef.current) {
       trackRef.current.scrollTo({ left: 0, behavior: 'auto' });
     }
+    if (stripRef.current) {
+      stripRef.current.scrollTo({ left: 0, behavior: 'auto' });
+    }
   }, [leadKey]);
+
+  // Keep the top rank pill strip scrolled so the active fish is always visible
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const pill = strip.children[selectedIdx] as HTMLElement | undefined;
+    if (!pill) return;
+    pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }, [selectedIdx]);
 
   if (top6.length === 0) return null;
   const safeIdx = selectedIdx < top6.length ? selectedIdx : 0;
   const c = COPY[lang];
-  const arcLen = Math.PI * 82;
 
   const scrollToIdx = (idx: number) => {
     const clamped = Math.max(0, Math.min(top6.length - 1, idx));
@@ -95,7 +104,8 @@ export default function FishRankShowcase({
     if (!child) return;
     const elRect = el.getBoundingClientRect();
     const chRect = child.getBoundingClientRect();
-    const delta = chRect.left - elRect.left;
+    const centerOffset = (elRect.width - chRect.width) / 2;
+    const delta = chRect.left - elRect.left - centerOffset;
     el.scrollTo({ left: el.scrollLeft + delta, behavior: 'smooth' });
   };
 
@@ -123,11 +133,42 @@ export default function FishRankShowcase({
   };
 
   return (
-    <section className="rank-showcase" aria-label={c.prob}>
-      {/* Horizontal swipeable / scrollable fish cards */}
+    <section className="rank-showcase rank-v2" aria-label={c.prob}>
+      {/* Interactive Top Ranking Strip — see all top fish & tap to jump instantly */}
+      <div className="rank-strip" ref={stripRef} role="tablist" aria-label={c.swipeHint}>
+        {top6.map((cand, idx) => {
+          const fish = fishById(fishList, cand.speciesId);
+          if (!fish) return null;
+          const active = idx === safeIdx;
+          const pct = Math.max(0, Math.min(100, Math.round(cand.score)));
+          return (
+            <button
+              key={cand.speciesId}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              className={`rank-strip-pill${active ? ' active' : ''}${idx === 0 ? ' first' : ''}`}
+              onClick={() => scrollToIdx(idx)}
+            >
+              <span className="rank-strip-no" dir="ltr">#{idx + 1}</span>
+              <img
+                src={`/img/fish/${encodeURIComponent(fish.id)}.webp`}
+                alt=""
+                className="rank-strip-ico"
+                loading="lazy"
+                onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+              />
+              <span className="rank-strip-name">{fishName(fish, lang)}</span>
+              <span className="rank-strip-pct" dir="ltr">{pct}%</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Peek-Card Horizontal Carousel */}
       <div
         ref={trackRef}
-        className="rank-carousel"
+        className="rank-carousel rank-carousel-v2"
         dir="ltr"
         onScroll={handleTrackScroll}
         role="region"
@@ -138,52 +179,47 @@ export default function FishRankShowcase({
           const fish = fishById(fishList, cand.speciesId);
           if (!fish) return null;
           const name = fishName(fish, lang);
-          const baits = locList(fish.baits, lang).slice(0, 4).join(' · ') || '—';
+          const alt = fishAlt(fish, lang);
+          const baits = locList(fish.baits, lang).slice(0, 3).join(' · ') || '—';
           const rig = loc(fish.rig, lang) || '—';
           const score = Math.max(0, Math.min(100, Math.round(cand.score)));
-          const dash = (score / 100) * arcLen;
+          const tier = score >= 75 ? 'high' : score >= 52 ? 'mid' : 'low';
           const whyOpen = whyOpenId === cand.speciesId;
 
           return (
-            <div key={cand.speciesId} className="rank-hero rank-slide" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-              <div className="rank-hero-top">
-                <div className="rank-hero-title-wrap">
-                  <h4 className="rank-fish-title">{name}</h4>
-                  <span className="rank-badge">
-                    {c.rank} #{idx + 1} · {idx + 1}/{top6.length}
+            <div key={cand.speciesId} className="rank-hero rank-slide rank-slide-v2" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+              <div className="rank-card-head">
+                <div className="rank-card-id">
+                  <span className={`rank-num-pill${idx === 0 ? ' gold' : ''}`} dir="ltr">
+                    #{idx + 1}
                   </span>
+                  <div className="rank-card-titles">
+                    <h4 className="rank-fish-title">{name}</h4>
+                    {alt && <span className="rank-fish-alt">{alt}</span>}
+                  </div>
+                </div>
+                <div className={`rank-prob-badge tier-${tier}`} dir="ltr">
+                  <strong>{score}%</strong>
+                  <small>{c.prob}</small>
+                </div>
+              </div>
+
+              {(((fish as any).iucnCode === 'CR' || (fish as any).iucnCode === 'EN') || (fish as any).hasHazardNote) && (
+                <div className="rank-card-alerts">
                   {(((fish as any).iucnCode === 'CR' || (fish as any).iucnCode === 'EN')) && (
-                    <span
-                      style={{
-                        fontSize: '0.68rem',
-                        fontWeight: 700,
-                        padding: '2px 7px',
-                        borderRadius: 999,
-                        background: '#fee2e2',
-                        color: '#b91c1c',
-                      }}
-                    >
+                    <span className="rank-tag-protect">
                       🛡 {lang === 'ar' ? 'نوع محمي' : lang === 'fr' ? 'Protégé' : 'Protected'} ({(fish as any).iucnCode})
                     </span>
                   )}
                   {(fish as any).hasHazardNote && (
-                    <span
-                      style={{
-                        fontSize: '0.68rem',
-                        fontWeight: 700,
-                        padding: '2px 7px',
-                        borderRadius: 999,
-                        background: '#ffedd5',
-                        color: '#c2410c',
-                      }}
-                    >
+                    <span className="rank-tag-hazard">
                       ⚠ {lang === 'ar' ? 'حذر' : lang === 'fr' ? 'Prudence' : 'Hazard'}
                     </span>
                   )}
                 </div>
-              </div>
+              )}
 
-              <div className="rank-fish-stage" dir="ltr">
+              <div className="rank-fish-stage rank-fish-stage-v2" dir="ltr">
                 {top6.length > 1 && (
                   <button
                     type="button"
@@ -215,16 +251,11 @@ export default function FishRankShowcase({
                 )}
               </div>
 
-              {/* 2x2 Frosted White Metric Cards — full wrap, zero clipped text */}
-              <div className="rank-grid">
-                <div className="rank-stat">
-                  <span>{c.habitat}</span>
-                  <strong>{fish.habitat || '—'}</strong>
-                </div>
-                <div className="rank-stat">
-                  <span>{c.depth}</span>
-                  <strong>{fish.depth || '—'}</strong>
-                </div>
+              <div className="rank-prob-bar" aria-hidden="true">
+                <i className={`tier-${tier}`} style={{ width: `${Math.max(8, score)}%` }} />
+              </div>
+
+              <div className="rank-grid rank-grid-v2">
                 <div className="rank-stat">
                   <span>{c.baits}</span>
                   <strong>{baits}</strong>
@@ -233,36 +264,17 @@ export default function FishRankShowcase({
                   <span>{c.rig}</span>
                   <strong>{rig}</strong>
                 </div>
+                <div className="rank-stat">
+                  <span>{c.habitat}</span>
+                  <strong>{fish.habitat || '—'}</strong>
+                </div>
+                <div className="rank-stat">
+                  <span>{c.depth}</span>
+                  <strong>{fish.depth || '—'}</strong>
+                </div>
               </div>
 
-              {/* Semi-Circular Arc Probability Gauge + Interactive Why Toggle */}
-              <div className="rank-gauge-card">
-                <div className="rank-gauge-label">{c.prob}</div>
-                <div className="rank-gauge-wrap">
-                  <svg viewBox="0 0 200 108" className="rank-gauge-svg" aria-hidden="true">
-                    <path
-                      d="M 18 96 A 82 82 0 0 1 182 96"
-                      fill="none"
-                      stroke="#dce6ea"
-                      strokeWidth="12"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M 18 96 A 82 82 0 0 1 182 96"
-                      fill="none"
-                      stroke="#0b8778"
-                      strokeWidth="12"
-                      strokeLinecap="round"
-                      strokeDasharray={`${dash} ${arcLen}`}
-                      className="rank-gauge-arc"
-                    />
-                  </svg>
-                  <div className="rank-gauge-val" dir="ltr">
-                    <strong>{score}</strong>
-                    <span>/100</span>
-                  </div>
-                </div>
-
+              <div className="rank-actions">
                 <button
                   type="button"
                   className="rank-why-btn"
@@ -271,45 +283,29 @@ export default function FishRankShowcase({
                 >
                   {whyOpen ? c.whyHide : c.whyOpen} {whyOpen ? '▴' : '▾'}
                 </button>
-
-                {whyOpen && (
-                  <div className="rank-why-body">
-                    <p>{formatSpeciesReason(cand, lang)}</p>
-                    <a
-                      className="rank-guide-link"
-                      href={`/fish/${encodeURIComponent(fish.id)}`}
-                      onClick={(e) => {
-                        if (onOpenSpecies) {
-                          e.preventDefault();
-                          onOpenSpecies(fish.id);
-                        }
-                      }}
-                    >
-                      {c.guide} →
-                    </a>
-                  </div>
-                )}
+                <a
+                  className="rank-guide-btn"
+                  href={`/fish/${encodeURIComponent(fish.id)}`}
+                  onClick={(e) => {
+                    if (onOpenSpecies) {
+                      e.preventDefault();
+                      onOpenSpecies(fish.id);
+                    }
+                  }}
+                >
+                  {c.guide} {lang === 'ar' ? '←' : '→'}
+                </a>
               </div>
+
+              {whyOpen && (
+                <div className="rank-why-body rank-why-v2">
+                  <p>{formatSpeciesReason(cand, lang)}</p>
+                </div>
+              )}
             </div>
           );
         })}
       </div>
-
-      {top6.length > 1 && (
-        <div className="rank-dots" role="tablist" aria-label={c.swipeHint}>
-          {top6.map((item, idx) => (
-            <button
-              key={item.speciesId}
-              type="button"
-              role="tab"
-              aria-selected={idx === safeIdx}
-              aria-label={`#${idx + 1}`}
-              className={`rank-dot${idx === safeIdx ? ' active' : ''}`}
-              onClick={() => scrollToIdx(idx)}
-            />
-          ))}
-        </div>
-      )}
     </section>
   );
 }

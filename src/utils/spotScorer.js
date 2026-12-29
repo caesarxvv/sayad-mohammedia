@@ -158,7 +158,8 @@ export function scoreSpeciesForSpot(spot, fish, marine, weather, tideState) {
   const pressureVal = num(weather?.pressure, 1013);
   const pressureFit = pressureVal < 1008 ? 95 : pressureVal < 1015 ? 85 : 70;
   const idx = (spot.species || []).indexOf(fish.id);
-  let affinity = idx < 0 ? 0.55 : Math.max(0.70, 1 - idx * 0.05);
+  // Keep listed spot species on a nearly level field so live conditions (swell, time, tide, sea temp, habitat) decide who ranks #1
+  let affinity = idx < 0 ? 0.55 : Math.max(0.88, 0.96 - idx * 0.012);
 
   // season (peak months)
   const m = monthOf(weather);
@@ -230,6 +231,11 @@ export function scoreSpeciesForSpot(spot, fish, marine, weather, tideState) {
     weatherBonus += 5;
   }
 
+  // Gentle calibration on abundant year-round Diplodus seabreams (Sarago / SP-01 & Two-banded / SP-04)
+  // so Sarago stays a top accurate pick on rocky foam spots without crowding out bass, meagre, gilthead, etc.
+  const isSarago = fid === "SP-01" || fid === "SP-04" || fid === "sargue" || /diplodus (sargus|vulgaris)/i.test(String(fish.scientific || ""));
+  const generalistCalibration = isSarago ? -2.5 : 0;
+
   // Weights blend evidence-based physics with live trophic food availability
   const baseRaw = affinity * (
     swellFit * 0.22 +
@@ -242,7 +248,7 @@ export function scoreSpeciesForSpot(spot, fish, marine, weather, tideState) {
     windSpeciesFit * 0.03 +
     moonFit * 0.03 +
     pressureFit * 0.03
-  ) + substrateBonus + weatherBonus + depthPenalty;
+  ) + substrateBonus + weatherBonus + depthPenalty + generalistCalibration;
   const raw = baseRaw;
 
   // harsh: if several core factors fail, penalise further
@@ -561,7 +567,7 @@ export function calculateSpotScore(spot, currentMarine, currentWeather, tideStat
     .map((fish) => communitySignal(scoreSpeciesForSpot(spot, fish, currentMarine, currentWeather, tideState), stats ? stats[`${spot.id}|${fish.id}`] : null))
     .sort((a, b) => b.score - a.score || String(a.speciesId).localeCompare(String(b.speciesId)));
   const activeSpecies = rankedSpecies.slice(0, 3);
-  const species_match = rankedSpecies.slice(0, 6);
+  const species_match = rankedSpecies.slice(0, 12);
 
   // Spot rating = fish probability + weather compatibility (we are a fish spotter, not an emergency forecast!)
   const topSpeciesProb = activeSpecies.length > 0

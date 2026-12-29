@@ -1,9 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { FishSpecies, Lang, ScoredSpot, Spot, SpotForecast } from '../types';
-import { saveCatch, deleteCatch, loadCatches } from '../utils/catchLog';
-import type { CatchEntry } from '../utils/catchLog';
 import { fishAlt, fishById, fishName, fmtDateTime, fmtTime, loc, locList, localeOf, spotShort } from '../i18n.js';
-import { compass, calculateSpotScore, formatSpeciesReason } from '../utils/spotScorer.js';
+import { compass, calculateSpotScore } from '../utils/spotScorer.js';
 import { getConditionsAt, applyImportedTide } from '../utils/conditions';
 import { moonPhase } from '../utils/astro.js';
 import { supabase } from '../services/supabase';
@@ -115,7 +113,8 @@ const D = {
     modelled: 'Model estimate',
     observed: '{n} caught here',
     bait: 'Baits', rig: 'Rig', habitat: 'Habitat', depth: 'Depth',
-    moreFish: 'Also possible',
+    moreFish: 'Honorable mentions',
+    honorableSub: 'Lower probability right now, still possible in this spot',
     moreInfo: 'Open guide →',
     evidenceNote: 'Match score blends the habitat model with anonymous catch logs from this spot.',
     seaSky: 'Sea and sky now',
@@ -178,7 +177,8 @@ const D = {
     modelled: 'Estimation du modèle',
     observed: '{n} prises ici',
     bait: 'Appâts', rig: 'Montage', habitat: 'Habitat', depth: 'Profondeur',
-    moreFish: 'Aussi possibles',
+    moreFish: 'Mentions honorables',
+    honorableSub: 'Probabilité plus faible, mais espèces présentes sur ce spot',
     moreInfo: 'Ouvrir la fiche →',
     evidenceNote: "Le score mélange le modèle d'habitat et les prises anonymes enregistrées ici.",
     seaSky: 'Mer et ciel maintenant',
@@ -241,7 +241,8 @@ const D = {
     modelled: 'تقدير النموذج',
     observed: '{n} صيد مسجل هنا',
     bait: 'الطعم', rig: 'التركيبة', habitat: 'الموطن', depth: 'العمق',
-    moreFish: 'أسماك محتملة أخرى',
+    moreFish: 'أسماك أخرى محتملة',
+    honorableSub: 'احتمالية أقل حالياً لكنها قد تظهر في هذا الموقع',
     moreInfo: 'افتح الدليل ←',
     evidenceNote: 'درجة الملاءمة تمزج نموذج الموطن مع سجلات الصيد المجهولة في هذا المكان.',
     seaSky: 'البحر والجو الآن',
@@ -308,14 +309,6 @@ function word(key: string, lang: Lang): string {
   const w = TIDE_LABEL[key];
   if (!w) return key;
   return lang === 'ar' ? w.ar : lang === 'fr' ? w.fr : w.en;
-}
-
-function monthShort(m: number, lang: Lang): string {
-  try {
-    return new Intl.DateTimeFormat(localeOf(lang), { month: 'short' }).format(new Date(2026, m - 1, 1));
-  } catch {
-    return String(m);
-  }
 }
 
 /** Wind compass dial: arrow points downwind, the label gives the compass the wind comes from. */
@@ -441,17 +434,7 @@ export default function SpotDetail({
       active = false;
     };
   }, [spot.id]);
-  const [openFish, setOpenFish] = useState<string | null>(null);
   const [heroWhy, setHeroWhy] = useState(false);
-  const [logOpen, setLogOpen] = useState(false);
-  const [showCatchForm, setShowCatchForm] = useState(false);
-  const [catchSpecies, setCatchSpecies] = useState<string>(fishList[0]?.id ?? '');
-  const [catchCount, setCatchCount] = useState<number>(1);
-  const [catchNotes, setCatchNotes] = useState<string>('');
-  const [catchResult, setCatchResult] = useState<'good' | 'fair' | 'poor'>('good');
-  const [catches, setCatches] = useState<CatchEntry[]>([]);
-  const [catchError, setCatchError] = useState<string | null>(null);
-  const [savingCatch, setSavingCatch] = useState(false);
   const [gear, setGear] = useState<Record<string, boolean>>({});
   const [rulesText, setRulesText] = useState<{ en: string; fr: string; ar: string }>({
     en: 'Check size limits, seasons, and protected species before keeping a fish.',
@@ -475,22 +458,6 @@ export default function SpotDetail({
     })();
   }, []);
 
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const all = await loadCatches();
-      if (!cancelled) setCatches(all.filter((x) => x.spotId === spot.id));
-    })();
-    return () => { cancelled = true; };
-  }, [spot.id]);
-
-  // Keep the catch species valid when the fish list changes.
-  useEffect(() => {
-    if (!catchSpecies || !fishList.some((f) => f.id === catchSpecies)) {
-      setCatchSpecies(fishList[0]?.id ?? '');
-    }
-  }, [fishList, catchSpecies]);
-
   // Packing list survives reloads, but stays tied to this spot.
   useEffect(() => {
     try {
@@ -507,12 +474,8 @@ export default function SpotDetail({
     if (workspaceScrollRef.current) workspaceScrollRef.current.scrollTop = 0;
   }, [lang]);
 
-  // Reset the open fish and scroll when the selected spot changes.
+  // Reset scroll when the selected spot changes.
   useEffect(() => {
-    setOpenFish(null);
-    setCatchError(null);
-    setShowCatchForm(false);
-    setLogOpen(false);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
     if (workspaceScrollRef.current) workspaceScrollRef.current.scrollTop = 0;
   }, [spot.id]);
@@ -853,8 +816,7 @@ export default function SpotDetail({
     bottom: String(score.inputs?.bottom_type ?? displaySpot.bottom_type ?? 'SAND'),
   };
   const fishRanked = (score.species_match?.length ? score.species_match : score.activeSpecies) as any[];
-  const fishTop = fishRanked.slice(6, 10);
-  const fishRest = fishRanked.slice(2, 6);
+  const fishHonorable = fishRanked.slice(6, 12);
   const topFish = fishRanked[0] ? fishById(fishList, fishRanked[0].speciesId) : null;
   const gearDone = GEAR.filter((g) => gear[g.id]).length;
 
@@ -876,71 +838,6 @@ export default function SpotDetail({
   const tideValues = ms.seaLevelHeightMsl.slice(0, Math.min(24, ms.seaLevelHeightMsl.length));
   const bestFrom = dayPlan?.best ? fmtTime(dayPlan.hours[dayPlan.best.start].iso, lang) : '';
   const bestTo = dayPlan?.best ? fmtTime(dayPlan.hours[dayPlan.best.end - 1].iso, lang) : '';
-
-  const catchForm = (
-    <div className="catch-form dx-catch-form">
-      <label className="dx-field">
-        <span>{c.species}</span>
-        <select value={catchSpecies} onChange={(e) => setCatchSpecies(e.target.value)}>
-          {fishList.map((f) => (
-            <option key={f.id} value={f.id}>
-              {lang === 'ar' ? f.nameAr : lang === 'fr' ? f.nameFr : f.nameEn}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="dx-field dx-field-sm">
-        <span>{c.count}</span>
-        <input type="number" min={1} value={catchCount} onChange={(e) => setCatchCount(Math.max(1, Number(e.target.value) || 1))} />
-      </label>
-      <label className="dx-field dx-field-sm">
-        <span>{c.result}</span>
-        <select value={catchResult} onChange={(e) => setCatchResult(e.target.value as any)}>
-          <option value="good">{c.resultGood}</option>
-          <option value="fair">{c.resultFair}</option>
-          <option value="poor">{c.resultPoor}</option>
-        </select>
-      </label>
-      <label className="dx-field dx-field-wide">
-        <span>{c.notes}</span>
-        <input type="text" placeholder={c.notes} value={catchNotes} onChange={(e) => setCatchNotes(e.target.value)} />
-      </label>
-      <div className="dx-form-actions">
-        <button type="button" className="ghost-btn tiny" onClick={() => setShowCatchForm(false)}>{c.cancel}</button>
-        <button
-          type="button"
-          className="ghost-btn accent tiny"
-          disabled={savingCatch || !catchSpecies}
-          onClick={async () => {
-            setSavingCatch(true);
-            const catchEntry: CatchEntry = {
-              id: `c-${Date.now()}`,
-              spotId: spot.id,
-              spotName: lang === 'ar' ? spot.nameAr : lang === 'fr' ? spot.nameFr : spot.name,
-              date: new Date().toISOString().slice(0, 10),
-              time: new Date().toTimeString().slice(0, 5),
-              speciesId: catchSpecies,
-              count: catchCount,
-              predictedScore: biteScore,
-              notes: catchNotes.trim(),
-              result: catchResult,
-            };
-            const { list, error } = await saveCatch(catchEntry);
-            setSavingCatch(false);
-            setCatchError(error);
-            setCatches(list.filter((x) => x.spotId === spot.id));
-            if (!error) {
-              setShowCatchForm(false);
-              setCatchNotes('');
-              setCatchResult('good');
-            }
-          }}
-        >
-          {savingCatch ? '…' : c.save}
-        </button>
-      </div>
-    </div>
-  );
 
   return (
     <section className="card detail-card dx-card" aria-label={title}>
@@ -1038,7 +935,7 @@ export default function SpotDetail({
             <button
               type="button"
               className="dx-hero-match"
-              onClick={() => { setOpenFish(top.speciesId); switchTab('fish'); }}
+              onClick={() => switchTab('fish')}
             >
               <img
                 src={`/img/fish/${encodeURIComponent(topFish.id)}.webp`}
@@ -1322,50 +1219,6 @@ export default function SpotDetail({
               </div>
             )}
 
-            {/* Live Recent Public Catches Here */}
-            {spotCatches.length > 0 && (
-              <div className="dx-spot-catches">
-                <div className="dx-golden-head">
-                  <strong>
-                    {lang === 'ar' ? 'آخر الصيد في هذا الموقع' : lang === 'fr' ? 'Dernières prises ici' : 'Recent catches here'}
-                  </strong>
-                  {onOpenCommunity && (
-                    <button
-                      type="button"
-                      className="qc-link-btn"
-                      onClick={() => onOpenCommunity(displaySpot.id)}
-                    >
-                      {lang === 'ar' ? 'عرض الكل ←' : lang === 'fr' ? 'Tout voir →' : 'See all →'}
-                    </button>
-                  )}
-                </div>
-                <div className="dx-catches-strip">
-                  {spotCatches.map((post) => {
-                    const f = fishById(fishList, post.species_id);
-                    const fLabel = f ? fishName(f, lang) : post.species_id;
-                    return (
-                      <div key={post.id} className="dx-catch-mini">
-                        {post.image_data && (
-                          <button
-                            type="button"
-                            className="dx-catch-thumb-btn"
-                            onClick={() => setLightboxImg(post.image_data || null)}
-                            aria-label={fLabel}
-                          >
-                            <img src={post.image_data} alt={fLabel} loading="lazy" />
-                          </button>
-                        )}
-                        <div className="dx-catch-mini-body">
-                          <strong>{f?.emoji ?? '🐟'} {fLabel}</strong>
-                          <span>{post.author_name} · {new Date(post.created_at).toLocaleDateString()}</span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
             <div className="dx-section-head">
               <h3>{c.fishTitle}</h3>
               <span>{c.fishSub}</span>
@@ -1409,193 +1262,93 @@ export default function SpotDetail({
               </div>
             </div>
 
-            {fishTop.map((cand, i) => {
-              const fish = fishById(fishList, cand.speciesId);
-              if (!fish) return null;
-              const isTop = i === 0;
-              const open = openFish === cand.speciesId || (isTop && openFish === null);
-              const tier = cand.score >= 75 ? c.strong : cand.score >= 55 ? c.good : cand.score >= 35 ? c.possible : c.weak;
-              const f = cand.factors;
-              const chips: string[] = [];
-              if (f?.swellFit) chips.push(`${t('detail.swell')} ${f.swellMin.toFixed(1)}–${f.swellMax.toFixed(1)} m`);
-              if (f?.timeFit) chips.push(word(f.tod, lang));
-              if (f?.tideFit) chips.push(word(f.tideState, lang));
-              if (f?.monthFit) chips.push(monthShort(f.monthValue, lang));
-              const ev = cand.evidence;
-              return (
-                <article className={`dx-fish${isTop ? ' top' : ''}${open ? ' open' : ''}`} key={cand.speciesId}>
-                  <button
-                    type="button"
-                    className="dx-fish-head"
-                    aria-expanded={open}
-                    onClick={() => setOpenFish(open && !isTop ? null : isTop && openFish === cand.speciesId ? '' : cand.speciesId)}
-                  >
-                    <span className="dx-fish-emoji" aria-hidden="true">
-                      <img
-                        src={`/img/fish/${encodeURIComponent(fish.id)}.webp`}
-                        alt=""
-                        className="dx-fish-thumb"
-                        loading="lazy"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-                      />
-                    </span>
-                    <span className="dx-fish-names">
-                      {isTop && <small className="dx-fish-pick">{c.topPick}</small>}
-                      <strong>{fishName(fish, lang)}</strong>
-                      <span>{isTop ? tier : `${tier} · ${fishAlt(fish, lang)}`}</span>
-                    </span>
-                    <span className="dx-fish-score" dir="ltr">
-                      <strong>{cand.score}</strong>
-                      <small>/100</small>
-                    </span>
-                  </button>
-                  <div className="dx-fish-bar"><i style={{ width: `${Math.max(4, Math.min(100, cand.score))}%` }} /></div>
-                  <div className="dx-fish-tags">
-                    {chips.map((chip) => <span className="dx-tag" key={chip}>{chip}</span>)}
-                    {ev?.adjusted
-                      ? <span className="dx-tag data">{c.observed.replace('{n}', String(ev.reports))}</span>
-                      : <span className="dx-tag model">{c.modelled}</span>}
-                  </div>
-                  {open && (
-                    <div className="fish-advice dx-fish-advice">
-                      <p className="dx-fish-reason">{formatSpeciesReason(cand, lang)}</p>
-                      <div className="dx-advice-grid">
-                        <div className="advice-row">
-                          <span className="advice-label">{c.habitat}</span>
-                          <p className="advice-text">{fish.habitat}</p>
-                        </div>
-                        <div className="advice-row">
-                          <span className="advice-label">{c.depth}</span>
-                          <p className="advice-text">{fish.depth}</p>
-                        </div>
-                        <div className="advice-row dx-advice-wide">
-                          <span className="advice-label">{c.bait}</span>
-                          <div className="chips">
-                            {locList(fish.baits, lang).slice(0, 5).map((b: string) => (
-                              <span className="chip" key={b}>{b}</span>
-                            ))}
-                          </div>
-                        </div>
-                        <div className="advice-row dx-advice-wide">
-                          <span className="advice-label">{c.rig}</span>
-                          <p className="advice-text">{loc(fish.rig, lang)}</p>
-                        </div>
-                        {fish.tip?.en && (
-                          <div className="advice-row dx-advice-wide">
-                            <span className="advice-label">{c.tips}</span>
-                            <p className="advice-text">{loc(fish.tip, lang)}</p>
-                          </div>
-                        )}
-                      </div>
-                      <a
-                        className="fish-more-link dx-more"
-                        href={`/fish/${encodeURIComponent(fish.id)}`}
-                        onClick={(e) => { if (onOpenSpecies) { e.preventDefault(); onOpenSpecies(fish.id); } }}
-                      >
-                        {c.moreInfo}
-                      </a>
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-            {fishRest.length > 0 && (
-              <>
-                <p className="dx-subhead">{c.moreFish}</p>
-                <ul className="dx-fish-grid">
-                  {fishRest.map((cand) => {
+            {fishHonorable.length > 0 && (
+              <section className="dx-honorable-box" aria-label={c.moreFish}>
+                <div className="dx-honorable-head">
+                  <h4>{c.moreFish}</h4>
+                  <span>{c.honorableSub}</span>
+                </div>
+                <div className="dx-honorable-grid">
+                  {fishHonorable.map((cand, idx) => {
                     const fish = fishById(fishList, cand.speciesId);
                     if (!fish) return null;
-                    const ev = cand.evidence;
+                    const pct = Math.max(0, Math.min(100, Math.round(cand.score)));
+                    const alt = fishAlt(fish, lang);
                     return (
-                      <li key={cand.speciesId}>
-                        <a
-                          href={`/fish/${encodeURIComponent(fish.id)}`}
-                          onClick={(e) => { if (onOpenSpecies) { e.preventDefault(); onOpenSpecies(fish.id); } }}
-                        >
-                          <span className="dx-fish-grid-emoji" aria-hidden="true">{fish.emoji}</span>
-                          <span className="dx-fish-grid-main">
-                            <strong>{fishName(fish, lang)}</strong>
-                            <small>{ev?.adjusted ? c.observed.replace('{n}', String(ev.reports)) : c.modelled}</small>
-                          </span>
-                          <span className="dx-fish-grid-score">{cand.score}</span>
-                        </a>
-                      </li>
+                      <a
+                        key={cand.speciesId}
+                        className="dx-honorable-card"
+                        href={`/fish/${encodeURIComponent(fish.id)}`}
+                        onClick={(e) => {
+                          if (onOpenSpecies) {
+                            e.preventDefault();
+                            onOpenSpecies(fish.id);
+                          }
+                        }}
+                      >
+                        <span className="dx-honorable-rank" dir="ltr">#{idx + 7}</span>
+                        <img
+                          src={`/img/fish/${encodeURIComponent(fish.id)}.webp`}
+                          alt=""
+                          className="dx-honorable-img"
+                          loading="lazy"
+                          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                        />
+                        <div className="dx-honorable-info">
+                          <strong>{fishName(fish, lang)}</strong>
+                          {alt && <small>{alt}</small>}
+                        </div>
+                        <span className="dx-honorable-pct" dir="ltr">{pct}%</span>
+                      </a>
                     );
                   })}
-                </ul>
-              </>
+                </div>
+              </section>
             )}
 
-            <p className="dx-note">{c.evidenceNote}</p>
-
-            <section className="dx-log">
-              <button type="button" className="dx-log-toggle" aria-expanded={logOpen} onClick={() => setLogOpen((v) => !v)}>
-                <span className="dx-log-ico" aria-hidden="true">📓</span>
-                <span className="dx-log-main">
-                  <strong>{c.logTitle}</strong>
-                  <small>{c.logSub}</small>
-                </span>
-                <span className="dx-log-count">{catches.length > 0 ? catches.reduce((a, k) => a + k.count, 0) : '＋'}</span>
-              </button>
-              {logOpen && (
-                <div className="dx-log-body">
-                  {totals.reports > 0 && (
-                    <p className="dx-community">
-                      {c.community.replace('{reports}', String(totals.reports))}
-                      {totals.lastCaught ? c.communityLast.replace('{when}', timeAgo(totals.lastCaught, lang)) : ''}
-                    </p>
-                  )}
-                  <div className="dx-log-actions">
-                    <button type="button" className="ghost-btn tiny accent" onClick={() => setShowCatchForm((v) => !v)}>
-                      {showCatchForm ? c.cancel : c.addCatch}
+            {/* Live Recent Public Catches Here — placed cleanly at the bottom of the Fish tab */}
+            {spotCatches.length > 0 && (
+              <div className="dx-spot-catches dx-spot-catches-bottom">
+                <div className="dx-golden-head">
+                  <strong>
+                    {lang === 'ar' ? 'آخر الصيد في هذا الموقع' : lang === 'fr' ? 'Dernières prises ici' : 'Recent catches here'}
+                  </strong>
+                  {onOpenCommunity && (
+                    <button
+                      type="button"
+                      className="qc-link-btn"
+                      onClick={() => onOpenCommunity(displaySpot.id)}
+                    >
+                      {lang === 'ar' ? 'عرض الكل ←' : lang === 'fr' ? 'Tout voir →' : 'See all →'}
                     </button>
-                  </div>
-                  {showCatchForm && catchForm}
-                  {catchError && <p className="dx-error" role="alert">{c.saveError}{catchError}</p>}
-                  {catches.length === 0 ? (
-                    <p className="dx-empty">{c.noCatches}</p>
-                  ) : (
-                    <>
-                      <ul className="dx-catch-list">
-                        {catches.slice(0, 8).map((k) => {
-                          const f = fishList.find((x) => x.id === k.speciesId);
-                          return (
-                            <li key={k.id}>
-                              <span className="dx-catch-name">
-                                {f ? fishName(f, lang) : k.speciesId}
-                                {k.count > 1 ? <b> ×{k.count}</b> : null}
-                              </span>
-                              <span className="dx-catch-meta">{k.date}</span>
-                              <span className="dx-catch-score">{k.predictedScore}/100</span>
-                              <button
-                                type="button"
-                                className="dx-trash"
-                                aria-label={t('btn.delete')}
-                                title={t('btn.delete')}
-                                onClick={async () => {
-                                  const { list, error } = await deleteCatch(k.id);
-                                  setCatchError(error);
-                                  setCatches(list.filter((x) => x.spotId === spot.id));
-                                }}
-                              >
-                                <TrashIcon size={13} />
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                      <p className="dx-stat-line">
-                        {c.myStats
-                          .replace('{n}', String(catches.length))
-                          .replace('{species}', String(new Set(catches.map((k) => k.speciesId)).size))
-                          .replace('{avg}', String(Math.round(catches.reduce((a, k) => a + k.predictedScore, 0) / catches.length)))}
-                      </p>
-                    </>
                   )}
                 </div>
-              )}
-            </section>
+                <div className="dx-catches-strip">
+                  {spotCatches.map((post) => {
+                    const f = fishById(fishList, post.species_id);
+                    const fLabel = f ? fishName(f, lang) : post.species_id;
+                    return (
+                      <div key={post.id} className="dx-catch-mini">
+                        {post.image_data && (
+                          <button
+                            type="button"
+                            className="dx-catch-thumb-btn"
+                            onClick={() => setLightboxImg(post.image_data || null)}
+                            aria-label={fLabel}
+                          >
+                            <img src={post.image_data} alt={fLabel} loading="lazy" />
+                          </button>
+                        )}
+                        <div className="dx-catch-mini-body">
+                          <strong>{f?.emoji ?? '🐟'} {fLabel}</strong>
+                          <span>{post.author_name} · {new Date(post.created_at).toLocaleDateString()}</span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </>
         )}
 
@@ -1845,7 +1598,6 @@ export default function SpotDetail({
             )}
 
             {safetyNote && <p className="dx-note">{safetyNote}</p>}
-            <p className="dx-note">{c.evidenceNote}</p>
           </>
         )}
       </div>
@@ -1862,7 +1614,6 @@ export default function SpotDetail({
         onRequireAuth={onRequireAuth}
         onClose={() => setQuickCatchOpen(false)}
         onSaved={(newPost, storedInCloud) => {
-          void loadCatches().then(setCatches);
           void fetchSpotRatingStats(displaySpot.id).then(setRatingStats);
           if (newPost && newPost.spot_id === displaySpot.id) {
             setSpotCatches((prev) => [newPost, ...prev.filter((p) => p.id !== newPost.id)].slice(0, 6));

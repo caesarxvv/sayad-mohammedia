@@ -843,6 +843,327 @@ const RAW_SPOTS = [
 
 ];
 
+// Compact builder for additional regional Moroccan coastal sub-spots (keeps full EN/FR/AR copy + terrain/safety metadata).
+const SUB_TERRAIN_DEFAULTS = {
+  BREAKWATER: {
+    type: "Breakwater / Deep Rock", typeFr: "Digue / Roches profondes", typeAr: "كسر أمواج / صخور عميقة",
+    terrain: "breakwater", rocky: true, maxWave: 2.0,
+    idealSwell: { min: 0.6, max: 1.8 }, swellTolerance: 0.9,
+    bestTide: ["rising"], bestTimes: ["dawn", "dusk", "night"], idealWindMax: 32,
+    access_risk: "HIGH_SURGE_RISK", best_tide_stage: "RISING",
+    hazard_thresholds: { max_safe_swell_m: 1.8, max_safe_period_s: 13 },
+    safetyNote: {
+      en: "Watch for spray and surge on the outer blocks when swell exceeds 2.0 m.",
+      fr: "Attention aux paquets de mer sur les blocs extérieurs dès que la houle dépasse 2,0 m.",
+      ar: "انتبه لاندفاع الموج فوق الصخور الخارجية عندما يتجاوز الموج 2.0 م.",
+    },
+  },
+  ESTUARY_MOUTH: {
+    type: "Estuary Mouth & Channel", typeFr: "Embouchure & chenal", typeAr: "مصب واد وقناة",
+    terrain: "estuary", rocky: false,
+    idealSwell: { min: 0.7, max: 1.8 }, swellTolerance: 0.9,
+    bestTide: ["rising", "falling"], bestTimes: ["dawn", "dusk", "night"], idealWindMax: 28,
+    access_risk: "MODERATE", best_tide_stage: "RISING",
+    hazard_thresholds: { max_safe_swell_m: 2.0, max_safe_period_s: 14 },
+    safetyNote: {
+      en: "Strong tidal outflow on the falling tide; do not wade across the channel.",
+      fr: "Fort courant sortant à marée descendante ; ne traversez pas le chenal à pied.",
+      ar: "تيار خارج قوي عند الجزر؛ لا تعبر مجرى المصب مشياً.",
+    },
+  },
+  FLAT_ROCK: {
+    type: "Flat Rocks & Reef Channels", typeFr: "Roches plates & chenaux", typeAr: "صخور مسطحة وقنوات",
+    terrain: "rocks", rocky: true,
+    idealSwell: { min: 0.8, max: 1.7 }, swellTolerance: 0.8,
+    bestTide: ["rising"], bestTimes: ["dawn", "dusk"], idealWindMax: 27,
+    access_risk: "HIGH_SURGE_RISK", best_tide_stage: "RISING",
+    hazard_thresholds: { max_safe_swell_m: 1.6, max_safe_period_s: 12 },
+    safetyNote: {
+      en: "Wet limestone slabs are slippery; wear grippy footwear and watch sets.",
+      fr: "Les dalles mouillées sont glissantes ; portez des chaussures antidérapantes.",
+      ar: "الصخور المسطحة المبللة زلقة؛ ارتدِ حذاءً مانعاً للانزلاق وراقب الأمواج.",
+    },
+  },
+  REEF: {
+    type: "Rocky Point & Reef", typeFr: "Pointe rocheuse & récif", typeAr: "نقطة صخرية وشعاب",
+    terrain: "point", rocky: true,
+    idealSwell: { min: 0.7, max: 1.7 }, swellTolerance: 0.85,
+    bestTide: ["rising"], bestTimes: ["dawn", "dusk"], idealWindMax: 28,
+    access_risk: "HIGH_SURGE_RISK", best_tide_stage: "RISING",
+    hazard_thresholds: { max_safe_swell_m: 1.6, max_safe_period_s: 12 },
+    safetyNote: {
+      en: "Exposed rocky reef edges; stay clear of the outer wash on big swells.",
+      fr: "Bords de récif exposés ; restez en retrait lors des grosses séries.",
+      ar: "حواف صخرية مكشوفة؛ ابتعد عن الحافة الخارجية عند ارتفاع الموج.",
+    },
+  },
+  SAND: {
+    type: "Sandy Surf Beach", typeFr: "Plage de surf sableuse", typeAr: "شاطئ رملي للأمواج",
+    terrain: "surf", rocky: false,
+    idealSwell: { min: 0.6, max: 1.7 }, swellTolerance: 0.85,
+    bestTide: ["rising"], bestTimes: ["dawn", "dusk", "night"], idealWindMax: 26,
+    access_risk: "MODERATE", best_tide_stage: "RISING",
+    hazard_thresholds: { max_safe_swell_m: 2.2, max_safe_period_s: 15 },
+    safetyNote: {
+      en: "Watch for rip currents and shifting sandbars on incoming sets.",
+      fr: "Attention aux courants de baïne et aux barres de sable à la montante.",
+      ar: "انتبه للتيارات الساحبة وتغير الحواجز الرملية مع المد الطالع.",
+    },
+  },
+  MIXED: {
+    type: "Mixed Sand & Rock Cove", typeFr: "Crique mixte sable & roche", typeAr: "خليج مختلط رمل وصخور",
+    terrain: "cove", rocky: true,
+    idealSwell: { min: 0.6, max: 1.7 }, swellTolerance: 0.85,
+    bestTide: ["rising", "high"], bestTimes: ["dawn", "dusk"], idealWindMax: 28,
+    access_risk: "MODERATE", best_tide_stage: "HIGH_SLACK",
+    hazard_thresholds: { max_safe_swell_m: 2.0, max_safe_period_s: 14 },
+    safetyNote: {
+      en: "Mixed boulders and sand pockets; check footing around submerged rocks.",
+      fr: "Blocs rocheux et poches de sable ; vérifiez vos appuis sur les rochers.",
+      ar: "صخور وجيوب رملية؛ انتبه لخطواتك حول الصخور المغمورة.",
+    },
+  },
+};
+
+const EXTRA_SUB_SPOTS_SPEC = [
+  // Mohammedia & Bouznika
+  ["mohammedia_miramar", "Plage Miramar / Cap Fedala", "Plage Miramar / Cap Fedala", "شاطئ ميرامار / رأس فضالة", "Miramar", "Miramar", "ميرامار", 33.7098, -7.3862, "ATL_CENTRAL", "FLAT_ROCK", 325,
+    "Sheltered rocky cape and cove beside Parc Fedala with clean channels.", "Cap rocheux et crique abritée près du parc Fedala avec beaux chenaux.", "رأس صخري وخليج محمي بجانب حديقة فضالة بقنوات بحرية واضحة.",
+    "Work the foam pockets along the cape with shrimp or sea worm on the rising tide.", "Pêchez les poches d'écume à la crevette ou au ver à marée montante.", "اصطد في جيوب الرغوة بالقمرون أو دودة البحر مع المد الطالع."],
+  ["bouznika_bay", "Baie de Bouznika", "Baie de Bouznika", "خليج بوزنيقة", "Bouznika", "Bouznika", "بوزنيقة", 33.8165, -7.1705, "ATL_CENTRAL", "MIXED", 320,
+    "Classic crescent bay with reef edges and calm sand troughs inside.", "Baie en croissant avec bordures rocheuses et fosses de sable.", "خليج هلالي معروف بحوافه الصخرية وحفر الرمل الهادئة.",
+    "Target the rock-to-sand seam at dawn for gilthead, sarago, and sea bass.", "Ciblez la bordure roche-sable à l'aube pour daurade, sar et bar.", "استهدف الحد الفاصل بين الصخر والرمل فجراً للدوراد والشرغو والدرعي."],
+  ["bouznika_oued_cherrat", "Embouchure Oued Cherrat", "Embouchure Oued Cherrat", "مصب واد شراط", "Oued Cherrat", "Oued Cherrat", "واد شراط", 33.8355, -7.1292, "ATL_CENTRAL", "ESTUARY_MOUTH", 315,
+    "Productive river mouth between Bouznika and Skhirat holding ambush predators.", "Embouchure productive entre Bouznika et Skhirat appréciée des carnassiers.", "مصب واد خصب بين بوزنيقة والصخيرات يجذب الأسماك المفترسة.",
+    "Cast white soft baits or sardine strips along the murky outflow edge.", "Lancez des leurres blancs ou filets de sardine sur le bord trouble.", "ارمِ الطعوم البيضاء أو شرائح السردين على حافة المياه العكرة."],
+
+  // Casablanca & Dar Bouazza
+  ["casa_port_moulay", "Jetée Moulay Youssef / Port Casa", "Jetée Moulay Youssef / Port Casa", "كسر أمواج مولاي يوسف / الدار البيضاء", "Jetée Casa", "Jetée Casa", "ميناء الدار البيضاء", 33.6122, -7.6062, "ATL_NW", "BREAKWATER", 330,
+    "Deep harbor breakwater dropping into shipping channels with strong current.", "Grande digue portuaire donnant sur des fonds profonds et courants forts.", "كسر أمواج عميق يطل على قنوات الميناء بتيارات بحرية نشطة.",
+    "Bottom-fish squid or sardine on the outer drop-off at dusk for meagre and conger.", "Pêchez au calamar ou à la sardine sur le tombant au crépuscule.", "اصطد بالحبار أو السردين على الحافة العميقة عند الغروب للقرب والفرخ."],
+  ["casa_sidi_abderrahmane", "Roches Sidi Abderrahmane", "Roches Sidi Abderrahmane", "صخور سيدي عبد الرحمان", "Sidi Abderrahmane", "Sidi Abderrahmane", "سيدي عبد الرحمان", 33.5778, -7.7072, "ATL_NW", "REEF", 315,
+    "Iconic tidal rock islet surrounded by oxygenated white water and deep pockets.", "Îlot rocheux battu par les vagues avec poches d'eau oxygénée.", "جزيرة صخرية شهيرة محاطة برغوة غنية بالأكسجين وحفر عميقة.",
+    "Use a weighted float or light lead in the swirling foam around the rocks.", "Utilisez un flotteur lourd dans l'écume autour des roches.", "استعمل عوامة متوسطة في الرغوة المتحركة حول الصخور."],
+  ["casa_madame_choual", "Plage Madame Choual", "Plage Madame Choual", "شاطئ مدام شوال", "Mme Choual", "Mme Choual", "مدام شوال", 33.5678, -7.7205, "ATL_NW", "SAND", 310,
+    "Open sandy surfcasting beach just south of Ain Diab with clean gutters.", "Plage de surfcasting ouverte au sud d'Aïn Diab avec belles baïnes.", "شاطئ رملي مفتوح جنوب عين الذئاب بقنوات ممتازة للصيد من الشاطئ.",
+    "Long surfcast into the second bar at dusk with razor clam or sea worm.", "Lancez loin derrière le deuxième banc au couteau ou ver de mer.", "ارمِ بعيداً خلف الحاجز الثاني بالصُدف أو دودة البحر عند الغروب."],
+  ["tamaris_jack_beach", "Roches de Tamaris / Jack Beach", "Roches de Tamaris / Jack Beach", "صخور طماريس / جاك بيتش", "Tamaris", "Tamaris", "طماريس", 33.5335, -7.8012, "ATL_NW", "FLAT_ROCK", 315,
+    "Flat rocky shelves and reef gullies stretching along Tamaris coast.", "Dalles rocheuses plates et couloirs de récif le long de Tamaris.", "صخور مسطحة وممرات شعاب تمتد على طول ساحل طماريس.",
+    "Fish the deeper rock cuts during mid-rising tide with shrimp or crab.", "Pêchez les failles profondes à mi-montante à la crevette ou au crabe.", "اصطد في الشقوق العميقة منتصف المد الطالع بالقمرون أو السلطعون."],
+  ["sidi_rahal_plage", "Plage Sidi Rahal", "Plage Sidi Rahal", "شاطئ سيدي رحال", "Sidi Rahal", "Sidi Rahal", "سيدي رحال", 33.4730, -7.9515, "ATL_NW", "SAND", 315,
+    "Wide, uncrowded Atlantic surf beach known for big marbre and sea bass.", "Vaste plage atlantique réputée pour les gros marbrés et bars.", "شاطئ أطلسي واسع وهادئ معروف بالمربر الكبير والدرعي.",
+    "Set two surf rods at different distances at twilight with fresh worms.", "Placez deux cannes surf à deux distances au crépuscule aux vers frais.", "انصب قصبتين بمسافتين مختلفتين عند الغسق بديدان البحر الطازجة."],
+
+  // Rabat, Salé, Temara & Kenitra
+  ["sale_digue_nord", "Digue Nord de Salé", "Digue Nord de Salé", "كسر أمواج سلا الشمالي", "Digue Salé", "Digue Salé", "سلا", 34.0412, -6.8355, "ATL_NW", "BREAKWATER", 310,
+    "North breakwater guarding the Bouregreg river mouth with deep channel water.", "Digue nord gardant l'embouchure du Bouregreg et son chenal profond.", "كسر الأمواج الشمالي لمصب أبي رقراق بمياه عميقة وتيارات نشطة.",
+    "Cast lures across the river plume at first light for sea bass and bluefish.", "Lancez au leurre sur la limite du courant à l'aube pour bar et tassergal.", "ارمِ الطعوم الصناعية على خط التيار فجراً للدرعي والشنشار."],
+  ["rabat_oudayas_corniche", "Corniche & Roches des Oudayas", "Corniche & Roches des Oudayas", "صخور وكورنيش الأوداية", "Oudayas", "Oudayas", "الأوداية", 34.0315, -6.8428, "ATL_NW", "FLAT_ROCK", 315,
+    "Rocky ledges beneath the Rabat lighthouse with constant Atlantic wash.", "Plateformes rocheuses sous le phare de Rabat baignées par la houle.", "صخور مسطحة أسفل منارة الرباط تتجدد فيها المياه باستمرار.",
+    "Float-fish shrimp or dough along the whitewater seam on the rising tide.", "Pêchez au flotteur à la crevette le long de l'écume à la montante.", "اصطد بالعوامة والقمرون على خط الرغوة مع المد الطالع."],
+  ["harhoura_sidi_el_abed", "Harhoura / Sidi El Abed", "Harhoura / Sidi El Abed", "هرهورة / سيدي العابد", "Harhoura", "Harhoura", "هرهورة", 33.9245, -6.9685, "ATL_NW", "REEF", 315,
+    "Rocky headlands and turquoise pockets popular with local lure and float anglers.", "Pointes rocheuses et criques prisées pour le leurre et le flotteur.", "رؤوس صخرية وجيوب بحرية محبوبة لدى صيادي اللور والعوامة.",
+    "Work surface walkers or soft plastics at dawn over the submerged reef shelves.", "Animez des leurres de surface à l'aube au-dessus des tables rocheuses.", "حرّك الطعوم السطحية فجراً فوق الرفوف الصخرية المغمورة."],
+  ["temara_val_dor", "Plage Val d'Or / Sable d'Or", "Plage Val d'Or / Sable d'Or", "شاطئ فال دور / الصخيرات الشمالي", "Val d'Or", "Val d'Or", "فال دور", 33.9035, -6.9942, "ATL_NW", "MIXED", 315,
+    "Mixed sand beach framed by rocky points offering shelter in moderate swell.", "Plage de sable encadrée de pointes rocheuses abritées par houle moyenne.", "شاطئ رملي تحيط به نقاط صخرية توفر حماية عند الموج المتوسط.",
+    "Fish bottom rigs with squid strips near the rocky borders at dusk.", "Pêchez au fond à la lanière de calamar près des roches au soir.", "اصطد في القاع بشرائح الحبار قرب الحواف الصخرية مساءً."],
+  ["skhirat_plage", "Plage de Skhirat", "Plage de Skhirat", "شاطئ الصخيرات", "Skhirat", "Skhirat", "الصخيرات", 33.8560, -7.0608, "ATL_NW", "MIXED", 315,
+    "Famous sandy cove and offshore reef ledges south of Temara.", "Célèbre plage de sable avec récifs côtiers au sud de Témara.", "شاطئ رملي مشهور بشعابه الساحلية جنوب تمارة.",
+    "Try razor clam or sea worm into the deeper sandy gutters on the flood tide.", "Essayez le couteau ou ver de mer dans les fosses à la montante.", "جرّب الصدف أو دودة البحر في الحفر الرملية مع صعود المد."],
+  ["mehdia_sebou", "Embouchure Oued Sebou / Mehdia", "Embouchure Oued Sebou / Mehdia", "مصب واد سبو / المهدية", "Mehdia", "Mehdia", "المهدية", 34.2652, -6.6820, "ATL_NW", "ESTUARY_MOUTH", 300,
+    "Major Atlantic river mouth & jetty near Kenitra rich in baitfish and predators.", "Grande embouchure du Sebou et digue près de Kénitra riche en fourrage.", "مصب واد سبو الكبير وكسر أمواج المهدية قرب القنيطرة الغني بالأسماك.",
+    "Fish the slack-to-rising turn with live mullet or big minnows for meagre and bass.", "Pêchez la renverse au mulet vif ou gros leurre pour courbine et bar.", "اصطد عند تحول المد بالبوري الحي أو اللور الكبير للقرب والدرعي."],
+
+  // Tangier & Strait
+  ["tangier_cap_spartel", "Cap Spartel", "Cap Spartel", "رأس سبارطيل", "Cap Spartel", "Cap Spartel", "رأس سبارطيل", 35.7918, -5.9245, "STRAIT", "REEF", 310,
+    "Dramatic rocky cape where Atlantic and Strait currents collide.", "Cap rocheux spectaculaire où se rencontrent courants atlantiques et du détroit.", "رأس صخري مهيب تلتقي فيه تيارات الأطلسي ومضيق جبل طارق.",
+    "Use heavier jigs or casting spoons in the current seams at dawn.", "Utilisez des jigs lourds dans les veines de courant à l'aube.", "استعمل الجيغ الثقيل في خطوط التيار القوي مع الفجر."],
+  ["tangier_achakkar", "Plage Achakkar / Grottes d'Hercule", "Plage Achakkar / Grottes d'Hercule", "شاطئ أشقار / مغارة هرقل", "Achakkar", "Achakkar", "أشقار", 35.7592, -5.9398, "STRAIT", "MIXED", 295,
+    "Atlantic surf beach flanked by dramatic limestone rocks and caves.", "Plage atlantique bordée de roches calcaires et des grottes d'Hercule.", "شاطئ أطلسي تحده الصخور الكلسية ومغارة هرقل.",
+    "Cast along the northern rock edge on the incoming tide for bass and bream.", "Lancez le long des roches nord à la montante pour bar et sar.", "ارمِ بمحاذاة الصخور الشمالية مع المد الطالع للدرعي والشرغو."],
+  ["tangier_baie", "Baie de Tanger", "Baie de Tanger", "خليج طنجة", "Baie Tanger", "Baie Tanger", "خليج طنجة", 35.7780, -5.7885, "STRAIT", "SAND", 15,
+    "Sheltered Strait sandy bay with easy access and steady evening surfcasting.", "Baie sableuse abritée du détroit, accès facile pour le surfcasting du soir.", "خليج رملي محمي بالمضيق وسهل الوصول لصيد الشاطئ مساءً.",
+    "Light surf rigs with sea worms shine at night for marbre and gilthead.", "Montages légers aux vers marins très efficaces la nuit pour marbré et daurade.", "التركيبات الخفيفة بدود البحر فعالة ليلاً للمربر والدوراد."],
+  ["tangier_dalia", "Plage Dalia / Ksar Sghir", "Plage Dalia / Ksar Sghir", "شاطئ داليا / القصر الصغير", "Dalia", "Dalia", "داليا", 35.9045, -5.4755, "STRAIT", "MIXED", 355,
+    "Crystal-clear Strait cove with swift currents and rich rocky flanks.", "Crique aux eaux limpides du détroit avec courants vifs et flancs rocheux.", "خليج بمياه صافية في المضيق بتيارات نشطة وحواف صخرية غنية.",
+    "Spin light metal jigs or soft lures off the eastern rocks at sunrise.", "Lancez de petits jigs métalliques depuis les roches est au lever du jour.", "ارمِ الجيغ الخفيف من الصخور الشرقية عند شروق الشمس."],
+
+  // Tétouan & Coast
+  ["tetouan_cabo_negro", "Cap Negro / Cabo Negro", "Cap Negro / Cabo Negro", "رأس كابو نيغرو", "Cabo Negro", "Cabo Negro", "كابو نيغرو", 35.6765, -5.2768, "MED_NORTH", "FLAT_ROCK", 65,
+    "Deep Mediterranean rocky headland famous for dentex, seabream, and pelagic runs.", "Cap méditerranéen profond réputé pour le denti, le sar et les pélagiques.", "رأس متوسطي عميق مشهور بالدانتي والشرغو والأسماك السطحية.",
+    "Try shore jigging or deep float rigs off the eastern ledges at dawn.", "Essayez le shore jigging ou flotteur profond depuis les dalles est.", "جرّب الشور جيغ أو العوامة العميقة من الصخور الشرقية فجراً."],
+  ["tetouan_martil", "Embouchure & Plage Martil", "Embouchure & Plage Martil", "مصب وشاطئ مرتيل", "Martil", "Martil", "مرتيل", 35.6195, -5.2702, "MED_NORTH", "ESTUARY_MOUTH", 80,
+    "Mediterranean river mouth and gentle sand beach ideal for dawn sessions.", "Embouchure méditerranéenne et plage douce idéale pour l'aube.", "مصب واد متوسطي وشاطئ رملي هادئ مثالي لجلسات الفجر.",
+    "Work topwater lures or fresh shrimp along the mouth channel.", "Pêchez en surface ou à la crevette fraîche le long du chenal.", "استعمل الطعوم السطحية أو القمرون الطازج على طول قناة المصب."],
+  ["tetouan_oued_laou", "Pointe d'Oued Laou", "Pointe d'Oued Laou", "نقطة واد لاو", "Oued Laou", "Oued Laou", "واد لاو", 35.4480, -5.0842, "MED_NORTH", "MIXED", 50,
+    "Clear Rif coast bay where rocky cliffs meet pebble and sand shores.", "Baie claire du Rif entre falaises rocheuses et plages de galets.", "خليج صافٍ بساحل الريف تلتقي فيه الجروف الصخرية بالشاطئ.",
+    "Cast fine fluorocarbon leaders with hermit crab or worm for wary bream.", "Utilisez un bas de ligne fin en fluorocarbone avec bernard-l'ermite.", "استعمل خيط فلوروكاربون رقيق مع السلطعون الناسك أو الدود."],
+
+  // Al Hoceima
+  ["alhoceima_calabonita", "Plage Calabonita", "Plage Calabonita", "شاطئ كالابونيتا", "Calabonita", "Calabonita", "كالابونيتا", 35.2375, -3.9210, "MED_NORTH", "MIXED", 60,
+    "Sheltered Mediterranean cove flanked by steep rocky walls and clear water.", "Crique méditerranéenne abritée bordée de parois rocheuses et eau claire.", "خليج متوسطي محمي تحيط به صخور عالية ومياه شفافة.",
+    "Fish light spinning lures or squid jigs off the rocky points at dusk.", "Pêchez aux leurres légers ou turluttes depuis les pointes au soir.", "اصطد بالطعوم الخفيفة أو الكالامار من الرؤوس الصخرية مساءً."],
+  ["alhoceima_tala_youssef", "Plage Tala Youssef", "Plage Tala Youssef", "شاطئ تالا يوسف", "Tala Youssef", "Tala Youssef", "تالا يوسف", 35.2240, -3.9980, "MED_NORTH", "FLAT_ROCK", 345,
+    "Quiet western rocky ledges and crystal coves with rich reef life.", "Dalles rocheuses calmes à l'ouest avec vie récifale riche.", "صخور هادئة غرب الحسيمة بخلجان صافية وحياة بحرية غنية.",
+    "Bottom-fish rock crevices for scorpionfish, bream, and octopus.", "Pêchez les failles rocheuses pour rascasse, sar et poulpe.", "اصطد في الشقوق الصخرية للراسكاس والشرغو والأخطبوط."],
+  ["alhoceima_cala_iris", "Port de Cala Iris", "Port de Cala Iris", "ميناء كالا إيريس", "Cala Iris", "Cala Iris", "كالا إيريس", 35.1475, -4.3655, "MED_NORTH", "BREAKWATER", 350,
+    "Scenic Rif fishing harbor and rocky islet with deep blue Med drop-offs.", "Port de pêche du Rif et îlot rocheux aux fonds profonds.", "ميناء صيد تقليدي وجزيرة صخرية بأعماق متوسطية غنية.",
+    "Cast metal jigs off the outer jetty wall at sunrise for bonito and amberjack.", "Lancez des jigs métalliques de la digue à l'aube pour bonite et sériole.", "ارمِ الجيغ من الكسر الخارجي عند الشروق للبونيتو واللامپوكا."],
+
+  // Nador & Saidia
+  ["nador_cap_trois_fourches", "Cap des Trois Fourches", "Cap des Trois Fourches", "رأس تلاث مداري / كاب طروا فورش", "Trois Fourches", "Trois Fourches", "ثلاث مداري", 35.4368, -2.9765, "MED_NORTH", "REEF", 10,
+    "Wild deep-water Mediterranean cape famous for big pelagics and reef fish.", "Cap sauvage en eau profonde réputé pour les pélagiques et poissons de roche.", "رأس متوسطي عميق مشهور بأسماك الأعماق والأسماك السطحية الكبيرة.",
+    "Bring sturdy tackle for shore jigging and heavy bottom fishing off the ledges.", "Prévoyez du matériel solide pour le shore jigging sur les tombants.", "أحضر عدة قوية للشور جيغ والصيد العميق من الجروف."],
+  ["nador_beni_ensar", "Digue de Beni Ensar", "Digue de Beni Ensar", "كسر أمواج بني أنصار", "Beni Ensar", "Beni Ensar", "بني أنصار", 35.2685, -2.9185, "MED_NORTH", "BREAKWATER", 55,
+    "Long port breakwater beside the Marchica pass with deep water and bait schools.", "Longue digue portuaire près de la passe de Marchica riche en fourrage.", "كسر أمواج طويل بجوار مدخل بحيرة مارشيكا غني بأسراب السمك الصغير.",
+    "Target the outer channel at dusk with squid or live sardine.", "Ciblez le chenal extérieur au crépuscule au calamar ou sardine.", "استهدف القناة الخارجية عند الغروب بالحبار أو السردين."],
+  ["nador_charrana", "Plage Charrana", "Plage Charrana", "شاطئ شارانة", "Charrana", "Charrana", "شارانة", 35.4050, -3.0040, "MED_NORTH", "MIXED", 320,
+    "Clear turquoise cove tucked beneath the Trois Fourches cliffs.", "Crique turquoise abritée sous les falaises des Trois Fourches.", "خليج فيروزي صافٍ محمي أسفل جروف رأس ثلاث مداري.",
+    "Use thin fluorocarbon and fresh shrimp in the calm morning water.", "Utilisez du fluorocarbone fin et crevette fraîche le matin.", "استعمل خيطاً شفافاً وقمروناً طازجاً في مياه الصباح الهادئة."],
+  ["saidia_ras_el_ma", "Ras El Ma / Cap de l'Eau", "Ras El Ma / Cap de l'Eau", "رأس الماء", "Ras El Ma", "Ras El Ma", "رأس الماء", 35.1415, -2.4235, "MED_NORTH", "FLAT_ROCK", 25,
+    "Famous cliffside port and rocky point looking toward the Chafarinas islands.", "Port de falaise et pointe rocheuse célèbres face aux îles Chafarinas.", "ميناء وجرف صخري شهير مقابل الجزر الجعفرية.",
+    "Great spot for shore jigging, eging squid at night, and float fishing bream.", "Excellent pour le shore jigging, le calamar la nuit et le flotteur.", "مكان ممتاز للشور جيغ وصيد الحبار ليلاً والشرغو بالعوامة."],
+  ["saidia_moulouya", "Embouchure de la Moulouya", "Embouchure de la Moulouya", "مصب واد ملوية", "Moulouya", "Moulouya", "واد ملوية", 35.1235, -2.3415, "MED_NORTH", "ESTUARY_MOUTH", 20,
+    "Rich Mediterranean river delta drawing sea bass, meagre, and bluefish.", "Riche delta méditerranéen attirant bar, courbine et tassergal.", "دلتا متوسطية خصبة تجلب الدرعي والقرب والشنشار.",
+    "Work minnows and poppers along the freshwater-saltwater mixing line.", "Animez minnows et poppers sur la ligne de mélange eau douce/mer.", "استعمل المينو والبوبر على خط التقاء مياه الواد والبحر."],
+
+  // Asilah & Larache
+  ["asilah_paradise", "Plage Paradise / Rmilat", "Plage Paradise / Rmilat", "شاطئ الرميلات / بارادايس", "Rmilat", "Rmilat", "الرميلات", 35.4418, -6.0462, "STRAIT", "MIXED", 295,
+    "Scenic crescent cove south of Asilah with reef shelves on both flanks.", "Crique en croissant au sud d'Asilah bordée de récifs.", "خليج جميل جنوب أصيلة تحده الشعاب الصخرية من الجانبين.",
+    "Fish the southern rocky point at dusk with squid or crab.", "Pêchez la pointe rocheuse sud au soir au calamar ou crabe.", "اصطد من النقطة الصخرية الجنوبية مساءً بالحبار أو السلطعون."],
+  ["asilah_sidi_mghait", "Plage Sidi Mghait", "Plage Sidi Mghait", "شاطئ سيدي مغيث", "Sidi Mghait", "Sidi Mghait", "سيدي مغيث", 35.3490, -6.0775, "STRAIT", "SAND", 290,
+    "Wild, open Atlantic surf beach famed for big sea bass and sand steenbras.", "Plage sauvage atlantique réputée pour les gros bars et marbrés.", "شاطئ أطلسي طبيعي مفتوح معروف بالدرعي الكبير والمربر.",
+    "Surfcast into deep troughs on a rising dawn tide with sea worms.", "Lancez dans les fosses à la montante de l'aube aux vers marins.", "ارمِ في الحفر العميقة مع مد الفجر الصاعد بديدان البحر."],
+  ["larache_ras_rmel", "Plage Ras R'mel", "Plage Ras R'mel", "شاطئ رأس الرمل", "Ras R'mel", "Ras R'mel", "رأس الرمل", 35.2070, -6.1615, "STRAIT", "SAND", 295,
+    "Long golden sandbar across from the Loukkos river mouth.", "Long banc de sable doré face à l'embouchure du Loukkos.", "لسان رملي ذهبي طويل مقابل مصب واد اللوكوس.",
+    "Fish the estuary side of the point during the first two hours of rising water.", "Pêchez côté embouchure durant les deux premières heures de montante.", "اصطد من جهة المصب في أول ساعتين من صعود المد."],
+  ["moulay_bousselham", "Moulay Bousselham / Merja Zerga", "Moulay Bousselham / Merja Zerga", "مولاي بوسلهام / المرجة الزرقاء", "M. Bousselham", "M. Bousselham", "مولاي بوسلهام", 34.8785, -6.2980, "ATL_NW", "ESTUARY_MOUTH", 290,
+    "Legendary tidal lagoon mouth where nutrient-rich water pulls in huge bass and meagre.", "Passe lagunaire légendaire attirant gros bars et courbines.", "مصب بحيرة المرجة الزرقاء الشهير الذي يجلب الدرعي والقرب الكبير.",
+    "Cast heavy shads or live bait along the tidal pass on the outgoing turn.", "Lancez des shads lourds sur la passe à la bascule descendante.", "ارمِ الشاد الثقيل أو الطعم الحي في الممر المائي عند بداية الجزر."],
+
+  // El Jadida & Oualidia
+  ["azemmour_oum_errbia", "Embouchure Oum Er-Rbia / Azemmour", "Embouchure Oum Er-Rbia / Azemmour", "مصب أم الربيع / أزمور", "Oum Er-Rbia", "Oum Er-Rbia", "أم الربيع", 33.3185, -8.3385, "ATL_CENTRAL", "ESTUARY_MOUTH", 320,
+    "Morocco's largest Atlantic river mouth — prime hunting ground for meagre and bass.", "Plus grande embouchure atlantique du Maroc — haut lieu de la courbine et du bar.", "أكبر مصب نهري أطلسي بالمغرب — موقع ممتاز للقرب والدرعي.",
+    "Fish whole sardine or cuttlefish on running ledger rigs as the tide pushes in.", "Pêchez à la sardine entière ou seiche au coulissant à la montante.", "اصطد بسردينة كاملة أو السيپيا مع دخول المد."],
+  ["eljadida_haouzia", "Plage Haouzia", "Plage Haouzia", "شاطئ الحوزية", "Haouzia", "Haouzia", "الحوزية", 33.2715, -8.4495, "ATL_CENTRAL", "SAND", 325,
+    "Wide, gently sloping sandy surf beach north of El Jadida.", "Grande plage sableuse en pente douce au nord d'El Jadida.", "شاطئ رملي واسع شمال الجديدة مثالي للصيد من الشاطئ.",
+    "Target the dawn surf troughs with razor clam and sea worm.", "Visez les fosses à l'aube au couteau et ver de mer.", "استهدف حفر الأمواج فجراً بالصدف ودودة البحر."],
+  ["eljadida_jorf_lasfar", "Cap Blanc / Jorf Lasfar", "Cap Blanc / Jorf Lasfar", "الرأس الأبيض / الجرف الأصفر", "Cap Blanc", "Cap Blanc", "الجرف الأصفر", 33.1535, -8.6275, "ATL_CENTRAL", "FLAT_ROCK", 310,
+    "Deep rocky coastline with strong swell energy and abundant reef bream.", "Côte rocheuse profonde à forte houle, riche en sars et poissons de roche.", "ساحل صخري عميق بموج قوي وغني بأسماك الصخور والشرغو.",
+    "Use sturdy rock-fishing gear and crab or mussel bait in the wash.", "Utilisez du matériel robuste au crabe ou à la moule dans le ressac.", "استعمل عدة قوية للصخور بالسلطعون أو بلح البحر في الرغوة."],
+  ["oualidia_lagune", "Lagune & Passe de Oualidia", "Lagune & Passe de Oualidia", "بحيرة وممر الواليدية", "Oualidia", "Oualidia", "الواليدية", 32.7355, -9.0435, "ATL_CENTRAL", "ESTUARY_MOUTH", 310,
+    "Famous turquoise tidal lagoon shielded by reefs — ultra-productive on every tide turn.", "Célèbre lagune turquoise protégée par des récifs — très productive aux renverses.", "بحيرة الواليدية الشهيرة المحمية بالشعاب — صيد غزير مع كل تحول للمد.",
+    "Drift soft lures or fresh shrimp along the main pass channels on the rising tide.", "Pêchez aux leurres souples ou crevette dans les passes à la montante.", "اصطد بالطعوم المرنة أو القمرون في القنوات الرئيسية مع صعود المد."],
+
+  // Safi
+  ["safi_lalla_fatna", "Plage Lalla Fatna", "Plage Lalla Fatna", "شاطئ لالة فاطنة", "Lalla Fatna", "Lalla Fatna", "لالة فاطنة", 32.3820, -9.2610, "ATL_CENTRAL", "MIXED", 295,
+    "Sheltered bay backed by cliffs with productive northern rock shelves.", "Baie abritée au pied des falaises avec tables rocheuses au nord.", "خليج محمي أسفل الجروف برفوف صخرية خصبة شمالاً.",
+    "Cast near the northern headland rocks at dusk for sarago and sea bass.", "Lancez près des roches nord au soir pour sar et bar.", "ارمِ قرب صخور الرأس الشمالي مساءً للشرغو والدرعي."],
+  ["safi_souiria", "Plage Souiria Kedima", "Plage Souiria Kedima", "شاطئ الصويرية القديمة", "Souiria", "Souiria", "الصويرية القديمة", 32.0365, -9.3420, "ATL_CENTRAL", "ESTUARY_MOUTH", 290,
+    "Oued Tensift river mouth and wide surf beach south of Safi.", "Embouchure de l'Oued Tensift et grande plage au sud de Safi.", "مصب واد تانسيفت وشاطئ رملي واسع جنوب آسفي.",
+    "Fish the murky plume edge with whole sardine or white minnows.", "Pêchez la limite d'eau trouble à la sardine ou au leurre blanc.", "اصطد على حدود المياه العكرة بالسردين أو الطعم الأبيض."],
+  ["safi_cap_cantin", "Falaises de Cap Cantin", "Falaises de Cap Cantin", "جروف رأس كانتان", "Cap Cantin", "Cap Cantin", "رأس كانتان", 32.5415, -9.2825, "ATL_CENTRAL", "REEF", 300,
+    "Dramatic deep-water Atlantic reef headland north of Safi.", "Cap récifal atlantique en eau profonde au nord de Safi.", "رأس صخري أطلسي بمياه عميقة شمال آسفي.",
+    "Great on calm-to-moderate swell days for big bream and bluefish.", "Excellent par houle calme à modérée pour gros sars et tassergals.", "ممتاز أيام الموج المعتدل للشرغو الكبير والشنشار."],
+
+  // Essaouira
+  ["essaouira_diabat", "Plage Diabat / Oued Ksob", "Plage Diabat / Oued Ksob", "شاطئ ديابات / واد القصب", "Diabat", "Diabat", "ديابات", 31.4885, -9.7665, "ATL_CENTRAL", "ESTUARY_MOUTH", 290,
+    "Sandy bay & Oued Ksob mouth looking straight toward Mogador Island.", "Plage de sable et embouchure de l'Oued Ksob face à l'île de Mogador.", "شاطئ رملي ومصب واد القصب مقابل جزيرة موكادور.",
+    "Early dawn before trade winds build is prime for sea bass and marbre.", "L'aube avant la montée du vent est idéale pour bar et marbré.", "الفجر قبل اشتداد الرياح مثالي لصيد الدرعي والمربر."],
+  ["essaouira_moulay_bouzerktoun", "Moulay Bouzerktoun", "Moulay Bouzerktoun", "مولاي بوزرقطون", "Bouzerktoun", "Bouzerktoun", "مولاي بوزرقطون", 31.6440, -9.6715, "ATL_CENTRAL", "REEF", 305,
+    "Rugged rocky reef point north of Essaouira rich in mussels and kelp.", "Pointe récifale au nord d'Essaouira riche en moules et algues.", "نقطة شعاب صخرية شمال الصويرة غنية ببلح البحر والأعشاب.",
+    "Fish natural mussel or crab bait in the reef channels on calmer mornings.", "Pêchez à la moule ou au crabe dans les couloirs par matin calme.", "اصطد ببلح البحر أو السلطعون في القنوات الصخرية صباحاً."],
+  ["essaouira_tafedna", "Baie & Port de Tafedna", "Baie & Port de Tafedna", "خليج وميناء تافدنة", "Tafedna", "Tafedna", "تافدنة", 31.0955, -9.8260, "ATL_CENTRAL", "MIXED", 280,
+    "Protected southern fishing bay tucked below a dramatic cliff headland.", "Baie de pêche abritée sous une grande falaise au sud d'Essaouira.", "خليج صيد محمي أسفل جرف كبير جنوب الصويرة.",
+    "Cast off the northern cliff rocks for big sarago and bluefish, or surfcast the bay.", "Lancez des roches nord pour sar et tassergal ou pêchez la plage.", "ارمِ من الصخور الشمالية للشرغو والشنشار أو اصطد في الخليج."],
+
+  // Taghazout & Imsouane
+  ["imsouane_baie", "Baie & Port d'Imsouane", "Baie & Port d'Imsouane", "خليج وميناء إمسوان", "Imsouane", "Imsouane", "إمسوان", 30.8405, -9.8225, "ATL_SOUTH", "MIXED", 270,
+    "Iconic sheltered bay and artisanal port with thriving coastal upwelling.", "Baie abritée et port artisanal dans une zone d'upwelling très riche.", "خليج محمي وميناء تقليدي في منطقة غنية جداً بالتيارات الصاعدة.",
+    "Fish the rocky point beside the port at sunrise for bass, bream, and octopus.", "Pêchez la pointe près du port à l'aube pour bar, sar et poulpe.", "اصطد من النقطة الصخرية قرب الميناء عند الشروق للدرعي والشرغو."],
+  ["tamri_embouchure", "Plage & Embouchure Tamri", "Plage & Embouchure Tamri", "شاطئ ومصب تامري", "Tamri", "Tamri", "تامري", 30.7130, -9.8390, "ATL_SOUTH", "ESTUARY_MOUTH", 280,
+    "Wild beach & wadi mouth between Imsouane and Taghazout with strong surf.", "Plage sauvage et embouchure entre Imsouane et Taghazout.", "شاطئ طبيعي ومصب واد بين إمسوان وتغازوت بموج قوي.",
+    "Cast into the river-mouth gutters with cuttlefish or sardine for meagre.", "Lancez dans les fosses de l'embouchure à la seiche ou sardine.", "ارمِ في حفر المصب بالسيپيا أو السردين لصيد القرب."],
+  ["aourir_banana", "Banana Point / Aourir", "Banana Point / Aourir", "بانانا بوينت / أورير", "Aourir", "Aourir", "أورير", 30.4945, -9.6785, "ATL_SOUTH", "MIXED", 265,
+    "Rocky reef point meeting sandy surf beach south of Taghazout.", "Pointe récifale rejoignant la plage au sud de Taghazout.", "نقطة صخرية تلتقي بالشاطئ الرملي جنوب تغازوت.",
+    "Work lures at dawn before surfers arrive, or surfcast the sandy southern stretch.", "Pêchez au leurre à l'aube ou en surfcasting côté sud.", "استعمل الطعوم الصناعية فجراً أو الصيد من الشاطئ في الجهة الجنوبية."],
+
+  // Agadir & Souss
+  ["agadir_anza", "Roches d'Anza", "Roches d'Anza", "صخور أنزا", "Anza", "Anza", "أنزا", 30.4485, -9.6555, "ATL_SOUTH", "FLAT_ROCK", 260,
+    "Productive flat rock platforms just north of Agadir port with easy access.", "Dalles rocheuses productives au nord du port d'Agadir, accès facile.", "صخور مسطحة خصبة شمال ميناء أكادير وسهلة الوصول.",
+    "Great spot for float-fishing sarago and spinning bass in the whitewater.", "Superbe poste au flotteur pour le sar et au leurre pour le bar.", "موقع رائع لصيد الشرغو بالعوامة والدرعي باللور في الرغوة."],
+  ["agadir_oued_souss", "Embouchure Oued Souss", "Embouchure Oued Souss", "مصب واد سوس", "Oued Souss", "Oued Souss", "واد سوس", 30.3635, -9.6195, "ATL_SOUTH", "ESTUARY_MOUTH", 260,
+    "Broad sandy estuary south of Agadir bay famous for big meagre and spotted bass.", "Large embouchure sableuse au sud d'Agadir réputée pour courbine et bar moucheté.", "مصب رملي واسع جنوب خليج أكادير مشهور بالقرب والدرعي المنقط.",
+    "Fish rising twilight tides with whole sardine or big soft shads.", "Pêchez les montantes du crépuscule à la sardine ou gros shads.", "اصطد مع المد الطالع عند الغروب بسردينة كاملة أو الشاد الكبير."],
+  ["agadir_tifnit", "Village & Roches de Tifnit", "Village & Roches de Tifnit", "قرية وصخور تيفنيت", "Tifnit", "Tifnit", "تيفنيت", 30.2005, -9.6440, "ATL_SOUTH", "MIXED", 275,
+    "Traditional fishermen's cove surrounded by rocky reefs and long sand beaches.", "Anse de pêcheurs entourée de récifs rocheux et longues plages.", "خليج صيادين تقليدي محاط بالشعاب الصخرية والشواطئ الممتدة.",
+    "Fish fresh squid or octopus bait near the reef edges on the incoming tide.", "Pêchez au calamar frais près des récifs à marée montante.", "اصطد بالحبار الطازج قرب حواف الشعاب مع المد الطالع."],
+  ["agadir_massa", "Embouchure Oued Massa / Sidi R'bat", "Embouchure Oued Massa / Sidi R'bat", "مصب واد ماسة / سيدي رباط", "Massa", "Massa", "ماسة", 30.0820, -9.6690, "ATL_SOUTH", "ESTUARY_MOUTH", 280,
+    "Untouched southern estuary and surf beach packed with feeding predators.", "Embouchure sauvage du sud très riche en carnassiers.", "مصب جنوبي طبيعي غني جداً بالأسماك المفترسة.",
+    "Use sturdy surfcasting gear for heavy meagre runs at dusk and night.", "Prévoyez une canne surf puissante pour la courbine le soir.", "استعمل قصبة قوية لصيد الشاطئ لمواجهة القرب الكبير مساءً وليلاً."],
+
+  // Sidi Ifni & Mirleft
+  ["aglou_plage", "Plage d'Aglou", "Plage d'Aglou", "شاطئ أكلو", "Aglou", "Aglou", "أكلو", 29.8055, -9.8285, "ATL_SOUTH", "SAND", 285,
+    "Wide, wild southern surf beach famed for huge meagre and bream.", "Vaste plage sauvage du sud célèbre pour ses grandes courbines.", "شاطئ جنوبي واسع ومشهور بأسماك القرب الكبيرة والشرغو.",
+    "Long casts with fresh cuttlefish or sardine shine on evening rising tides.", "Grands lancers à la seiche ou sardine sur la montante du soir.", "الرمي البعيد بالسيپيا أو السردين ممتاز مع مد المساء الطالع."],
+  ["mirleft_aftas", "Plage Aftas / Roches Mirleft", "Plage Aftas / Roches Mirleft", "شاطئ أفتاس / صخور ميرلفت", "Mirleft Aftas", "Mirleft Aftas", "أفتاس ميرلفت", 29.5840, -10.0435, "ATL_SOUTH", "REEF", 290,
+    "Dramatic rocky cove and reef point in Mirleft with deep upwelling water.", "Crique rocheuse et pointe récifale à Mirleft aux eaux riches.", "خليج صخري ونقطة شعاب في ميرلفت بمياه باردة غنية بالغذاء.",
+    "Cast off the northern reef ledges at dawn for big sarago and sea bass.", "Lancez des roches nord à l'aube pour gros sar et bar.", "ارمِ من الصخور الشمالية فجراً للشرغو الكبير والدرعي."],
+
+  // Laayoune & Tarfaya
+  ["laayoune_foum_el_oued", "Foum El Oued", "Foum El Oued", "فم الواد", "Foum El Oued", "Foum El Oued", "فم الواد", 27.1755, -13.3920, "ATL_SOUTH", "SAND", 300,
+    "Expansive Saharan upwelling surf beach just north of Laayoune port.", "Immense plage saharienne d'upwelling au nord du port de Laâyoune.", "شاطئ صحراوي واسع غني بالتيارات الصاعدة شمال ميناء العيون.",
+    "Heavy surf rigs with whole sardine or squid pull in giant meagre and bass.", "Montages surf lourds à la sardine ou calamar pour grosses courbines.", "تركيبات الصيد الثقيل بالسردين أو الحبار تجذب القرب الضخم والدرعي."],
+  ["tarfaya_cap_juby", "Port & Cap Juby / Tarfaya", "Port & Cap Juby / Tarfaya", "ميناء ورأس جوبي / طرفاية", "Tarfaya", "Tarfaya", "طرفاية", 27.9375, -12.9310, "ATL_SOUTH", "BREAKWATER", 315,
+    "Historic southern port & reef coast world-famous for trophy shore fishing.", "Port et côte récifale du sud mondialement connus pour la pêche du bord.", "ميناء وساحل صخري جنوبي شهير عالمياً بصيد الشاطئ الوفير.",
+    "Fish the outer rocks on rising water with whole bait or heavy jigs.", "Pêchez les roches extérieures à la montante au vif ou gros jigs.", "اصطد من الصخور الخارجية مع المد الطالع بالطعم الكامل أو الجيغ."],
+
+  // Dakhla
+  ["dakhla_pk25", "PK25 / Baie de Dakhla", "PK25 / Baie de Dakhla", "النقطة 25 / خليج الداخلة", "PK25 Dakhla", "PK25 Dakhla", "خليج الداخلة", 23.9045, -15.7920, "ATL_SOUTH", "SAND", 125,
+    "Calm turquoise lagoon flats teeming with spotted sea bass, meagre, and bream.", "Hauts-fonds turquoise abrités regorgeant de bars mouchetés et courbines.", "مياه خليجية هادئة وفيروزية تزخر بالدرعي المنقط والقرب والشرغو.",
+    "Work topwater lures or light soft shads across the channels as the tide floods.", "Animez des leurres de surface dans les chenaux à la montante.", "حرّك الطعوم السطحية أو الشاد الخفيف في القنوات مع دخول المد."],
+  ["dakhla_foum_labouir", "Foum Labouir", "Foum Labouir", "فم البوير", "Foum Labouir", "Foum Labouir", "فم البوير", 23.7335, -15.9510, "ATL_SOUTH", "MIXED", 295,
+    "Ocean-side point break and rocky ledges on the Atlantic face of Dakhla.", "Pointe océanique et dalles rocheuses côté Atlantique de Dakhla.", "نقطة بحرية وصخور مسطحة على الواجهة الأطلسية للداخلة.",
+    "Cast metal jigs and heavy minnows into the swell line at sunrise.", "Lancez jigs métalliques et gros minnows dans la houle à l'aube.", "ارمِ الجيغ المعدني والمينو الثقيل في خط الموج عند الشروق."],
+  ["dakhla_lassarga", "Pointe Lassarga", "Pointe Lassarga", "نقطة لاساركا", "Lassarga", "Lassarga", "لاساركا", 23.6435, -15.9990, "ATL_SOUTH", "REEF", 240,
+    "Peninsula tip where Dakhla lagoon empties into the open Atlantic — trophy spot.", "Pointe sud où la lagune rejoint l'Atlantique — poste à poissons trophées.", "طرف شبه الجزيرة حيث يلتقي خليج الداخلة بالمحيط — موقع أسماك كبيرة.",
+    "Fish the fierce tidal current line with sturdy tackle for giant meagre and leerfish.", "Pêchez la veine de courant avec du matériel fort pour courbine et liche.", "اصطد على خط التيار القوي بعدة متينة للقرب الكبير والليش."],
+];
+
+const EXTRA_RAW_SPOTS = EXTRA_SUB_SPOTS_SPEC.map((s, idx) => {
+  const [id, name, nameFr, nameAr, shortName, shortFr, shortAr, lat, lon, sector_id, bottom_type, _shore_face, descEn, descFr, descAr, tipEn, tipFr, tipAr] = s;
+  const tpl = SUB_TERRAIN_DEFAULTS[bottom_type];
+  const isMed = sector_id === "MED_NORTH";
+  return {
+    id,
+    order: 35 + idx,
+    name,
+    nameFr,
+    nameAr,
+    shortName,
+    shortFr,
+    shortAr,
+    lat,
+    lon,
+    type: tpl.type,
+    typeFr: tpl.typeFr,
+    typeAr: tpl.typeAr,
+    terrain: tpl.terrain,
+    rocky: tpl.rocky,
+    ...(tpl.maxWave ? { maxWave: tpl.maxWave } : {}),
+    idealSwell: tpl.idealSwell,
+    swellTolerance: tpl.swellTolerance,
+    bestTide: tpl.bestTide,
+    bestTimes: tpl.bestTimes,
+    idealWindMax: tpl.idealWindMax,
+    preferredWindDirs: isMed ? ["S", "SW", "W", "SE", "E"] : ["N", "NNE", "NE", "ENE", "E", "ESE", "SE"],
+    species: isMed ? MED_SPECIES : ATL_SPECIES,
+    description: { en: descEn, fr: descFr, ar: descAr },
+    safetyNote: tpl.safetyNote,
+    tip: { en: tipEn, fr: tipFr, ar: tipAr },
+  };
+});
+
 // Sector and safety classification for each seed spot. No scoring logic lives here.
 const SPOT_META = {
   port_jetty: { sector_id: "ATL_CENTRAL", shore_face_deg: 325, bottom_type: "BREAKWATER", access_risk: "HIGH_SURGE_RISK", best_tide_stage: "RISING", hazard_thresholds: { max_safe_swell_m: 1.8, max_safe_period_s: 13 } },
@@ -879,10 +1200,26 @@ const SPOT_META = {
   mirleft_legzira: { sector_id: "ATL_SOUTH", shore_face_deg: 315, bottom_type: "SAND", access_risk: "MODERATE", best_tide_stage: "RISING", hazard_thresholds: { max_safe_swell_m: 2.2, max_safe_period_s: 15 } },
   dakhla_point: { sector_id: "ATL_SOUTH", shore_face_deg: 330, bottom_type: "SAND", access_risk: "MODERATE", best_tide_stage: "RISING", hazard_thresholds: { max_safe_swell_m: 2.0, max_safe_period_s: 14 } },
   laayoune_port: { sector_id: "ATL_SOUTH", shore_face_deg: 320, bottom_type: "BREAKWATER", access_risk: "HIGH_SURGE_RISK", best_tide_stage: "RISING", hazard_thresholds: { max_safe_swell_m: 1.8, max_safe_period_s: 13 } },
-
+  ...Object.fromEntries(
+    EXTRA_SUB_SPOTS_SPEC.map((s) => {
+      const [id, , , , , , , , , sector_id, bottom_type, shore_face_deg] = s;
+      const tpl = SUB_TERRAIN_DEFAULTS[bottom_type];
+      return [
+        id,
+        {
+          sector_id,
+          shore_face_deg,
+          bottom_type,
+          access_risk: tpl.access_risk,
+          best_tide_stage: tpl.best_tide_stage,
+          hazard_thresholds: tpl.hazard_thresholds,
+        },
+      ];
+    })
+  ),
 };
 
-export const MOHAMMEDIA_SPOTS = RAW_SPOTS.map((spot) => ({
+export const MOHAMMEDIA_SPOTS = [...RAW_SPOTS, ...EXTRA_RAW_SPOTS].map((spot) => ({
   ...spot,
   ...(SPOT_META[spot.id] || {}),
   cell_id: getCellIdFromLatLon(spot.lat, spot.lon),

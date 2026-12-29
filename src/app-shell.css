@@ -98,16 +98,51 @@
     display: none;
   }
 
-  /* Lift map zoom/reset controls above the timeline card */
+  /* Lift map zoom/reset controls & depth HUD cleanly above the timeline card (zero overlap in LTR & RTL) */
+  .app .map-zoom,
   .app .map-controls,
   .app .maplibregl-ctrl-bottom-left,
   .app .maplibregl-ctrl-bottom-right {
-    bottom: calc(168px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(208px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 19 !important;
+  }
+
+  .app .map-zoom button {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+  }
+
+  .app .depth-hud {
+    bottom: calc(208px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   /* Lift timeline above the mobile bottom tab bar */
   .app .timeline-wrap {
     bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .app .timeline-controls {
+    align-items: flex-start !important;
+    gap: 10px !important;
+    margin-top: 8px !important;
+  }
+
+  .app .now-btn {
+    padding: 0.34rem 0.78rem !important;
+    font-size: 0.75rem !important;
+    line-height: 1.25 !important;
+    margin-top: -4px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .app .map-zoom,
+  .app .maplibregl-ctrl-bottom-left,
+  .app .maplibregl-ctrl-bottom-right {
+    bottom: calc(192px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 19 !important;
   }
 }
 

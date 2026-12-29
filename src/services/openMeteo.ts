@@ -255,27 +255,24 @@ function clampHour(h: number, length: number): number {
   return Math.max(0, Math.min(length - 1, Math.round(h)));
 }
 
-/** Weather + marine forecast for one or more spots, sliced to a 73-hour window starting now (or startIso). */
-export async function fetchSpotsForecast(spots: Spot[], startIso?: string): Promise<{ forecasts: SpotForecast[]; startIso: string }> {
-  if (!spots.length) return { forecasts: [], startIso: startIso || moroccoNowKey() };
-  const { forecastUrl, marineUrl } = buildSpotUrls(spots);
-
+/** Fetch one chunk (<=25 spots) from Open-Meteo with per-spot fallback. */
+async function fetchSpotChunk(chunk: Spot[], startIso?: string): Promise<{ forecasts: SpotForecast[]; startIso: string }> {
+  const { forecastUrl, marineUrl } = buildSpotUrls(chunk);
   try {
-    const { forecastRaw, marineRaw } = await withRetry(`spots x${spots.length}`, async () => {
+    const { forecastRaw, marineRaw } = await withRetry(`spots x${chunk.length}`, async () => {
       const [f, m] = await Promise.all([
         getJson<RawLocation | RawLocation[]>(forecastUrl),
         getJson<RawLocation | RawLocation[]>(marineUrl),
       ]);
       return { forecastRaw: f, marineRaw: m };
     });
-    return parseSpotsForecast(spots, forecastRaw, marineRaw, startIso);
+    return parseSpotsForecast(chunk, forecastRaw, marineRaw, startIso);
   } catch (combinedErr) {
-    debugLog('open-meteo', 'Batch request failed. Trying one request per spot.', combinedErr instanceof Error ? combinedErr.message : String(combinedErr), 'warn');
+    debugLog('open-meteo', `Chunk x${chunk.length} failed. Trying per-spot fallback.`, combinedErr instanceof Error ? combinedErr.message : String(combinedErr), 'warn');
   }
 
-  // Fallback: ask for each spot on its own so one bad coordinate cannot block all data.
   const results = await Promise.allSettled(
-    spots.map(async (spot) => {
+    chunk.map(async (spot) => {
       const urls = buildSpotUrls([spot]);
       const { forecastRaw, marineRaw } = await withRetry(`spot ${spot.id}`, async () => {
         const [f, m] = await Promise.all([
@@ -292,8 +289,57 @@ export async function fetchSpotsForecast(spots: Spot[], startIso?: string): Prom
     const first = results.find((r): r is PromiseRejectedResult => r.status === 'rejected');
     throw first ? (first.reason instanceof Error ? first.reason : new Error(String(first.reason))) : new Error('Open-Meteo forecasts are unavailable.');
   }
-  debugLog('open-meteo', `Per-spot fallback recovered ${ok.length}/${spots.length} spots.`);
+  debugLog('open-meteo', `Per-spot fallback recovered ${ok.length}/${chunk.length} cells.`);
   return { forecasts: ok.flatMap((r) => r.value.forecasts), startIso: ok[0].value.startIso };
+}
+
+/** Weather + marine forecast for one or more spots, deduplicated by 10km cell and chunked cleanly for fast loads. */
+export async function fetchSpotsForecast(spots: Spot[], startIso?: string): Promise<{ forecasts: SpotForecast[]; startIso: string }> {
+  if (!spots.length) return { forecasts: [], startIso: startIso || moroccoNowKey() };
+
+  // Deduplicate nearby sub-spots sharing the same 10 km grid cell so 80+ spots only query unique coastal cells.
+  const cellGroups = new Map<string, Spot[]>();
+  for (const s of spots) {
+    const key = s.cell_id || `${s.lat.toFixed(1)}_${s.lon.toFixed(1)}`;
+    const list = cellGroups.get(key);
+    if (list) list.push(s);
+    else cellGroups.set(key, [s]);
+  }
+  const representatives = Array.from(cellGroups.values()).map((g) => g[0]);
+  const CHUNK_SIZE = 25;
+  const chunks: Spot[][] = [];
+  for (let i = 0; i < representatives.length; i += CHUNK_SIZE) {
+    chunks.push(representatives.slice(i, i + CHUNK_SIZE));
+  }
+
+  const chunkResults = await Promise.allSettled(chunks.map((c) => fetchSpotChunk(c, startIso)));
+  const okChunks = chunkResults.filter(
+    (r): r is PromiseFulfilledResult<{ forecasts: SpotForecast[]; startIso: string }> => r.status === 'fulfilled',
+  );
+  if (!okChunks.length) {
+    const first = chunkResults.find((r): r is PromiseRejectedResult => r.status === 'rejected');
+    throw first ? (first.reason instanceof Error ? first.reason : new Error(String(first.reason))) : new Error('Open-Meteo forecasts are unavailable.');
+  }
+
+  const resolvedStart = okChunks[0].value.startIso;
+  const forecastByRepId = new Map<string, SpotForecast>();
+  for (const chunk of okChunks) {
+    for (const fc of chunk.value.forecasts) {
+      forecastByRepId.set(fc.spot.id, fc);
+    }
+  }
+
+  // Fan each cell's forecast back out to every sub-spot inside that cell in original spot order.
+  const allForecasts: SpotForecast[] = [];
+  for (const group of cellGroups.values()) {
+    const repFc = forecastByRepId.get(group[0].id);
+    if (!repFc) continue;
+    for (const spot of group) {
+      allForecasts.push(spot.id === repFc.spot.id ? repFc : { ...repFc, spot });
+    }
+  }
+
+  return { forecasts: allForecasts, startIso: resolvedStart };
 }
 
 /** Check if an hourly series has any finite numeric value at index idx. */

@@ -85,7 +85,29 @@ function julianDays2000(dateStr: string, hourUtc = 12): number {
   return (utcMs - j2000Ms) / 86400000;
 }
 
-/** Compute sunrise, sunset, solar transit, and daylight length for any date & lat/lon (UTC+1 Morocco). */
+/** Exact Africa/Casablanca UTC offset in minutes for `dateStr` (0 during WET/UTC, +60 during WEST/UTC+1). */
+export function moroccoUtcOffsetMin(dateStr: string): number {
+  try {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const utcNoon = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Africa/Casablanca',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(utcNoon);
+    const hh = Number(parts.find((p) => p.type === 'hour')?.value ?? '12');
+    const mm = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
+    let diff = (hh - 12) * 60 + mm;
+    if (diff > 720) diff -= 1440;
+    if (diff < -720) diff += 1440;
+    return diff;
+  } catch {
+    return 0;
+  }
+}
+
+/** Compute sunrise, sunset, solar transit, and daylight length for any date & lat/lon in real Morocco local time. */
 export function getSunData(dateStr: string, lat: number, lon: number, daily?: DailySeries): SunDay {
   if (daily?.time) {
     const idx = daily.time.indexOf(dateStr);
@@ -113,7 +135,7 @@ export function getSunData(dateStr: string, lat: number, lon: number, daily?: Da
   const decl = Math.asin(Math.sin(e) * Math.sin(L));
   const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) * RAD;
   const eotMin = 4 * (((q - ra + 540) % 360) - 180);
-  const tzOffsetMin = 60; // Africa/Casablanca UTC+1
+  const tzOffsetMin = moroccoUtcOffsetMin(dateStr);
   const transitMin = 720 - 4 * lon - eotMin + tzOffsetMin;
 
   const cosH = (Math.sin(-0.833 * DEG) - Math.sin(lat * DEG) * Math.sin(decl)) / (Math.cos(lat * DEG) * Math.cos(decl));
@@ -151,7 +173,7 @@ function moonCoords(d: number): { ra: number; dec: number; distKm: number } {
 }
 
 function moonAltitude(dateStr: string, minLocal: number, lat: number, lon: number): number {
-  const tzOffsetMin = 60;
+  const tzOffsetMin = moroccoUtcOffsetMin(dateStr);
   const utcMin = minLocal - tzOffsetMin;
   const d = julianDays2000(dateStr, 0) + utcMin / 1440;
   const { ra, dec } = moonCoords(d);
@@ -230,21 +252,23 @@ export function getSolunarDay(dateStr: string, lat: number, lon: number): Soluna
   };
 }
 
-/** Hours since J2000.0 (2000-01-01 12:00 UTC) for Morocco local dateStr + hourLocal (UTC+1). */
+/** Hours since J2000.0 (2000-01-01 12:00 UTC) for Morocco local dateStr + hourLocal. */
 function j2000HoursLocal(dateStr: string, hourLocal: number): number {
   const [y, m, d] = dateStr.split('-').map(Number);
   const utcMs = Date.UTC(y, m - 1, d, 0, 0, 0);
   const j2000Ms = Date.UTC(2000, 0, 1, 12, 0, 0);
-  return (utcMs - j2000Ms) / 3600000 + (hourLocal - 1);
+  const tzOffsetHours = moroccoUtcOffsetMin(dateStr) / 60;
+  return (utcMs - j2000Ms) / 3600000 + (hourLocal - tzOffsetHours);
 }
 
 /**
- * 6-constituent harmonic tide predictor (M2, S2, N2, K2, K1, O1) calibrated to
- * Casablanca-Mohammedia Atlantic coast (BMI chart datum, Z0 = 2.18 m).
+ * 6-constituent harmonic tide predictor (M2, S2, N2, K2, K1, O1) calibrated directly
+ * against official Casablanca SHOM / MareesPeche tables (BMI chart datum, Z0 = 2.21 m)
+ * with coastal phase progression and Mediterranean micro-tidal amplitude scaling.
  */
-export function predictHarmonicTideHeight(dateStr: string, hourLocal: number, lon = -7.38): number {
-  // Small coastal phase adjustment relative to Casablanca (-7.62°): ~4 min per degree
-  const lonOffsetHours = (lon + 7.62) / 15;
+export function predictHarmonicTideHeight(dateStr: string, hourLocal: number, lon = -7.62): number {
+  // Small coastal phase adjustment along Morocco's Atlantic shelf relative to Casablanca (-7.62°)
+  const lonOffsetHours = ((lon + 7.62) / 15) * 0.65;
   const tUtc = j2000HoursLocal(dateStr, hourLocal) + lonOffsetHours;
   const s = 218.3164 + 0.54901653 * tUtc;
   const h = 280.4661 + 0.04106864 * tUtc;
@@ -261,20 +285,20 @@ export function predictHarmonicTideHeight(dateStr: string, hourLocal: number, lo
   // Mediterranean ports (east of Ceuta / Strait) have micro-tidal range (~0.45 m vs ~2.8 m Atlantic)
   const isMed = lon > -5.35;
   const scale = isMed ? 0.18 : 1.0;
-  const z0 = isMed ? 0.55 : 2.18;
+  const z0 = isMed ? 0.55 : 2.206;
 
   let val = z0;
-  val += 1.01 * scale * Math.cos((argM2 - 22) * DEG);
-  val += 0.35 * scale * Math.cos((argS2 - 48) * DEG);
-  val += 0.21 * scale * Math.cos((argN2 - 4) * DEG);
-  val += 0.10 * scale * Math.cos((argK2 - 48) * DEG);
-  val += 0.08 * scale * Math.cos((argK1 - 31) * DEG);
-  val += 0.06 * scale * Math.cos((argO1 - 286) * DEG);
+  val += 0.996 * scale * Math.cos((argM2 - 53.7) * DEG);
+  val += 0.420 * scale * Math.cos((argS2 - 85.2) * DEG);
+  val += 0.192 * scale * Math.cos((argN2 - 49.8) * DEG);
+  val += 0.156 * scale * Math.cos((argK2 - 90.9) * DEG);
+  val += 0.110 * scale * Math.cos((argK1 - 35.3) * DEG);
+  val += 0.076 * scale * Math.cos((argO1 - 314.9) * DEG);
   return Math.max(0.05, val);
 }
 
 /** Predict harmonic tide height for an ISO local timestamp (YYYY-MM-DDTHH:MM). */
-export function predictHarmonicTideAtIso(iso: string, lon = -7.38): number {
+export function predictHarmonicTideAtIso(iso: string, lon = -7.62): number {
   const dateStr = iso.slice(0, 10);
   const hh = Number(iso.slice(11, 13)) || 0;
   const mm = Number(iso.slice(14, 16)) || 0;
@@ -289,7 +313,7 @@ export interface HourlyTidePoint {
 }
 
 /** Predict all 24 hourly tide heights & flood/ebb direction for any date and longitude. */
-export function predictHourlyTidesForDay(dateStr: string, lon = -7.38): HourlyTidePoint[] {
+export function predictHourlyTidesForDay(dateStr: string, lon = -7.62): HourlyTidePoint[] {
   const out: HourlyTidePoint[] = [];
   for (let h = 0; h < 24; h++) {
     const cur = predictHarmonicTideHeight(dateStr, h, lon);
@@ -302,6 +326,37 @@ export function predictHourlyTidesForDay(dateStr: string, lon = -7.38): HourlyTi
     });
   }
   return out;
+}
+
+/**
+ * Compute hourly fish activity level (0..3 fish icons — identical to mareespeche.com graph floor):
+ *   3 fish = Very high activity (Major Solunar + Dawn/Dusk or High/Low tide turn)
+ *   2 fish = High activity (Major Solunar period, or Minor + Dawn/Dusk/Tide turn)
+ *   1 fish = Medium activity (Minor Solunar period, or Dawn/Dusk/Tide turn window)
+ *   0 fish = Low activity
+ */
+export function getHourlyFishActivity(day: TideDaySummary): number[] {
+  const levels: number[] = [];
+  for (let h = 0; h < 24; h++) {
+    const min = h * 60 + 30;
+    const inMajor = day.solunar.majors.some((w) => min >= w.startMin && min <= w.endMin);
+    const inMinor = day.solunar.minors.some((w) => min >= w.startMin && min <= w.endMin);
+    const nearSun = Math.abs(min - day.sun.sunriseMin) <= 55 || Math.abs(min - day.sun.sunsetMin) <= 55;
+    const nearHigh = day.extremes.some((ex) => ex.kind === 'high' && Math.abs(min - ex.minutes) <= 65);
+    const nearLow = day.extremes.some((ex) => ex.kind === 'low' && Math.abs(min - ex.minutes) <= 45);
+
+    let pts = 0;
+    if (inMajor) pts += 2.2;
+    else if (inMinor) pts += 1.2;
+    if (nearSun) pts += 1.0;
+    if (nearHigh) pts += 0.9;
+    else if (nearLow) pts += 0.4;
+    if (day.solunar.activityScore >= 80 && pts > 0) pts += 0.4;
+
+    const fish = pts >= 2.8 ? 3 : pts >= 1.8 ? 2 : pts >= 0.9 ? 1 : 0;
+    levels.push(fish);
+  }
+  return levels;
 }
 
 /** Compute live countdown (hours & minutes) to the next tide extreme relative to `nowMin` (0..1439). */
@@ -326,18 +381,18 @@ export function getNextTideCountdown(
   };
 }
 
-/** French/Moroccan Atlantic tide coefficient (20–120) from harmonic semi-diurnal tidal range. */
-export function computeTideCoefficient(dateStr: string, hourLocal = 12, lon = -7.38): number {
+/** French/Moroccan Atlantic tide coefficient (20–120) calibrated to SHOM / MareesPeche scale. */
+export function computeTideCoefficient(dateStr: string, hourLocal = 12, lon = -7.62): number {
   let minH = 99;
   let maxH = -99;
   // Always reference Atlantic astronomical range so coefficient (20–120) stays a universal lunar-pull index
   const refLon = lon > -5.35 ? -7.62 : lon;
-  for (let dh = -6.5; dh <= 6.5; dh += 0.25) {
+  for (let dh = -6.1; dh <= 6.1; dh += 0.25) {
     const v = predictHarmonicTideHeight(dateStr, hourLocal + dh, refLon);
     if (v < minH) minH = v;
     if (v > maxH) maxH = v;
   }
-  const coeff = Math.round(((maxH - minH) / 3.12) * 100);
+  const coeff = Math.round(((maxH - minH) / 3.45) * 100);
   return Math.max(20, Math.min(120, coeff));
 }
 

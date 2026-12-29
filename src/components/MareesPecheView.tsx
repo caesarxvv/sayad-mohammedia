@@ -7,12 +7,14 @@ import {
   buildMonthTideTable,
   getAstroDistances,
   getBarometerSignal,
+  getHourlyFishActivity,
   getNextTideCountdown,
   getTideDay,
   getUpcomingMoonPhases,
   getUvLevel,
   getWaveStats,
   minToHHMM,
+  moroccoUtcOffsetMin,
   predictHourlyTidesForDay,
   type ActivityLevel,
   type CoeffTier,
@@ -189,6 +191,28 @@ const COPY = {
     earthMoonDist: 'EARTH–MOON DISTANCE',
     earthSunDist: 'EARTH–SUN DISTANCE',
     fishActivity: 'Fish Activity',
+    heightAxis: 'height (m)',
+    legendTides: 'TIDES',
+    legendSun: 'SUN',
+    legendActivity: 'ACTIVITY',
+    actTierVeryHigh: 'very high activity',
+    actTierHigh: 'high activity',
+    actTierMed: 'medium activity',
+    actTierLow: 'low activity',
+    baroRows: {
+      rising: 'Very good — active feeding expected',
+      stable: 'Good — normal coastal fish activity',
+      falling: 'Poor — sharp drop slows fish after brief bite',
+    },
+    baroNote: 'Sudden barometric shifts affect fish swim bladders: feeding peaks right before a drop or as pressure climbs back up.',
+    uvTiers: {
+      low: { range: '1–2', text: 'No protection needed' },
+      mid: { range: '3–7', text: 'Cap, sunglasses & SPF 30+' },
+      high: { range: '8–11+', text: 'Extra protection: UV shirt & SPF 50+' },
+    },
+    swellGraphTitle: 'Swell Height Evolution (24h)',
+    waveExplain: 'Significant height (Hs) is the average of the highest 1/3 of waves (about 1 in 7 waves). Over 24h, the largest wave can reach ~2× Hs.',
+    waterExplain: 'Fish are cold-blooded: their metabolism, feeding rhythm, and shore movement directly follow sea surface temperature.',
     activityLevels: { low: 'low', medium: 'medium', high: 'high', very_high: 'very high' },
     tableTitle: 'MONTHLY TIDE TABLE',
     cols: { day: 'Day', sun: 'Sun', t1: '1st Tide', t2: '2nd Tide', t3: '3rd Tide', t4: '4th Tide', coeff: 'Coeff', act: 'Activity' },
@@ -327,6 +351,28 @@ const COPY = {
     earthMoonDist: 'DISTANCE TERRE-LUNE',
     earthSunDist: 'DISTANCE TERRE-SOLEIL',
     fishActivity: 'Activité des poissons',
+    heightAxis: 'hauteur (m)',
+    legendTides: 'MARÉES',
+    legendSun: 'SOLEIL',
+    legendActivity: 'ACTIVITÉ',
+    actTierVeryHigh: 'activité très élevée',
+    actTierHigh: 'activité élevée',
+    actTierMed: 'activité moyenne',
+    actTierLow: 'activité basse',
+    baroRows: {
+      rising: 'Très bon — activité importante prévue',
+      stable: 'Bon — activité normale des poissons',
+      falling: 'Mauvais — baisse prolongée ralentit les poissons',
+    },
+    baroNote: 'Les variations brusques de pression affectent la vessie natatoire : les poissons s’activent juste avant une baisse ou lors d’une remontée.',
+    uvTiers: {
+      low: { range: '1–2', text: 'Aucune protection requise' },
+      mid: { range: '3–7', text: 'Casquette, lunettes & crème 30+' },
+      high: { range: '8–11+', text: 'Protection extra : T-shirt UV & 50+' },
+    },
+    swellGraphTitle: 'Évolution de la houle (24h)',
+    waveExplain: 'La hauteur significative (Hs) correspond au tiers le plus haut des vagues (environ 1 sur 7). Sur 24 h, la vague maximale peut atteindre ~2× Hs.',
+    waterExplain: 'Les poissons sont à sang froid : leur métabolisme et leur rythme d’alimentation dépendent directement de la température de l’eau.',
     activityLevels: { low: 'basse', medium: 'moyenne', high: 'élevée', very_high: 'très élevée' },
     tableTitle: 'TABLE DES MARÉES DU MOIS',
     cols: { day: 'Jour', sun: 'Soleil', t1: '1ère Marée', t2: '2ème Marée', t3: '3ème Marée', t4: '4ème Marée', coeff: 'Coeff.', act: 'Activité' },
@@ -465,6 +511,28 @@ const COPY = {
     earthMoonDist: 'المسافة بين الأرض والقمر',
     earthSunDist: 'المسافة بين الأرض والشمس',
     fishActivity: 'نشاط الأسماك',
+    heightAxis: 'الارتفاع (م)',
+    legendTides: 'المد والجزر',
+    legendSun: 'الشمس',
+    legendActivity: 'النشاط',
+    actTierVeryHigh: 'نشاط مرتفع جداً',
+    actTierHigh: 'نشاط مرتفع',
+    actTierMed: 'نشاط متوسط',
+    actTierLow: 'نشاط منخفض',
+    baroRows: {
+      rising: 'ممتاز — نشاط قوي وتغذية عالية',
+      stable: 'جيد — نشاط طبيعي ومستقر للأسماك',
+      falling: 'ضعيف — انخفاض الضغط يبطئ نشاط السمك',
+    },
+    baroNote: 'تؤثر التغيرات المفاجئة في الضغط الجوي على المثانة الهوائية للأسماك؛ يزداد نشاطها قبل انخفاض الضغط مباشرة أو عند ارتفاعه مجدداً.',
+    uvTiers: {
+      low: { range: '1–2', text: 'لا حاجة لحماية خاصة' },
+      mid: { range: '3–7', text: 'قبعة، نظارات وواقي شمس +30' },
+      high: { range: '8–11+', text: 'حماية قصوى: قميص UV وواقي +50' },
+    },
+    swellGraphTitle: 'تطور ارتفاع الموج خلال 24 ساعة',
+    waveExplain: 'الارتفاع المعنوي للموج (Hs) يمثل متوسط أعلى ثلث من الأمواج (موجة واحدة من كل 7). خلال 24 ساعة قد تصل أكبر موجة إلى ضعف Hs.',
+    waterExplain: 'الأسماك من ذوات الدم البارد؛ يتأثر نشاطها وشهيتها وحركتها الساحلية بشكل مباشر بدرجة حرارة سطح البحر.',
     activityLevels: { low: 'منخفض', medium: 'متوسط', high: 'مرتفع', very_high: 'مرتفع جداً' },
     tableTitle: 'جدول المد الشهري',
     cols: { day: 'اليوم', sun: 'الشمس', t1: 'المد 1', t2: 'المد 2', t3: 'المد 3', t4: 'المد 4', coeff: 'المعامل', act: 'النشاط' },
@@ -600,6 +668,12 @@ export default function MareesPecheView({
     [selectedDate, spot.lon],
   );
 
+  const hourlyFish = useMemo(() => getHourlyFishActivity(activeDay), [activeDay]);
+  const tzLabel = useMemo(
+    () => (moroccoUtcOffsetMin(selectedDate) === 0 ? 'UTC' : 'UTC+1'),
+    [selectedDate],
+  );
+
   const monthTable: TideDaySummary[] = useMemo(() => {
     const [y, m] = selectedDate.split('-').map(Number);
     return buildMonthTideTable(y, m - 1, spot.lat, spot.lon, forecast);
@@ -639,7 +713,7 @@ export default function MareesPecheView({
       const inMinor = activeDay.solunar.minors.some((wItem) => minCenter >= wItem.startMin && minCenter <= wItem.endMin);
       const nearSun =
         Math.abs(minCenter - activeDay.sun.sunriseMin) <= 60 || Math.abs(minCenter - activeDay.sun.sunsetMin) <= 60;
-      const fishScore = inMajor ? (nearSun ? 3 : 2) : inMinor || nearSun ? 2 : ht.state === 'rising' ? 1 : 0;
+      const fishScore = hourlyFish[ht.hour] ?? 0;
 
       return {
         hour: ht.hour,
@@ -707,7 +781,7 @@ export default function MareesPecheView({
       seaTemps,
       dayPressureTrend,
     };
-  }, [forecast, selectedDate, hourlyTides, activeDay.solunar, activeDay.sun]);
+  }, [forecast, selectedDate, hourlyTides, hourlyFish, activeDay.solunar, activeDay.sun]);
 
   const isToday = selectedDate === todayStr;
   const w = conditions?.weather;
@@ -757,9 +831,19 @@ export default function MareesPecheView({
 
   const pressure24h = dayHourly.pressures.length > 0 ? dayHourly.pressures : (forecast?.weatherSeries.pressure ?? []).slice(0, 24);
   const waterTemp24h = dayHourly.seaTemps.length > 0 ? dayHourly.seaTemps : (forecast?.marineSeries.seaSurfaceTemperature ?? []).slice(0, 24);
+  const swell24h = useMemo(() => {
+    const daySw = dayHourly.rows
+      .map((r) => r.swellM)
+      .filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+    if (daySw.length >= 6) return daySw;
+    const raw = (forecast?.marineSeries.swellWaveHeight ?? forecast?.marineSeries.waveHeight ?? []).slice(0, 24);
+    return raw.filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+  }, [dayHourly.rows, forecast]);
 
-  const nextHighEx = activeDay.extremes.find((e) => e.kind === 'high') ?? activeDay.extremes[0];
-  const nextLowEx = activeDay.extremes.find((e) => e.kind === 'low') ?? activeDay.extremes[1];
+  const highExtremes = useMemo(() => activeDay.extremes.filter((e) => e.kind === 'high'), [activeDay.extremes]);
+  const lowExtremes = useMemo(() => activeDay.extremes.filter((e) => e.kind === 'low'), [activeDay.extremes]);
+  const nextHighEx = highExtremes[0] ?? activeDay.extremes[0];
+  const nextLowEx = lowExtremes[0] ?? activeDay.extremes[1];
   const tidalRangeM = useMemo(() => {
     if (activeDay.extremes.length < 2) return 0;
     const hs = activeDay.extremes.map((e) => e.heightM);
@@ -784,23 +868,51 @@ export default function MareesPecheView({
     [isToday, activeDay.extremes, nowMinutes],
   );
 
-  // Smooth 24h tide SVG curve driven directly by our 24 hourly harmonic heights
-  const maxChartM = activeDay.maxHistoricalM <= 1.2 ? 1.2 : 4.8;
+  // Format HH:MM into MareesPeche style ("5h44" in FR, "05:44" in EN/AR)
+  const fmtMpTime = (hhmm: string) => {
+    if (lang !== 'fr') return hhmm;
+    const [hh, mm] = hhmm.split(':');
+    return `${Number(hh)}h${mm}`;
+  };
+
+  // MareesPeche 3D Perspective Tide Graph geometry (viewBox 0 0 340 168)
+  const TIDE_X0 = 32;
+  const TIDE_W = 290;
+  const TIDE_Y_TOP = 28;
+  const TIDE_Y_BOT = 116;
+  const TIDE_H = TIDE_Y_BOT - TIDE_Y_TOP; // 88px
+  const maxChartM = activeDay.maxHistoricalM <= 1.2 ? 1.2 : 5.0;
   const tideCurvePoints = useMemo(() => {
     const pts: string[] = [];
     for (let i = 0; i < hourlyTides.length; i++) {
-      const x = 18 + (i / 23) * 292;
-      const y = 112 - (Math.min(maxChartM, Math.max(0, hourlyTides[i].heightM)) / maxChartM) * 96;
+      const x = TIDE_X0 + (i / 23) * TIDE_W;
+      const y = TIDE_Y_BOT - (Math.min(maxChartM, Math.max(0, hourlyTides[i].heightM)) / maxChartM) * TIDE_H;
       pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
     }
     return pts.join(' ');
-  }, [hourlyTides, maxChartM]);
+  }, [hourlyTides, maxChartM, TIDE_H]);
+
+  // 24h Swell Height Chart geometry (viewBox 0 0 340 120)
+  const maxSwellChartM = useMemo(() => {
+    const peak = swell24h.length ? Math.max(...swell24h) : 2;
+    return Math.max(2.0, Math.ceil(peak * 2) / 2 + 0.5);
+  }, [swell24h]);
+  const swellCurvePoints = useMemo(() => {
+    if (swell24h.length < 2) return '';
+    return swell24h
+      .map((val, i) => {
+        const x = TIDE_X0 + (i / Math.max(1, swell24h.length - 1)) * TIDE_W;
+        const y = 94 - (Math.min(maxSwellChartM, Math.max(0, val)) / maxSwellChartM) * 70;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      })
+      .join(' ');
+  }, [swell24h, maxSwellChartM]);
 
   const spotTitle = lang === 'ar' ? spot.nameAr : lang === 'fr' ? spot.nameFr : spot.name;
   const show = (id: SectionFilter) => section === 'all' || section === id;
-  const srX = 18 + (activeDay.sun.sunriseMin / 1440) * 292;
-  const ssX = 18 + (activeDay.sun.sunsetMin / 1440) * 292;
-  const nowX = 18 + (nowMinutes / 1440) * 292;
+  const srX = TIDE_X0 + (activeDay.sun.sunriseMin / 1440) * TIDE_W;
+  const ssX = TIDE_X0 + (activeDay.sun.sunsetMin / 1440) * TIDE_W;
+  const nowX = TIDE_X0 + (nowMinutes / 1440) * TIDE_W;
   const firstLightStr = minToHHMM(activeDay.sun.sunriseMin - 28);
   const lastLightStr = minToHHMM(activeDay.sun.sunsetMin + 28);
 
@@ -882,7 +994,7 @@ export default function MareesPecheView({
             </div>
             <div className="mp-clock-box" dir="ltr">
               <strong>{nowTimeStr}</strong>
-              <small>UTC+1 · {activeCityName}</small>
+              <small>{tzLabel} · {activeCityName}</small>
             </div>
           </div>
 
@@ -1176,50 +1288,350 @@ export default function MareesPecheView({
             </div>
           </div>
 
-          {/* 3D Perspective Tide Curve SVG with Daylight Shading & Live Now Marker */}
+          {/* MareesPeche-style Daily Tide & Sun Narrative */}
+          <div className="mp-tide-narrative">
+            {lang === 'fr' ? (
+              <>
+                <p>
+                  {highExtremes.length >= 2 ? (
+                    <>
+                      La première <b className="mp-tn-high">marée haute</b> à {activeCityName} est à{' '}
+                      <b className="mp-tn-high" dir="ltr">{fmtMpTime(highExtremes[0].timeStr)}</b> et la suivante à{' '}
+                      <b className="mp-tn-high" dir="ltr">{fmtMpTime(highExtremes[1].timeStr)}</b>.{' '}
+                    </>
+                  ) : highExtremes.length === 1 ? (
+                    <>
+                      La seule <b className="mp-tn-high">marée haute</b> de la journée à {activeCityName} est à{' '}
+                      <b className="mp-tn-high" dir="ltr">{fmtMpTime(highExtremes[0].timeStr)}</b>.{' '}
+                    </>
+                  ) : null}
+                  {lowExtremes.length >= 2 ? (
+                    <>
+                      La première <b className="mp-tn-low">marée basse</b> est à{' '}
+                      <b className="mp-tn-low" dir="ltr">{fmtMpTime(lowExtremes[0].timeStr)}</b> et la suivante à{' '}
+                      <b className="mp-tn-low" dir="ltr">{fmtMpTime(lowExtremes[1].timeStr)}</b>.
+                    </>
+                  ) : lowExtremes.length === 1 ? (
+                    <>
+                      La seule <b className="mp-tn-low">marée basse</b> de la journée est à{' '}
+                      <b className="mp-tn-low" dir="ltr">{fmtMpTime(lowExtremes[0].timeStr)}</b>.
+                    </>
+                  ) : null}
+                </p>
+                <p>
+                  Nous aurons <b className="mp-tn-sun" dir="ltr">{activeDay.sun.daylightStr}</b> de soleil. Le transit solaire est à{' '}
+                  <b className="mp-tn-sun" dir="ltr">{fmtMpTime(activeDay.sun.transitStr)}</b>.
+                </p>
+              </>
+            ) : lang === 'ar' ? (
+              <>
+                <p>
+                  {highExtremes.length >= 2 ? (
+                    <>
+                      أول <b className="mp-tn-high">مد عالٍ</b> في {activeCityName} عند{' '}
+                      <b className="mp-tn-high" dir="ltr">{highExtremes[0].timeStr}</b> والثاني عند{' '}
+                      <b className="mp-tn-high" dir="ltr">{highExtremes[1].timeStr}</b>.{' '}
+                    </>
+                  ) : highExtremes.length === 1 ? (
+                    <>
+                      <b className="mp-tn-high">المد العالي</b> الوحيد اليوم في {activeCityName} عند{' '}
+                      <b className="mp-tn-high" dir="ltr">{highExtremes[0].timeStr}</b>.{' '}
+                    </>
+                  ) : null}
+                  {lowExtremes.length >= 2 ? (
+                    <>
+                      أول <b className="mp-tn-low">جزر</b> عند{' '}
+                      <b className="mp-tn-low" dir="ltr">{lowExtremes[0].timeStr}</b> والثاني عند{' '}
+                      <b className="mp-tn-low" dir="ltr">{lowExtremes[1].timeStr}</b>.
+                    </>
+                  ) : lowExtremes.length === 1 ? (
+                    <>
+                      <b className="mp-tn-low">الجزر</b> الوحيد اليوم عند{' '}
+                      <b className="mp-tn-low" dir="ltr">{lowExtremes[0].timeStr}</b>.
+                    </>
+                  ) : null}
+                </p>
+                <p>
+                  مدة النهار اليوم <b className="mp-tn-sun" dir="ltr">{activeDay.sun.daylightStr}</b>، وزوال الشمس عند{' '}
+                  <b className="mp-tn-sun" dir="ltr">{activeDay.sun.transitStr}</b>.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  {highExtremes.length >= 2 ? (
+                    <>
+                      First <b className="mp-tn-high">high tide</b> in {activeCityName} is at{' '}
+                      <b className="mp-tn-high" dir="ltr">{highExtremes[0].timeStr}</b> and the next at{' '}
+                      <b className="mp-tn-high" dir="ltr">{highExtremes[1].timeStr}</b>.{' '}
+                    </>
+                  ) : highExtremes.length === 1 ? (
+                    <>
+                      The only <b className="mp-tn-high">high tide</b> today in {activeCityName} is at{' '}
+                      <b className="mp-tn-high" dir="ltr">{highExtremes[0].timeStr}</b>.{' '}
+                    </>
+                  ) : null}
+                  {lowExtremes.length >= 2 ? (
+                    <>
+                      First <b className="mp-tn-low">low tide</b> is at{' '}
+                      <b className="mp-tn-low" dir="ltr">{lowExtremes[0].timeStr}</b> and the next at{' '}
+                      <b className="mp-tn-low" dir="ltr">{lowExtremes[1].timeStr}</b>.
+                    </>
+                  ) : lowExtremes.length === 1 ? (
+                    <>
+                      The only <b className="mp-tn-low">low tide</b> today is at{' '}
+                      <b className="mp-tn-low" dir="ltr">{lowExtremes[0].timeStr}</b>.
+                    </>
+                  ) : null}
+                </p>
+                <p>
+                  We will have <b className="mp-tn-sun" dir="ltr">{activeDay.sun.daylightStr}</b> of daylight. Solar transit is at{' '}
+                  <b className="mp-tn-sun" dir="ltr">{activeDay.sun.transitStr}</b>.
+                </p>
+              </>
+            )}
+          </div>
+
+          {/* 3D Perspective Tide Graph SVG with Daylight Prism, Live Now Line & Dynamic Stacked Floor Fish Icons */}
           {tideCurvePoints && (
-            <div className="mp-chart-box">
-              <svg viewBox="0 0 330 132" className="mp-tide-svg" aria-label={t.tidesTitle}>
-                <polygon points="18,12 310,12 310,114 18,114" fill="#e5e7eb" />
-                <polygon points="18,114 310,114 322,124 8,124" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="0.6" />
-                <rect x={srX} y={12} width={Math.max(12, ssX - srX)} height={102} fill="#cfe8f3" opacity="0.85" />
-                <text x={srX} y={9} textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#d97706">☀ {activeDay.sun.sunriseStr}</text>
-                <text x={ssX} y={9} textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#d97706">☀ {activeDay.sun.sunsetStr}</text>
+            <div className="mp-chart-box mp-mp-chart-box">
+              <svg viewBox="0 0 340 168" className="mp-tide-svg" direction="ltr" aria-label={t.tidesTitle}>
+                <defs>
+                  <linearGradient id="mpWallGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#d1d5db" stopOpacity="0.65" />
+                    <stop offset="100%" stopColor="#f1f5f9" stopOpacity="0.9" />
+                  </linearGradient>
+                  <linearGradient id="mpFloorGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#e2e8f0" />
+                    <stop offset="100%" stopColor="#f8fafc" />
+                  </linearGradient>
+                  <linearGradient id="mpDayWallGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.55" />
+                    <stop offset="100%" stopColor="#7dd3fc" stopOpacity="0.48" />
+                  </linearGradient>
+                  <linearGradient id="mpDayFloorGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.55" />
+                    <stop offset="100%" stopColor="#e0f2fe" stopOpacity="0.4" />
+                  </linearGradient>
+                </defs>
+
+                {/* Y-axis unit label */}
+                <text x="8" y="21" fontSize="7.5" fontWeight="600" fill="#1e293b">
+                  {t.heightAxis}
+                </text>
+
+                {/* 3D Back Wall & Perspective Floor */}
+                <polygon
+                  points={`${TIDE_X0},${TIDE_Y_TOP} ${TIDE_X0 + TIDE_W},${TIDE_Y_TOP} ${TIDE_X0 + TIDE_W},${TIDE_Y_BOT} ${TIDE_X0},${TIDE_Y_BOT}`}
+                  fill="url(#mpWallGrad)"
+                />
+                <polygon
+                  points={`${TIDE_X0},${TIDE_Y_BOT} ${TIDE_X0 + TIDE_W},${TIDE_Y_BOT} ${TIDE_X0 + TIDE_W - 6},146 ${TIDE_X0 - 6},146`}
+                  fill="url(#mpFloorGrad)"
+                  stroke="#cbd5e1"
+                  strokeWidth="0.6"
+                />
+
+                {/* 3D Daylight Prism (Wall + Floor) between Sunrise & Sunset */}
+                <rect
+                  x={srX}
+                  y={TIDE_Y_TOP}
+                  width={Math.max(12, ssX - srX)}
+                  height={TIDE_H}
+                  fill="url(#mpDayWallGrad)"
+                />
+                <polygon
+                  points={`${srX},${TIDE_Y_BOT} ${ssX},${TIDE_Y_BOT} ${ssX - 6},146 ${srX - 6},146`}
+                  fill="url(#mpDayFloorGrad)"
+                />
+                {/* Crisp left/right daylight curtain walls */}
+                <line x1={srX} y1={TIDE_Y_TOP} x2={srX} y2={TIDE_Y_BOT} stroke="#7dd3fc" strokeWidth="0.9" />
+                <line x1={srX} y1={TIDE_Y_BOT} x2={srX - 6} y2={146} stroke="#7dd3fc" strokeWidth="0.9" />
+                <line x1={ssX} y1={TIDE_Y_TOP} x2={ssX} y2={TIDE_Y_BOT} stroke="#93c5fd" strokeWidth="0.7" opacity="0.7" />
+
+                {/* Sunrise & Sunset icons + time labels above the daylight curtain */}
+                <g transform={`translate(${srX}, 17)`}>
+                  <text x="-8" y="3" textAnchor="end" fontSize="7.5" fontWeight="700" fill="#eab308">
+                    {fmtMpTime(activeDay.sun.sunriseStr)}
+                  </text>
+                  <polygon points="0,-10 -3,-6 3,-6" fill="#eab308" />
+                  <path d="M-5,2 A5,5 0 0,1 5,2 Z" fill="#eab308" />
+                  <line x1="-7" y1="2.5" x2="7" y2="2.5" stroke="#eab308" strokeWidth="1" />
+                </g>
+                <g transform={`translate(${ssX}, 17)`}>
+                  <text x="-8" y="3" textAnchor="end" fontSize="7.5" fontWeight="700" fill="#eab308">
+                    {fmtMpTime(activeDay.sun.sunsetStr)}
+                  </text>
+                  <polygon points="0,-6 -3,-10 3,-10" fill="#eab308" />
+                  <path d="M-5,2 A5,5 0 0,1 5,2 Z" fill="#eab308" />
+                  <line x1="-7" y1="2.5" x2="7" y2="2.5" stroke="#eab308" strokeWidth="1" />
+                </g>
+
+                {/* Horizontal Y-axis gridlines & labels (0.0, 1.3, 2.5, 3.8, 5.0 on Atlantic) */}
                 {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
                   const mVal = frac * maxChartM;
-                  const y = 112 - frac * 96;
+                  const y = TIDE_Y_BOT - frac * TIDE_H;
                   return (
                     <g key={frac}>
-                      <line x1={18} y1={y} x2={310} y2={y} stroke="rgba(15,28,46,0.08)" strokeDasharray="2 2" />
-                      <text x={15} y={y + 3} textAnchor="end" fontSize="7.5" fill="#475569">{mVal.toFixed(1)}</text>
-                    </g>
-                  );
-                })}
-                {isToday && (
-                  <line x1={nowX} y1={12} x2={nowX} y2={114} stroke="#0f9d8a" strokeWidth="1.4" strokeDasharray="3 2" />
-                )}
-                <polyline fill="none" stroke="#0284c7" strokeWidth="2.6" strokeLinecap="round" points={tideCurvePoints} />
-                {activeDay.extremes.map((ex, i) => {
-                  const x = 18 + (ex.minutes / 1440) * 292;
-                  const y = 112 - (Math.min(maxChartM, Math.max(0, ex.heightM)) / maxChartM) * 96;
-                  return (
-                    <g key={i}>
-                      <circle cx={x} cy={y} r="3.6" fill={ex.kind === 'high' ? '#0284c7' : '#dc2626'} stroke="#fff" strokeWidth="1.1" />
-                      <text x={x} y={Math.max(20, y - 6)} textAnchor="middle" fontSize="8" fontWeight="800" fill={ex.kind === 'high' ? '#0369a1' : '#b91c1c'}>
-                        {ex.timeStr}
+                      <line x1={TIDE_X0} y1={y} x2={TIDE_X0 + TIDE_W} y2={y} stroke="rgba(15,28,46,0.08)" strokeDasharray="2 2" />
+                      <line x1={TIDE_X0 - 9} y1={y} x2={TIDE_X0 - 6} y2={y} stroke="#0f172a" strokeWidth="1.2" />
+                      <text x={TIDE_X0 - 11} y={y + 2.5} textAnchor="end" fontSize="7.5" fontWeight="600" fill="#1e293b">
+                        {mVal.toFixed(1).replace('.', lang === 'fr' ? ',' : '.')}
                       </text>
                     </g>
                   );
                 })}
-                {[0, 4, 8, 12, 16, 20, 24].map((h) => (
-                  <text key={h} x={18 + (h / 24) * 292} y={130} textAnchor="middle" fontSize="7.5" fill="#475569">{h}h</text>
-                ))}
+
+                {/* Dynamic Stacked Fish Icons on the 3D Perspective Floor (1, 2, or 3 fish per active hour!) */}
+                {hourlyFish.map((fishCount, h) => {
+                  if (fishCount <= 0) return null;
+                  const baseX = TIDE_X0 + ((h + 0.4) / 24) * TIDE_W;
+                  return (
+                    <g key={`ff-${h}`} aria-hidden="true">
+                      {Array.from({ length: fishCount }, (_, rowIdx) => {
+                        const fy = 123 + rowIdx * 7.2;
+                        const fx = baseX - 1.5 - rowIdx * 1.8;
+                        return (
+                          <g key={rowIdx} transform={`translate(${fx.toFixed(1)}, ${fy.toFixed(1)}) rotate(-20)`}>
+                            <path
+                              d="M3.2,0 C1.6,2.1 -0.6,2.8 -2.8,2.4 C-1.8,1.2 -1.8,-1.2 -2.8,-2.4 C-0.6,-2.8 1.6,-2.1 3.2,0 Z M-2.4,0 L-4.8,-1.8 L-4.8,1.8 Z"
+                              fill="#5b89a6"
+                              opacity={fishCount === 3 ? 0.95 : fishCount === 2 ? 0.85 : 0.72}
+                            />
+                          </g>
+                        );
+                      })}
+                    </g>
+                  );
+                })}
+
+                {/* Live Now Green Vertical Line (Today only) */}
+                {isToday && (
+                  <g>
+                    <line x1={nowX} y1={TIDE_Y_TOP} x2={nowX} y2={TIDE_Y_BOT} stroke="#22c55e" strokeWidth="1.2" opacity="0.55" />
+                    <line x1={nowX} y1={TIDE_Y_BOT} x2={nowX - 6} y2={146} stroke="#22c55e" strokeWidth="1.2" opacity="0.55" />
+                  </g>
+                )}
+
+                {/* Smooth Sky-Blue Tide Curve */}
+                <polyline fill="none" stroke="#53b7e8" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" points={tideCurvePoints} />
+
+                {/* High-Tide Blue Dots & Low-Tide Red Dots with Exact Time Labels */}
+                {activeDay.extremes.map((ex, i) => {
+                  const x = TIDE_X0 + (ex.minutes / 1440) * TIDE_W;
+                  const y = TIDE_Y_BOT - (Math.min(maxChartM, Math.max(0, ex.heightM)) / maxChartM) * TIDE_H;
+                  return (
+                    <g key={i}>
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r="3.8"
+                        fill={ex.kind === 'high' ? '#1c86c4' : '#c9383c'}
+                        stroke="#ffffff"
+                        strokeWidth="1"
+                      />
+                      <text
+                        x={x}
+                        y={Math.max(TIDE_Y_TOP + 9, y - 7)}
+                        textAnchor="middle"
+                        fontSize="8.2"
+                        fontWeight="700"
+                        fill={ex.kind === 'high' ? '#1c86c4' : '#c9383c'}
+                      >
+                        {fmtMpTime(ex.timeStr)}
+                      </text>
+                    </g>
+                  );
+                })}
+
+                {/* Bold MareesPeche L-Frame Axes */}
+                <line x1={TIDE_X0 - 6} y1={TIDE_Y_TOP} x2={TIDE_X0 - 6} y2={146} stroke="#0f172a" strokeWidth="1.4" />
+                <line x1={TIDE_X0 - 6} y1={146} x2={TIDE_X0 + TIDE_W - 6} y2={146} stroke="#0f172a" strokeWidth="1.4" />
+
+                {/* X-axis ticks (0h00, 12h00, 0h00 + subtle 6h/18h) */}
+                {[
+                  { h: 0, lbl: '0h00', major: true },
+                  { h: 6, lbl: '6h', major: false },
+                  { h: 12, lbl: '12h00', major: true },
+                  { h: 18, lbl: '18h', major: false },
+                  { h: 24, lbl: '0h00', major: true },
+                ].map((tk) => {
+                  const tx = TIDE_X0 - 6 + (tk.h / 24) * TIDE_W;
+                  return (
+                    <g key={tk.h}>
+                      <line x1={tx} y1={146} x2={tx} y2={tk.major ? 151 : 149} stroke="#0f172a" strokeWidth={tk.major ? '1.3' : '0.8'} />
+                      <text
+                        x={tx}
+                        y={160}
+                        textAnchor="middle"
+                        fontSize={tk.major ? '8' : '6.8'}
+                        fontWeight={tk.major ? '600' : '500'}
+                        fill={tk.major ? '#0f172a' : '#64748b'}
+                      >
+                        {tk.lbl}
+                      </text>
+                    </g>
+                  );
+                })}
               </svg>
-              <div className="mp-legend-row">
-                <span><i className="dot high" /> {t.highTide}</span>
-                <span><i className="dot low" /> {t.lowTide}</span>
-                <span><i className="dot sun" /> {t.sunrise} / {t.sunset}</span>
-                <span><FishIcons count={activityCount(activeDay.solunar.activity)} /> {t.fishActivity}</span>
+
+              {/* MareesPeche Structured 3-Group Legend Card (TIDES / SUN / ACTIVITY) */}
+              <div className="mp-mp-legend">
+                <div className="mp-mp-leg-group">
+                  <h4>{t.legendTides}</h4>
+                  <div className="mp-mp-leg-item">
+                    <span className="mp-mp-leg-ico"><i className="dot high" /></span>
+                    <span>{t.highTide}</span>
+                  </div>
+                  <div className="mp-mp-leg-item">
+                    <span className="mp-mp-leg-ico"><i className="dot low" /></span>
+                    <span>{t.lowTide}</span>
+                  </div>
+                </div>
+
+                <div className="mp-mp-leg-group">
+                  <h4>{t.legendSun}</h4>
+                  <div className="mp-mp-leg-item">
+                    <span className="mp-mp-leg-ico" aria-hidden="true">
+                      <svg viewBox="0 0 22 16" width="20" height="15">
+                        <polygon points="11,1 7.5,5 14.5,5" fill="#eab308" />
+                        <path d="M5,13 A6,6 0 0,1 17,13 Z" fill="#eab308" />
+                        <line x1="2" y1="14" x2="20" y2="14" stroke="#eab308" strokeWidth="1.4" />
+                      </svg>
+                    </span>
+                    <span>{t.sunrise}</span>
+                  </div>
+                  <div className="mp-mp-leg-item">
+                    <span className="mp-mp-leg-ico" aria-hidden="true">
+                      <svg viewBox="0 0 22 16" width="20" height="15">
+                        <polygon points="11,5 7.5,1 14.5,1" fill="#eab308" />
+                        <path d="M5,13 A6,6 0 0,1 17,13 Z" fill="#eab308" />
+                        <line x1="2" y1="14" x2="20" y2="14" stroke="#eab308" strokeWidth="1.4" />
+                      </svg>
+                    </span>
+                    <span>{t.sunset}</span>
+                  </div>
+                </div>
+
+                <div className="mp-mp-leg-group">
+                  <h4>{t.legendActivity}</h4>
+                  <div className="mp-mp-leg-item">
+                    <span className="mp-mp-leg-ico"><FishIcons count={3} /></span>
+                    <span>{t.actTierVeryHigh}</span>
+                  </div>
+                  <div className="mp-mp-leg-item">
+                    <span className="mp-mp-leg-ico"><FishIcons count={2} /></span>
+                    <span>{t.actTierHigh}</span>
+                  </div>
+                  <div className="mp-mp-leg-item">
+                    <span className="mp-mp-leg-ico"><FishIcons count={1} /></span>
+                    <span>{t.actTierMed}</span>
+                  </div>
+                  <div className="mp-mp-leg-item">
+                    <span className="mp-mp-leg-ico mp-mp-dash">—</span>
+                    <span>{t.actTierLow}</span>
+                  </div>
+                </div>
               </div>
             </div>
           )}
@@ -1578,9 +1990,25 @@ export default function MareesPecheView({
           <div className="mp-baro-box">
             <div className="mp-baro-head">
               <span>{t.baroInfluence}</span>
-              <strong>{t.trends[baro.trend]} ({pressureTrend >= 0 ? `+${pressureTrend}` : pressureTrend} hPa / 3h)</strong>
+              <strong dir="ltr">{t.trends[baro.trend]} ({pressureTrend >= 0 ? `+${pressureTrend}` : pressureTrend} hPa / 3h)</strong>
             </div>
-            <p>{t.baroExplain[baro.trend]}</p>
+
+            {/* MareesPeche 3-row Barometric Status Table */}
+            <div className="mp-baro-rows">
+              {(['rising', 'stable', 'falling'] as const).map((tr) => {
+                const isAct = baro.trend === tr;
+                const badgeKey = tr === 'rising' ? 'very_good' : tr === 'stable' ? 'good' : 'poor';
+                const arrow = tr === 'rising' ? '↗' : tr === 'stable' ? '→' : '↘';
+                return (
+                  <div key={tr} className={`mp-baro-row${isAct ? ' active' : ''} tr-${tr}`}>
+                    <span className="mp-baro-row-trend">{arrow} {t.trends[tr]}</span>
+                    <span className="mp-baro-row-desc">{t.baroRows[tr]}</span>
+                    <span className={`mp-baro-pill rating-${badgeKey}`}>{t.ratings[badgeKey]}</span>
+                  </div>
+                );
+              })}
+            </div>
+
             {pressure24h.length > 0 && (
               <div className="mp-spark-bars">
                 {pressure24h.map((p, idx) => {
@@ -1591,6 +2019,7 @@ export default function MareesPecheView({
                 })}
               </div>
             )}
+            <p className="mp-note mp-baro-note">{t.baroNote}</p>
           </div>
 
           <div className="mp-uv-box">
@@ -1604,6 +2033,20 @@ export default function MareesPecheView({
                   {n === 11 ? '11+' : n}
                 </span>
               ))}
+            </div>
+            <div className="mp-uv-tiers">
+              <div className={`mp-uv-tier tier-low${uv <= 2 ? ' active' : ''}`}>
+                <strong dir="ltr">UV {t.uvTiers.low.range}</strong>
+                <span>{t.uvTiers.low.text}</span>
+              </div>
+              <div className={`mp-uv-tier tier-mid${uv >= 3 && uv <= 7 ? ' active' : ''}`}>
+                <strong dir="ltr">UV {t.uvTiers.mid.range}</strong>
+                <span>{t.uvTiers.mid.text}</span>
+              </div>
+              <div className={`mp-uv-tier tier-high${uv >= 8 ? ' active' : ''}`}>
+                <strong dir="ltr">UV {t.uvTiers.high.range}</strong>
+                <span>{t.uvTiers.high.text}</span>
+              </div>
             </div>
             <p className="mp-note">{t.uvAdvice[uvLevel]}</p>
           </div>
@@ -1660,6 +2103,47 @@ export default function MareesPecheView({
             </div>
           </div>
 
+          {/* MareesPeche 24h Swell Height Graph with Daylight Shading */}
+          {swellCurvePoints && (
+            <div className="mp-chart-box mp-swell-chart-box">
+              <div className="mp-card-subhead">
+                <h3>{t.swellGraphTitle}</h3>
+                <span dir="ltr">max {Math.max(...swell24h).toFixed(1)} m</span>
+              </div>
+              <svg viewBox="0 0 340 116" className="mp-tide-svg mp-swell-svg" direction="ltr" aria-label={t.swellGraphTitle}>
+                <rect x={TIDE_X0} y={18} width={TIDE_W} height={76} fill="#f1f5f9" />
+                <rect x={srX} y={18} width={Math.max(12, ssX - srX)} height={76} fill="#e0f2fe" opacity="0.85" />
+                {[0, 0.5, 1].map((frac) => {
+                  const v = frac * maxSwellChartM;
+                  const y = 94 - frac * 70;
+                  return (
+                    <g key={frac}>
+                      <line x1={TIDE_X0} y1={y} x2={TIDE_X0 + TIDE_W} y2={y} stroke="rgba(15,28,46,0.08)" strokeDasharray="2 2" />
+                      <text x={TIDE_X0 - 4} y={y + 3} textAnchor="end" fontSize="7.2" fill="#475569">
+                        {v.toFixed(1)}m
+                      </text>
+                    </g>
+                  );
+                })}
+                {isToday && (
+                  <line x1={nowX} y1={18} x2={nowX} y2={94} stroke="#22c55e" strokeWidth="1.2" opacity="0.55" />
+                )}
+                <polygon
+                  points={`${TIDE_X0},94 ${swellCurvePoints} ${TIDE_X0 + TIDE_W},94`}
+                  fill="rgba(14, 165, 233, 0.18)"
+                />
+                <polyline fill="none" stroke="#0d9488" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" points={swellCurvePoints} />
+                {[0, 6, 12, 18, 24].map((h) => (
+                  <text key={h} x={TIDE_X0 + (h / 24) * TIDE_W} y={108} textAnchor="middle" fontSize="7.2" fill="#475569">
+                    {h === 0 || h === 24 ? '0h00' : `${h}h`}
+                  </text>
+                ))}
+              </svg>
+            </div>
+          )}
+
+          <p className="mp-note">{t.waveExplain}</p>
+
           {waterTemp24h.length > 0 && (
             <div className="mp-spark-bars water">
               {waterTemp24h.map((wt, idx) => {
@@ -1670,6 +2154,7 @@ export default function MareesPecheView({
               })}
             </div>
           )}
+          <p className="mp-note">{t.waterExplain}</p>
         </section>
       )}
 

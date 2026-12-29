@@ -89,16 +89,17 @@ function timeAgo(iso: string | null | undefined, lang: Lang): string {
 /** All popup copy in one place so every new label has EN / FR / AR. */
 const D = {
   en: {
-    go: 'Go', caution: 'Caution', nogo: 'No-go', hazard: 'Hazardous',
-    goText: 'Good chances. Follow the plan while watching swell and wind.',
-    cautionText: 'Marginal conditions. Go with care and keep an escape route.',
-    nogoText: 'Poor conditions. Pick another time or spot.',
-    hazardText: 'A safety limit is exceeded. Do not go out on the rocks or jetty.',
+    go: 'Prime bite', caution: 'Fair bite', nogo: 'Slow bite', hazard: 'Storm alert',
+    goText: 'Strong fish probability and compatible weather right now.',
+    cautionText: 'Moderate fish activity — worth a session with the right bait.',
+    nogoText: 'Quieter bite window — fish are still around, try matching local bait.',
+    hazardText: 'Critical storm alert: extreme swell or storm-force gusts.',
+    weatherNotIdeal: 'Weather is not ideal for fishing (choppy or breezy) — still fishable from sheltered angles.',
     tabs: { fish: 'Fish', tides: 'Tides & Solunar', conditions: 'Sea & sky', rig: 'Rig & Spot' } as Record<TabId, string>,
     live: 'Live hour',
     inH: '+{h} h',
     bestWindow: 'Best window',
-    noWindow: 'No safe window in the next 24 h',
+    noWindow: 'Storm conditions over the next 24 h',
     windowAvg: '{score}/100',
     tapBar: 'Tap a bar to move the hour',
     fishTitle: 'Fish in this area',
@@ -122,10 +123,10 @@ const D = {
     gust: 'gusts', air: 'Air', cloud: 'Cloud', period: 'period',
     windFrom: 'blowing from',
     tide24: 'Tide height, next 24 h',
-    safetyTitle: 'Safety check',
-    limits: 'Safe limits here',
-    swellNow: 'Swell', periodNow: 'Period', accessRisk: 'Access risk', bottom: 'Bottom',
-    risk: { LOW: 'Low', MODERATE: 'Moderate', HIGH_SURGE_RISK: 'High surge risk' } as Record<string, string>,
+    safetyTitle: 'Weather review',
+    limits: 'Comfort range here',
+    swellNow: 'Swell', periodNow: 'Period', accessRisk: 'Shore access', bottom: 'Bottom',
+    risk: { LOW: 'Easy', MODERATE: 'Moderate', HIGH_SURGE_RISK: 'Exposed' } as Record<string, string>,
     seaFloor: { SAND: 'Sand', FLAT_ROCK: 'Flat rock', REEF: 'Reef', BREAKWATER: 'Breakwater', ESTUARY_MOUTH: 'Estuary mouth', MIXED: 'Mixed' } as Record<string, string>,
     localRules: 'Local rules',
     bestTimes: 'Best time', bestTides: 'Best tide', moon: 'Moon',
@@ -140,27 +141,28 @@ const D = {
     communityLast: ' · last {when}',
     myStats: '{n} catches · {species} species · avg predicted {avg}/100',
     saveError: 'Save error: ',
-    howTitle: 'How this score works',
-    howBody: 'The score is split into two layers: sea safety (0–100) and fish bite activity (0–100). They are never blended. If swell, period or wind exceeds the limit for the spot, the status becomes hazardous whatever the bite activity is.',
+    howTitle: 'How this rating works',
+    howBody: 'Spots are ranked by fish probability and weather compatibility (tide, light, water temp, swell, and wind). Only critical storms trigger a storm alert; bumpy weather simply shows a small note.',
     sources: 'Data: Open-Meteo marine and weather models · GEBCO depth · Sayad catch logs.',
     updated: 'Updated {when}',
     shareSpot: 'Share spot',
     tips: 'Local tip',
-    safety: 'Safety',
-    safetyShort: 'Safety',
-    bite: 'Bite',
+    safety: 'Weather fit',
+    safetyShort: 'Weather',
+    bite: 'Fish chance',
   },
   fr: {
-    go: 'Y aller', caution: 'Prudence', nogo: 'Ne pas y aller', hazard: 'Dangereux',
-    goText: 'Bonnes chances. Suivez le plan en surveillant houle et vent.',
-    cautionText: 'Conditions moyennes. Avancez avec prudence et gardez une issue.',
-    nogoText: 'Conditions faibles. Choisissez un autre moment ou spot.',
-    hazardText: "Le plafond de sécurité est dépassé. Ne sortez pas sur les rochers ou la digue.",
+    go: 'Excellente pêche', caution: 'Pêche correcte', nogo: 'Activité faible', hazard: 'Alerte tempête',
+    goText: 'Forte probabilité de poisson et météo compatible.',
+    cautionText: 'Activité modérée — une belle session possible avec le bon appât.',
+    nogoText: 'Créneau plus calme — adaptez l’appât ou attendez la bascule de marée.',
+    hazardText: 'Alerte tempête : houle extrême ou rafales violentes.',
+    weatherNotIdeal: 'Météo peu idéale (mer formée ou vent soutenu) — pêchable à l’abri.',
     tabs: { fish: 'Poissons', tides: 'Marées & Solunaire', conditions: 'Mer & ciel', rig: 'Montage & spot' } as Record<TabId, string>,
     live: 'Heure choisie',
     inH: '+{h} h',
     bestWindow: 'Meilleure fenêtre',
-    noWindow: 'Aucune fenêtre sûre dans les 24 h',
+    noWindow: 'Conditions de tempête sur 24 h',
     windowAvg: '{score}/100',
     tapBar: 'Touchez une barre pour changer d’heure',
     fishTitle: 'Poissons de cette zone',
@@ -184,10 +186,10 @@ const D = {
     gust: 'rafales', air: 'Air', cloud: 'Nuages', period: 'période',
     windFrom: 'vient de',
     tide24: 'Hauteur de marée, 24 h à venir',
-    safetyTitle: 'Sécurité',
-    limits: 'Limites sûres ici',
-    swellNow: 'Houle', periodNow: 'Période', accessRisk: "Risque d'accès", bottom: 'Fond',
-    risk: { LOW: 'Faible', MODERATE: 'Modéré', HIGH_SURGE_RISK: 'Fort risque de paquets de mer' } as Record<string, string>,
+    safetyTitle: 'Avis météo',
+    limits: 'Plage de confort ici',
+    swellNow: 'Houle', periodNow: 'Période', accessRisk: 'Accès bord', bottom: 'Fond',
+    risk: { LOW: 'Facile', MODERATE: 'Modéré', HIGH_SURGE_RISK: 'Exposé' } as Record<string, string>,
     seaFloor: { SAND: 'Sable', FLAT_ROCK: 'Roche plate', REEF: 'Récif', BREAKWATER: 'Digue', ESTUARY_MOUTH: 'Embouchure', MIXED: 'Mixte' } as Record<string, string>,
     localRules: 'Règles locales',
     bestTimes: 'Meilleur moment', bestTides: 'Meilleure marée', moon: 'Lune',
@@ -202,27 +204,28 @@ const D = {
     communityLast: ' · dernière {when}',
     myStats: '{n} prises · {species} espèces · prédit moyen {avg}/100',
     saveError: 'Erreur de sauvegarde : ',
-    howTitle: 'Comment ce score fonctionne',
-    howBody: "Le score est séparé en deux couches : sécurité en mer (0–100) et activité de morsure (0–100). Elles ne sont jamais mélangées. Si houle, période ou vent dépassent la limite du poste, le statut devient dangereux quelle que soit l'activité.",
+    howTitle: 'Comment cette note fonctionne',
+    howBody: 'Les spots sont classés selon la probabilité de poisson et la compatibilité météo (marée, lumière, température, houle et vent). Seules les tempêtes critiques déclenchent une alerte.',
     sources: 'Données : modèles marins et météo Open-Meteo · profondeur GEBCO · prises Sayad.',
     updated: 'Mis à jour {when}',
     shareSpot: 'Partager le spot',
     tips: 'Conseil local',
-    safety: 'Sécurité',
-    safetyShort: 'Sécurité',
-    bite: 'Morsure',
+    safety: 'Météo',
+    safetyShort: 'Météo',
+    bite: 'Poissons',
   },
   ar: {
-    go: 'اذهب', caution: 'توخّ الحذر', nogo: 'لا تذهب', hazard: 'خطر',
-    goText: 'فرص جيدة. تابع الخطة مع مراقبة المد والرياح.',
-    cautionText: 'ظروف متوسطة. توخّ الحذر واحتفظ بمخرج آمن.',
-    nogoText: 'ظروف ضعيفة. اختر وقتاً أو مكاناً آخر.',
-    hazardText: 'حد الأمان تجاوز الحد. لا تخرج إلى الصخور أو الكسر.',
+    go: 'صيد ممتاز', caution: 'صيد متوسط', nogo: 'نشاط ضعيف', hazard: 'عاصفة قوية',
+    goText: 'احتمالية صيد عالية والطقس ملائم جداً الآن.',
+    cautionText: 'نشاط متوسط للأسماك — فرصة جيدة مع الطعم المناسب.',
+    nogoText: 'نشاط أهدأ حالياً — جرّب تغيير الطعم أو انتظار تحول المد.',
+    hazardText: 'تنبيه عاصفة قوية: أمواج عاتية جداً أو رياح عاصفة.',
+    weatherNotIdeal: 'الطقس ليس مثالياً للصيد (موج مرتفع أو ريح قوية) — يمكنك الصيد من جهة محمية.',
     tabs: { fish: 'الأسماك', tides: 'المد والقمر', conditions: 'البحر والجو', rig: 'العدة والمكان' } as Record<TabId, string>,
     live: 'الساعة المختارة',
     inH: '+{h} س',
     bestWindow: 'أفضل وقت',
-    noWindow: 'لا يوجد وقت آمن خلال 24 ساعة',
+    noWindow: 'ظروف عاصفة خلال 24 ساعة',
     windowAvg: '{score}/100',
     tapBar: 'اضغط على عمود لتغيير الساعة',
     fishTitle: 'أسماك هذه المنطقة',
@@ -246,10 +249,10 @@ const D = {
     gust: 'هبات', air: 'الهواء', cloud: 'السحاب', period: 'الدوران',
     windFrom: 'تهب من',
     tide24: 'ارتفاع المد خلال 24 ساعة',
-    safetyTitle: 'فحص الأمان',
-    limits: 'الحدود الآمنة هنا',
-    swellNow: 'المد', periodNow: 'الدوران', accessRisk: 'خطر الوصول', bottom: 'القاع',
-    risk: { LOW: 'منخفض', MODERATE: 'متوسط', HIGH_SURGE_RISK: 'خطر أمواج مرتفع' } as Record<string, string>,
+    safetyTitle: 'مراجعة الطقس',
+    limits: 'نطاق الراحة هنا',
+    swellNow: 'المد', periodNow: 'الدوران', accessRisk: 'الوصول', bottom: 'القاع',
+    risk: { LOW: 'سهل', MODERATE: 'متوسط', HIGH_SURGE_RISK: 'مكشوف' } as Record<string, string>,
     seaFloor: { SAND: 'رمل', FLAT_ROCK: 'صخور مسطحة', REEF: 'شعاب', BREAKWATER: 'كسر أمواج', ESTUARY_MOUTH: 'مصب واد', MIXED: 'مختلط' } as Record<string, string>,
     localRules: 'القواعد المحلية',
     bestTimes: 'أفضل وقت', bestTides: 'أفضل مد', moon: 'القمر',
@@ -264,15 +267,15 @@ const D = {
     communityLast: ' · آخرها {when}',
     myStats: '{n} صيدات · {species} أنواع · متوسط التوقع {avg}/100',
     saveError: 'خطأ في الحفظ: ',
-    howTitle: 'كيف تعمل هذه النتيجة',
-    howBody: 'النتيجة مفصولة إلى طبقتين: أمان البحر (0–100) ونشاط عض السمك (0–100). لا نخلطهما أبدا. إذا تجاوز المد أو الدوران أو الريح حد الأمان الخاص بالمكان، يصبح الوضع خطيرا مهما كان نشاط السمك.',
+    howTitle: 'كيف يعمل هذا التقييم',
+    howBody: 'يتم ترتيب المواقع حسب احتمالية وجود السمك وملاءمة الطقس (المد، الضوء، حرارة الماء، الموج والريح). التنبيه الحرج يظهر فقط في العواصف القوية، بينما الطقس المتقلب يظهر كملاحظة بسيطة.',
     sources: 'البيانات: نماذج أوبن-ميتيو البحرية والجوية · عمق GEBCO · سجلات صيد صياد.',
     updated: 'آخر تحديث {when}',
     shareSpot: 'شارك المكان',
     tips: 'نصيحة محلية',
-    safety: 'الأمان',
-    safetyShort: 'أمان',
-    bite: 'العض',
+    safety: 'ملاءمة الطقس',
+    safetyShort: 'الطقس',
+    bite: 'احتمال السمك',
   },
 } as const;
 
@@ -837,7 +840,7 @@ export default function SpotDetail({
   const safetyScore = score.safety_score ?? 0;
   const biteScore = score.bite_score ?? score.overallScore;
   const biteTier = hazard || biteScore < 45 ? 'red' : biteScore >= 75 ? 'green' : 'amber';
-  const verdictLabel = hazard ? c.nogo : biteTier === 'green' ? c.go : biteTier === 'amber' ? c.caution : c.nogo;
+  const verdictLabel = hazard ? c.hazard : biteTier === 'green' ? c.go : biteTier === 'amber' ? c.caution : c.nogo;
   const verdictText = hazard ? c.hazardText : biteTier === 'green' ? c.goText : biteTier === 'amber' ? c.cautionText : c.nogoText;
   const safetyTexts = score.safetyFlags.map((flag) => t(`safety.${flag.key}`, flag.values));
   const summary = loc(displaySpot.description, lang);
@@ -860,16 +863,16 @@ export default function SpotDetail({
   const moon = moonPhase(iso);
   const fishingStatus =
     biteScore >= 75
-      ? (lang === 'ar' ? 'ممتاز' : lang === 'fr' ? 'Excellent' : 'Great')
+      ? (lang === 'ar' ? 'ممتاز' : lang === 'fr' ? 'Top' : 'Prime')
       : biteScore >= 45
         ? (lang === 'ar' ? 'متوسط' : lang === 'fr' ? 'Moyen' : 'Fair')
-        : (lang === 'ar' ? 'ضعيف' : lang === 'fr' ? 'Faible' : 'Slow');
+        : (lang === 'ar' ? 'هادئ' : lang === 'fr' ? 'Calme' : 'Slow');
   const safetyStatus =
     safetyBand === 'HAZARDOUS'
-      ? (lang === 'ar' ? 'خطر' : lang === 'fr' ? 'Dangereux' : 'Unsafe')
+      ? (lang === 'ar' ? 'عاصفة' : lang === 'fr' ? 'Tempête' : 'Storm')
       : safetyBand === 'CAUTION'
-        ? (lang === 'ar' ? 'حذر' : lang === 'fr' ? 'Prudence' : 'Caution')
-        : (lang === 'ar' ? 'آمن' : lang === 'fr' ? 'Sûr' : 'Safe');
+        ? (lang === 'ar' ? 'غير مثالي' : lang === 'fr' ? 'Peu idéal' : 'Not ideal')
+        : (lang === 'ar' ? 'مثالي' : lang === 'fr' ? 'Idéal' : 'Ideal');
   const tideValues = ms.seaLevelHeightMsl.slice(0, Math.min(24, ms.seaLevelHeightMsl.length));
   const bestFrom = dayPlan?.best ? fmtTime(dayPlan.hours[dayPlan.best.start].iso, lang) : '';
   const bestTo = dayPlan?.best ? fmtTime(dayPlan.hours[dayPlan.best.end - 1].iso, lang) : '';
@@ -945,7 +948,7 @@ export default function SpotDetail({
 
       <div className="dx-body" ref={scrollRef}>
       <div className="dx-overview">
-      {/* Clean Spot Rating Hero: one clear score, plain-language Fishing & Safety pills, and top fish link. */}
+      {/* Clean Spot Rating Hero: fish probability + weather compatibility score, soft weather note & top fish link. */}
       <div className={`dx-hero tier-${biteTier}${hazard ? ' hazard' : ''}`}>
         <WeatherScene
           windSpeed={w.windSpeed}
@@ -965,11 +968,11 @@ export default function SpotDetail({
         <div className="dx-hero-rating-row">
           <div className="dx-hero-score-block">
             <div className="dx-hero-score-num" dir="ltr">
-              <strong>{hazard ? '!' : biteScore}</strong>
-              {!hazard && <small>/100</small>}
+              <strong>{biteScore}</strong>
+              <small>/100</small>
             </div>
             <div className="dx-hero-meter" aria-hidden="true">
-              <i style={{ width: `${hazard ? 100 : Math.max(6, Math.min(100, biteScore))}%` }} />
+              <i style={{ width: `${Math.max(6, Math.min(100, biteScore))}%` }} />
             </div>
           </div>
 
@@ -1014,6 +1017,13 @@ export default function SpotDetail({
               : (lang === 'ar' ? 'لماذا؟ ▾' : lang === 'fr' ? 'Détails ▾' : 'Why? ▾')}
           </button>
         </div>
+
+        {safetyBand === 'CAUTION' && (
+          <div className="dx-weather-note" role="note">
+            <span>🌦</span>
+            <span>{c.weatherNotIdeal}</span>
+          </div>
+        )}
 
         {heroWhy && (
           <div className="dx-hero-why">

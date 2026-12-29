@@ -684,10 +684,10 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       const tier = danger || areaScore === 0 || areaScore < 45 ? 'red' : areaScore >= 75 ? 'green' : 'amber';
       entry.el.className = `maplibregl-marker maplibregl-marker-anchor-center spot-marker city-spot tier-${tier}${danger ? ' danger' : ''}`;
       entry.el.title = danger
-        ? `${city.name} · ${areaScore}/100 (Rough sea)`
+        ? `${city.name} · ${areaScore}/100 (Storm alert)`
         : `${city.name} · ${areaScore}/100 (${list.length} spots)`;
-      entry.el.setAttribute('aria-label', `${city.name}: ${areaScore} out of 100${danger ? ', rough sea' : ''}`);
-      entry.score.textContent = danger ? '!' : areaScore > 0 ? String(areaScore) : '–';
+      entry.el.setAttribute('aria-label', `${city.name}: ${areaScore} out of 100${danger ? ', storm alert' : ''}`);
+      entry.score.textContent = danger ? '⛈' : areaScore > 0 ? String(areaScore) : '–';
     }
     applyZoomVisibilityRef.current(map.getZoom(), true);
   }, [loaded, markersKey, markers]);
@@ -734,10 +734,10 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       }
       const danger = isDanger(m.safetyLevel);
       entry.el.className = `maplibregl-marker maplibregl-marker-anchor-bottom spot-marker tier-${m.tier}${m.selected ? ' selected' : ''}${m.custom ? ' custom' : ''}${m.hot ? ' hot-spot' : ''}${m.favorite ? ' fav-spot' : ''}${danger ? ' danger' : ''} depth-${m.depthBand ?? 'unknown'}`;
-      entry.el.title = `${m.label} · ${m.score}/100 · ${m.safetyLevel}`;
-      entry.el.setAttribute('aria-label', `${m.label}: ${m.score} out of 100, ${m.safetyLevel}`);
+      entry.el.title = `${m.label} · ${m.score}/100`;
+      entry.el.setAttribute('aria-label', `${m.label}: ${m.score} out of 100`);
       if (entry.label.textContent !== m.label) entry.label.textContent = m.label;
-      entry.score.textContent = danger ? '!' : String(m.score);
+      entry.score.textContent = danger ? '⛈' : String(m.score);
       const pos = entry.marker.getLngLat();
       if (Math.abs(pos.lng - m.lon) > 1e-6 || Math.abs(pos.lat - m.lat) > 1e-6) {
         entry.marker.setLngLat([m.lon, m.lat]);

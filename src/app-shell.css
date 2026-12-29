@@ -5205,6 +5205,21 @@
 .spot-score-pill.tier-amber { background: rgba(217, 119, 6, 0.15); color: #b45309; }
 .spot-score-pill.tier-red { background: rgba(220, 38, 38, 0.14); color: #b91c1c; }
 
+.app .dx-weather-note {
+  margin-top: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: rgba(251, 191, 36, 0.18);
+  border: 1px solid rgba(253, 230, 138, 0.34);
+  color: #fef3c7;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 
 
 

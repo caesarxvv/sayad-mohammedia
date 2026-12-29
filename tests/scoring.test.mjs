@@ -47,9 +47,9 @@ test('tideScore prefers the best tide state', () => {
   assert.ok(tideScore(['rising'], { state: 'falling' }) < 70);
 });
 
-test('windScore caps dangerous gusts', () => {
+test('windScore caps storm-force gusts', () => {
   const spot = { idealWindMax: 20 };
-  assert.equal(windScore(spot, 5, 50, 300), 8);
+  assert.equal(windScore(spot, 5, 80, 300), 8);
 });
 
 test('spot score stays in range and active species are limited', () => {
@@ -62,11 +62,14 @@ test('spot score stays in range and active species are limited', () => {
   assert.ok(score.activeSpecies.length <= 3);
 });
 
-test('safety flags dangerous waves and keeps calm conditions safe', () => {
+test('safety flags critical storm waves (4.2m+) and keeps normal/calm conditions non-dangerous', () => {
   const spot = { rocky: true, maxWave: 2.0, shortName: 'Test' };
-  const dangerous = evaluateSafety(spot, { waveHeight: 2.5, wavePeriod: 12, swellWavePeriod: 12 }, { windSpeed: 10, windGusts: 15 });
-  assert.equal(dangerous.safetyLevel, 'DANGEROUS');
-  assert.ok(dangerous.flags.some((f) => f.key === 'waveTooHigh'));
+  const choppy = evaluateSafety(spot, { waveHeight: 2.5, wavePeriod: 12, swellWavePeriod: 12 }, { windSpeed: 10, windGusts: 15 });
+  assert.equal(choppy.safetyLevel, 'CAUTION');
+
+  const storm = evaluateSafety(spot, { waveHeight: 4.5, wavePeriod: 14, swellWavePeriod: 14 }, { windSpeed: 10, windGusts: 15 });
+  assert.equal(storm.safetyLevel, 'DANGEROUS');
+  assert.ok(storm.flags.some((f) => f.key === 'waveTooHigh'));
 
   const safe = evaluateSafety(spot, { waveHeight: 0.5, wavePeriod: 8, swellWavePeriod: 8 }, { windSpeed: 5, windGusts: 10 });
   assert.equal(safe.safetyLevel, 'SAFE');

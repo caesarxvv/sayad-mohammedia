@@ -54,7 +54,7 @@ export function windScore(spot, windSpeed, windGusts, windDirection) {
   const dir = compass(windDirection);
   if ((spot.shelteredBonusDirs || []).includes(dir) && speed >= 16) score += 12;
   if ((spot.preferredWindDirs || []).includes(dir)) score += 4;
-  if (gust > 45) score = Math.min(score, 8);
+  if (gust > 75) score = Math.min(score, 8);
   return clamp(score, 0, 100);
 }
 
@@ -84,43 +84,33 @@ export function evaluateSafety(spot, marine, weather) {
   const flags = [];
   const reasons = [];
 
-  if (wave > 2.3) {
+  // Extreme storm / gale conditions only
+  if (wave >= 4.2) {
     flags.push({ key: "waveTooHigh", values: { wave: wave.toFixed(1) } });
-    reasons.push(`Wave height ${wave.toFixed(1)} m is above 2.3 m. Stay off the rocks and jetty.`);
-  } else if (spot.rocky && wave > 1.8 && period > 14) {
-    flags.push({ key: "longPeriodRocks", values: { wave: wave.toFixed(1), period: Math.round(period) } });
-    reasons.push(`Long-period swell (${Math.round(period)} s) with ${wave.toFixed(1)} m waves can send rogue sets over the rocks.`);
+    reasons.push(`Critical storm surf (${wave.toFixed(1)} m waves). Extreme ocean conditions.`);
   }
-  if (gust > 45) {
+  if (gust >= 75) {
     flags.push({ key: "gustsTooStrong", values: { gusts: Math.round(gust) } });
-    reasons.push(`Wind gusts reach ${Math.round(gust)} km/h. Do not go out on the rocks or jetty.`);
-  }
-  if (spot.maxWave != null && wave > spot.maxWave && wave <= 2.3) {
-    flags.push({ key: "spotOvertopping", values: { wave: wave.toFixed(1), maxWave: spot.maxWave.toFixed(1), spot: spot.shortName } });
-    reasons.push(`Waves above ${spot.maxWave.toFixed(1)} m can wash over ${spot.shortName}.`);
+    reasons.push(`Storm-force gusts (${Math.round(gust)} km/h).`);
   }
 
   if (flags.length > 0) return { safetyLevel: "DANGEROUS", flags, reasons };
 
-  if (spot.rocky && wave > 1.45) {
-    flags.push({ key: "cautionRocks", values: {} });
-    reasons.push("Slippery rocks and breaking sets. Watch the sea from a high, safe place.");
-  }
-  if (wave > 1.7) {
+  // Soft weather compatibility notes (not ideal, but fishermen decide)
+  if (wave > 2.2) {
     flags.push({ key: "cautionSwell", values: { wave: wave.toFixed(1) } });
-    reasons.push(`Swell is building (${wave.toFixed(1)} m). Fish a safe mark and keep a way out.`);
+    reasons.push(`Choppy swell (${wave.toFixed(1)} m) — weather is not ideal, choose a sheltered angle.`);
   }
-  if (gust > 32) {
+  if (gust > 45) {
     flags.push({ key: "cautionGusts", values: { gusts: Math.round(gust) } });
-    reasons.push(`Gusts up to ${Math.round(gust)} km/h. Secure your gear and stay back from the edge.`);
-  }
-  if (spot.rocky && period > 14 && wave > 1.2) {
-    flags.push({ key: "cautionLongPeriod", values: { period: Math.round(period) } });
-    reasons.push(`Long-period swell (${Math.round(period)} s). Watch for larger sets.`);
-  }
-  if (wind > 28) {
+    reasons.push(`Gusty winds (${Math.round(gust)} km/h) may make casting harder.`);
+  } else if (wind > 32) {
     flags.push({ key: "cautionWind", values: { wind: Math.round(wind) } });
-    reasons.push(`Strong wind (${Math.round(wind)} km/h). Avoid exposed marks.`);
+    reasons.push(`Breezy conditions (${Math.round(wind)} km/h) — not ideal for light tackle.`);
+  }
+  if (period > 15 && wave > 1.8) {
+    flags.push({ key: "cautionLongPeriod", values: { period: Math.round(period) } });
+    reasons.push(`Long-period swell (${Math.round(period)} s) — expect occasional bigger sets.`);
   }
 
   return { safetyLevel: flags.length > 0 ? "CAUTION" : "SAFE", flags, reasons };
@@ -372,7 +362,7 @@ export function spotSafetyDefaults(spot) {
   return { bottom, access, rocky, shoreFace, maxSwell, maxPeriod };
 }
 
-/** Layer 1: sea safety only. Hard caps on swell, period, gusts and onshore wind return HAZARDOUS. */
+/** Layer 1: weather & sea compatibility. Hard caps fire ONLY on critical storms/gales (4.0m+ swell, 75+ km/h gusts, 60+ km/h sustained wind). */
 export function evaluateSeaSafety(spot, marine, weather) {
   const d = spotSafetyDefaults(spot);
   const waveH = Math.max(num(marine?.waveHeight), num(marine?.swellWaveHeight));
@@ -383,7 +373,7 @@ export function evaluateSeaSafety(spot, marine, weather) {
   const windDir = num(weather?.windDirection, d.shoreFace);
   const shoreDiff = angularDiff(windDir, d.shoreFace);
   const onshore = shoreDiff <= 60;
-  const windLimit = d.access === "HIGH_SURGE_RISK" ? 30 : d.access === "MODERATE" ? 38 : 45;
+  const windLimit = d.access === "HIGH_SURGE_RISK" ? 34 : d.access === "MODERATE" ? 42 : 48;
 
   const flags = [];
   const hardCaps = [];
@@ -394,75 +384,69 @@ export function evaluateSeaSafety(spot, marine, weather) {
     reasons.push(text);
   };
 
-  const swellLimit = Math.min(d.maxSwell, 2.3);
-  if (swellH > d.maxSwell + 1e-9) {
-    addHard("hazardSwell", { swell: swellH.toFixed(1), limit: d.maxSwell.toFixed(1), spot: spot.shortName || spot.name || "this spot" },
-      `Swell ${swellH.toFixed(1)} m is above the safe limit of ${d.maxSwell.toFixed(1)} m for this spot.`);
-  } else if (waveH > swellLimit + 1e-9) {
-    addHard("hazardSwell", { swell: waveH.toFixed(1), limit: swellLimit.toFixed(1), spot: spot.shortName || spot.name || "this spot" },
-      `Total wave height ${waveH.toFixed(1)} m is above the safe limit of ${swellLimit.toFixed(1)} m for this spot.`);
+  // Critical storm / extreme gale thresholds ONLY
+  const STORM_SWELL_M = 4.0;
+  const STORM_WAVE_M = 4.2;
+  const STORM_GUST_KMH = 75;
+  const STORM_WIND_KMH = 60;
+
+  if (swellH >= STORM_SWELL_M) {
+    addHard("hazardSwell", { swell: swellH.toFixed(1), limit: STORM_SWELL_M.toFixed(1), spot: spot.shortName || spot.name || "this spot" },
+      `Critical storm swell (${swellH.toFixed(1)} m). Extreme ocean storm conditions.`);
+  } else if (waveH >= STORM_WAVE_M) {
+    addHard("hazardSwell", { swell: waveH.toFixed(1), limit: STORM_WAVE_M.toFixed(1), spot: spot.shortName || spot.name || "this spot" },
+      `Critical storm waves (${waveH.toFixed(1)} m). Extreme ocean storm conditions.`);
   }
-  if (period > d.maxPeriod + 1e-9) {
-    addHard("hazardPeriod", { period: Math.round(period), limit: d.maxPeriod, swell: swellH.toFixed(1) },
-      `Swell period ${Math.round(period)} s is above the safe limit of ${d.maxPeriod} s. Long-period sets can be much larger.`);
+  if (gust >= STORM_GUST_KMH) {
+    addHard("hazardGusts", { gusts: Math.round(gust), limit: STORM_GUST_KMH }, `Storm-force gusts (${Math.round(gust)} km/h).`);
   }
-  if (gust > 45) {
-    addHard("hazardGusts", { gusts: Math.round(gust), limit: 45 }, `Wind gusts reach ${Math.round(gust)} km/h (limit 45 km/h). Stay off exposed marks.`);
-  }
-  if (onshore && wind > windLimit && wind >= 25) {
-    addHard("hazardOnshoreWind", { wind: Math.round(wind), limit: windLimit, dir: compass(windDir) },
-      `Onshore wind ${Math.round(wind)} km/h from ${compass(windDir)} is above the ${windLimit} km/h limit for this shore.`);
+  if (wind >= STORM_WIND_KMH) {
+    addHard("hazardOnshoreWind", { wind: Math.round(wind), limit: STORM_WIND_KMH, dir: compass(windDir) },
+      `Severe storm wind (${Math.round(wind)} km/h from ${compass(windDir)}).`);
   }
 
-  // Caution flags only apply when no hard cap fired.
+  // Soft weather notes when conditions are not ideal (no lecturing — fishermen decide)
   const cautions = [];
   if (!hardCaps.length) {
-    const swellRatio = d.maxSwell > 0 ? swellH / d.maxSwell : 0;
-    const periodRatio = d.maxPeriod > 0 ? period / d.maxPeriod : 0;
-    const gustRatio = gust / 45;
-    if (swellRatio > 0.8) {
+    if (swellH > d.maxSwell + 0.35 || waveH > 2.4) {
       cautions.push({ key: "cautionSwellMargin", values: { swell: swellH.toFixed(1), limit: d.maxSwell.toFixed(1) } });
-      reasons.push(`Swell ${swellH.toFixed(1)} m is near the ${d.maxSwell.toFixed(1)} m safe limit.`);
+      reasons.push(`Weather not ideal: choppy swell (${swellH.toFixed(1)} m). Fishable with heavier sinkers or a sheltered angle.`);
     }
-    if (periodRatio > 0.8) {
+    if (period > d.maxPeriod + 2 && swellH > 1.8) {
       cautions.push({ key: "cautionPeriodMargin", values: { period: Math.round(period), limit: d.maxPeriod } });
-      reasons.push(`Swell period ${Math.round(period)} s is near the ${d.maxPeriod} s safe limit.`);
+      reasons.push(`Long-period swell (${Math.round(period)} s) — expect occasional bigger sets.`);
     }
-    if (gustRatio > 0.65 || wind > windLimit * 0.8) {
-      cautions.push({ key: gustRatio > 0.8 ? "cautionGusts" : "cautionWind", values: { gusts: Math.round(gust), wind: Math.round(wind), limit: windLimit } });
-      reasons.push(`Wind is strong for this shore (${Math.round(wind)} km/h, gusts ${Math.round(gust)} km/h).`);
+    if (gust > 48 || wind > windLimit) {
+      cautions.push({ key: gust > 48 ? "cautionGusts" : "cautionWind", values: { gusts: Math.round(gust), wind: Math.round(wind), limit: windLimit } });
+      reasons.push(`Weather not ideal: breezy (${Math.round(wind)} km/h, gusts ${Math.round(gust)} km/h). Casting may be harder.`);
     }
-    if (onshore && wind >= 18 && d.access !== "LOW") {
+    if (onshore && wind >= 26 && d.access !== "LOW") {
       cautions.push({ key: "cautionOnshoreSurge", values: { wind: Math.round(wind), dir: compass(windDir) } });
-      reasons.push(`Wind from ${compass(windDir)} blows onshore toward this shore. Watch for surge and spray.`);
-    }
-    if (d.access === "HIGH_SURGE_RISK" && swellRatio > 0.6) {
-      cautions.push({ key: "cautionSurgeAccess", values: { swell: swellH.toFixed(1) } });
-      reasons.push("This mark has a high surge risk. High swell can cut off the exit.");
+      reasons.push(`Onshore breeze (${Math.round(wind)} km/h from ${compass(windDir)}) pushing chop toward shore.`);
     }
   }
   flags.push(...cautions);
 
-  // Transparent penalties from a 100-point base. The contributions add up to safety_score.
-  const swellRatio = d.maxSwell > 0 ? swellH / d.maxSwell : 0;
-  const periodRatio = d.maxPeriod > 0 ? period / d.maxPeriod : 0;
-  const windRatio = Math.max(windLimit > 0 ? wind / windLimit : 0, gust / 45);
-  const swellPenalty = swellRatio > 0.75 ? Math.round(Math.min(60, Math.pow((swellRatio - 0.75) / 0.25, 1.25) * 40)) : 0;
-  const periodPenalty = periodRatio > 0.75 ? Math.round(Math.min(40, Math.pow((periodRatio - 0.75) / 0.25, 1.25) * 26)) : 0;
-  const windPenalty = windRatio > 0.6 ? Math.round(Math.min(50, Math.pow((windRatio - 0.6) / 0.4, 1.2) * 32)) : 0;
-  const onshorePenalty = Math.round((shoreDiff <= 35 ? 12 : 6) * Math.min(1, wind / 25) * (d.access === "HIGH_SURGE_RISK" ? 1.5 : 1));
-  const accessPenalty = d.access === "HIGH_SURGE_RISK" ? 14 : d.access === "MODERATE" ? 5 : 0;
+  // Weather-fit score from a 100-point base (gentler scale so normal fishing weather stays inviting)
+  const swellRatio = swellH / Math.max(2.2, d.maxSwell);
+  const periodRatio = period / Math.max(15, d.maxPeriod);
+  const windRatio = Math.max(wind / 48, gust / 68);
+  const swellPenalty = swellRatio > 0.85 ? Math.round(Math.min(42, Math.pow((swellRatio - 0.85) / 0.55, 1.15) * 28)) : 0;
+  const periodPenalty = periodRatio > 0.95 && swellH > 1.5 ? Math.round(Math.min(18, (periodRatio - 0.95) * 35)) : 0;
+  const windPenalty = windRatio > 0.6 ? Math.round(Math.min(36, Math.pow((windRatio - 0.6) / 0.45, 1.15) * 24)) : 0;
+  const onshorePenalty = onshore && wind >= 20 ? Math.round(Math.min(10, (wind - 18) * 0.35)) : 0;
+  const accessPenalty = d.access === "HIGH_SURGE_RISK" && swellH > 1.8 ? 8 : 0;
   const score = Math.round(clamp(100 - swellPenalty - periodPenalty - windPenalty - onshorePenalty - accessPenalty, 0, 100));
 
   const factors = [
-    { key: "swell_margin", label: "Swell vs safe limit", value: `${swellH.toFixed(1)} m / ${d.maxSwell.toFixed(1)} m`, weight: 1, contribution: -swellPenalty },
-    { key: "period_margin", label: "Period vs safe limit", value: `${Math.round(period)} s / ${d.maxPeriod} s`, weight: 1, contribution: -periodPenalty },
-    { key: "wind_margin", label: "Wind and gusts", value: `${Math.round(wind)} km/h · ${Math.round(gust)} km/h`, weight: 1, contribution: -windPenalty },
-    { key: "shore_alignment", label: "Wind vs shore face", value: `${compass(windDir)} → ${compass(d.shoreFace)} (${onshore ? "onshore" : "offshore / cross"})`, weight: 1, contribution: -onshorePenalty },
-    { key: "access_risk", label: "Access risk", value: d.access, weight: 1, contribution: -accessPenalty },
+    { key: "swell_margin", label: "Swell comfort", value: `${swellH.toFixed(1)} m`, weight: 1, contribution: -swellPenalty },
+    { key: "period_margin", label: "Wave period", value: `${Math.round(period)} s`, weight: 1, contribution: -periodPenalty },
+    { key: "wind_margin", label: "Wind & gusts", value: `${Math.round(wind)} km/h · ${Math.round(gust)} km/h`, weight: 1, contribution: -windPenalty },
+    { key: "shore_alignment", label: "Wind vs coast", value: `${compass(windDir)} (${onshore ? "onshore" : "offshore / cross"})`, weight: 1, contribution: -onshorePenalty },
+    { key: "access_risk", label: "Shore type", value: d.access, weight: 1, contribution: -accessPenalty },
   ];
 
-  const level = hardCaps.length ? "HAZARDOUS" : cautions.length || score < 75 ? "CAUTION" : "SAFE";
+  const level = hardCaps.length ? "HAZARDOUS" : cautions.length || score < 62 ? "CAUTION" : "SAFE";
   return { safety_score: score, safety_band: level, level, flags, reasons, hard_caps: hardCaps, factors, shoreDiff, onshore, limits: { maxSwell: d.maxSwell, maxPeriod: d.maxPeriod, windLimit }, bottom_type: d.bottom, access_risk: d.access, shore_face_deg: d.shoreFace };
 }
 
@@ -579,7 +563,15 @@ export function calculateSpotScore(spot, currentMarine, currentWeather, tideStat
   const activeSpecies = rankedSpecies.slice(0, 3);
   const species_match = rankedSpecies.slice(0, 6);
 
-  const biteScore = bite.bite_score;
+  // Spot rating = fish probability + weather compatibility (we are a fish spotter, not an emergency forecast!)
+  const topSpeciesProb = activeSpecies.length > 0
+    ? activeSpecies.reduce((sum, s) => sum + s.score, 0) / activeSpecies.length
+    : bite.bite_score;
+  const weatherCompat = parts.swell * 0.55 + parts.wind * 0.45;
+  const biteScore = activeSpecies.length > 0
+    ? Math.round(clamp(bite.bite_score * 0.45 + topSpeciesProb * 0.35 + weatherCompat * 0.20, 0, 100))
+    : Math.round(clamp(bite.bite_score * 0.72 + weatherCompat * 0.28, 0, 100));
+
   const hazard = safety.safety_band === "HAZARDOUS";
   const fishability_status = hazard ? "HAZARDOUS" : safety.safety_band === "CAUTION" ? "CAUTION" : "SAFE";
   const tier = hazard || biteScore < 45 ? "red" : biteScore >= 75 ? "green" : "amber";

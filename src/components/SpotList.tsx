@@ -30,10 +30,10 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
   const filteredSaved = saved.filter(filterFn);
 
   const tierWord = (bite: number, hazard: boolean) => {
-    if (hazard) return lang === 'ar' ? 'خطر' : lang === 'fr' ? 'Danger' : 'Unsafe';
-    if (bite >= 75) return lang === 'ar' ? 'ممتاز' : lang === 'fr' ? 'Top' : 'Great';
+    if (hazard) return lang === 'ar' ? 'عاصفة' : lang === 'fr' ? 'Tempête' : 'Storm';
+    if (bite >= 75) return lang === 'ar' ? 'ممتاز' : lang === 'fr' ? 'Top' : 'Prime';
     if (bite >= 45) return lang === 'ar' ? 'متوسط' : lang === 'fr' ? 'Moyen' : 'Fair';
-    return lang === 'ar' ? 'ضعيف' : lang === 'fr' ? 'Faible' : 'Low';
+    return lang === 'ar' ? 'هادئ' : lang === 'fr' ? 'Calme' : 'Slow';
   };
 
   const renderRow = (entry: ScoredSpot, rank: number | null) => {
@@ -75,7 +75,7 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
           className={`spot-score-pill tier-${badgeTier}`}
           title={`${t('score.bite')} ${bite}/100 · ${t('score.safety')} ${score.safety_score ?? '–'}/100`}
         >
-          <strong dir="ltr">{hazard ? '!' : bite}</strong>
+          <strong dir="ltr">{bite}</strong>
           <small>{tierWord(bite, hazard)}</small>
         </span>
       </button>
@@ -99,9 +99,9 @@ export default function SpotList({ lang, t, ranked, saved, fishList, selectedId,
       </div>
 
       <div className="list-legend-top" aria-label="Rating scale">
-        <span className="list-key green"><i>●</i> 75+ {lang === 'ar' ? 'ممتاز' : lang === 'fr' ? 'Top' : 'Great'}</span>
+        <span className="list-key green"><i>●</i> 75+ {lang === 'ar' ? 'ممتاز' : lang === 'fr' ? 'Top' : 'Prime'}</span>
         <span className="list-key amber"><i>●</i> 45–74 {lang === 'ar' ? 'متوسط' : lang === 'fr' ? 'Moyen' : 'Fair'}</span>
-        <span className="list-key red"><i>●</i> &lt;45 / ! {lang === 'ar' ? 'خطر' : lang === 'fr' ? 'À éviter' : 'Rough'}</span>
+        <span className="list-key red"><i>●</i> &lt;45 {lang === 'ar' ? 'هادئ' : lang === 'fr' ? 'Calme' : 'Slow'}</span>
       </div>
 
       <div className="depth-filter" role="group" aria-label={t('depth.filter')}>

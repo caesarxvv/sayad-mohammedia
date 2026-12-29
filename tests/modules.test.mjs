@@ -75,39 +75,37 @@ test('safety factors add up to safety_score and calm weather is SAFE', () => {
   assert.equal(100 + sum, r.safety_score);
 });
 
-test('hard swell cap makes fishability HAZARDOUS even when bite activity is high', () => {
+test('normal rough swell gives a soft weather note while critical storm swell (4.0m+) triggers HAZARDOUS', () => {
   const y = spot('yasmina');
-  assert.equal(y.hazard_thresholds.max_safe_swell_m, 1.6);
   const calm = calculateSpotScore(y, marine(), weather(), tide);
-  const storm = calculateSpotScore(y, marine({ swellWaveHeight: 1.9, waveHeight: 2.0, swellWavePeriod: 8 }), weather(), tide);
-  assert.ok(calm.bite_score >= 90, `calm bite ${calm.bite_score}`);
-  assert.equal(storm.bite_score, calm.bite_score, 'bite layer must not use swell height');
+  const rough = calculateSpotScore(y, marine({ swellWaveHeight: 2.3, waveHeight: 2.4, swellWavePeriod: 12 }), weather(), tide);
+  assert.notEqual(rough.fishability_status, 'HAZARDOUS', 'normal 2.3m Atlantic swell must not block fishing');
+  assert.equal(rough.hard_caps.length, 0);
+
+  const storm = calculateSpotScore(y, marine({ swellWaveHeight: 4.3, waveHeight: 4.5, swellWavePeriod: 14 }), weather(), tide);
   assert.ok(storm.safety_score < calm.safety_score);
   assert.equal(storm.fishability_status, 'HAZARDOUS');
   assert.equal(storm.safety_band, 'HAZARDOUS');
   assert.equal(storm.safetyLevel, 'DANGEROUS');
   assert.ok(storm.hard_caps.includes('hazardSwell'));
-  assert.equal(storm.overallScore, storm.bite_score, 'legacy overallScore is only the bite layer');
+  assert.equal(storm.overallScore, storm.bite_score);
 });
 
-test('hard period cap and onshore surge wind cap apply to the spot thresholds', () => {
+test('regular breezy wind is not a hard cap, while severe storm wind (60+ km/h) triggers storm alert', () => {
   const y = spot('yasmina');
-  const longPeriod = calculateSpotScore(y, marine({ swellWavePeriod: 12.5 }), weather(), tide);
-  assert.equal(longPeriod.fishability_status, 'HAZARDOUS');
-  assert.ok(longPeriod.hard_caps.includes('hazardPeriod'));
+  const breezy = calculateSpotScore(y, marine(), weather({ windSpeed: 33, windGusts: 42, windDirection: 320 }), tide);
+  assert.notEqual(breezy.fishability_status, 'HAZARDOUS', '33 km/h wind should not trigger storm alert');
+  assert.equal(breezy.hard_caps.length, 0);
 
-  const onshore = calculateSpotScore(y, marine(), weather({ windSpeed: 33, windGusts: 38, windDirection: 320 }), tide);
-  assert.equal(onshore.fishability_status, 'HAZARDOUS');
-  assert.ok(onshore.hard_caps.includes('hazardOnshoreWind'));
-
-  const offshore = calculateSpotScore(y, marine(), weather({ windSpeed: 33, windGusts: 38, windDirection: 140 }), tide);
-  assert.notEqual(offshore.fishability_status, 'HAZARDOUS', 'offshore wind of the same speed is not a hard cap');
-  assert.ok(!offshore.hard_caps.includes('hazardOnshoreWind'));
+  const gale = calculateSpotScore(y, marine(), weather({ windSpeed: 64, windGusts: 78, windDirection: 320 }), tide);
+  assert.equal(gale.fishability_status, 'HAZARDOUS');
+  assert.ok(gale.hard_caps.includes('hazardOnshoreWind'));
+  assert.ok(gale.hard_caps.includes('hazardGusts'));
 });
 
-test('gusts above 45 km/h always hard-cap fishability', () => {
+test('storm-force gusts (75+ km/h) trigger critical storm alert', () => {
   const safeSpot = spot('sablettes');
-  const r = calculateSpotScore(safeSpot, marine(), weather({ windSpeed: 20, windGusts: 48 }), tide);
+  const r = calculateSpotScore(safeSpot, marine(), weather({ windSpeed: 40, windGusts: 78 }), tide);
   assert.equal(r.fishability_status, 'HAZARDOUS');
   assert.ok(r.hard_caps.includes('hazardGusts'));
 });

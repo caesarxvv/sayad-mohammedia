@@ -39,8 +39,8 @@ const LABELS: Record<
     about: 'About Masyad',
     privacy: 'Privacy Policy',
     terms: 'Terms of Service',
-    aboutBody: 'Masyad (مصيد) is an Atlantic & Mediterranean shore-fishing guide for Morocco, combining Open-Meteo marine forecasts, harmonic tides, HD seabed relief, and community catch logs.',
-    faqBody: 'Spot scores (0–100) separate Sea Safety from Fish Bite Activity. If swell, period, or gusts exceed a spot’s safe limit, status becomes Hazardous regardless of bite score.',
+    aboutBody: 'Masyad (مصيد) is an Atlantic & Mediterranean shore-fishing guide for Morocco, combining Open-Meteo marine forecasts, calibrated SHOM harmonic tides, HD seabed relief, and community catch logs.',
+    faqBody: 'Spots are ranked (0–100) by fish bite probability and weather compatibility (tide, light, water temp, swell, wind, and local catches). Normal rough weather displays a helpful note; only critical storm swell or storm-force gusts trigger a Storm Alert.',
   },
   fr: {
     map: 'Carte',
@@ -57,8 +57,8 @@ const LABELS: Record<
     about: 'À propos de Masyad',
     privacy: 'Confidentialité',
     terms: 'Conditions d’utilisation',
-    aboutBody: 'Masyad (مصيد) est un guide de pêche côtière au Maroc combinant prévisions marines Open-Meteo, marées harmoniques, relief sous-marin HD et carnet de prises.',
-    faqBody: 'Le score (0–100) sépare la sécurité en mer de l’activité des poissons. Si la houle, la période ou les rafales dépassent la limite du spot, le statut devient Dangereux.',
+    aboutBody: 'Masyad (مصيد) est un guide de pêche côtière au Maroc combinant prévisions marines Open-Meteo, marées harmoniques calibrées SHOM, relief sous-marin HD et carnet de prises.',
+    faqBody: 'Les spots sont classés (0–100) selon la probabilité de poisson et la compatibilité météo (marée, lumière, température de l’eau, houle, vent et prises locales). Seules les tempêtes critiques déclenchent une alerte.',
   },
   ar: {
     map: 'الخريطة',
@@ -75,8 +75,8 @@ const LABELS: Record<
     about: 'عن مصيد',
     privacy: 'سياسة الخصوصية',
     terms: 'شروط الاستخدام',
-    aboutBody: 'مصيد هو دليل الصيد الساحلي في المغرب، يجمع بين توقعات البحر والطقس، حركة المد والجزر، خريطة الأعماق HD، وسجلات الصيد.',
-    faqBody: 'التقييم (0–100) يفصل بين أمان البحر ونشاط الأسماك. إذا تجاوز الموج أو الرياح حد الأمان للمكان يصبح الوضع خطيراً بغض النظر عن نشاط السمك.',
+    aboutBody: 'مصيد هو دليل الصيد الساحلي في المغرب، يجمع بين توقعات البحر والطقس، حركة المد والجزر المضبوطة، خريطة الأعماق HD، وسجلات صيد المجتمع.',
+    faqBody: 'يتم ترتيب المصايد (0–100) حسب احتمالية وجود السمك وملاءمة الطقس (المد، الإضاءة، حرارة الماء، الموج، الرياح وصيد المجتمع). الطقس المتقلب يظهر كملاحظة فقط، وتظهر إشارة عاصفة فقط عند العواصف الخطيرة.',
   },
 };
 

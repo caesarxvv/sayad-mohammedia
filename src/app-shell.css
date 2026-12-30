@@ -1769,7 +1769,7 @@
 .mp-legend-row .dot.low { background: #dc2626; }
 .mp-legend-row .dot.sun { background: #f59e0b; }
 
-/* Coefficient Triangle + Pins */
+/* Coefficient Triangle */
 .mp-coeff-hero {
   display: grid;
   grid-template-columns: 1fr;
@@ -1778,18 +1778,14 @@
   margin-bottom: 10px;
 }
 
-@media (min-width: 680px) {
-  .mp-full .mp-coeff-hero {
-    grid-template-columns: 200px 1fr;
-  }
-}
-
 .mp-tri-box {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  padding: 10px;
+  justify-content: center;
+  gap: 14px 24px;
+  padding: 12px 16px;
   border-radius: 16px;
   background: #f8fbfc;
   border: 1px solid rgba(15, 28, 46, 0.06);
@@ -3341,6 +3337,10 @@
     border-radius: 5px;
     background: rgba(15, 28, 46, 0.07);
     color: #5c6f82;
+  }
+
+  .app .detail-panel .dx-close-mobile {
+    display: none;
   }
 }
 

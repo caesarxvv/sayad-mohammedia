@@ -842,8 +842,6 @@ export default function MareesPecheView({
 
   const highExtremes = useMemo(() => activeDay.extremes.filter((e) => e.kind === 'high'), [activeDay.extremes]);
   const lowExtremes = useMemo(() => activeDay.extremes.filter((e) => e.kind === 'low'), [activeDay.extremes]);
-  const nextHighEx = highExtremes[0] ?? activeDay.extremes[0];
-  const nextLowEx = lowExtremes[0] ?? activeDay.extremes[1];
   const tidalRangeM = useMemo(() => {
     if (activeDay.extremes.length < 2) return 0;
     const hs = activeDay.extremes.map((e) => e.heightM);
@@ -1173,26 +1171,7 @@ export default function MareesPecheView({
         </div>
       </div>
 
-      {/* Color-coded 2x2 Quick-Jump Tiles */}
-      <div className="mp-quick-grid">
-        <button type="button" className={`mp-qtile tides${section === 'tides' ? ' active' : ''}`} onClick={() => setSection(section === 'tides' ? 'all' : 'tides')}>
-          <strong>{t.quickTiles.tides.title}</strong>
-          <span>{t.quickTiles.tides.sub}</span>
-        </button>
-        <button type="button" className={`mp-qtile swell${section === 'hourly' ? ' active' : ''}`} onClick={() => setSection(section === 'hourly' ? 'all' : 'hourly')}>
-          <strong>{t.quickTiles.hourly.title}</strong>
-          <span>{t.quickTiles.hourly.sub}</span>
-        </button>
-        <button type="button" className={`mp-qtile solunar${section === 'solunar' ? ' active' : ''}`} onClick={() => setSection(section === 'solunar' ? 'all' : 'solunar')}>
-          <strong>{t.quickTiles.solunar.title}</strong>
-          <span>{t.quickTiles.solunar.sub}</span>
-        </button>
-        <button type="button" className={`mp-qtile weather${section === 'weather' ? ' active' : ''}`} onClick={() => setSection(section === 'weather' ? 'all' : 'weather')}>
-          <strong>{t.quickTiles.weather.title}</strong>
-          <span>{t.quickTiles.weather.sub}</span>
-        </button>
-      </div>
-
+      {/* Section Filter Tabs */}
       <div className="mp-section-tabs" role="tablist">
         {(['all', 'tides', 'hourly', 'solunar', 'weather', 'swell', 'table'] as SectionFilter[]).map((s) => (
           <button
@@ -1208,7 +1187,7 @@ export default function MareesPecheView({
         ))}
       </div>
 
-      {/* 1. HIGH & LOW TIDES + ALL 4 EXTREMES + 3D CURVE + RULE OF TWELFTHS + COEFFICIENT */}
+      {/* 1. HIGH & LOW TIDES + ALL 4 EXTREMES + SUN STRIP + NARRATIVE + 3D GRAPH + RULE OF TWELFTHS + COEFFICIENT */}
       {show('tides') && (
         <section className="mp-card">
           <div className="mp-sec-banner blue">
@@ -1218,7 +1197,7 @@ export default function MareesPecheView({
             </span>
           </div>
 
-          {/* All 4 Daily Tide Extremes Cards */}
+          {/* All Daily Tide Extremes Cards */}
           <div className="mp-extremes-grid">
             {activeDay.extremes.map((ex, i) => (
               <div key={i} className={`mp-extreme-item ${ex.kind}`}>
@@ -1229,62 +1208,23 @@ export default function MareesPecheView({
             ))}
           </div>
 
-          {/* Radial Tide-State Disc + Sun & Civil Twilight Times */}
-          <div className="mp-tide-hero-row">
-            <div className="mp-tide-disc-wrap">
-              <div className="mp-disc-top" dir="ltr">
-                <small>{t.highTide}</small>
-                <strong>{nextHighEx?.timeStr ?? '—'}</strong>
-              </div>
-              <div className="mp-disc-middle">
-                <span className={`mp-disc-side${(countdown?.state ?? tide?.state) !== 'falling' ? ' active' : ''}`}>{t.risingWord}</span>
-                <svg viewBox="0 0 100 100" className="mp-tide-disc" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="mpDiscGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#2563eb" />
-                      <stop offset="100%" stopColor="#dc2626" />
-                    </linearGradient>
-                  </defs>
-                  <circle cx="50" cy="50" r="46" fill="#cbd5e1" />
-                  {(countdown?.state ?? tide?.state) === 'falling' ? (
-                    <path d="M50,4 A46,46 0 0,1 50,96 Z" fill="url(#mpDiscGrad)" />
-                  ) : (
-                    <path d="M50,4 A46,46 0 0,0 50,96 Z" fill="url(#mpDiscGrad)" />
-                  )}
-                </svg>
-                <span className={`mp-disc-side${(countdown?.state ?? tide?.state) === 'falling' ? ' active' : ''}`}>{t.fallingWord}</span>
-              </div>
-              <div className="mp-disc-bottom" dir="ltr">
-                <small>{t.lowTide}</small>
-                <strong>{nextLowEx?.timeStr ?? '—'}</strong>
-              </div>
+          {/* Compact Sun & Civil Twilight Strip */}
+          <div className="mp-sun-row">
+            <div className="mp-mini-kpi">
+              <span>{t.firstLight}</span>
+              <strong dir="ltr">{firstLightStr}</strong>
             </div>
-
-            <div className="mp-sun-row mp-sun-compact">
-              <div className="mp-mini-kpi">
-                <span>{t.firstLight}</span>
-                <strong dir="ltr">{firstLightStr}</strong>
-              </div>
-              <div className="mp-mini-kpi">
-                <span>{t.sunrise}</span>
-                <strong dir="ltr">{activeDay.sun.sunriseStr}</strong>
-              </div>
-              <div className="mp-mini-kpi">
-                <span>{t.sunset}</span>
-                <strong dir="ltr">{activeDay.sun.sunsetStr}</strong>
-              </div>
-              <div className="mp-mini-kpi">
-                <span>{t.lastLight}</span>
-                <strong dir="ltr">{lastLightStr}</strong>
-              </div>
-              <div className="mp-mini-kpi">
-                <span>{t.daylight}</span>
-                <strong dir="ltr">{activeDay.sun.daylightStr}</strong>
-              </div>
-              <div className="mp-mini-kpi">
-                <span>{t.solarTransit}</span>
-                <strong dir="ltr">{activeDay.sun.transitStr}</strong>
-              </div>
+            <div className="mp-mini-kpi">
+              <span>{t.sunrise}</span>
+              <strong dir="ltr">{activeDay.sun.sunriseStr}</strong>
+            </div>
+            <div className="mp-mini-kpi">
+              <span>{t.sunset}</span>
+              <strong dir="ltr">{activeDay.sun.sunsetStr}</strong>
+            </div>
+            <div className="mp-mini-kpi">
+              <span>{t.lastLight}</span>
+              <strong dir="ltr">{lastLightStr}</strong>
             </div>
           </div>
 
@@ -1687,28 +1627,6 @@ export default function MareesPecheView({
                   <span className="mp-tri-sep" />
                   <div><strong dir="ltr">{activeDay.coeffEvening}</strong><small>{t.evening}</small></div>
                 </div>
-              </div>
-
-              <div className="mp-chart-box mp-pins-box" dir="ltr">
-                <svg viewBox="0 0 340 124" className="mp-tide-svg" aria-label={t.coeffTitle}>
-                  <polygon points="18,16 322,16 322,106 18,106" fill="#e5e7eb" />
-                  <text x={314} y={28} textAnchor="end" fontSize="7.5" fontWeight="700" fill="#0284c7">max {activeDay.maxHistoricalM} m</text>
-                  <text x={24} y={100} textAnchor="start" fontSize="7.5" fontWeight="700" fill="#dc2626">min {activeDay.minHistoricalM} m</text>
-                  {activeDay.extremes.map((ex, i) => {
-                    const x = 18 + (ex.minutes / 1440) * 292;
-                    const y = 102 - (Math.min(maxChartM, Math.max(0.1, ex.heightM)) / maxChartM) * 74;
-                    const color = ex.kind === 'high' ? '#0284c7' : '#dc2626';
-                    return (
-                      <g key={i}>
-                        <circle cx={x} cy={y} r="12" fill={color} />
-                        <circle cx={x} cy={y} r="9" fill="#fff" opacity="0.92" />
-                        <text x={x} y={y + 3} textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#142230">{ex.heightM.toFixed(1)}</text>
-                        <rect x={x - 14} y={ex.kind === 'high' ? y - 24 : y + 14} width="28" height="11" rx="3" fill={color} />
-                        <text x={x} y={ex.kind === 'high' ? y - 16 : y + 22} textAnchor="middle" fontSize="7" fontWeight="700" fill="#fff">{ex.timeStr}</text>
-                      </g>
-                    );
-                  })}
-                </svg>
               </div>
             </div>
 

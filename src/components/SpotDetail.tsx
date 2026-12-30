@@ -252,7 +252,7 @@ const D = {
     tide24: 'ارتفاع المد خلال 24 ساعة',
     safetyTitle: 'مراجعة الطقس',
     limits: 'نطاق الراحة هنا',
-    swellNow: 'المد', periodNow: 'الدوران', accessRisk: 'الوصول', bottom: 'القاع',
+    swellNow: 'الموج', periodNow: 'الدوران', accessRisk: 'الوصول', bottom: 'القاع',
     risk: { LOW: 'سهل', MODERATE: 'متوسط', HIGH_SURGE_RISK: 'مكشوف' } as Record<string, string>,
     seaFloor: { SAND: 'رمل', FLAT_ROCK: 'صخور مسطحة', REEF: 'شعاب', BREAKWATER: 'كسر أمواج', ESTUARY_MOUTH: 'مصب واد', MIXED: 'مختلط' } as Record<string, string>,
     localRules: 'القواعد المحلية',
@@ -279,6 +279,17 @@ const D = {
     bite: 'احتمال السمك',
   },
 } as const;
+
+const MOON_PHASE_LABEL: Record<string, { en: string; fr: string; ar: string }> = {
+  new: { en: 'New Moon', fr: 'Nouvelle lune', ar: 'محاق' },
+  waxing_crescent: { en: 'Waxing Crescent', fr: 'Premier croissant', ar: 'هلال متزايد' },
+  first_quarter: { en: 'First Quarter', fr: 'Premier quartier', ar: 'تربيع أول' },
+  waxing_gibbous: { en: 'Waxing Gibbous', fr: 'Lune gibbeuse', ar: 'أحدب متزايد' },
+  full: { en: 'Full Moon', fr: 'Pleine lune', ar: 'بدر' },
+  waning_gibbous: { en: 'Waning Gibbous', fr: 'Gibbeuse décroissante', ar: 'أحدب متناقص' },
+  last_quarter: { en: 'Last Quarter', fr: 'Dernier quartier', ar: 'تربيع أخير' },
+  waning_crescent: { en: 'Waning Crescent', fr: 'Dernier croissant', ar: 'هلال متناقص' },
+};
 
 const TIDE_LABEL: Record<string, { en: string; fr: string; ar: string }> = {
   rising: { en: 'Rising', fr: 'Montante', ar: 'طالع' },
@@ -688,7 +699,7 @@ export default function SpotDetail({
             <span>{lang === 'ar' ? 'رجوع' : lang === 'fr' ? 'Retour' : 'Back'}</span>
             <kbd>Esc</kbd>
           </button>
-          <button type="button" className="icon-btn small" onClick={onClose} aria-label={t('btn.close')} title="Esc">
+          <button type="button" className="icon-btn small dx-close-mobile" onClick={onClose} aria-label={t('btn.close')} title="Esc">
             <CloseIcon size={16} />
           </button>
         </div>
@@ -1410,7 +1421,7 @@ export default function SpotDetail({
               <div className="dx-safe-head">
                 <span className="dx-safe-ico" aria-hidden="true">{safetyBand === 'SAFE' ? '✓' : '!'}</span>
                 <strong>{c.safetyTitle}</strong>
-                <span className="dx-safe-score">{safetyBand} · {safetyScore}/100</span>
+                <span className="dx-safe-score">{safetyStatus} · {safetyScore}/100</span>
               </div>
               {safetyTexts.length > 0 ? (
                 <ul>
@@ -1457,7 +1468,7 @@ export default function SpotDetail({
             )}
 
             <div className="dx-moon">
-              <strong>{moon.name.replace(/_/g, ' ')}</strong>
+              <strong>{MOON_PHASE_LABEL[moon.name]?.[lang] ?? moon.name.replace(/_/g, ' ')}</strong>
               <span>{Math.round(moon.illumination * 100)}% {c.illumination}</span>
               {moon.springTide && <span>{c.springTide}</span>}
             </div>
@@ -1565,39 +1576,10 @@ export default function SpotDetail({
               </ul>
             </section>
 
-            <p className="dx-subhead">{c.prepTitle}</p>
-            <div className="dx-limits">
-              <div className={`dx-limit${limits.access === 'HIGH_SURGE_RISK' ? ' near' : ''}`}>
-                <span>{c.accessRisk}</span>
-                <strong>{c.risk[limits.access] ?? limits.access}</strong>
-              </div>
-              <div className="dx-limit">
-                <span>{c.bottom}</span>
-                <strong>{c.seaFloor[limits.bottom] ?? limits.bottom}</strong>
-              </div>
-              <div className={`dx-limit${m.swellWaveHeight > limits.swell ? ' over' : m.swellWaveHeight > limits.swell * 0.8 ? ' near' : ''}`}>
-                <span>{c.swellNow}</span>
-                <strong>{m.swellWaveHeight.toFixed(1)} <small>/ {limits.swell.toFixed(1)} m</small></strong>
-              </div>
-              <div className="dx-limit">
-                <span>{c.bestTides}</span>
-                <strong>{(displaySpot.bestTide || []).map((bt) => word(bt, lang)).join(' · ') || '—'}</strong>
-              </div>
-            </div>
-
             <div className="dx-rules">
               <strong>{c.localRules}</strong>
               <p>{lang === 'ar' ? rulesText.ar : lang === 'fr' ? rulesText.fr : rulesText.en}</p>
             </div>
-
-            {tip && (
-              <div className="tip-box dx-tip">
-                <span className="tip-title">{c.tips}</span>
-                <p>{tip}</p>
-              </div>
-            )}
-
-            {safetyNote && <p className="dx-note">{safetyNote}</p>}
           </>
         )}
       </div>

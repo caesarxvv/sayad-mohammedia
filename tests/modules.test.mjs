@@ -151,3 +151,19 @@ test('custom spot without seed safety fields gets conservative defaults', () => 
   assert.ok(r.bite_score >= 0 && r.bite_score <= 100);
   assert.equal(r.species_match.length, 0);
 });
+
+test('auto-scanned custom shore pin carries rocky substrate and shore_face_deg into scoring', async () => {
+  const { makeCustomSpot } = await import('../src/utils/lookup.js');
+  const rockyPin = makeCustomSpot(33.712, -7.358, {
+    bottomType: 'REEF',
+    isRocky: true,
+    shoreFacingDeg: 320,
+    terrain: 'point',
+  });
+  assert.equal(rockyPin.bottom_type, 'REEF');
+  assert.equal(rockyPin.rocky, true);
+  assert.equal(rockyPin.shore_face_deg, 320);
+  const scored = calculateSpotScore(rockyPin, marine(), weather(), tide);
+  assert.ok(scored.bite_score >= 0 && scored.bite_score <= 100);
+  assert.ok(scored.species_match.length > 0);
+});

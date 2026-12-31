@@ -32,23 +32,30 @@ export default function Timeline({ lang, t, times, offset, onChange, layerMode }
 
   const isWind = layerMode === 'wind';
   const isDepth = layerMode === 'depth';
+  const isFish = layerMode === 'fish';
   const colors = isWind ? WIND_COLORS : SWELL_COLORS;
-  const legendTitle = isDepth
-    ? (lang === 'ar' ? 'عمق القاع (م)' : lang === 'fr' ? 'Profondeur du fond (m)' : 'Seabed depth (m)')
-    : isWind
-      ? t('legend.wind')
-      : t('legend.swell');
-  const ticks: Array<string | number> = isDepth
-    ? DEPTH_LEGEND_TICKS
-    : isWind
-      ? [0, 10, 20, 30, 50, 70]
-      : [0, 0.5, 1, 1.5, 2, 3, 4];
+  const legendTitle = isFish
+    ? (lang === 'ar' ? 'حركة السمك الساحلي' : lang === 'fr' ? 'Mouvement côtier' : 'Coastal fish flow')
+    : isDepth
+      ? (lang === 'ar' ? 'عمق القاع (م)' : lang === 'fr' ? 'Profondeur du fond (m)' : 'Seabed depth (m)')
+      : isWind
+        ? t('legend.wind')
+        : t('legend.swell');
+  const ticks: Array<string | number> = isFish
+    ? (lang === 'ar' ? ['صخور', 'شاطئ/مصب', 'أعماق'] : lang === 'fr' ? ['Récif', 'Surf/Oued', 'Pélag.'] : ['Reef', 'Surf/Oued', 'Pelagic'])
+    : isDepth
+      ? DEPTH_LEGEND_TICKS
+      : isWind
+        ? [0, 10, 20, 30, 50, 70]
+        : [0, 0.5, 1, 1.5, 2, 3, 4];
 
-  const barBg = isDepth
-    ? DEPTH_LEGEND_GRADIENT.relief
-    : `linear-gradient(90deg, ${colors
-        .map((c, i) => `${c} ${(i / colors.length) * 100}% ${((i + 1) / colors.length) * 100}%`)
-        .join(', ')})`;
+  const barBg = isFish
+    ? 'linear-gradient(90deg, #f59e0b 0%, #f59e0b 33%, #06b6d4 33%, #06b6d4 66%, #a855f7 66%, #a855f7 100%)'
+    : isDepth
+      ? DEPTH_LEGEND_GRADIENT.relief
+      : `linear-gradient(90deg, ${colors
+          .map((c, i) => `${c} ${(i / colors.length) * 100}% ${((i + 1) / colors.length) * 100}%`)
+          .join(', ')})`;
 
   const marks = [
     { at: 0, label: t('timeline.now') },

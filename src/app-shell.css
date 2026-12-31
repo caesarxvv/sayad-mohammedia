@@ -6499,6 +6499,199 @@
   color: #64748b;
 }
 
+/* ==========================================================================
+   Nearshore Depth + Rocky/Sandy Substrate Readout & Coastal Fish Movement HUD
+   ========================================================================== */
+.shore-scan-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+
+.shore-scan-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.shore-tide-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.1);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.shore-sub-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.shore-sub-badge.rocky {
+  background: rgba(217, 119, 6, 0.13);
+  color: #92400e;
+  border: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.shore-sub-badge.sandy {
+  background: rgba(14, 165, 233, 0.12);
+  color: #0369a1;
+  border: 1px solid rgba(14, 165, 233, 0.24);
+}
+
+.shore-sub-badge small {
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+.shore-cast-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  font-size: 10.5px;
+  color: #475569;
+  background: #f1f6f9;
+  border-radius: 8px;
+  padding: 4px 6px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.shore-cast-strip b {
+  color: #0f1c2e;
+  font-weight: 800;
+}
+
+.app .fish-hud {
+  position: absolute;
+  inset-inline-start: 16px;
+  bottom: 146px;
+  z-index: 8;
+  width: min(296px, calc(100vw - 84px));
+  padding: 10px 12px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 28, 46, 0.12);
+  box-shadow: 0 14px 32px -16px rgba(15, 28, 46, 0.34);
+  contain: layout style;
+}
+
+@media (min-width: 1024px) {
+  .app .fish-hud {
+    inset-inline-start: 88px;
+    bottom: 132px;
+    width: 312px;
+  }
+}
+
+@media (max-width: 767px) {
+  .app .fish-hud {
+    bottom: calc(174px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 10px;
+    gap: 5px;
+  }
+}
+
+.fish-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fish-hud-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0f2537;
+  line-height: 1.25;
+}
+
+.fish-hud-badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0b8778;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.fish-hud-detail {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #475569;
+}
+
+.fish-guild-seg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  background: #eef3f7;
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.fish-guild-seg button {
+  border: 0;
+  background: transparent;
+  color: #334155;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 5px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.fish-guild-seg button.active {
+  background: #0f1c2e;
+  color: #ffffff;
+}
+
+.fish-shore-probe {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(15, 28, 46, 0.08);
+}
+
+.shore-sub-pill {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.shore-sub-pill.rocky {
+  color: #b45309;
+}
+
+.shore-sub-pill.sandy {
+  color: #0369a1;
+}
+
+.fish-shore-probe small {
+  font-size: 10.5px;
+  color: #475569;
+}
+
+
 
 
 

@@ -73,13 +73,22 @@ export const DEPTH_LEGEND_GRADIENT: Record<DepthStyleMode, string> = {
 
 export const DEPTH_LEGEND_TICKS = ['0m', '3m', '10m', '25m', '60m', '200m+'];
 
+export type NearshoreCastProfile = {
+  d30: number | null;
+  d70: number | null;
+  d130: number | null;
+  shoreFacingDeg: number | null;
+};
+
 export type BathymetryProbe = {
   depthM: number;
   slopePct: number;
+  rugosity: number;
   drying: boolean;
   isLand: boolean;
   lat: number;
   lon: number;
+  castProfile?: NearshoreCastProfile;
 };
 
 type CachedTile = {
@@ -174,11 +183,12 @@ async function loadDemTile(z: number, x: number, y: number): Promise<CachedTile 
 }
 
 /**
- * Sample precise depth (m) and local seabed drop-off slope directly from OpenWaters Seascape 512px Terrarium tiles.
- * Instant (<1ms) when tile is cached; zero WMS server roundtrips.
+ * Sample precise depth (m), seabed slope %, 5x5 bathymetric rugosity (rock vs sand roughness),
+ * seaward shore-facing bearing, and 30m/70m/130m nearshore casting profile directly from
+ * OpenWaters Seascape 512px Terrarium tiles (<2ms when cached; zero WMS server roundtrips).
  */
 export async function probeBathymetry(lat: number, lon: number, mapZoom: number): Promise<BathymetryProbe | null> {
-  const z = Math.max(7, Math.min(13, Math.round(mapZoom)));
+  const z = Math.max(9, Math.min(14, Math.round(mapZoom)));
   const { tx, ty, px, py } = lonLatToTilePixel(lat, lon, z, 512);
   const tile = await loadDemTile(z, tx, ty);
   if (!tile) return null;
@@ -187,11 +197,56 @@ export async function probeBathymetry(lat: number, lon: number, mapZoom: number)
   const sy = Math.min(tile.height - 1, Math.max(0, Math.round((py / 512) * tile.height)));
   const elev = decodeTerrarium(tile.data, tile.width, sx, sy);
 
+  const metersPerPx = (156543.03392 * Math.cos((lat * Math.PI) / 180)) / (2 ** z * (tile.width / 256));
+
+  const sampleAtOffsetPx = (dxPx: number, dyPx: number): number | null => {
+    const nx = Math.round(sx + dxPx);
+    const ny = Math.round(sy + dyPx);
+    if (nx < 0 || nx >= tile.width || ny < 0 || ny >= tile.height) return null;
+    return decodeTerrarium(tile.data, tile.width, nx, ny);
+  };
+
+  // Detect seaward direction (bearing pointing from shore into deepest water across 8 compass rays).
+  const ringPx = Math.max(2, Math.min(14, Math.round(120 / Math.max(2, metersPerPx))));
+  let bestBearing: number | null = null;
+  let deepestRingElev = 999;
+  for (let b = 0; b < 360; b += 45) {
+    const rad = (b * Math.PI) / 180;
+    const e1 = sampleAtOffsetPx(Math.sin(rad) * ringPx, -Math.cos(rad) * ringPx);
+    const e2 = sampleAtOffsetPx(Math.sin(rad) * ringPx * 2, -Math.cos(rad) * ringPx * 2);
+    const scoreElev = e2 !== null && e2 < 0 ? e2 : e1 !== null && e1 < 0 ? e1 : 999;
+    if (scoreElev < deepestRingElev) {
+      deepestRingElev = scoreElev;
+      bestBearing = b;
+    }
+  }
+
+  // Sample nearshore casting profile (30m, 70m, 130m seaward from point)
+  let castProfile: NearshoreCastProfile | undefined;
+  if (bestBearing !== null) {
+    const rad = (bestBearing * Math.PI) / 180;
+    const depthAtMeters = (distM: number): number | null => {
+      const pDist = Math.max(1, distM / Math.max(1.5, metersPerPx));
+      const e = sampleAtOffsetPx(Math.sin(rad) * pDist, -Math.cos(rad) * pDist);
+      if (e === null) return null;
+      if (e < 0) return -e;
+      if (e >= 0.5 && e < 1.5) return 0; // drying foreshore
+      return null;
+    };
+    castProfile = {
+      d30: depthAtMeters(30),
+      d70: depthAtMeters(70),
+      d130: depthAtMeters(130),
+      shoreFacingDeg: bestBearing,
+    };
+  }
+
   if (elev >= 1.5) {
-    return { depthM: 0, slopePct: 0, drying: false, isLand: true, lat, lon };
+    // Even if cursor/tap is right on the dry beach/rocks, expose nearshore castProfile if water is within 130m!
+    return { depthM: 0, slopePct: 0, rugosity: 0, drying: false, isLand: true, lat, lon, castProfile };
   }
   if (elev >= 0.5) {
-    return { depthM: 0, slopePct: 0, drying: true, isLand: false, lat, lon };
+    return { depthM: 0, slopePct: 1.5, rugosity: 24, drying: true, isLand: false, lat, lon, castProfile };
   }
   if (elev >= 0) {
     return null;
@@ -208,23 +263,42 @@ export async function probeBathymetry(lat: number, lon: number, mapZoom: number)
   const eR = decodeTerrarium(tile.data, tile.width, x1, sy);
   const eT = decodeTerrarium(tile.data, tile.width, sx, y0);
   const eB = decodeTerrarium(tile.data, tile.width, sx, y1);
-  const metersPerPx = (156543.03392 * Math.cos((lat * Math.PI) / 180)) / (2 ** z * (tile.width / 256));
   const spanM = Math.max(1, (x1 - x0) * metersPerPx);
   const dzx = eL < 0 && eR < 0 ? Math.abs(eR - eL) : 0;
   const dzy = eT < 0 && eB < 0 ? Math.abs(eB - eT) : 0;
   const slopePct = Math.min(99, (Math.hypot(dzx, dzy) / spanM) * 100);
 
-  return { depthM, slopePct, drying: false, isLand: false, lat, lon };
+  // Compute 5x5 local bathymetric rugosity (curvature / residual roughness around linear trend)
+  // Smooth sandy shelves have near-zero second-order curvature; fractured rocky reefs & ledges spike high.
+  const samples: number[] = [];
+  for (let dy = -2; dy <= 2; dy++) {
+    for (let dx = -2; dx <= 2; dx++) {
+      const e = sampleAtOffsetPx(dx, dy);
+      if (e !== null && e < 0) samples.push(-e);
+    }
+  }
+  let rugosity = 0;
+  if (samples.length >= 6) {
+    const mean = samples.reduce((a, b) => a + b, 0) / samples.length;
+    const variance = samples.reduce((a, b) => a + (b - mean) * (b - mean), 0) / samples.length;
+    const std = Math.sqrt(variance);
+    // Subtract expected linear slope std so steep smooth slopes aren't confused with jagged reef
+    const expectedLinearStd = (slopePct / 100) * metersPerPx * 1.15;
+    const residualRoughness = Math.max(0, std - expectedLinearStd * 0.65);
+    rugosity = Math.min(100, Math.round((residualRoughness / Math.max(0.35, Math.sqrt(Math.max(1, depthM)))) * 42 + slopePct * 2.2));
+  }
+
+  return { depthM, slopePct, rugosity, drying: false, isLand: false, lat, lon, castProfile };
 }
 
 export function classifySeabedZone(probe: BathymetryProbe, lang: Lang): string {
   if (probe.drying) {
-    return lang === 'ar' ? 'منطقة جزر ضحلة / رصيف ساحلي' : lang === 'fr' ? 'Estran / haut-fond découvrant' : 'Intertidal shoal';
+    return lang === 'ar' ? 'منطقة جزر ضحلة / رصيف صخري' : lang === 'fr' ? 'Estran / plateau découvrant' : 'Intertidal shelf / reef flat';
   }
   const d = probe.depthM;
   const isDropoff = probe.slopePct >= 4.5 && d >= 4;
   if (isDropoff) {
-    return lang === 'ar' ? 'منحدر / حافة صخرية عميقة' : lang === 'fr' ? 'Tombant / cassure de relief' : 'Steep drop-off / ledge';
+    return lang === 'ar' ? 'منحدر / حافة صخرية عميقة' : lang === 'fr' ? 'Tombant / cassure rocheuse' : 'Steep drop-off / reef ledge';
   }
   if (d < 3) return lang === 'ar' ? 'ضحل جداً · شعاب وموج قريب' : lang === 'fr' ? 'Très peu profond · bord & récifs' : 'Ultra-shallow · surf & reef';
   if (d < 10) return lang === 'ar' ? 'منطقة قريبة · صيد الشاطئ' : lang === 'fr' ? 'Zone côtière · pêche du bord' : 'Shallow shelf · prime shore zone';

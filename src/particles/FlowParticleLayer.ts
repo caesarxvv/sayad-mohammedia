@@ -339,7 +339,7 @@ export class FlowParticleLayer {
     const hour = this.getters.getHour();
 
     // Sleep with 0% CPU when hidden, turned off, in depth mode, or awaiting data.
-    if (mode === 'off' || mode === 'depth' || !grid || document.hidden) {
+    if (mode === 'off' || mode === 'depth' || mode === 'fish' || !grid || document.hidden) {
       if (this.active) {
         this.clear();
         this.active = false;

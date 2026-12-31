@@ -82,6 +82,7 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
     { id: 'wind', label: t('layer.wind') },
     { id: 'swell', label: t('layer.swell') },
     { id: 'depth', label: t('layer.depth') },
+    { id: 'fish', label: t('layer.fish') },
     { id: 'off', label: t('layer.off') },
   ];
   const langs: { id: Lang; label: string; title: string }[] = [

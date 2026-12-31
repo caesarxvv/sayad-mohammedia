@@ -36,8 +36,10 @@ import { getConditionsAt } from './utils/conditions';
 import { calculateSpotScore } from './utils/spotScorer.js';
 import { makeCustomSpot, pinIdFor } from './utils/lookup.js';
 import { fetchDepth, bandForDepth } from './utils/depth';
+import { scanShorePoint, fallbackShoreFacingDeg } from './utils/shoreScanner';
+import type { FishSpotVector } from './particles/FishMovementLayer';
 import { spotShort, translate } from './i18n.js';
-import type { FlowLayerMode, Lang, MarineBundle, SavedPin, ScoredSpot, Spot, SpotForecast } from './types';
+import type { BottomType, FlowLayerMode, Lang, MarineBundle, SavedPin, ScoredSpot, Spot, SpotForecast } from './types';
 
 const FISH = FISH_SPECIES as any[];
 const DEFAULT_BASE_SPOTS = MOHAMMEDIA_SPOTS as Spot[];
@@ -523,10 +525,49 @@ export default function App() {
 
   const handlePickPoint = useCallback(async (lat: number, lon: number) => {
     const saved = savedPins.find((p) => p.id === pinIdFor(lat, lon));
-    const spot = saved ? makeCustomSpot(saved.lat, saved.lon, { id: saved.id, name: saved.name, savedAt: saved.savedAt, species: nearestSpecies(saved.lat, saved.lon) }) as Spot : makeCustomSpot(lat, lon, { species: nearestSpecies(lat, lon) }) as Spot;
-    setSelectedId(spot.id); setCustomName(saved?.name ?? ''); setCustomNotes(saved?.notes ?? '');
+    const initialSpot = saved
+      ? makeCustomSpot(saved.lat, saved.lon, { id: saved.id, name: saved.name, savedAt: saved.savedAt, species: nearestSpecies(saved.lat, saved.lon) }) as Spot
+      : makeCustomSpot(lat, lon, { species: nearestSpecies(lat, lon) }) as Spot;
+    setSelectedId(initialSpot.id); setCustomName(saved?.name ?? ''); setCustomNotes(saved?.notes ?? '');
     setPendingPin(true); setPinError(null);
-    try { await ensureCustomForecast(spot); void fetchDepth(lat, lon).then((d) => setDepthBySpot((prev) => ({ ...prev, [spot.id]: d }))).catch(() => {}); }
+    try {
+      const scanPromise = scanShorePoint(lat, lon, { mapZoom: 13, includeOsm: true }).catch(() => null);
+      const [fc, scan] = await Promise.all([ensureCustomForecast(initialSpot), scanPromise]);
+      if (scan) {
+        const terrainMap: Record<BottomType, string> = {
+          REEF: 'point',
+          FLAT_ROCK: 'rocks',
+          BREAKWATER: 'breakwater',
+          ESTUARY_MOUTH: 'estuary',
+          SAND: 'surf',
+          MIXED: 'cove',
+        };
+        const enriched = makeCustomSpot(lat, lon, {
+          id: initialSpot.id,
+          name: saved?.name,
+          savedAt: saved?.savedAt,
+          species: nearestSpecies(lat, lon),
+          bottomType: scan.substrate.bottomType,
+          isRocky: scan.substrate.isRocky,
+          shoreFacingDeg: scan.shoreFacingDeg,
+          terrain: terrainMap[scan.substrate.bottomType] || 'custom',
+          type: `${scan.substrate.icon} ${scan.substrate.label.en} (${scan.substrate.confidence}%)`,
+          typeFr: `${scan.substrate.icon} ${scan.substrate.label.fr} (${scan.substrate.confidence}%)`,
+          typeAr: `${scan.substrate.icon} ${scan.substrate.label.ar} (${scan.substrate.confidence}%)`,
+        }) as Spot;
+        if (fc) {
+          extraForecasts.current.set(initialSpot.id, { ...fc, spot: enriched });
+          setExtraTick((n) => n + 1);
+        }
+        if (scan.liveDepthM > 0) {
+          setDepthBySpot((prev) => ({ ...prev, [initialSpot.id]: scan.liveDepthM }));
+        } else {
+          void fetchDepth(lat, lon).then((d) => setDepthBySpot((prev) => ({ ...prev, [initialSpot.id]: d }))).catch(() => {});
+        }
+      } else {
+        void fetchDepth(lat, lon).then((d) => setDepthBySpot((prev) => ({ ...prev, [initialSpot.id]: d }))).catch(() => {});
+      }
+    }
     catch { setPinError('load'); }
     finally { setPendingPin(false); }
   }, [savedPins, ensureCustomForecast]);
@@ -537,7 +578,20 @@ export default function App() {
     const pin: SavedPin = { id: sp.id, name: customName.trim(), notes: customNotes.trim() || undefined, lat: sp.lat, lon: sp.lon, savedAt: new Date().toISOString() };
     setSavedPins((prev) => { const rest = prev.filter((p) => p.id !== pin.id); return [...rest, pin]; });
     if (supabase && user) void supabase.from('custom_spots').upsert({ id: pin.id, user_id: user.id, name: pin.name, lat: pin.lat, lon: pin.lon, notes: pin.notes ?? null, created_at: pin.savedAt }, { onConflict: 'user_id,id' });
-    extraForecasts.current.set(sp.id, { ...(extraForecasts.current.get(sp.id) as SpotForecast), spot: makeCustomSpot(sp.lat, sp.lon, { id: sp.id, name: pin.name }) as Spot } as SpotForecast);
+    extraForecasts.current.set(sp.id, {
+      ...(extraForecasts.current.get(sp.id) as SpotForecast),
+      spot: makeCustomSpot(sp.lat, sp.lon, {
+        id: sp.id,
+        name: pin.name,
+        bottomType: sp.bottom_type,
+        isRocky: sp.rocky,
+        shoreFacingDeg: sp.shore_face_deg,
+        terrain: sp.terrain,
+        type: sp.type,
+        typeFr: sp.typeFr,
+        typeAr: sp.typeAr,
+      }) as Spot,
+    } as SpotForecast);
     setExtraTick((n) => n + 1);
     void load(true);
   }, [selectedId, customName, customNotes, scored, allSpots, load, user]);
@@ -568,6 +622,50 @@ export default function App() {
       favorite: favSet.has(e.spot.id),
     }));
   }, [scored, lang, selectedId, depthBySpot, recentCatchCounts, favSet, favOnly]);
+
+  const fishVectors = useMemo<FishSpotVector[]>(() => {
+    return scored.map((e) => {
+      const baseScore = Math.round(e.score.bite_score ?? e.score.overallScore ?? 50);
+      const b: BottomType = e.spot.bottom_type || (e.spot.rocky ? 'REEF' : 'MIXED');
+      const tideState = e.conditions.tide?.state || 'rising';
+      const swellM = e.conditions.marine.swellWaveHeight ?? 1.0;
+      const curSpeed = e.conditions.marine.oceanCurrentVelocity ?? 0.2;
+      const curDir = e.conditions.marine.oceanCurrentDirection ?? 200;
+      const sst = e.conditions.marine.seaSurfaceTemperature ?? 18;
+      const reefBoost = b === 'REEF' || b === 'FLAT_ROCK' ? 14 : b === 'BREAKWATER' || b === 'MIXED' ? 6 : -14;
+      const surfBoost = b === 'SAND' || b === 'ESTUARY_MOUTH' ? 14 : b === 'MIXED' ? 8 : -10;
+      const pelagicBoost =
+        (b === 'BREAKWATER' || b === 'REEF' ? 10 : -8) +
+        (curSpeed >= 0.25 ? 8 : 0) +
+        (swellM <= 1.8 ? 5 : -6);
+      const clamp = (v: number) => Math.max(0, Math.min(100, Math.round(v)));
+      const topItem = e.score.activeSpecies?.[0] as any;
+      const topFish = topItem?.fish ?? topItem;
+      const topName = topFish
+        ? (lang === 'ar' ? topFish.nameAr || topFish.nameEn || '' : lang === 'fr' ? topFish.nameFr || topFish.nameEn || '' : topFish.nameEn || '')
+        : '';
+      return {
+        id: e.spot.id,
+        lat: e.spot.lat,
+        lon: e.spot.lon,
+        score: baseScore,
+        bottomType: b,
+        shoreFacingDeg: e.spot.shore_face_deg ?? fallbackShoreFacingDeg(e.spot.lat, e.spot.lon),
+        tideState,
+        currentSpeed: curSpeed,
+        currentDir: curDir,
+        swellM,
+        sst,
+        topSpecies: topName,
+        guildScores: {
+          all: baseScore,
+          reef: clamp(baseScore + reefBoost + (tideState === 'rising' ? 6 : 0)),
+          surf: clamp(baseScore + surfBoost + (tideState === 'rising' || tideState === 'falling' ? 6 : 0)),
+          pelagic: clamp(baseScore + pelagicBoost),
+        },
+      };
+    });
+  }, [scored, lang]);
   const markersKey = useMemo(
     () =>
       markers
@@ -788,7 +886,7 @@ export default function App() {
   return (
     <div className="app" style={{ ['--hud-top' as any]: `${hudTop}px` }}>
       <Suspense fallback={<div className="map-loading glass" role="status">{t('status.loading')}</div>}>
-        <MapView ref={mapRef} lang={lang} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={handleMapSelect} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} layerMode={layerMode} hourOffset={offset} hudTop={hudTop} t={t} />
+        <MapView ref={mapRef} lang={lang} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={handleMapSelect} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} fishVectors={fishVectors} forecastIso={times[offset] ?? times[0]} layerMode={layerMode} hourOffset={offset} hudTop={hudTop} t={t} />
       </Suspense>
       <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onRefresh={() => void load(true)} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} />
       {!selectedSpotObj && (

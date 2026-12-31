@@ -17,8 +17,14 @@ import {
   type BathymetryProbe,
 } from '../utils/bathymetry';
 import { FlowParticleLayer, SWELL_COLORS, WIND_COLORS, sampleFlowAt } from '../particles/FlowParticleLayer';
+import {
+  FishMovementLayer,
+  computeCoastalMovementSummary,
+  type FishSpotVector,
+} from '../particles/FishMovementLayer';
+import { scanShorePoint, type ShoreScanResult } from '../utils/shoreScanner';
 import { compass } from '../utils/spotScorer.js';
-import type { DepthStyleMode, FlowGrid, FlowLayerMode, Lang, MarkerDatum } from '../types';
+import type { DepthStyleMode, FishGuild, FlowGrid, FlowLayerMode, Lang, MarkerDatum } from '../types';
 import { MinusIcon, PinIcon, PlusIcon, ResetIcon } from './Icons';
 
 type TFunc = (key: string, vars?: Record<string, string | number>) => string;
@@ -37,6 +43,8 @@ type Props = {
   onPickPoint: (lat: number, lon: number) => void;
   windGrid: FlowGrid | null;
   swellGrid: FlowGrid | null;
+  fishVectors?: FishSpotVector[];
+  forecastIso?: string;
   layerMode: FlowLayerMode;
   hourOffset: number;
   hudTop: number;
@@ -374,7 +382,22 @@ function isDanger(level: string | undefined): boolean {
 
 /** MapLibre HD satellite + precision bathymetry relief map with 60fps wind/swell particles and score pins. */
 const MapView = forwardRef<MapHandle, Props>(function MapView(
-  { lang, markers, markersKey, selectedId, onSelect, onPickPoint, windGrid, swellGrid, layerMode, hourOffset, hudTop, t },
+  {
+    lang,
+    markers,
+    markersKey,
+    selectedId,
+    onSelect,
+    onPickPoint,
+    windGrid,
+    swellGrid,
+    fishVectors = [],
+    forecastIso,
+    layerMode,
+    hourOffset,
+    hudTop,
+    t,
+  },
   ref,
 ) {
   const holder = useRef<HTMLDivElement>(null);
@@ -385,6 +408,8 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
   const [depthStyle, setDepthStyle] = useState<DepthStyleMode>('relief');
   const [tilt3D, setTilt3D] = useState(false);
   const [probe, setProbe] = useState<BathymetryProbe | null>(null);
+  const [shoreScan, setShoreScan] = useState<ShoreScanResult | null>(null);
+  const [fishGuild, setFishGuild] = useState<FishGuild>('all');
   const [flowProbe, setFlowProbe] = useState<{ mag: number; fromDeg: number } | null>(null);
 
   const selectRef = useRef(onSelect);
@@ -392,10 +417,14 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
   const gridRef = useRef<FlowGrid | null>(null);
   const layerRef = useRef<FlowLayerMode>(layerMode);
   const hourRef = useRef(hourOffset);
+  const isoRef = useRef(forecastIso);
   const hudTopRef = useRef(hudTop);
   const selectedIdRef = useRef(selectedId);
   const markersRef = useRef(markers);
+  const fishVectorsRef = useRef<FishSpotVector[]>(fishVectors);
+  const fishGuildRef = useRef<FishGuild>(fishGuild);
   const particlesRef = useRef<FlowParticleLayer | null>(null);
+  const fishLayerRef = useRef<FishMovementLayer | null>(null);
   const cityMarkersRef = useRef<Map<string, MarkerEntry>>(new Map());
   const spotMarkersRef = useRef<Map<string, MarkerEntry>>(new Map());
   const zoomToCityRef = useRef<(name: string) => void>(() => {});
@@ -410,8 +439,11 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
   hudTopRef.current = hudTop;
   selectedIdRef.current = selectedId;
   markersRef.current = markers;
+  fishVectorsRef.current = fishVectors;
+  fishGuildRef.current = fishGuild;
   layerRef.current = layerMode;
   hourRef.current = hourOffset;
+  isoRef.current = forecastIso;
   gridRef.current = layerMode === 'swell' ? swellGrid : layerMode === 'wind' ? windGrid : null;
 
   const cameraPadding = useCallback(() => {
@@ -575,6 +607,18 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     particlesRef.current = particles;
     particles.start();
 
+    const fishCanvas = document.createElement('canvas');
+    fishCanvas.className = 'flow-canvas fish-canvas';
+    fishCanvas.setAttribute('aria-hidden', 'true');
+    map.getCanvasContainer().appendChild(fishCanvas);
+    const fishLayer = new FishMovementLayer(map, fishCanvas, {
+      getActive: () => layerRef.current === 'fish',
+      getAnchors: () => fishVectorsRef.current,
+      getGuild: () => fishGuildRef.current,
+    });
+    fishLayerRef.current = fishLayer;
+    fishLayer.start();
+
     map.on('load', () => {
       if (!map.getSource('fishing-heat')) {
         map.addSource('fishing-heat', {
@@ -619,16 +663,23 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     });
 
     map.on('click', (ev) => {
-      if (layerRef.current === 'depth') {
+      if (layerRef.current === 'depth' || layerRef.current === 'fish') {
         const seq = ++probeSeqRef.current;
-        void probeBathymetry(ev.lngLat.lat, ev.lngLat.lng, map.getZoom()).then((res) => {
-          if (seq === probeSeqRef.current) setProbe(res);
+        const z = map.getZoom();
+        void Promise.all([
+          probeBathymetry(ev.lngLat.lat, ev.lngLat.lng, z),
+          scanShorePoint(ev.lngLat.lat, ev.lngLat.lng, { mapZoom: z, isoTime: isoRef.current, includeOsm: true }),
+        ]).then(([bRes, sRes]) => {
+          if (seq === probeSeqRef.current) {
+            setProbe(bRes);
+            setShoreScan(sRes);
+          }
         });
       }
       pickRef.current(ev.lngLat.lat, ev.lngLat.lng);
     });
 
-    // Live desktop depth / wind / swell meter on hover (throttled ~75ms, zero network calls).
+    // Live desktop depth / rocky shore / wind / swell meter on hover (throttled ~80ms, zero Overpass calls on hover).
     map.on('mousemove', (ev) => {
       const modeNow = layerRef.current;
       if (modeNow === 'wind' || modeNow === 'swell') {
@@ -643,7 +694,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
         }, 75);
         return;
       }
-      if (modeNow !== 'depth') return;
+      if (modeNow !== 'depth' && modeNow !== 'fish') return;
       if (probeTimerRef.current !== null) return;
       const lat = ev.lngLat.lat;
       const lon = ev.lngLat.lng;
@@ -651,10 +702,16 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       probeTimerRef.current = window.setTimeout(() => {
         probeTimerRef.current = null;
         const seq = ++probeSeqRef.current;
-        void probeBathymetry(lat, lon, z).then((res) => {
-          if (seq === probeSeqRef.current && layerRef.current === 'depth') setProbe(res);
+        void Promise.all([
+          probeBathymetry(lat, lon, z),
+          scanShorePoint(lat, lon, { mapZoom: z, isoTime: isoRef.current, includeOsm: false }),
+        ]).then(([bRes, sRes]) => {
+          if (seq === probeSeqRef.current && (layerRef.current === 'depth' || layerRef.current === 'fish')) {
+            setProbe(bRes);
+            setShoreScan(sRes);
+          }
         });
-      }, 75);
+      }, 85);
     });
 
     map.fitBounds(coastBounds(), { padding: cameraPadding(), duration: 0 });
@@ -666,6 +723,8 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       }
       particles.destroy();
       particlesRef.current = null;
+      fishLayer.destroy();
+      fishLayerRef.current = null;
       for (const { marker } of cityMarkersRef.current.values()) marker.remove();
       cityMarkersRef.current.clear();
       for (const { marker } of spotMarkersRef.current.values()) marker.remove();
@@ -677,10 +736,11 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Wake particle loop when layer, data, or forecast hour changes.
+  // Wake particle & fish-movement loops when layer, data, guild, or forecast hour changes.
   useEffect(() => {
     particlesRef.current?.kick();
-  }, [layerMode, windGrid, swellGrid, hourOffset, loaded]);
+    fishLayerRef.current?.wake();
+  }, [layerMode, windGrid, swellGrid, fishVectors, fishGuild, hourOffset, loaded]);
 
   // City area pills: created once, then updated in place.
   useEffect(() => {
@@ -986,21 +1046,38 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
               </div>
 
               <div className="depth-probe" aria-live="polite">
-                {probe ? (
-                  probe.isLand ? (
+                {shoreScan ? (
+                  shoreScan.isLand && shoreScan.castProfile.at30m == null && shoreScan.castProfile.at70m == null ? (
                     <span className="depth-probe-muted">{dc.land}</span>
                   ) : (
-                    <>
-                      <strong dir="ltr">
-                        {probe.drying ? '0.0 m' : `${probe.depthM < 10 ? probe.depthM.toFixed(1) : Math.round(probe.depthM)} m`}
-                      </strong>
-                      <span className="depth-probe-zone">{classifySeabedZone(probe, lang)}</span>
-                      {probe.slopePct >= 4.5 && !probe.drying && (
-                        <span className="depth-probe-slope" dir="ltr">
-                          ↗ {Math.round(probe.slopePct)}% {dc.slope}
-                        </span>
+                    <div className="shore-scan-readout">
+                      <div className="shore-scan-row">
+                        <strong dir="ltr">
+                          {shoreScan.isLand
+                            ? (lang === 'ar' ? 'على الشاطئ' : lang === 'fr' ? 'Bord de côte' : 'Shoreline')
+                            : `${shoreScan.liveDepthM < 10 ? shoreScan.liveDepthM.toFixed(1) : Math.round(shoreScan.liveDepthM)} m`}
+                        </strong>
+                        {!shoreScan.isLand && (
+                          <span className="shore-tide-tag" dir="ltr">
+                            {lang === 'ar' ? `المد +${shoreScan.tideHeightM.toFixed(1)}م` : lang === 'fr' ? `Marée +${shoreScan.tideHeightM.toFixed(1)}m` : `Tide +${shoreScan.tideHeightM.toFixed(1)}m`}
+                          </span>
+                        )}
+                      </div>
+                      <div className={`shore-sub-badge ${shoreScan.substrate.isRocky ? 'rocky' : 'sandy'}`}>
+                        <span>{shoreScan.substrate.icon} {shoreScan.substrate.label[lang]}</span>
+                        <small dir="ltr">{shoreScan.substrate.confidence}%</small>
+                      </div>
+                      {(shoreScan.castProfile.at30m != null || shoreScan.castProfile.at70m != null || shoreScan.castProfile.at130m != null) && (
+                        <div className="shore-cast-strip" dir="ltr">
+                          <span>30m: <b>{shoreScan.castProfile.at30m != null ? `${shoreScan.castProfile.at30m}m` : '—'}</b></span>
+                          <span>70m: <b>{shoreScan.castProfile.at70m != null ? `${shoreScan.castProfile.at70m}m` : '—'}</b></span>
+                          <span>130m: <b>{shoreScan.castProfile.at130m != null ? `${shoreScan.castProfile.at130m}m` : '—'}</b></span>
+                        </div>
                       )}
-                    </>
+                      {probe && !probe.isLand && (
+                        <span className="depth-probe-zone">{classifySeabedZone(probe, lang)}</span>
+                      )}
+                    </div>
                   )
                 ) : (
                   <span className="depth-probe-muted">{dc.hoverHint}</span>
@@ -1008,6 +1085,47 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
               </div>
             </div>
           )}
+
+          {layerMode === 'fish' && (() => {
+            const summary = computeCoastalMovementSummary(fishVectors, fishGuild, lang);
+            const guilds: Array<{ id: FishGuild; label: string }> = [
+              { id: 'all', label: lang === 'ar' ? 'الكل' : lang === 'fr' ? 'Tous' : 'All' },
+              { id: 'reef', label: lang === 'ar' ? '🪨 صخور' : lang === 'fr' ? '🪨 Récif' : '🪨 Reef' },
+              { id: 'surf', label: lang === 'ar' ? '🌊 شاطئ' : lang === 'fr' ? '🌊 Surf' : '🌊 Surf' },
+              { id: 'pelagic', label: lang === 'ar' ? '⚡ سطحي' : lang === 'fr' ? '⚡ Pélag.' : '⚡ Pelagic' },
+            ];
+            return (
+              <div className="fish-hud glass" role="region" dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-label={t('layer.fish')}>
+                <div className="fish-hud-head">
+                  <span className="fish-hud-title">{summary.title}</span>
+                  <span className="fish-hud-badge" dir="ltr">{summary.badge}</span>
+                </div>
+                <p className="fish-hud-detail">{summary.detail}</p>
+                <div className="fish-guild-seg" role="tablist">
+                  {guilds.map((g) => (
+                    <button
+                      key={g.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={fishGuild === g.id}
+                      className={fishGuild === g.id ? 'active' : ''}
+                      onClick={() => setFishGuild(g.id)}
+                    >
+                      {g.label}
+                    </button>
+                  ))}
+                </div>
+                {shoreScan && !shoreScan.isLand && (
+                  <div className="fish-shore-probe">
+                    <span className={`shore-sub-pill ${shoreScan.substrate.isRocky ? 'rocky' : 'sandy'}`}>
+                      {shoreScan.substrate.icon} {shoreScan.substrate.label[lang]} · <b dir="ltr">{shoreScan.liveDepthM}m</b>
+                    </span>
+                    <small>{shoreScan.substrate.dominantFish[lang]}</small>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
           {(layerMode === 'wind' || layerMode === 'swell') && (
             <div className="flow-hud glass" role="region" aria-label={layerMode === 'wind' ? t('layer.wind') : t('layer.swell')}>

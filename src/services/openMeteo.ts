@@ -412,33 +412,102 @@ function diffuseCoastalMarineGrid(
   return seaMask;
 }
 
-/** Fetch a vector grid across the Moroccan coast for wind or swell/tide currents, aligned to the same 73-hour window. */
-export async function fetchFlowGrid(mode: FlowMode, startIso?: string): Promise<FlowGrid> {
-  const lats: number[] = [];
-  const lons: number[] = [];
+/** Synthesize a fallback Morocco wind flow grid via IDW interpolation from live spot forecasts so wind particles never go blank. */
+function synthesizeWindGridFromForecasts(forecasts: SpotForecast[], _startIso: string): FlowGrid | null {
+  if (!forecasts.length) return null;
+  const times = forecasts[0].weatherSeries.time;
+  const count = times.length;
+  if (!count) return null;
+
+  const spotPts = forecasts.map((fc) => {
+    const ws = fc.weatherSeries;
+    const u = new Array<number>(count);
+    const v = new Array<number>(count);
+    const mag = new Array<number>(count);
+    for (let k = 0; k < count; k++) {
+      const spd = ws.windSpeed[k] ?? 0;
+      const fromDir = ws.windDirection[k] ?? 0;
+      const toRad = ((fromDir + 180) * Math.PI) / 180;
+      u[k] = spd * Math.sin(toRad);
+      v[k] = spd * Math.cos(toRad);
+      mag[k] = spd;
+    }
+    return { lat: fc.spot.lat, lon: fc.spot.lon, u, v, mag };
+  });
+
+  const cells: FlowCell[] = [];
   for (const lat of FLOW_GRID_LATS) {
     for (const lon of FLOW_GRID_LONS) {
-      lats.push(lat);
-      lons.push(lon);
+      const u = new Array<number>(count).fill(0);
+      const v = new Array<number>(count).fill(0);
+      const mag = new Array<number>(count).fill(0);
+      let wSum = 0;
+      const weights = spotPts.map((pt) => {
+        const d2 = (pt.lat - lat) ** 2 + (pt.lon - lon) ** 2;
+        const w = 1 / (d2 + 0.35);
+        wSum += w;
+        return w;
+      });
+      const invW = wSum > 0 ? 1 / wSum : 1;
+      for (let k = 0; k < count; k++) {
+        let su = 0;
+        let sv = 0;
+        let sm = 0;
+        for (let i = 0; i < spotPts.length; i++) {
+          const w = weights[i] * invW;
+          su += spotPts[i].u[k] * w;
+          sv += spotPts[i].v[k] * w;
+          sm += spotPts[i].mag[k] * w;
+        }
+        u[k] = su;
+        v[k] = sv;
+        mag[k] = Math.max(sm * 0.65, Math.hypot(su, sv));
+      }
+      cells.push({ u, v, mag });
     }
   }
-  const base = {
-    latitude: lats.join(','),
-    longitude: lons.join(','),
-    timezone: TZ,
-    forecast_days: FORECAST_DAYS,
+  return {
+    mode: 'wind',
+    lats: [...FLOW_GRID_LATS],
+    lons: [...FLOW_GRID_LONS],
+    times: times.slice(0, count),
+    cells,
   };
-  const url =
-    mode === 'wind'
-      ? `${FORECAST_URL}?${query({ ...base, hourly: 'wind_speed_10m,wind_direction_10m', wind_speed_unit: 'kmh' })}`
-      : `${MARINE_URL}?${query({
-          ...base,
-          hourly:
-            'swell_wave_height,swell_wave_direction,wave_height,wave_direction,ocean_current_velocity,ocean_current_direction',
-        })}`;
+}
 
-  const raw = await getJson<RawLocation | RawLocation[]>(url);
-  const list = asList(raw);
+/** Fetch a vector grid across the Moroccan coast for wind or swell/tide currents, chunked & retried for high reliability. */
+export async function fetchFlowGrid(mode: FlowMode, startIso?: string): Promise<FlowGrid> {
+  const coords: Array<{ lat: number; lon: number }> = [];
+  for (const lat of FLOW_GRID_LATS) {
+    for (const lon of FLOW_GRID_LONS) {
+      coords.push({ lat, lon });
+    }
+  }
+
+  // Split 90-point grid into 2 lightweight 45-point requests so Open-Meteo never rejects or rate-limits a single giant query.
+  const half = Math.ceil(coords.length / 2);
+  const parts = [coords.slice(0, half), coords.slice(half)];
+  const fetchPart = async (pts: Array<{ lat: number; lon: number }>, idx: number): Promise<RawLocation[]> => {
+    const base = {
+      latitude: pts.map((p) => p.lat).join(','),
+      longitude: pts.map((p) => p.lon).join(','),
+      timezone: TZ,
+      forecast_days: FORECAST_DAYS,
+    };
+    const url =
+      mode === 'wind'
+        ? `${FORECAST_URL}?${query({ ...base, hourly: 'wind_speed_10m,wind_direction_10m', wind_speed_unit: 'kmh' })}`
+        : `${MARINE_URL}?${query({
+            ...base,
+            hourly:
+              'swell_wave_height,swell_wave_direction,wave_height,wave_direction,ocean_current_velocity,ocean_current_direction',
+          })}`;
+    const raw = await withRetry(`flow-${mode}-${idx + 1}`, () => getJson<RawLocation | RawLocation[]>(url), 2);
+    return asList(raw);
+  };
+
+  const [listA, listB] = await Promise.all([fetchPart(parts[0], 0), fetchPart(parts[1], 1)]);
+  const list = [...listA, ...listB];
   const times = strArr(list[0]?.hourly, 'time');
   if (!times.length) throw new Error('Open-Meteo returned no flow grid.');
   let start = startIso ? times.findIndex((t) => t.startsWith(startIso)) : -1;
@@ -507,7 +576,7 @@ export async function fetchFlowGrid(mode: FlowMode, startIso?: string): Promise<
   return { mode, lats: [...FLOW_GRID_LATS], lons: [...FLOW_GRID_LONS], times: windowTimes, cells, seaMask };
 }
 
-/** One call for everything the map needs: all spots and the wind grid in parallel (no waterfall). */
+/** One call for everything the map needs: all spots and the wind grid in parallel (with seamless IDW wind fallback). */
 export async function fetchMarineBundle(spots: Spot[], startIso?: string, opts?: { swell?: boolean }): Promise<MarineBundle> {
   const targetStart = startIso || moroccoNowKey();
   debugLog('open-meteo', `Fetching ${spots.length} spots + flow grid in parallel`, `start ${targetStart}`);
@@ -524,16 +593,20 @@ export async function fetchMarineBundle(spots: Spot[], startIso?: string, opts?:
   }
   const { forecasts, startIso: start } = spotsRes.value;
 
-  if (wind.status === 'rejected') debugLog('open-meteo', 'Wind flow grid unavailable — map particles will skip wind.', wind.reason instanceof Error ? wind.reason.message : String(wind.reason), 'warn');
+  let windGrid: FlowGrid | null = wind.status === 'fulfilled' ? wind.value : null;
+  if (!windGrid) {
+    debugLog('open-meteo', 'Wind flow grid failed — synthesizing fallback grid from live spot wind data.', wind.status === 'rejected' ? (wind.reason instanceof Error ? wind.reason.message : String(wind.reason)) : undefined, 'warn');
+    windGrid = synthesizeWindGridFromForecasts(forecasts, start);
+  }
   if (swell.status === 'rejected') debugLog('open-meteo', 'Swell flow grid unavailable — map particles will skip swell.', swell.reason instanceof Error ? swell.reason.message : String(swell.reason), 'warn');
   debugLog('open-meteo', `Bundle ready: ${forecasts.length} spots`, {
-    windGrid: wind.status === 'fulfilled',
+    windGrid: !!windGrid,
     swellGrid: swell.status === 'fulfilled',
     startIso: start,
   });
   return {
     forecasts,
-    windGrid: wind.status === 'fulfilled' ? wind.value : null,
+    windGrid,
     swellGrid: swell.status === 'fulfilled' ? swell.value : null,
     startIso: start,
     fetchedAt: new Date().toISOString(),

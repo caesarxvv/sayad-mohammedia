@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Lang } from '../../types';
 import * as db from '../../data/fishDatabase.js';
-import { ENC_I18N, MONTHS_SHORT, trBait, trCategory, trTech, trTides, trTimes } from './i18n';
+import { ENC_I18N, MONTHS_SHORT, trCategory, trTech, trTides, trTimes } from './i18n';
 import SpeciesPage from './SpeciesPage';
+import BaitsGuide from './BaitsGuide';
 import './encyclopedia.css';
 
 type SpeciesLike = Record<string, any>;
@@ -205,22 +206,6 @@ export default function Encyclopedia({
       }
     }
     return Array.from(s).sort();
-  }, []);
-
-  const baitsIndex = useMemo(() => {
-    const map = new Map<string, SpeciesLike[]>();
-    for (const sp of ALL_LIST) {
-      const arr = Array.isArray(sp.baits?.en) ? sp.baits.en : Array.isArray(sp.baits) ? sp.baits : [];
-      for (const b of arr) {
-        const clean = String(b).trim();
-        if (!clean) continue;
-        if (!map.has(clean)) map.set(clean, []);
-        map.get(clean)!.push(sp);
-      }
-    }
-    return Array.from(map.entries())
-      .sort((a, b) => b[1].length - a[1].length)
-      .slice(0, 24);
   }, []);
 
   const filtered = useMemo(() => {
@@ -591,26 +576,15 @@ export default function Encyclopedia({
             )}
 
             {view === 'baits' && (
-              <section className="enc-panel">
-                <h2 className="enc-panel-title">{copy.baitsTitle}</h2>
-                <p className="enc-panel-sub">{copy.baitsSub}</p>
-                <div className="enc-baits-grid">
-                  {baitsIndex.map(([bait, list]) => (
-                    <button
-                      key={bait}
-                      type="button"
-                      className="enc-bait-card"
-                      onClick={() => {
-                        setQuery(bait);
-                        setView('browse');
-                      }}
-                    >
-                      <strong>{trBait(bait, lang)}</strong>
-                      <span>{list.length} {copy.countLabel}</span>
-                    </button>
-                  ))}
-                </div>
-              </section>
+              <BaitsGuide
+                lang={lang}
+                allSpecies={ALL_LIST}
+                onOpenSpecies={(id) => openSpecies(id)}
+                onFilterBrowse={(kw) => {
+                  setQuery(kw);
+                  setView('browse');
+                }}
+              />
             )}
 
             {view === 'cal' && (() => {

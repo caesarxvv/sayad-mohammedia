@@ -6233,6 +6233,273 @@
   margin-top: 4px;
 }
 
+/* ==========================================================================
+   Wind & Swell Flow Legend HUD + TopBar Compass Bearing
+   ========================================================================== */
+.wind-compass {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #0b8778;
+  margin-inline-start: 2px;
+}
+
+.app .flow-hud {
+  position: absolute;
+  inset-inline-start: 16px;
+  bottom: 146px;
+  z-index: 8;
+  width: min(244px, calc(100vw - 84px));
+  padding: 9px 12px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(15, 28, 46, 0.1);
+  box-shadow: 0 12px 28px -14px rgba(15, 28, 46, 0.3);
+  pointer-events: none;
+  contain: layout style;
+}
+
+@media (min-width: 1024px) {
+  .app .flow-hud {
+    inset-inline-start: 88px;
+    bottom: 132px;
+    width: 256px;
+  }
+}
+
+@media (max-width: 767px) {
+  .app .flow-hud {
+    bottom: calc(174px + env(safe-area-inset-bottom, 0px));
+    padding: 7px 10px;
+    gap: 4px;
+  }
+}
+
+.flow-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.flow-hud-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f2537;
+}
+
+.flow-hud-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0b8778;
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-hud-read strong {
+  color: #0f1c2e;
+  font-weight: 800;
+}
+
+.flow-hud-arrow {
+  display: inline-block;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.flow-ramp-bar {
+  height: 7px;
+  width: 100%;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(15, 28, 46, 0.12);
+}
+
+.flow-ramp-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  color: #526375;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Instant Map Spot & City Quick-Search Pill
+   ========================================================================== */
+.map-search-wrap {
+  pointer-events: auto;
+  position: relative;
+}
+
+.map-search-box {
+  width: min(330px, calc(100vw - 24px));
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(15, 28, 46, 0.14);
+  box-shadow: 0 20px 44px -16px rgba(15, 28, 46, 0.32);
+  overflow: hidden;
+}
+
+.map-search-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 12px;
+  border-bottom: 1px solid rgba(15, 28, 46, 0.08);
+}
+
+.map-search-icon {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.map-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0f1c2e;
+  outline: none;
+}
+
+.map-search-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: #edf1f6;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.map-search-results {
+  max-height: min(360px, 52dvh);
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-search-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.map-search-group-lbl {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #64748b;
+  padding: 2px 6px;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .map-search-group-lbl {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.map-search-cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 4px;
+}
+
+.map-search-city-chip {
+  border: 1px solid rgba(11, 135, 120, 0.24);
+  background: rgba(11, 135, 120, 0.08);
+  color: #0b8778;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-search-city-chip:hover {
+  background: #0b8778;
+  color: #ffffff;
+}
+
+.map-search-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.map-search-item:hover {
+  background: #f1f6f9;
+}
+
+.map-search-item-txt {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.map-search-item-txt strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f1c2e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map-search-item-txt small {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.map-search-score {
+  flex: none;
+  min-width: 30px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-search-empty {
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+
 
 
 

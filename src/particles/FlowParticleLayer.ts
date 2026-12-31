@@ -377,9 +377,9 @@ export class FlowParticleLayer {
 
     this.ensureBakedField(grid, hour);
 
-    // Silky exponential trail fade (calibrated for crisp long streamlines with zero muddy ghosting).
+    // Silky exponential trail fade (calibrated for crisp, unmistakably directional streamlines even in light winds).
     ctx.globalCompositeOperation = 'destination-in';
-    ctx.fillStyle = mode === 'wind' ? 'rgba(0,0,0,0.934)' : 'rgba(0,0,0,0.932)';
+    ctx.fillStyle = mode === 'wind' ? 'rgba(0,0,0,0.946)' : 'rgba(0,0,0,0.938)';
     ctx.fillRect(0, 0, width, height);
     ctx.globalCompositeOperation = 'source-over';
 
@@ -409,8 +409,8 @@ export class FlowParticleLayer {
     const mercDegScale = Math.max(1e-6, Math.abs(yMercScale * DEG2RAD));
 
     const isMarine = mode === 'swell';
-    const densityDiv = isMarine ? 740 : 430;
-    const minParticles = isMarine ? 260 : 400;
+    const densityDiv = isMarine ? 720 : 390;
+    const minParticles = isMarine ? 260 : 460;
     const rawTarget = Math.round(clamp((fieldW * fieldH) / densityDiv, minParticles, MAX_PARTICLES));
     const target = Math.min(
       MAX_PARTICLES,
@@ -459,8 +459,28 @@ export class FlowParticleLayer {
         continue;
       }
 
-      const dxPx = this.sU * factor * dt;
-      const dyPx = this.sV * factor * dt;
+      // Windy-style non-linear advection speed: light 4-10 km/h breezes still glide visibly in the exact wind direction!
+      let effU = this.sU;
+      let effV = this.sV;
+      if (!isMarine) {
+        const rawSpeed = Math.hypot(effU, effV);
+        if (rawSpeed > 0.15) {
+          const visSpeed = Math.min(72, Math.max(13.5, rawSpeed * 1.35 + 9.5));
+          const boost = visSpeed / rawSpeed;
+          effU *= boost;
+          effV *= boost;
+        }
+      } else {
+        const rawSpeed = Math.hypot(effU, effV);
+        if (rawSpeed > 0.04 && rawSpeed < 0.55) {
+          const boost = (0.45 + rawSpeed * 0.65) / rawSpeed;
+          effU *= boost;
+          effV *= boost;
+        }
+      }
+
+      const dxPx = effU * factor * dt;
+      const dyPx = effV * factor * dt;
       // Conformal Web Mercator advection: preserves true meteorological wind/swell bearings across all latitudes
       const nextLon = lon + dxPx / pxPerLon;
       const nextLat = lat + (dyPx * Math.cos(lat * DEG2RAD)) / mercDegScale;
@@ -583,3 +603,49 @@ export class FlowParticleLayer {
     ctx.globalAlpha = 1;
   };
 }
+
+/** Sample interpolated flow magnitude and meteorological FROM-direction (0–359°) at any lat/lon and hour. */
+export function sampleFlowAt(
+  grid: FlowGrid | null,
+  hour: number,
+  lat: number,
+  lon: number,
+): { mag: number; fromDeg: number } | null {
+  if (!grid || !grid.lats.length || !grid.lons.length) return null;
+  const rows = grid.lats.length;
+  const cols = grid.lons.length;
+  const n = grid.cells[0]?.u.length ?? 0;
+  if (!n) return null;
+
+  const h = clamp(Math.round(hour), 0, n - 1);
+  const cLat = clamp(lat, grid.lats[0], grid.lats[rows - 1]);
+  const cLon = clamp(lon, grid.lons[0], grid.lons[cols - 1]);
+
+  let r = 0;
+  while (r < rows - 2 && cLat > grid.lats[r + 1]) r++;
+  let c = 0;
+  while (c < cols - 2 && cLon > grid.lons[c + 1]) c++;
+
+  const fr = clamp((cLat - grid.lats[r]) / (grid.lats[r + 1] - grid.lats[r] || 1), 0, 1);
+  const fc = clamp((cLon - grid.lons[c]) / (grid.lons[c + 1] - grid.lons[c] || 1), 0, 1);
+
+  const c00 = grid.cells[r * cols + c];
+  const c01 = grid.cells[r * cols + c + 1];
+  const c10 = grid.cells[(r + 1) * cols + c];
+  const c11 = grid.cells[(r + 1) * cols + c + 1];
+
+  const w00 = (1 - fr) * (1 - fc);
+  const w01 = (1 - fr) * fc;
+  const w10 = fr * (1 - fc);
+  const w11 = fr * fc;
+
+  const u = c00.u[h] * w00 + c01.u[h] * w01 + c10.u[h] * w10 + c11.u[h] * w11;
+  const v = c00.v[h] * w00 + c01.v[h] * w01 + c10.v[h] * w10 + c11.v[h] * w11;
+  const mag = c00.mag[h] * w00 + c01.mag[h] * w01 + c10.mag[h] * w10 + c11.mag[h] * w11;
+
+  // (u, v) points TO where wind/swell travels; meteorological FROM bearing is opposite (+180°).
+  const toDeg = (Math.atan2(u, v) * 180) / Math.PI;
+  const fromDeg = ((toDeg + 180) % 360 + 360) % 360;
+  return { mag, fromDeg };
+}
+

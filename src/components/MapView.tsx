@@ -16,7 +16,8 @@ import {
   classifySeabedZone,
   type BathymetryProbe,
 } from '../utils/bathymetry';
-import { FlowParticleLayer } from '../particles/FlowParticleLayer';
+import { FlowParticleLayer, SWELL_COLORS, WIND_COLORS, sampleFlowAt } from '../particles/FlowParticleLayer';
+import { compass } from '../utils/spotScorer.js';
 import type { DepthStyleMode, FlowGrid, FlowLayerMode, Lang, MarkerDatum } from '../types';
 import { MinusIcon, PinIcon, PlusIcon, ResetIcon } from './Icons';
 
@@ -384,6 +385,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
   const [depthStyle, setDepthStyle] = useState<DepthStyleMode>('relief');
   const [tilt3D, setTilt3D] = useState(false);
   const [probe, setProbe] = useState<BathymetryProbe | null>(null);
+  const [flowProbe, setFlowProbe] = useState<{ mag: number; fromDeg: number } | null>(null);
 
   const selectRef = useRef(onSelect);
   const pickRef = useRef(onPickPoint);
@@ -626,9 +628,22 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
       pickRef.current(ev.lngLat.lat, ev.lngLat.lng);
     });
 
-    // Live desktop depth meter on hover when Depth mode is active (throttled ~75ms, decoded locally from cached DEM tiles).
+    // Live desktop depth / wind / swell meter on hover (throttled ~75ms, zero network calls).
     map.on('mousemove', (ev) => {
-      if (layerRef.current !== 'depth') return;
+      const modeNow = layerRef.current;
+      if (modeNow === 'wind' || modeNow === 'swell') {
+        if (probeTimerRef.current !== null) return;
+        const lat = ev.lngLat.lat;
+        const lon = ev.lngLat.lng;
+        probeTimerRef.current = window.setTimeout(() => {
+          probeTimerRef.current = null;
+          if (layerRef.current === 'wind' || layerRef.current === 'swell') {
+            setFlowProbe(sampleFlowAt(gridRef.current, hourRef.current, lat, lon));
+          }
+        }, 75);
+        return;
+      }
+      if (modeNow !== 'depth') return;
       if (probeTimerRef.current !== null) return;
       const lat = ev.lngLat.lat;
       const lon = ev.lngLat.lng;
@@ -990,6 +1005,44 @@ const MapView = forwardRef<MapHandle, Props>(function MapView(
                 ) : (
                   <span className="depth-probe-muted">{dc.hoverHint}</span>
                 )}
+              </div>
+            </div>
+          )}
+
+          {(layerMode === 'wind' || layerMode === 'swell') && (
+            <div className="flow-hud glass" role="region" aria-label={layerMode === 'wind' ? t('layer.wind') : t('layer.swell')}>
+              <div className="flow-hud-head">
+                <span className="flow-hud-title">
+                  {layerMode === 'wind'
+                    ? (lang === 'ar' ? 'الرياح (كم/س)' : lang === 'fr' ? 'Vent (km/h)' : 'Wind (km/h)')
+                    : (lang === 'ar' ? 'الموج والتيار (م)' : lang === 'fr' ? 'Houle & courant (m)' : 'Swell & current (m)')}
+                </span>
+                {flowProbe && (
+                  <span className="flow-hud-read" dir="ltr">
+                    <strong>
+                      {layerMode === 'wind' ? `${Math.round(flowProbe.mag)} km/h` : `${flowProbe.mag.toFixed(1)} m`}
+                    </strong>
+                    <span>{compass(flowProbe.fromDeg)}</span>
+                    <span
+                      className="flow-hud-arrow"
+                      style={{ transform: `rotate(${Math.round(flowProbe.fromDeg + 180)}deg)` }}
+                      aria-hidden="true"
+                    >
+                      ↑
+                    </span>
+                  </span>
+                )}
+              </div>
+              <div
+                className="flow-ramp-bar"
+                style={{
+                  background: `linear-gradient(90deg, ${(layerMode === 'wind' ? WIND_COLORS : SWELL_COLORS).join(', ')})`,
+                }}
+              />
+              <div className="flow-ramp-ticks" dir="ltr">
+                {(layerMode === 'wind' ? ['0', '12', '28', '50', '65+'] : ['0', '0.8', '1.6', '2.5', '3.5+']).map((tk) => (
+                  <span key={tk}>{tk}</span>
+                ))}
               </div>
             </div>
           )}

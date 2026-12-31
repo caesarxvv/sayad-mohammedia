@@ -1,6 +1,7 @@
 import { forwardRef } from 'react';
 import type { Conditions, FlowLayerMode, Lang } from '../types';
 import { fmtTime, translate } from '../i18n.js';
+import { compass } from '../utils/spotScorer.js';
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -103,14 +104,15 @@ const TopBar = forwardRef<HTMLElement, Props>(function TopBar(
         </div>
 
         <div className="ticker" aria-label="Live Atlantic marine conditions">
-          <div className="tick tick-wind" title={`${t('ticker.wind')} · ${spotLabel}`}>
+          <div className="tick tick-wind" title={`${t('ticker.wind')} · ${spotLabel} (${compass(windDir)} ${Math.round(windDir)}°)`}>
             <span className="tick-icon wind">
               <WindIcon size={15} />
             </span>
             <div className="tick-body">
               <span className="tick-label">{t('ticker.wind')}</span>
-              <span className="tick-value">
+              <span className="tick-value" dir="ltr">
                 {Math.round(wind)} <small>{t('unit.kmh')}</small>
+                <em className="wind-compass">{compass(windDir)}</em>
                 <span className="wind-arrow" style={{ transform: `rotate(${windDir + 180}deg)` }} aria-hidden="true">
                   ↑
                 </span>

@@ -5,6 +5,7 @@ import Timeline from './components/Timeline';
 import InstallWidget from './components/InstallWidget';
 import LegalPage, { legalPageFromPath } from './components/LegalPage';
 import AppNav, { type NavTab } from './components/AppNav';
+import MapSearch from './components/MapSearch';
 import { checkIsAdmin } from './services/auth';
 import type { User } from '@supabase/supabase-js';
 
@@ -426,6 +427,20 @@ export default function App() {
     return () => document.removeEventListener('visibilitychange', onVisible);
   }, [load]);
 
+  // Load windGrid on demand if a previous cache or burst left it empty.
+  useEffect(() => {
+    const b = bundleRef.current;
+    if (!b || b.windGrid || layerMode !== 'wind') return;
+    let cancelled = false;
+    fetchFlowGrid('wind', b.startIso)
+      .then((grid) => {
+        if (cancelled) return;
+        setBundle((prev) => (prev && prev.startIso === b.startIso ? { ...prev, windGrid: grid } : prev));
+      })
+      .catch(() => { /* keep fallback */ });
+    return () => { cancelled = true; };
+  }, [layerMode, bundle]);
+
   // Load the swell/tide grid on demand OR prefetch quietly during browser idle so switching layers is instant.
   useEffect(() => {
     const b = bundleRef.current;
@@ -776,17 +791,26 @@ export default function App() {
         <MapView ref={mapRef} lang={lang} markers={markers} markersKey={markersKey} selectedId={selectedId} onSelect={handleMapSelect} onPickPoint={handlePickPoint} windGrid={bundle?.windGrid ?? null} swellGrid={bundle?.swellGrid ?? null} layerMode={layerMode} hourOffset={offset} hudTop={hudTop} t={t} />
       </Suspense>
       <TopBar ref={topRef} lang={lang} ticker={selectedEntry?.conditions ?? ranked[0]?.conditions ?? null} spotLabel={selectedEntry ? spotShort(selectedEntry.spot, lang) : ''} layerMode={layerMode} onLayerMode={setLayerMode} onLang={setLang} onRefresh={() => void load(true)} loading={loading} hasData={!!bundle} isStale={isStale} lastUpdatedIso={bundle?.fetchedAt ?? null} errorText={errorText} />
-      {!selectedSpotObj && favoriteIds.length > 0 && (
+      {!selectedSpotObj && (
         <div className="map-quick-pills" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-          <button
-            type="button"
-            className={`map-qpill glass${favOnly ? ' active' : ''}`}
-            aria-pressed={favOnly}
-            onClick={() => setFavOnly((v) => !v)}
-          >
-            <span>★</span>
-            <span>{lang === 'ar' ? `المفضلة (${favoriteIds.length})` : lang === 'fr' ? `Favoris (${favoriteIds.length})` : `Favorites (${favoriteIds.length})`}</span>
-          </button>
+          <MapSearch
+            lang={lang}
+            spots={allSpots}
+            ranked={ranked}
+            onSelectSpot={(s) => selectSpot(s, true)}
+            onFlyCity={(lat, lon, z) => mapRef.current?.flyTo(lat, lon, z)}
+          />
+          {favoriteIds.length > 0 && (
+            <button
+              type="button"
+              className={`map-qpill glass${favOnly ? ' active' : ''}`}
+              aria-pressed={favOnly}
+              onClick={() => setFavOnly((v) => !v)}
+            >
+              <span>★</span>
+              <span>{lang === 'ar' ? `المفضلة (${favoriteIds.length})` : lang === 'fr' ? `Favoris (${favoriteIds.length})` : `Favorites (${favoriteIds.length})`}</span>
+            </button>
+          )}
         </div>
       )}
       {!selectedSpotObj && !gpsPromptDismissed && typeof navigator !== 'undefined' && 'geolocation' in navigator && (

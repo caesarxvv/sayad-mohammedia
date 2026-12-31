@@ -1412,3 +1412,446 @@
   border-color: rgba(185, 28, 28, 0.22);
   background: #fef2f2;
 }
+
+/* ============================================================
+   Visual Moroccan Baits & How-To Rigging Manuals (BaitsGuide)
+   ============================================================ */
+.bait-guide-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bait-guide-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bait-search {
+  width: min(320px, 100%);
+}
+
+.bait-cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bait-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 16px;
+}
+
+.bait-visual-card {
+  background: var(--enc-surface);
+  border: 1px solid var(--enc-rule);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px -16px rgba(15, 28, 46, 0.18);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bait-visual-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--enc-teal);
+  box-shadow: 0 16px 32px -18px rgba(11, 135, 120, 0.35);
+}
+
+.bait-card-btn {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.bait-card-media {
+  position: relative;
+  height: 174px;
+  width: 100%;
+  background: linear-gradient(180deg, #f6f9fb 0%, #eaf2f6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-bottom: 1px solid var(--enc-rule);
+}
+
+.bait-card-media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(15, 28, 46, 0.14));
+  transition: transform 0.22s ease;
+}
+
+.bait-visual-card:hover .bait-card-media img {
+  transform: scale(1.04);
+}
+
+.bait-card-count {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(15, 28, 46, 0.78);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.bait-card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.bait-card-body h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--enc-ink);
+  line-height: 1.25;
+}
+
+.bait-card-darija {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--enc-teal);
+}
+
+.bait-card-body p {
+  margin: 2px 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--enc-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.bait-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--enc-rule);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--enc-ink);
+}
+
+.bait-card-cta {
+  color: var(--enc-teal);
+  font-weight: 800;
+}
+
+/* Bait How-To Manual Detail View */
+.bait-manual-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bait-manual-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bait-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--enc-rule);
+  background: var(--enc-surface);
+  color: var(--enc-ink);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.bait-back-btn:hover {
+  border-color: var(--enc-teal);
+  background: var(--enc-teal-soft);
+}
+
+.bait-cat-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--enc-teal-soft);
+  color: var(--enc-teal);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.bait-manual-hero {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  gap: 22px;
+  align-items: center;
+  background: var(--enc-surface);
+  border: 1px solid var(--enc-rule);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.bait-manual-img-wrap {
+  height: 240px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f6f9fb 0%, #e7f1f5 100%);
+  border: 1px solid var(--enc-rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.bait-manual-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(15, 28, 46, 0.16));
+}
+
+.bait-manual-head-info h2 {
+  margin: 0 0 4px;
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 800;
+  color: var(--enc-ink);
+}
+
+.bait-darija-tag {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--enc-teal);
+}
+
+.bait-manual-summary {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--enc-muted);
+}
+
+.bait-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bait-spec-tile {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f6f9fb;
+  border: 1px solid var(--enc-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bait-spec-tile span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--enc-muted);
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .bait-spec-tile span {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.bait-spec-tile strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--enc-ink);
+  line-height: 1.35;
+}
+
+.bait-manual-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bait-manual-box {
+  background: var(--enc-surface);
+  border: 1px solid var(--enc-rule);
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+
+.bait-manual-box h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--enc-ink);
+}
+
+.bait-manual-box p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--enc-ink);
+}
+
+.bait-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bait-steps-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--enc-ink);
+}
+
+.bait-step-num {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--enc-teal);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.bait-protip-box {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(11, 135, 120, 0.1) 0%, rgba(14, 165, 233, 0.08) 100%);
+  border: 1px solid rgba(11, 135, 120, 0.25);
+}
+
+.bait-protip-box strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--enc-teal);
+}
+
+.bait-protip-box p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--enc-ink);
+}
+
+.bait-species-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bait-species-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bait-species-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--enc-ink);
+}
+
+.bait-filter-link {
+  border: 0;
+  background: transparent;
+  color: var(--enc-teal);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.bait-filter-link:hover {
+  background: var(--enc-teal-soft);
+}
+
+.bait-species-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bait-sp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--enc-rule);
+  background: var(--enc-surface);
+  color: var(--enc-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+
+.bait-sp-chip:hover {
+  border-color: var(--enc-teal);
+  transform: translateY(-1px);
+}
+
+.bait-sp-chip img {
+  width: 32px;
+  height: 22px;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  .bait-manual-hero {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .bait-manual-img-wrap {
+    height: 190px;
+  }
+
+  .bait-spec-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

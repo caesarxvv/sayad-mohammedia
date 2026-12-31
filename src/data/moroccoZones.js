@@ -30,6 +30,9 @@ export const COAST_CITIES = [
   { name: 'Temara', nameFr: 'Témara', nameAr: 'تمارة', region: { en: 'Rabat-Salé-Kénitra · Atlantic', fr: 'Rabat-Salé-Kénitra · Atlantique', ar: 'الرباط-سلا-القنيطرة · الأطلسي' }, lat: 33.93, lon: -6.95, priority: 3 },
   { name: 'Dar Bouazza', nameFr: 'Dar Bouazza', nameAr: 'دار بوعزة', region: { en: 'Casablanca-Settat · Atlantic', fr: 'Casablanca-Settat · Atlantique', ar: 'الدار البيضاء-سطات · الأطلسي' }, lat: 33.53, lon: -7.82, priority: 3 },
   { name: 'Taghazout', nameFr: 'Taghazout', nameAr: 'تغازوت', region: { en: 'Souss-Massa · South Atlantic', fr: 'Souss-Massa · Atlantique Sud', ar: 'سوس ماسة · الأطلسي الجنوبي' }, lat: 30.55, lon: -9.71, priority: 3 },
+  { name: 'Kenitra', nameFr: 'Kénitra / Mehdia', nameAr: 'القنيطرة / المهدية', region: { en: 'Rabat-Salé-Kénitra · Atlantic', fr: 'Rabat-Salé-Kénitra · Atlantique', ar: 'الرباط-سلا-القنيطرة · الأطلسي' }, lat: 34.26, lon: -6.68, priority: 2 },
+  { name: 'Oualidia', nameFr: 'Oualidia', nameAr: 'الواليدية', region: { en: 'Casablanca-Settat · Lagoon', fr: 'Casablanca-Settat · Lagune', ar: 'الدار البيضاء-سطات · البحيرة' }, lat: 32.74, lon: -9.04, priority: 2 },
+  { name: 'Tan-Tan', nameFr: 'Tan-Tan / El Ouatia', nameAr: 'طانطان / الوطية', region: { en: 'Guelmim-Oued Noun · South Atlantic', fr: 'Guelmim-Oued Noun · Atlantique Sud', ar: 'كلميم-واد نون · الأطلسي الجنوبي' }, lat: 28.50, lon: -11.34, priority: 2 },
 ];
 
 export function classifyZone(lat, lon) {
